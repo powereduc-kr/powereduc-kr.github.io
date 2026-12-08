@@ -77,7 +77,15 @@
   window.__pecReveal = true;
 
   /* ---------- active nav link ---------- */
-  var sections = ['philosophy', 'programs', 'apply', 'contact']
+  var sectionIds = [];
+  navLinks.forEach(function (link) {
+    var href = link.getAttribute('href') || '';
+    if (href.charAt(0) === '#' && href.length > 1) {
+      var id = href.slice(1);
+      if (sectionIds.indexOf(id) === -1) sectionIds.push(id);
+    }
+  });
+  var sections = sectionIds
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
 
