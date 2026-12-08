@@ -405,6 +405,60 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 }
 .program-note a:hover { color: var(--gold-light); border-color: var(--gold-light); }
 
+/* ---------- FEATURED: 1st MCVC ---------- */
+.featured-mcvc {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center; gap: clamp(22px, 3vw, 46px);
+  margin-top: clamp(28px, 3.4vw, 40px);
+  padding: clamp(28px, 3.2vw, 40px) clamp(24px, 3.2vw, 44px);
+  background: linear-gradient(150deg, rgba(250, 248, 243, .06) 0%, rgba(250, 248, 243, .015) 62%, rgba(214, 179, 106, .04) 100%);
+  border: 1px solid rgba(214, 179, 106, .26);
+  border-radius: 2px;
+  transition: transform .5s var(--ease), border-color .5s var(--ease), background .5s var(--ease), box-shadow .5s var(--ease);
+}
+.featured-mcvc::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+  background: linear-gradient(180deg, var(--gold) 0%, rgba(214, 179, 106, .12) 100%);
+}
+.featured-mcvc:hover {
+  transform: translateY(-3px);
+  border-color: rgba(214, 179, 106, .46);
+  box-shadow: 0 30px 60px -44px rgba(0, 0, 0, .9);
+}
+.mcvc-body { position: relative; z-index: 1; }
+.mcvc-badge {
+  display: inline-block;
+  padding: 5px 13px; border: 1px solid rgba(214, 179, 106, .45); border-radius: 999px;
+  font-size: .7rem; letter-spacing: .14em; color: var(--gold-light);
+}
+.mcvc-title {
+  margin-top: 16px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.16rem, 1.7vw, 1.42rem); font-weight: 500; line-height: 1.5; letter-spacing: -0.01em;
+  color: var(--ivory);
+}
+.mcvc-desc {
+  margin-top: 12px; max-width: 64em;
+  font-size: .91rem; font-weight: 300; line-height: 1.9;
+  color: rgba(250, 248, 243, .64);
+}
+.mcvc-link {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 50px; padding: 0 26px;
+  border: 1px solid var(--line-gold-strong); border-radius: 2px;
+  font-size: .88rem; letter-spacing: .02em; white-space: nowrap;
+  color: var(--gold-light);
+  background: rgba(214, 179, 106, .04);
+  transition: background .35s var(--ease), border-color .35s var(--ease), color .35s var(--ease), transform .35s var(--ease);
+}
+.mcvc-link svg { width: 18px; height: 18px; transition: transform .35s var(--ease); }
+.mcvc-link:hover {
+  background: var(--gold); border-color: var(--gold); color: #081426; transform: translateY(-2px);
+}
+.mcvc-link:hover svg { transform: translateX(4px); }
+
 /* =========================================================
    APPLY (ivory)
    ========================================================= */
@@ -675,6 +729,9 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   .five-c { gap: 12px 18px; }
   .five-c li { min-width: 74px; }
 
+  .featured-mcvc { grid-template-columns: 1fr; align-items: stretch; gap: 24px; }
+  .mcvc-link { width: 100%; }
+
   .mobile-bar { display: grid; }
   body { padding-bottom: 0; }
   .site-footer { padding-bottom: 92px; }
@@ -702,6 +759,10 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   .five-c .c-en { font-size: .95rem; }
   .five-c .c-ko { font-size: .7rem; }
   .program-item { padding: 17px 0; }
+  .featured-mcvc { padding: 26px 20px; }
+  .mcvc-title { font-size: 1.1rem; }
+  .mcvc-desc { font-size: .87rem; line-height: 1.85; }
+  .mcvc-link { font-size: .86rem; height: 48px; }
   .apply-card h3 { font-size: 1.2rem; }
   .contact-value { font-size: 1.5rem; }
   .channel { padding: 11px 18px; font-size: .84rem; }
