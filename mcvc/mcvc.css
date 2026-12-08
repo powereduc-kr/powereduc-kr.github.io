@@ -517,7 +517,7 @@
 
 .mv-apply-grid {
   display: grid; grid-template-columns: 1.08fr .92fr;
-  gap: clamp(20px, 3vw, 32px); align-items: start;
+  gap: clamp(20px, 3vw, 32px); align-items: stretch;
 }
 .mv-recruit {
   position: relative; overflow: hidden;
@@ -597,7 +597,7 @@
 .mv-contact-sign { padding: 4px 2px 0; font-size: .79rem; color: #6E7684; }
 .mv-home-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  height: 52px; margin-top: 6px;
+  height: 52px; margin-top: auto;
   background: rgba(255, 255, 255, .62);
   border: 1px solid rgba(8, 20, 38, .16); border-radius: 2px;
   font-size: .9rem; letter-spacing: .02em; color: var(--ink);
