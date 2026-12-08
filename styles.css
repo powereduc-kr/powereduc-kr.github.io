@@ -443,6 +443,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   font-size: .91rem; font-weight: 300; line-height: 1.9;
   color: rgba(250, 248, 243, .64);
 }
+.mcvc-desc .nb { white-space: nowrap; }
 .mcvc-link {
   position: relative; z-index: 1;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
