@@ -12,8 +12,13 @@
 
   function waitFrame(win){
     return new Promise(function(res){
-      if (win.document.readyState==='complete') return setTimeout(res,300);
-      win.addEventListener('load', function(){ setTimeout(res,300); });
+      var tries=0;
+      (function poll(){
+        var ok=false;
+        try{ ok = !!win.MCVCQuiz; }catch(e){}
+        if(ok || tries++>100) return setTimeout(res,100);
+        setTimeout(poll,100);
+      })();
     });
   }
   function pause(ms){ return new Promise(function(r){ setTimeout(r, ms||15); }); }

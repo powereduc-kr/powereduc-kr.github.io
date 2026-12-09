@@ -462,3 +462,6 @@
   .qz-cta-row .qz-btn, .qz-final-actions .qz-btn { width: 100%; }
   .qz-hall { padding: 20px 16px; }
 }
+
+/* hidden 속성이 display 규칙에 덮이지 않도록 */
+.qz-btn[hidden], .qz-start[hidden], .qz-next[hidden] { display: none !important; }

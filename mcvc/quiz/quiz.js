@@ -387,6 +387,14 @@
   /* ---------------------------------------------------------
      6) 화면 — 문제
      --------------------------------------------------------- */
+  function updateProgress() {
+    var done = state.qi + (state.answered ? 1 : 0);
+    document.getElementById('qzProgressText').innerHTML =
+      '<span>' + (state.stageIdx + 1) + '단계 · 문제 <b>' + (state.qi + 1) + '</b> / ' + PER_STAGE + '</span>' +
+      '<span>이번 단계 정답 <b>' + state.stageCorrect + '</b> · 오답 <b>' + state.stageWrong + '</b></span>';
+    document.getElementById('qzBarFill').style.width = ((done / PER_STAGE) * 100) + '%';
+  }
+
   function renderQuestion() {
     var st = STAGES[state.stageIdx];
     var q = st.questions[state.qi];
@@ -406,10 +414,7 @@
     document.getElementById('qzPills').innerHTML = pills;
     tickTimer();
 
-    document.getElementById('qzProgressText').innerHTML =
-      '<span>' + (state.stageIdx + 1) + '단계 · 문제 <b>' + (state.qi + 1) + '</b> / ' + PER_STAGE + '</span>' +
-      '<span>이번 단계 정답 <b>' + state.stageCorrect + '</b> · 오답 <b>' + state.stageWrong + '</b></span>';
-    document.getElementById('qzBarFill').style.width = (((state.qi) / PER_STAGE) * 100) + '%';
+    updateProgress();
 
     /* 문제 */
     var qBox = document.getElementById('qzQuestion');
@@ -471,6 +476,7 @@
 
     document.getElementById('qzScoreMini').innerHTML =
       '현재까지 맞힌 문항 <b>' + (state.totalCorrect) + '</b> / ' + totalQuestions();
+    updateProgress();
 
     var next = document.getElementById('qzNext');
     next.hidden = false;
