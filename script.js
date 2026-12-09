@@ -638,6 +638,7 @@
 
     function scratchDot(p, r) {
       ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = '#000';
       ctx.beginPath();
       ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
       ctx.fill();
@@ -646,6 +647,7 @@
 
     function scratchLine(from, to) {
       ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = '#000';
       ctx.lineWidth = 30;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';

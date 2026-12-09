@@ -861,8 +861,36 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .event-btn-talk:hover {
   background: #0D2038; border-color: var(--gold); color: #FFFFFF; transform: translateY(-2px);
 }
-.event-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 20px; }
+.event-actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 20px; }
 .event-actions .event-btn { flex: 0 1 auto; }
+.quiz-card .event-actions { margin-top: auto; }
+
+/* ---------- 오른쪽 열 ---------- */
+.event-side { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.event-steps {
+  position: relative; overflow: hidden;
+  padding: 22px 24px 20px;
+  background: #FFFFFF;
+  border: 1px solid var(--line-on-light);
+  border-radius: 2px;
+}
+.event-steps::before {
+  content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 100%;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.event-steps h4 {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: 1.02rem; font-weight: 500; letter-spacing: -0.01em; color: var(--ink);
+}
+.step-list { margin-top: 12px; display: grid; gap: 9px; }
+.step-list li { display: flex; align-items: flex-start; gap: 10px; font-size: .82rem; line-height: 1.6; color: var(--ink-soft); }
+.step-no {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; margin-top: 2px; border-radius: 50%;
+  border: 1px solid rgba(214, 179, 106, .55); background: rgba(214, 179, 106, .16);
+  font-family: var(--font-en); font-size: .72rem; font-weight: 600; color: var(--gold-ink);
+}
 
 /* ---------- 퀴즈: 유형 탭 ---------- */
 .quiz-tabs { display: flex; gap: 8px; padding: 16px 0 0; }
@@ -1020,7 +1048,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   margin-top: 22px;
   border: 1px solid rgba(214, 179, 106, .38); border-radius: 2px;
   background: radial-gradient(120% 130% at 18% 8%, #133255 0%, #0A1B30 52%, #061020 100%);
-  aspect-ratio: 5 / 3; min-height: 176px;
+  aspect-ratio: 5 / 2.7; min-height: 190px;
 }
 .scratch-prize {
   position: absolute; inset: 0;
@@ -1030,6 +1058,10 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .scratch-prize-k {
   font-family: var(--font-en);
   font-size: .68rem; letter-spacing: .24em; text-transform: uppercase; color: rgba(214, 179, 106, .9);
+}
+.scratch-prize-k::after {
+  content: ""; display: block; width: 36px; height: 1px; margin: 9px auto 0;
+  background: linear-gradient(90deg, transparent, rgba(214, 179, 106, .85), transparent);
 }
 .scratch-prize-v {
   font-family: var(--font-serif);
@@ -1071,11 +1103,13 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 
 @media (max-width: 900px) {
   .event-grid { grid-template-columns: 1fr; gap: 14px; }
+  .event-side { gap: 14px; }
   .event-actions .event-btn { flex: 1 1 auto; }
 }
 
 @media (max-width: 560px) {
   .event-card { padding: 24px 20px; }
+  .event-steps { padding: 22px 20px; }
   .quiz-question { font-size: 1rem; }
   .quiz-option { padding: 12px 14px; font-size: .9rem; }
   .blank-sentence { padding: 16px; font-size: .96rem; }
