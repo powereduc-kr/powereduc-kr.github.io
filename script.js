@@ -415,6 +415,7 @@
       if (!rewardEl) return;
       if (codeEl) codeEl.textContent = code;
       rewardEl.hidden = false;
+      if (typeof opts.onReward === 'function') opts.onReward(rewardEl);
     }
 
     function renderQuiz() {
@@ -841,9 +842,17 @@
 
     var dialog = qs('.ev-modal-dialog', modal);
     var steps = qsa('.ev-step', modal);
-    var scratch = createScratch(qs('.ev-step[data-step="lucky"] [data-scratch-widget]', modal), {});
+    function revealInDialog(el) {
+      if (!el || !el.scrollIntoView) return;
+      try { el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (err) { el.scrollIntoView(); }
+    }
+
+    var scratch = createScratch(qs('.ev-step[data-step="lucky"] [data-scratch-widget]', modal), {
+      onReveal: function () { revealInDialog(qs('[data-reward]', qs('.ev-step[data-step="lucky"]', modal))); }
+    });
     var quiz = createQuiz(qs('.ev-step[data-step="quiz"] [data-quiz-widget]', modal), {
-      onNavigate: function () { if (dialog) dialog.scrollTop = 0; }
+      onNavigate: function () { if (dialog) dialog.scrollTop = 0; },
+      onReward: revealInDialog
     });
 
     var isOpen = false;

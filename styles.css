@@ -1178,7 +1178,7 @@ body.is-modal-open { overflow: hidden; }
 }
 .ev-modal-x:hover { background: rgba(8, 20, 38, .06); color: var(--ink); }
 
-.ev-step[hidden] { display: none !important; }
+.ev-modal [hidden] { display: none !important; }
 .ev-modal-head { padding: 4px 40px 0 0; }
 .ev-modal-head .eyebrow { color: var(--gold-ink); font-size: .68rem; letter-spacing: .26em; }
 .ev-modal-head h2 {
