@@ -273,7 +273,7 @@
     return Array.prototype.slice.call((root || document).querySelectorAll(sel));
   }
 
-  /* ---------- 혜택 코드 ---------- */
+  /* ---------- 혜택 코드 (방문 1회에 1개, 팝업·본문 공유) ---------- */
   function makeCode() {
     var d = new Date();
     var mm = ('0' + (d.getMonth() + 1)).slice(-2);
@@ -284,6 +284,8 @@
     }
     return 'PEC-PSY-' + mm + dd + '-' + tail;
   }
+
+  var sessionCode = makeCode();
 
   /* ---------- 코드 복사 ---------- */
   function copyText(text) {
@@ -389,7 +391,7 @@
     var hintEl = qs('[data-blank-hint]', root);
     var tabs = qsa('[data-quiz-type]', root);
 
-    var code = makeCode();
+    var code = sessionCode;
     var current = 0;
     var answered = false;
 
@@ -598,7 +600,7 @@
     var hintEl = qs('[data-scratch-hint]', root);
     var btnReveal = qs('[data-scratch-reveal]', root);
     var btnReset = qs('[data-scratch-reset]', root);
-    var code = makeCode();
+    var code = sessionCode;
 
     var drawing = false;
     var lastPoint = null;
