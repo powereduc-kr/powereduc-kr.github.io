@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>자료실 | 파워교육컨설팅</title>
+<meta name="description" content="파워교육컨설팅 원장님·내부용 자료실입니다. 비밀번호로 입장이 제한됩니다.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="author" content="파워교육컨설팅">
+<meta name="theme-color" content="#081426">
+<meta property="og:site_name" content="파워교육컨설팅">
+<meta property="og:title" content="자료실 | 파워교육컨설팅">
+<meta property="og:description" content="파워교육컨설팅 원장님·내부용 자료실입니다.">
+<meta property="og:url" content="https://powereduc-kr.github.io/library/">
+<meta property="og:locale" content="ko_KR">
+
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="library.css">
+</head>
+<body class="lb-page">
+
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<!-- ===================== HEADER ===================== -->
+<header class="lb-header">
+  <div class="wrap lb-header-inner">
+    <a class="lb-brand" href="../" aria-label="파워교육컨설팅 홈페이지로">
+      <img src="../assets/pec-symbol.png" alt="" width="360" height="336" aria-hidden="true">
+      <span>
+        <b>파워교육컨설팅</b>
+        <i>Staff Library</i>
+      </span>
+    </a>
+    <a class="lb-back" href="../">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H6M11 6l-6 6 6 6"/></svg>
+      <span>홈페이지로</span>
+    </a>
+  </div>
+</header>
+
+<main id="main" class="lb-main">
+  <div class="lb-panel">
+
+    <!-- ===================== 잠금 화면 ===================== -->
+    <section class="lb-lock" id="lockPanel" aria-labelledby="lockTitle">
+      <div class="lb-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8.25 10.5V7.5a3.75 3.75 0 0 1 7.5 0v3"/><path d="M12 14.5v2.5"/></svg>
+      </div>
+      <p class="lb-eyebrow">Staff Access</p>
+      <h1 id="lockTitle">자료실</h1>
+      <p class="lb-lede">파워교육컨설팅의 원장님·내부용 자료를 모아 둔 비공개 공간입니다.<br>비밀번호를 입력해 주세요.</p>
+
+      <form class="lb-form" id="lockForm" novalidate>
+        <div class="lb-field">
+          <label class="sr-only" for="pw" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">입장 비밀번호</label>
+          <input class="lb-input" id="pw" name="pw" type="password" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="비밀번호" aria-describedby="lockMsg" required>
+          <button class="lb-submit" id="lockSubmit" type="submit">들어가기</button>
+        </div>
+        <p class="lb-msg" id="lockMsg" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="lb-hint">비밀번호를 잊으셨다면 대표님께 문의해 주세요.<br><a href="mailto:powereduc@daum.net">powereduc@daum.net</a></p>
+    </section>
+
+    <!-- ===================== 잠금 해제 후 ===================== -->
+    <section class="lb-vault" id="vault" aria-labelledby="vaultTitle" hidden>
+      <header class="lb-vault-head">
+        <p class="lb-eyebrow">Power Education Consulting</p>
+        <h1 id="vaultTitle">자료실</h1>
+        <p class="lb-vault-sub">원장님·내부용 자료를 한곳에서 열람·다운로드하실 수 있습니다.</p>
+      </header>
+
+      <div class="lb-stack">
+
+        <!-- 비공개 드라이브 폴더 -->
+        <a class="lb-folder" id="folderCard" href="#" target="_blank" rel="noopener noreferrer">
+          <span>
+            <span class="lb-folder-tag">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5h6.2l1.8 2.4H21v9.1a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 19.1z"/></svg>
+              Google Drive · 비공개
+            </span>
+            <span class="lb-folder-title">파워교육컨설팅 자료실 (비공개)</span>
+            <span class="lb-folder-desc">PPT·PDF·안내문 등 원장님·내부용 자료가 정리되어 있습니다.</span>
+          </span>
+          <span class="lb-folder-cta">
+            폴더 열기
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <!--
+          ▸ 개별 자료 카드
+            자료가 늘면 scripts/library_payload.py 의 PAYLOAD.items 에
+            {"type":"PPT","title":"제목","desc":"설명","href":"드라이브 파일 주소"} 형식으로 추가하고,
+            실행해서 나온 DATA 값을 library.js 의 DATA 변수에 붙여 넣으면 이 자리에 카드로 표시됩니다.
+            (주소를 HTML 소스에 그대로 두지 않기 위해 카드 정보도 같은 방식으로 감싸서 보관합니다.)
+        -->
+        <section class="lb-sec" id="matSection" hidden>
+          <h2 class="lb-sec-title">개별 자료</h2>
+          <div class="lb-grid" id="matGrid"></div>
+        </section>
+
+        <!-- 사용 안내 -->
+        <section class="lb-guide">
+          <h2><span>How to use</span>자료실 사용 안내</h2>
+          <ol class="lb-steps">
+            <li><span class="lb-num">1</span><span><b>폴더 열기</b> 버튼을 누르면 구글 드라이브의 비공개 자료실 폴더가 새 창에서 열립니다.</span></li>
+            <li><span class="lb-num">2</span><span>자료는 열람 권한을 받은 구글 계정으로 로그인되어 있어야 열립니다. 평소 사용하시는 계정이 맞는지 확인해 주세요.</span></li>
+            <li><span class="lb-num">3</span><span>“액세스 권한이 없습니다” 안내가 나오면, 사용하시는 구글 계정 주소를 대표님께 알려 주시면 권한을 드립니다.</span></li>
+          </ol>
+        </section>
+
+        <p class="lb-secnote">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 5 6.2v5.3c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6.2z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>
+          <span>이 페이지는 비밀번호로 입장을 제한하고 있습니다. 다만 정적 웹페이지의 특성상 소스 확인으로 비밀번호가 드러날 수 있으므로, 실제 자료 보호는 구글 드라이브 폴더의 비공개 설정과 계정별 접근 권한으로 이루어집니다.</span>
+        </p>
+
+        <div class="lb-actions">
+          <button class="lb-relock" id="relock" type="button">다시 잠그기</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="../assets/pec-symbol.png" alt="" width="360" height="336" aria-hidden="true">
+      <div>
+        <p class="footer-name">파워교육컨설팅</p>
+        <p class="footer-en">Power Education Consulting</p>
+      </div>
+    </div>
+    <ul class="footer-info">
+      <li>대표 김미경</li>
+      <li><a href="mailto:powereduc@daum.net">powereduc@daum.net</a></li>
+      <li><a href="../">홈페이지</a></li>
+    </ul>
+    <p class="footer-copy lb-foot-note">Staff Library · &copy; 2026 파워교육컨설팅</p>
+  </div>
+</footer>
+
+<script src="library.js"></script>
+</body>
+</html>

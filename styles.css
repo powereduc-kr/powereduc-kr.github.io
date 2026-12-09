@@ -651,6 +651,14 @@ a.program-name:focus-visible { outline: 2px solid var(--gold); outline-offset: 4
   margin-left: auto;
   font-size: .74rem; letter-spacing: .04em; color: rgba(250, 248, 243, .56);
 }
+.footer-staff {
+  display: inline-block;
+  margin-left: 12px; padding-left: 11px;
+  border-left: 1px solid rgba(250, 248, 243, .16);
+  font-size: .7rem; letter-spacing: .12em; color: rgba(250, 248, 243, .3);
+  transition: color .2s var(--ease);
+}
+.footer-staff:hover { color: rgba(214, 179, 106, .85); }
 
 /* =========================================================
    MOBILE STICKY BAR
