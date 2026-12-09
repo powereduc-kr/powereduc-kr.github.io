@@ -1,0 +1,374 @@
+/* =========================================================
+   MCVC — OT 상세보기
+   사전관리 6단계 · 캠프기간 관리 · 사후관리
+   (../mcvc.css 위에 얹는 페이지 전용 스타일)
+   ========================================================= */
+
+/* ---------- HERO ---------- */
+.ot-hero {
+  position: relative; overflow: hidden;
+  display: flex; align-items: flex-end;
+  min-height: min(660px, 82svh);
+  padding: calc(var(--header-h) + clamp(66px, 10vh, 112px)) 0 clamp(52px, 7vh, 84px);
+  background: var(--navy-deep);
+}
+.ot-hero-bg { position: absolute; inset: 0; z-index: 0; }
+.ot-hero-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 42%;
+  filter: saturate(.92) brightness(.82);
+}
+.ot-hero-veil {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(100deg, #04101F 0%, rgba(4, 16, 31, .97) 34%, rgba(6, 19, 36, .78) 62%, rgba(6, 19, 36, .38) 100%),
+    radial-gradient(64% 52% at 12% 22%, rgba(214, 179, 106, .13), transparent 70%);
+}
+.ot-hero-inner { position: relative; z-index: 2; }
+.ot-hero-inner > * { max-width: 690px; }
+.ot-hero .mv-eyebrow { color: var(--gold-light); letter-spacing: .3em; }
+.ot-hero h1 {
+  margin-top: 22px;
+  font-family: var(--font-serif); font-weight: 500;
+  font-size: clamp(2.05rem, 4.4vw, 3.25rem);
+  line-height: 1.32; letter-spacing: -0.025em;
+  color: var(--ivory);
+}
+.ot-hero h1 b {
+  display: block; margin-bottom: 8px;
+  font-family: var(--font-en); font-weight: 500;
+  font-size: clamp(1rem, 1.7vw, 1.18rem);
+  letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold);
+}
+.ot-hero-lead {
+  margin-top: 22px;
+  font-size: clamp(.96rem, 1.5vw, 1.08rem);
+  line-height: 1.95; font-weight: 300;
+  color: rgba(250, 248, 243, .8);
+}
+.ot-hero-chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+.ot-hero-chips li {
+  padding: 7px 15px;
+  border: 1px solid rgba(214, 179, 106, .32); border-radius: 999px;
+  background: rgba(4, 16, 31, .45);
+  font-size: .78rem; letter-spacing: .04em;
+  color: rgba(250, 248, 243, .84);
+}
+.ot-hero-chips li.is-live {
+  background: linear-gradient(135deg, #E3C689, #D6B36A 50%, #C29C52);
+  border-color: transparent; color: #081426; font-weight: 600;
+}
+.ot-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+/* ---------- SECTION HEAD ---------- */
+.ot-sec { position: relative; padding: clamp(70px, 8vw, 112px) 0; }
+.ot-sec .ot-kicker {
+  font-family: var(--font-en);
+  font-size: .78rem; font-weight: 500;
+  letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.ot-sec h2 {
+  margin-top: 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.58rem, 2.9vw, 2.28rem);
+  font-weight: 500; line-height: 1.42; letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.ot-sec-lead {
+  max-width: 720px; margin-top: 18px;
+  font-size: .97rem; line-height: 1.95; font-weight: 300;
+  color: var(--ink-soft);
+}
+.ot-head { max-width: 840px; margin: 0 auto clamp(36px, 4.6vw, 56px); text-align: center; }
+.ot-head .ot-sec-lead { margin-inline: auto; }
+
+/* ---------- 취지 ---------- */
+.ot-purpose { background: var(--ivory); color: var(--ink); }
+.ot-purpose::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-gold-strong), transparent);
+}
+.ot-purpose-card {
+  position: relative;
+  max-width: 940px; margin: 0 auto;
+  padding: clamp(30px, 4.4vw, 52px) clamp(24px, 4vw, 58px);
+  background: #FFFFFF;
+  border: 1px solid var(--line-on-light);
+  border-left: 3px solid var(--gold);
+  box-shadow: 0 26px 60px -40px rgba(8, 20, 38, .35);
+}
+.ot-purpose-card .ot-quote {
+  font-family: var(--font-en);
+  font-size: 2.4rem; line-height: 1; color: var(--gold);
+}
+.ot-purpose-card p {
+  margin-top: 10px;
+  font-size: clamp(.96rem, 1.35vw, 1.06rem);
+  line-height: 2.05; font-weight: 300;
+  color: var(--ink-soft);
+}
+.ot-purpose-card p b { font-weight: 600; color: var(--ink); }
+.ot-purpose-card p + p { margin-top: 16px; }
+.ot-purpose-keys {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  max-width: 940px; margin: 30px auto 0;
+}
+.ot-purpose-keys li {
+  padding: 18px 20px;
+  background: rgba(255, 255, 255, .7);
+  border: 1px solid var(--line-on-light);
+  font-size: .88rem; color: var(--ink-soft);
+}
+.ot-purpose-keys b {
+  display: block; margin-bottom: 4px;
+  font-family: var(--font-serif); font-size: 1rem; font-weight: 600; color: var(--ink);
+}
+
+/* ---------- 사전관리 6단계 ---------- */
+.ot-pre { background: var(--navy); }
+.ot-pre::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(58% 34% at 50% 0%, rgba(214, 179, 106, .08), transparent 72%);
+}
+.ot-pre .wrap { position: relative; z-index: 1; }
+.ot-pre .ot-kicker { color: var(--gold); }
+.ot-pre h2 { color: var(--ivory); }
+.ot-pre .ot-sec-lead { color: rgba(250, 248, 243, .64); }
+.ot-pre .ot-sec-lead b { color: var(--gold-light); font-weight: 600; }
+
+.ot-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ot-step {
+  position: relative; overflow: hidden;
+  padding: 30px 30px 32px;
+  background: linear-gradient(168deg, rgba(250, 248, 243, .055), rgba(250, 248, 243, .015));
+  border: 1px solid rgba(214, 179, 106, .16);
+  transition: border-color .4s var(--ease), transform .4s var(--ease), background .4s var(--ease);
+}
+.ot-step:hover {
+  border-color: rgba(214, 179, 106, .42);
+  background: linear-gradient(168deg, rgba(214, 179, 106, .09), rgba(250, 248, 243, .02));
+  transform: translateY(-3px);
+}
+.ot-step-top { display: flex; align-items: center; gap: 14px; }
+.ot-step-no {
+  flex: 0 0 auto;
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  border: 1px solid rgba(214, 179, 106, .5); border-radius: 50%;
+  font-family: var(--font-en); font-size: 1.02rem; letter-spacing: .04em;
+  color: var(--gold-light);
+}
+.ot-step-tag {
+  font-family: var(--font-en); font-size: .72rem; letter-spacing: .22em;
+  text-transform: uppercase; color: rgba(214, 179, 106, .82);
+}
+.ot-step h3 {
+  margin-top: 16px;
+  font-family: var(--font-serif); font-size: clamp(1.1rem, 1.7vw, 1.28rem);
+  font-weight: 600; line-height: 1.5; color: var(--ivory);
+}
+.ot-step-sub {
+  margin-top: 6px;
+  font-size: .87rem; letter-spacing: .01em;
+  color: rgba(214, 179, 106, .92);
+}
+.ot-step-list { margin-top: 16px; display: grid; gap: 9px; }
+.ot-step-list li {
+  position: relative; padding-left: 15px;
+  font-size: .9rem; line-height: 1.75; font-weight: 300;
+  color: rgba(250, 248, 243, .72);
+}
+.ot-step-list li::before {
+  content: ""; position: absolute; left: 0; top: .68em;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(214, 179, 106, .7);
+}
+.ot-step-note {
+  margin-top: 16px; padding-top: 14px;
+  border-top: 1px dashed rgba(214, 179, 106, .22);
+  font-size: .82rem; line-height: 1.7; color: rgba(250, 248, 243, .5);
+}
+.ot-step-wide { grid-column: 1 / -1; }
+
+/* ---------- 캠프기간 관리 ---------- */
+.ot-during { background: var(--ivory-soft); color: var(--ink); }
+.ot-during .ot-kicker { color: var(--gold-ink); }
+.ot-during h2 { color: var(--ink); }
+.ot-during-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.ot-during-card {
+  padding: 28px 26px 30px;
+  background: #FFFFFF;
+  border: 1px solid var(--line-on-light);
+  border-top: 2px solid var(--gold);
+}
+.ot-during-no {
+  font-family: var(--font-en); font-size: .9rem; letter-spacing: .18em;
+  color: var(--gold-ink);
+}
+.ot-during-card h3 {
+  margin-top: 12px;
+  font-family: var(--font-serif); font-size: 1.08rem; font-weight: 600;
+  line-height: 1.5; color: var(--ink);
+}
+.ot-during-card p {
+  margin-top: 10px;
+  font-size: .9rem; line-height: 1.8; font-weight: 300; color: var(--ink-soft);
+}
+
+/* ---------- 사후관리 ---------- */
+.ot-post { background: var(--navy-deep); }
+.ot-post .wrap { position: relative; z-index: 1; }
+.ot-post .ot-kicker { color: var(--gold); }
+.ot-post h2 { color: var(--ivory); }
+.ot-post .ot-sec-lead { color: rgba(250, 248, 243, .64); }
+.ot-post-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 16px; }
+.ot-post-box {
+  padding: 32px 32px 34px;
+  background: linear-gradient(170deg, rgba(250, 248, 243, .05), rgba(250, 248, 243, .012));
+  border: 1px solid rgba(214, 179, 106, .18);
+}
+.ot-post-box h3 {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-serif); font-size: 1.14rem; font-weight: 600; color: var(--ivory);
+}
+.ot-post-box h3 span {
+  font-family: var(--font-en); font-size: .78rem; letter-spacing: .2em;
+  color: var(--gold); font-weight: 500;
+}
+.ot-post-box ul { margin-top: 18px; display: grid; gap: 10px; }
+.ot-post-box li {
+  position: relative; padding-left: 16px;
+  font-size: .91rem; line-height: 1.8; font-weight: 300;
+  color: rgba(250, 248, 243, .74);
+}
+.ot-post-box li::before {
+  content: ""; position: absolute; left: 0; top: .7em;
+  width: 5px; height: 5px; border-radius: 50%; background: rgba(214, 179, 106, .72);
+}
+.ot-point {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center;
+  padding: 28px clamp(24px, 3vw, 38px);
+  background: linear-gradient(120deg, rgba(214, 179, 106, .14), rgba(214, 179, 106, .03));
+  border: 1px solid rgba(214, 179, 106, .38);
+}
+.ot-point-mark {
+  font-family: var(--font-en); font-size: 1.06rem; letter-spacing: .24em;
+  text-transform: uppercase; color: var(--gold-light);
+}
+.ot-point-list { display: grid; gap: 8px; }
+.ot-point-list li {
+  position: relative; padding-left: 17px;
+  font-size: .93rem; line-height: 1.75; color: rgba(250, 248, 243, .86);
+}
+.ot-point-list li::before {
+  content: ""; position: absolute; left: 0; top: .72em;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+}
+.ot-point-list b { color: var(--gold-light); font-weight: 600; }
+
+/* ---------- 원본 슬라이드 ---------- */
+.ot-slides { background: var(--ivory); color: var(--ink); }
+.ot-slides .ot-kicker { color: var(--gold-ink); }
+.ot-slides h2 { color: var(--ink); }
+.ot-slides details {
+  margin-top: 8px;
+  border: 1px solid var(--line-on-light);
+  background: #FFFFFF;
+}
+.ot-slides summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 18px 22px;
+  cursor: pointer; list-style: none;
+  font-size: .93rem; color: var(--ink);
+}
+.ot-slides summary::-webkit-details-marker { display: none; }
+.ot-slides summary::after {
+  content: "+"; font-size: 1.2rem; color: var(--gold-ink); transition: transform .3s var(--ease);
+}
+.ot-slides details[open] summary::after { content: "–"; }
+.ot-slide-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  padding: 6px 22px 24px;
+}
+.ot-slide-grid figure { margin: 0; }
+.ot-slide-grid img {
+  width: 100%; height: auto;
+  border: 1px solid var(--line-on-light);
+  background: #fff;
+}
+.ot-slide-grid figcaption {
+  margin-top: 8px; font-size: .8rem; color: var(--muted);
+}
+
+/* ---------- CTA ---------- */
+.ot-cta { background: var(--ivory-soft); color: var(--ink); }
+.ot-cta-card {
+  padding: clamp(30px, 4vw, 48px);
+  background: var(--navy);
+  color: var(--ivory);
+  text-align: center;
+}
+.ot-cta-card .ot-kicker { color: var(--gold); }
+.ot-cta-card h2 {
+  margin-top: 14px;
+  font-family: var(--font-serif); font-size: clamp(1.4rem, 2.6vw, 1.98rem);
+  font-weight: 500; line-height: 1.5;
+}
+.ot-cta-card p {
+  max-width: 620px; margin: 16px auto 0;
+  font-size: .94rem; line-height: 1.9; font-weight: 300; color: rgba(250, 248, 243, .68);
+}
+.ot-cta-actions {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+  margin-top: 28px;
+}
+.ot-cta-links {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
+  margin-top: 22px; font-size: .84rem; color: rgba(250, 248, 243, .58);
+}
+.ot-cta-links a { border-bottom: 1px solid rgba(214, 179, 106, .4); padding-bottom: 2px; }
+.ot-cta-links a:hover { color: var(--gold-light); }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 960px) {
+  .ot-steps { grid-template-columns: 1fr; }
+  .ot-step-wide { grid-column: auto; }
+  .ot-during-grid { grid-template-columns: 1fr; }
+  .ot-post-grid { grid-template-columns: 1fr; }
+  .ot-point { grid-template-columns: 1fr; gap: 12px; }
+  .ot-purpose-keys { grid-template-columns: 1fr; }
+  .ot-slide-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .ot-hero {
+    min-height: auto; align-items: center;
+    padding: calc(var(--header-h) + 52px) 0 56px;
+  }
+  .ot-hero-bg img { object-position: 52% 40%; filter: saturate(.9) brightness(.78); }
+  .ot-hero-veil {
+    background:
+      linear-gradient(180deg, rgba(4, 16, 31, .92) 0%, rgba(4, 16, 31, .86) 44%, rgba(4, 16, 31, .96) 100%),
+      radial-gradient(60% 40% at 78% 12%, rgba(214, 179, 106, .13), transparent 70%);
+  }
+  .ot-hero-inner > * { max-width: none; }
+}
+
+@media (max-width: 560px) {
+  .ot-hero h1 { font-size: 1.86rem; }
+  .ot-hero h1 b { font-size: .82rem; letter-spacing: .24em; }
+  .ot-hero-actions { flex-direction: column; align-items: stretch; }
+  .ot-hero-actions .btn { width: 100%; }
+  .ot-hero-chips li { font-size: .73rem; padding: 6px 12px; }
+  .ot-sec h2 { font-size: 1.44rem; }
+  .ot-sec-lead { font-size: .92rem; }
+  .ot-step { padding: 24px 20px 26px; }
+  .ot-post-box { padding: 24px 20px 26px; }
+  .ot-slides summary { padding: 16px 18px; }
+  .ot-slide-grid { padding: 4px 18px 20px; }
+  .ot-cta-actions { flex-direction: column; align-items: stretch; }
+  .ot-cta-actions .btn { width: 100%; }
+}

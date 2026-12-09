@@ -763,3 +763,71 @@
   .mv-page .nav-list li { border-bottom-color: rgba(250, 248, 243, .08); }
   .mv-page .nav-link { color: rgba(250, 248, 243, .88); }
 }
+
+/* =========================================================
+   OT 상세보기 · 장학금 1차 도전 퀴즈 연결 (2026-12-10)
+   ========================================================= */
+.mv-page .btn-quiz {
+  border-color: rgba(214, 179, 106, .7);
+  color: var(--gold-light);
+  background: rgba(214, 179, 106, .08);
+}
+.mv-page .btn-quiz:hover {
+  background: rgba(214, 179, 106, .2);
+  border-color: var(--gold);
+}
+
+.mv-links {
+  background: var(--ivory-soft);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-on-light);
+  padding: clamp(30px, 3.6vw, 46px) 0;
+}
+.mv-links-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mv-link-card {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 28px clamp(22px, 2.6vw, 34px);
+  background: #FFFFFF;
+  border: 1px solid var(--line-on-light);
+  border-left: 3px solid var(--gold);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+}
+.mv-link-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 44px -30px rgba(8, 20, 38, .45);
+  border-color: rgba(214, 179, 106, .6);
+}
+.mv-link-k {
+  font-family: var(--font-en); font-size: .72rem; letter-spacing: .24em;
+  text-transform: uppercase; color: var(--gold-ink);
+}
+.mv-link-card h2 {
+  font-family: var(--font-serif); font-size: clamp(1.14rem, 1.9vw, 1.4rem);
+  font-weight: 600; line-height: 1.4; color: var(--ink);
+}
+.mv-link-desc {
+  font-size: .9rem; line-height: 1.8; font-weight: 300; color: var(--ink-soft);
+}
+.mv-link-go {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-top: 6px;
+  font-size: .86rem; font-weight: 500; color: var(--gold-ink);
+}
+.mv-link-go svg { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+.mv-link-card:hover .mv-link-go svg { transform: translateX(4px); }
+
+.mv-link-card.is-quiz {
+  background: linear-gradient(150deg, #0A1A2E 0%, #081426 60%, #06101F 100%);
+  border: 1px solid rgba(214, 179, 106, .32);
+  border-left: 3px solid var(--gold);
+}
+.mv-link-card.is-quiz:hover { border-color: rgba(214, 179, 106, .7); }
+.mv-link-card.is-quiz .mv-link-k { color: rgba(214, 179, 106, .9); }
+.mv-link-card.is-quiz h2 { color: var(--ivory); }
+.mv-link-card.is-quiz .mv-link-desc { color: rgba(250, 248, 243, .66); }
+.mv-link-card.is-quiz .mv-link-go { color: var(--gold-light); }
+
+@media (max-width: 900px) {
+  .mv-links-grid { grid-template-columns: 1fr; }
+  .mv-links { padding: 26px 0; }
+}
