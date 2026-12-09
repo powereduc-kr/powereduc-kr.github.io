@@ -780,3 +780,310 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* =========================================================
+   VISITOR EVENT — 오늘의 교육 퀴즈 & 행운 복권
+   ========================================================= */
+.event {
+  background:
+    radial-gradient(60% 46% at 50% 0%, rgba(214, 179, 106, .13), transparent 72%),
+    linear-gradient(180deg, #FBF6EC 0%, var(--ivory) 46%, #F4EEE1 100%);
+  color: var(--ink);
+}
+.event::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-gold-strong), transparent);
+}
+.event .wrap { position: relative; z-index: 1; }
+.event .eyebrow { color: var(--gold-ink); }
+.event .section-lead { color: var(--ink-soft); }
+.event .section-lead strong { color: var(--ink); font-weight: 600; }
+
+.event [hidden] { display: none !important; }
+
+.event-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 20px; align-items: stretch;
+}
+
+.event-card {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+  padding: clamp(26px, 3vw, 36px);
+  background: #FFFFFF;
+  border: 1px solid var(--line-on-light);
+  border-radius: 2px;
+  box-shadow: 0 26px 54px -46px rgba(8, 20, 38, .55);
+}
+.event-card::before {
+  content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 100%;
+  background: linear-gradient(90deg, var(--gold), rgba(214, 179, 106, .1));
+}
+.event-card-head { padding-bottom: 18px; border-bottom: 1px solid var(--line-on-light); }
+.event-tag {
+  font-family: var(--font-en);
+  font-size: .73rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.event-card-head h3 {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.14rem, 1.7vw, 1.3rem); font-weight: 500; letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* ---------- 공통 버튼 ---------- */
+.event-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 20px; border-radius: 2px;
+  font-size: .89rem; line-height: 1.25; letter-spacing: .01em; text-align: center;
+  transition: background .35s var(--ease), border-color .35s var(--ease),
+              color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.event-btn svg { width: 17px; height: 17px; flex: 0 0 auto; }
+.event-btn-ghost {
+  background: #FFFFFF; border: 1px solid rgba(8, 20, 38, .16); color: var(--ink);
+}
+.event-btn-ghost:hover { border-color: var(--gold-ink); background: #FBF6EC; }
+.event-btn-gold {
+  background: linear-gradient(135deg, #E3C689 0%, #D6B36A 45%, #C29C52 100%);
+  color: #0A1526; font-weight: 600;
+  box-shadow: 0 10px 24px -16px rgba(214, 179, 106, .8);
+}
+.event-btn-gold:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(214, 179, 106, .9); }
+.event-btn-gold.is-copied {
+  background: var(--navy); color: var(--gold-light);
+  box-shadow: none; transform: none;
+}
+.event-btn-talk {
+  background: var(--navy); border: 1px solid rgba(214, 179, 106, .42); color: var(--gold-light);
+}
+.event-btn-talk:hover {
+  background: #0D2038; border-color: var(--gold); color: #FFFFFF; transform: translateY(-2px);
+}
+.event-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 20px; }
+.event-actions .event-btn { flex: 0 1 auto; }
+
+/* ---------- 퀴즈: 유형 탭 ---------- */
+.quiz-tabs { display: flex; gap: 8px; padding: 16px 0 0; }
+.quiz-tab {
+  padding: 9px 18px; border-radius: 999px;
+  border: 1px solid rgba(8, 20, 38, .13);
+  font-size: .82rem; letter-spacing: .02em; color: var(--muted);
+  transition: background .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease);
+}
+.quiz-tab:hover { border-color: var(--line-gold-strong); color: var(--ink); }
+.quiz-tab.is-active {
+  background: rgba(214, 179, 106, .16);
+  border-color: var(--gold-ink); color: var(--gold-ink); font-weight: 500;
+}
+
+/* ---------- 퀴즈: 본문 ---------- */
+.quiz-body { flex: 1; display: flex; flex-direction: column; padding-top: 20px; }
+.quiz-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.quiz-cat {
+  padding: 4px 11px; border: 1px solid rgba(214, 179, 106, .5); border-radius: 999px;
+  font-size: .7rem; letter-spacing: .04em; color: var(--gold-ink);
+}
+.quiz-date { font-size: .76rem; letter-spacing: .03em; color: var(--muted); }
+
+.quiz-question {
+  margin-top: 14px;
+  font-family: var(--font-serif);
+  font-size: 1.04rem; font-weight: 500; line-height: 1.72; letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.quiz-options { display: grid; gap: 8px; margin-top: 18px; }
+.quiz-option {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%;
+  padding: 13px 16px; border-radius: 2px; text-align: left;
+  background: #FCFAF5; border: 1px solid var(--line-on-light);
+  font-size: .93rem; line-height: 1.6; color: var(--ink-soft);
+  transition: background .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+}
+.quiz-option .opt-mark {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; margin-top: 1px;
+  border: 1px solid rgba(214, 179, 106, .45); border-radius: 50%;
+  font-family: var(--font-en); font-size: .8rem; font-weight: 600; color: var(--gold-ink);
+}
+.quiz-option:hover:not(:disabled) { border-color: var(--line-gold-strong); background: #FBF6EC; transform: translateX(2px); }
+.quiz-option:disabled { cursor: default; }
+.quiz-option.is-correct {
+  border-color: var(--gold-ink); background: rgba(214, 179, 106, .16);
+  color: var(--ink); font-weight: 500;
+}
+.quiz-option.is-correct .opt-mark { background: var(--gold); border-color: var(--gold); color: #0A1526; }
+.quiz-option.is-wrong { border-color: rgba(158, 74, 66, .45); background: rgba(158, 74, 66, .05); color: #8E3B34; }
+.quiz-option.is-wrong .opt-mark { border-color: rgba(158, 74, 66, .5); color: #8E3B34; }
+
+/* ---------- 퀴즈: 괄호넣기 ---------- */
+.quiz-blank { display: block; }
+.blank-sentence {
+  margin-top: 16px; padding: 18px 20px;
+  background: #FCFAF5; border: 1px solid var(--line-on-light); border-left: 2px solid var(--gold);
+  border-radius: 2px;
+  font-family: var(--font-serif);
+  font-size: 1rem; line-height: 1.95; color: var(--ink);
+}
+.blank-slot {
+  display: inline-block; min-width: 4.4em; margin: 0 5px;
+  border-bottom: 1px solid var(--gold-ink); vertical-align: baseline;
+}
+.blank-row { display: flex; gap: 8px; margin-top: 16px; }
+.blank-input {
+  flex: 1 1 auto; min-width: 0; height: 48px; padding: 0 16px;
+  border: 1px solid rgba(8, 20, 38, .18); border-radius: 2px;
+  background: #FFFFFF; color: var(--ink);
+  font-family: var(--font-sans); font-size: .95rem; letter-spacing: .01em;
+  transition: border-color .3s var(--ease), background .3s var(--ease);
+}
+.blank-input::placeholder { color: #9AA1AC; }
+.blank-input:focus { outline: none; border-color: var(--gold-ink); box-shadow: 0 0 0 3px rgba(214, 179, 106, .18); }
+.blank-input.is-correct { border-color: var(--gold-ink); background: rgba(214, 179, 106, .12); font-weight: 600; }
+.blank-submit { flex: 0 0 auto; padding: 0 24px; }
+.quiz-hint-btn {
+  margin-top: 12px; padding: 0; border: 0; background: none; cursor: pointer;
+  font-size: .78rem; letter-spacing: .02em; color: var(--gold-ink);
+  border-bottom: 1px solid rgba(150, 113, 47, .4); padding-bottom: 1px;
+  align-self: flex-start; width: auto;
+}
+.quiz-hint-btn:hover { color: var(--ink); border-color: var(--ink); }
+.quiz-hint { margin-top: 10px; font-size: .82rem; line-height: 1.75; color: var(--muted); }
+
+.quiz-feedback {
+  margin-top: 16px;
+  font-size: .86rem; line-height: 1.75; color: var(--ink-soft);
+}
+.quiz-feedback.is-wrong { color: #8E3B34; }
+.quiz-feedback b { font-weight: 600; color: var(--gold-ink); }
+.quiz-feedback.is-wrong b { color: #8E3B34; }
+
+/* ---------- 혜택 코드 패널 ---------- */
+.reward {
+  margin-top: 20px; padding: 20px;
+  border: 1px solid rgba(214, 179, 106, .55); border-radius: 2px;
+  background: linear-gradient(150deg, #FDF9EE 0%, #F8F0DD 100%);
+  animation: reward-in .55s var(--ease) both;
+}
+@keyframes reward-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.reward-eyebrow {
+  font-family: var(--font-en);
+  font-size: .68rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-ink);
+}
+.reward-title {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: 1rem; line-height: 1.6; color: var(--ink);
+}
+.reward-title b { font-weight: 600; color: var(--gold-ink); }
+.reward-code-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px;
+  margin-top: 14px; padding: 12px 16px; border-radius: 2px;
+  background: #FFFFFF; border: 1px dashed rgba(214, 179, 106, .75);
+}
+.reward-code-label { font-size: .71rem; letter-spacing: .12em; color: var(--muted); }
+.reward-code-row code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 1.02rem; letter-spacing: .1em; color: var(--ink);
+}
+.reward-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.reward-actions .event-btn { flex: 1 1 auto; }
+.reward-hint { margin-top: 12px; font-size: .77rem; line-height: 1.7; color: var(--muted); }
+
+/* ---------- 복권 카드 ---------- */
+.lucky-card {
+  background: linear-gradient(160deg, #0D2038 0%, #081426 58%, #061020 100%);
+  border-color: rgba(214, 179, 106, .3);
+  color: var(--ivory);
+  box-shadow: 0 34px 64px -44px rgba(8, 20, 38, .9);
+}
+.lucky-card::before { background: linear-gradient(90deg, var(--gold), rgba(214, 179, 106, .12)); }
+.lucky-card .event-card-head { border-bottom-color: rgba(250, 248, 243, .12); }
+.lucky-card .event-tag { color: var(--gold); }
+.lucky-card .event-card-head h3 { color: var(--ivory); }
+.lucky-card .event-btn-ghost {
+  background: rgba(250, 248, 243, .03); border-color: rgba(250, 248, 243, .22); color: var(--ivory);
+}
+.lucky-card .event-btn-ghost:hover { border-color: var(--gold); background: rgba(214, 179, 106, .12); color: #FFFFFF; }
+.lucky-card .event-btn-talk {
+  background: rgba(250, 248, 243, .05); border-color: rgba(214, 179, 106, .55); color: var(--gold-light);
+}
+.lucky-card .event-btn-talk:hover { background: rgba(214, 179, 106, .18); color: #FFFFFF; }
+
+.scratch {
+  position: relative; overflow: hidden;
+  margin-top: 22px;
+  border: 1px solid rgba(214, 179, 106, .38); border-radius: 2px;
+  background: radial-gradient(120% 130% at 18% 8%, #133255 0%, #0A1B30 52%, #061020 100%);
+  aspect-ratio: 5 / 3; min-height: 176px;
+}
+.scratch-prize {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  padding: 18px; text-align: center;
+}
+.scratch-prize-k {
+  font-family: var(--font-en);
+  font-size: .68rem; letter-spacing: .24em; text-transform: uppercase; color: rgba(214, 179, 106, .9);
+}
+.scratch-prize-v {
+  font-family: var(--font-serif);
+  font-size: clamp(1.04rem, 2vw, 1.28rem); font-weight: 500; color: var(--ivory);
+}
+.scratch-prize-h { font-size: .75rem; letter-spacing: .01em; color: rgba(250, 248, 243, .55); }
+.scratch-cover {
+  position: absolute; inset: 0; display: block;
+  width: 100%; height: 100%;
+  cursor: grab; touch-action: none;
+  transition: opacity .6s var(--ease);
+}
+.scratch-cover:active { cursor: grabbing; }
+.scratch.is-revealed .scratch-cover { opacity: 0; pointer-events: none; }
+.scratch-hint { margin-top: 14px; font-size: .79rem; line-height: 1.75; color: rgba(250, 248, 243, .58); }
+.scratch-hint.is-done { color: var(--gold-light); }
+.lucky-card .event-actions { padding-top: 18px; }
+
+.lucky-card .reward {
+  background: rgba(250, 248, 243, .055);
+  border-color: rgba(214, 179, 106, .45);
+}
+.lucky-card .reward-eyebrow { color: var(--gold); }
+.lucky-card .reward-title { color: var(--ivory); }
+.lucky-card .reward-title b { color: var(--gold-light); }
+.lucky-card .reward-code-row { background: rgba(250, 248, 243, .07); border-color: rgba(214, 179, 106, .6); }
+.lucky-card .reward-code-label { color: rgba(250, 248, 243, .55); }
+.lucky-card .reward-code-row code { color: var(--gold-light); }
+.lucky-card .reward-hint { color: rgba(250, 248, 243, .5); }
+
+.event-note {
+  margin-top: 28px; text-align: center;
+  font-size: .79rem; line-height: 1.9; color: var(--muted);
+}
+
+@media (max-width: 1080px) {
+  .event-card { padding: 28px 24px; }
+}
+
+@media (max-width: 900px) {
+  .event-grid { grid-template-columns: 1fr; gap: 14px; }
+  .event-actions .event-btn { flex: 1 1 auto; }
+}
+
+@media (max-width: 560px) {
+  .event-card { padding: 24px 20px; }
+  .quiz-question { font-size: 1rem; }
+  .quiz-option { padding: 12px 14px; font-size: .9rem; }
+  .blank-sentence { padding: 16px; font-size: .96rem; }
+  .blank-row { flex-wrap: wrap; }
+  .blank-submit { flex: 1 1 100%; }
+  .reward { padding: 18px 16px; }
+  .reward-actions .event-btn { flex: 1 1 100%; }
+  .reward-code-row code { font-size: .96rem; letter-spacing: .06em; }
+  .scratch { aspect-ratio: 4 / 3; }
+  .scratch-prize-v { font-size: 1.06rem; }
+}

@@ -79,6 +79,7 @@
       <ul class="nav-list">
         <li><a class="nav-link" href="#philosophy">브랜드 철학</a></li>
         <li><a class="nav-link" href="#programs">프로그램</a></li>
+        <li><a class="nav-link" href="#event">이벤트</a></li>
         <li><a class="nav-link" href="#apply">설명회·신청</a></li>
         <li><a class="nav-link" href="#contact">문의하기</a></li>
       </ul>
@@ -252,6 +253,134 @@
     <p class="program-note reveal">
       프로그램별 상세 커리큘럼과 도입 조건은 상담을 통해 학원 상황에 맞춰 안내드립니다.
       <a href="tel:010-6325-2769">전화 상담 010-6325-2769</a>
+    </p>
+  </div>
+</section>
+
+<!-- ===================== VISITOR EVENT ===================== -->
+<section class="section event" id="event">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">Visitor Event</p>
+      <h2>오늘의 교육 퀴즈 &amp;<br class="br-mo"> 행운 복권</h2>
+      <p class="section-lead">
+        교육 상식 퀴즈에 정답을 맞히거나 복권을 긁어 보세요.
+        <strong>온라인 심리검사 1회권</strong> 혜택 코드가 열리고,
+        코드를 네이버 톡톡으로 보내 주시면 사용 방법을 안내드립니다.
+      </p>
+    </header>
+
+    <div class="event-grid">
+      <!-- ---------- QUIZ ---------- -->
+      <article class="event-card quiz-card reveal" id="quizCard">
+        <header class="event-card-head">
+          <p class="event-tag">Quiz · 오늘의 문제</p>
+          <h3>오늘의 교육 퀴즈</h3>
+        </header>
+
+        <div class="quiz-tabs" role="group" aria-label="문제 유형 선택">
+          <button class="quiz-tab is-active" type="button" data-quiz-type="choice" aria-pressed="true">5지선다형</button>
+          <button class="quiz-tab" type="button" data-quiz-type="blank" aria-pressed="false">괄호넣기</button>
+        </div>
+
+        <div class="quiz-body" id="quizBody">
+          <p class="quiz-meta">
+            <span class="quiz-cat" id="quizCat">교육 상식</span>
+            <span class="quiz-date" id="quizDate">오늘의 문제</span>
+          </p>
+
+          <div class="quiz-choice" id="quizChoice">
+            <p class="quiz-question" id="quizQuestion">문제를 불러오는 중입니다.</p>
+            <ul class="quiz-options" id="quizOptions"></ul>
+          </div>
+
+          <div class="quiz-blank" id="quizBlank" hidden>
+            <p class="quiz-question">문장의 빈칸에 알맞은 말을 적어 보세요.</p>
+            <p class="blank-sentence" id="blankSentence"></p>
+            <div class="blank-row">
+              <input class="blank-input" id="blankInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="빈칸에 들어갈 답" placeholder="답을 입력하세요">
+              <button class="event-btn event-btn-gold blank-submit" type="button" id="blankSubmit">확인</button>
+            </div>
+            <button class="quiz-hint-btn" type="button" id="blankHintBtn" aria-expanded="false">힌트 보기</button>
+            <p class="quiz-hint" id="blankHint" hidden></p>
+          </div>
+
+          <p class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="reward" id="quizReward" hidden>
+          <p class="reward-eyebrow">Benefit Code</p>
+          <p class="reward-title">축하합니다 — <b>온라인 심리검사 1회권</b></p>
+          <div class="reward-code-row">
+            <span class="reward-code-label">혜택 코드</span>
+            <code id="quizCode">PEC-PSY-0000-0000</code>
+          </div>
+          <div class="reward-actions">
+            <button class="event-btn event-btn-gold" type="button" data-copy="#quizCode">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 9V6.5A1.5 1.5 0 0 1 10.5 5h8A1.5 1.5 0 0 1 20 6.5v8a1.5 1.5 0 0 1-1.5 1.5H16"/><rect x="4" y="9" width="12" height="10" rx="1.5"/></svg>
+              <span class="event-btn-label">코드 복사</span>
+            </button>
+            <a class="event-btn event-btn-talk" href="https://talk.naver.com/ct/w5urqp?frm=mnmb#nafullscreen" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 11.4a8.2 8.2 0 0 1-12 7.3l-4.3 1.4 1.4-4.2A8.2 8.2 0 1 1 20.5 11.4Z"/><path d="M8.6 10.2h.01M12 10.2h.01M15.4 10.2h.01"/></svg>
+              <span>네이버 톡톡으로 1회권 받기</span>
+            </a>
+          </div>
+          <p class="reward-hint">코드나 화면 캡처를 톡톡으로 보내 주시면 사용 방법을 안내드립니다.</p>
+        </div>
+
+        <div class="event-actions">
+          <button class="event-btn event-btn-ghost" type="button" id="quizNext">다른 문제 풀기</button>
+        </div>
+      </article>
+
+      <!-- ---------- LUCKY SCRATCH ---------- -->
+      <article class="event-card lucky-card reveal" id="luckyCard">
+        <header class="event-card-head">
+          <p class="event-tag">Lucky · 스크래치 복권</p>
+          <h3>행운 복권 긁기</h3>
+        </header>
+
+        <div class="scratch" id="scratchStage">
+          <div class="scratch-prize" id="scratchPrize">
+            <span class="scratch-prize-k">오늘의 혜택</span>
+            <b class="scratch-prize-v">온라인 심리검사 1회권</b>
+            <span class="scratch-prize-h">아래 코드를 네이버 톡톡으로 보내 주세요</span>
+          </div>
+          <canvas class="scratch-cover" id="scratchCanvas" role="img" aria-label="행운 복권 카드. 손가락이나 마우스로 긁으면 혜택이 공개됩니다. 긁기 어려우시면 아래 '바로 확인하기' 버튼을 눌러 주세요."></canvas>
+        </div>
+
+        <p class="scratch-hint" id="scratchHint">카드를 손가락이나 마우스로 문질러 긁어 보세요. 절반 가까이 긁히면 혜택이 공개됩니다.</p>
+
+        <div class="event-actions">
+          <button class="event-btn event-btn-ghost" type="button" id="scratchReveal">바로 확인하기</button>
+          <button class="event-btn event-btn-ghost" type="button" id="scratchReset" hidden>다시 긁어보기</button>
+        </div>
+
+        <div class="reward reward-lucky" id="luckyReward" hidden>
+          <p class="reward-eyebrow">Benefit Code</p>
+          <p class="reward-title">당첨 — <b>온라인 심리검사 1회권</b></p>
+          <div class="reward-code-row">
+            <span class="reward-code-label">혜택 코드</span>
+            <code id="luckyCode">PEC-PSY-0000-0000</code>
+          </div>
+          <div class="reward-actions">
+            <button class="event-btn event-btn-gold" type="button" data-copy="#luckyCode">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 9V6.5A1.5 1.5 0 0 1 10.5 5h8A1.5 1.5 0 0 1 20 6.5v8a1.5 1.5 0 0 1-1.5 1.5H16"/><rect x="4" y="9" width="12" height="10" rx="1.5"/></svg>
+              <span class="event-btn-label">코드 복사</span>
+            </button>
+            <a class="event-btn event-btn-talk" href="https://talk.naver.com/ct/w5urqp?frm=mnmb#nafullscreen" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 11.4a8.2 8.2 0 0 1-12 7.3l-4.3 1.4 1.4-4.2A8.2 8.2 0 1 1 20.5 11.4Z"/><path d="M8.6 10.2h.01M12 10.2h.01M15.4 10.2h.01"/></svg>
+              <span>네이버 톡톡으로 1회권 받기</span>
+            </a>
+          </div>
+          <p class="reward-hint">코드나 화면 캡처를 톡톡으로 보내 주시면 사용 방법을 안내드립니다.</p>
+        </div>
+      </article>
+    </div>
+
+    <p class="event-note reveal">
+      혜택 코드는 방문 확인용으로 발급되며, 네이버 톡톡으로 코드나 화면 캡처를 보내 주시면
+      「온라인 심리검사 1회권」 사용 방법을 안내드립니다. 퀴즈와 복권은 몇 번이든 다시 해 보셔도 됩니다.
     </p>
   </div>
 </section>
