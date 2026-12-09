@@ -649,7 +649,7 @@ a.program-name:focus-visible { outline: 2px solid var(--gold); outline-offset: 4
 .footer-copy {
   flex: 0 0 auto;
   margin-left: auto;
-  font-size: .74rem; letter-spacing: .04em; color: rgba(250, 248, 243, .42);
+  font-size: .74rem; letter-spacing: .04em; color: rgba(250, 248, 243, .56);
 }
 
 /* =========================================================
