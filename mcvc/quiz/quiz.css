@@ -465,3 +465,10 @@
 
 /* hidden 속성이 display 규칙에 덮이지 않도록 */
 .qz-btn[hidden], .qz-start[hidden], .qz-next[hidden] { display: none !important; }
+
+.qz-hall-foot { margin-top: 14px; text-align: right; }
+.qz-hall-clear {
+  font-size: .78rem; color: rgba(250, 248, 243, .42);
+  border-bottom: 1px solid rgba(250, 248, 243, .18); padding-bottom: 2px;
+}
+.qz-hall-clear:hover { color: rgba(240, 167, 155, .95); border-bottom-color: rgba(240, 167, 155, .6); }

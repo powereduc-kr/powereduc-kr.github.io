@@ -740,6 +740,8 @@
     if (!body) return;
 
     var list = MCVCQuizStore.ranking().slice(0, 10);
+    var clearBtn = document.getElementById('qzHallClear');
+    if (clearBtn) clearBtn.hidden = list.length === 0;
     if (!list.length) {
       body.innerHTML = '';
       if (empty) empty.hidden = false;
@@ -797,6 +799,17 @@
 
     var next = document.getElementById('qzNext');
     if (next) next.addEventListener('click', nextQuestion);
+
+    var clearBtn = document.getElementById('qzHallClear');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        if (window.confirm('이 기기에 저장된 도전 기록을 모두 지울까요? 지운 기록은 되돌릴 수 없습니다.')) {
+          MCVCQuizStore.clear();
+          lastRecordId = null;
+          renderHall();
+        }
+      });
+    }
 
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible') tickTimer();

@@ -86,17 +86,22 @@
     log('ready='+ok);
     if(!ok){ log('DONE'); return; }
 
-    log('PASS RUN: '+await play(win,'pass','합격테스트'));
+    win.MCVCQuiz.store.clear();
+    log('FAIL RUN: '+await play(win,'fail','도전자'));
+    try{ log('store(fail): '+JSON.stringify(win.MCVCQuiz.store.all().map(function(r){return [r.nickname,r.passed,r.stageReached,r.correct,r.timeMs];}))); }catch(e){ log('e '+e.message); }
+
+    win.MCVCQuiz.store.clear();
+    win.document.getElementById('qzHallBody').innerHTML='';
+    var retry=win.document.getElementById('qzRetry');
+    if(retry){ retry.click(); await pause(50); }
+    log('PASS RUN: '+await play(win,'pass','MCVC도전자'));
+    await pause(12000);
     try{
       var store=win.MCVCQuiz.store.all();
       log('store: '+JSON.stringify(store.map(function(r){return [r.nickname,r.passed,r.stageReached,r.correct,r.timeMs,r.code,r.perStage.length];})));
       var rows=win.document.getElementById('qzHallBody').rows;
       log('hall rows='+rows.length+' first='+(rows[0]?rows[0].textContent.replace(/\s+/g,' ').trim():''));
     }catch(e){ log('store err '+e.message); }
-
-    var again=win.document.getElementById('qzAgain');
-    if(again){ again.click(); await pause(50); }
-    log('FAIL RUN: '+await play(win,'fail','탈락테스트'));
     try{
       var store2=win.MCVCQuiz.store.all();
       log('store2: '+JSON.stringify(store2.map(function(r){return [r.nickname,r.passed,r.stageReached,r.correct,r.timeMs];})));
