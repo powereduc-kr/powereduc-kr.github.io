@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>shot</title>
+<style>html,body{margin:0;background:#fff}iframe{display:block;border:0}</style></head>
+<body>
+<iframe id="fr" width="390" height="844"></iframe>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search);
+  var map={quiz:'mcvc/quiz/',ot:'mcvc/ot/',mcvc:'mcvc/',home:''};
+  var u=map[p.get('u')||'quiz'];
+  var h=p.get('h')?('#'+p.get('h')):'';
+  document.getElementById('fr').src=u+h;
+})();
+</script>
+</body></html>
