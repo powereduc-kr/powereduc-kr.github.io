@@ -249,7 +249,7 @@
 }
 .ot-point {
   grid-column: 1 / -1;
-  display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center;
+  display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: center;
   padding: 28px clamp(24px, 3vw, 38px);
   background: linear-gradient(120deg, rgba(214, 179, 106, .14), rgba(214, 179, 106, .03));
   border: 1px solid rgba(214, 179, 106, .38);
