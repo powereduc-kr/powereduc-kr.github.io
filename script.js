@@ -121,7 +121,6 @@
 (function () {
   'use strict';
 
-  var TALK_URL = 'https://talk.naver.com/ct/w5urqp?frm=mnmb#nafullscreen';
   var PASS_RATIO = 0.45;            // 복권 공개 기준(긁힌 비율)
   var CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -332,6 +331,7 @@
 
   /* ---------- 오늘의 퀴즈 ---------- */
   var quizCard = $('quizCard');
+  var quizBody = $('quizBody');
   var quizCat = $('quizCat');
   var quizDate = $('quizDate');
   var quizChoice = $('quizChoice');
@@ -363,11 +363,6 @@
     var d = new Date();
     var days = ['일', '월', '화', '수', '목', '금', '토'];
     return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + days[d.getDay()] + '요일';
-  }
-
-  function firstOfType(type) {
-    for (var i = 0; i < POOL.length; i++) { if (POOL[i].type === type) return i; }
-    return 0;
   }
 
   function nextOfType(type, from) {
