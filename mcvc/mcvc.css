@@ -705,3 +705,61 @@
   .mv-stay-body { padding: 24px 20px 28px; }
   .mv-benefit { padding: 26px 20px; }
 }
+
+/* =========================================================
+   메인 홈페이지 밝은 톤 리뉴얼(2026-12-09)에 맞춘 예외 처리
+   MCVC 안내 페이지는 딥네이비 톤 그대로 유지합니다.
+   ========================================================= */
+.mv-page .site-header {
+  background: transparent;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+.mv-page .site-header.is-scrolled {
+  background: rgba(7, 18, 34, .975);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom-color: var(--line-gold);
+  box-shadow: none;
+}
+.mv-page .brand-symbol { height: 40px; }
+.mv-page .brand-name { color: var(--ivory); }
+.mv-page .brand-en { color: rgba(214, 179, 106, .92); }
+.mv-page .nav-link { color: rgba(250, 248, 243, .76); }
+.mv-page .nav-link:hover,
+.mv-page .nav-link.is-active { color: var(--gold-light); }
+.mv-page .nav-cta {
+  background: transparent; border-color: var(--line-gold-strong); color: var(--gold-light);
+}
+.mv-page .nav-cta:hover { background: var(--gold); border-color: var(--gold); color: #081426; }
+.mv-page .btn-line {
+  border-color: var(--line-gold-strong); color: var(--ivory);
+  background: rgba(250, 248, 243, .02);
+}
+.mv-page .btn-line:hover {
+  background: rgba(214, 179, 106, .12); border-color: var(--gold);
+}
+
+.mv-page .nav-toggle span { background: var(--ivory); }
+.mv-page .nav-toggle.is-open span { background: var(--gold-light); }
+.mv-page .mobile-bar {
+  background: rgba(6, 16, 30, .94);
+  border-top-color: rgba(214, 179, 106, .22);
+  box-shadow: none;
+}
+.mv-page .mobile-bar-apply {
+  border-color: rgba(214, 179, 106, .5); color: var(--gold-light); background: transparent;
+}
+
+@media (max-width: 900px) {
+  .mv-page .nav {
+    background: rgba(6, 16, 30, .985);
+    box-shadow: none;
+  }
+  .mv-page .nav-brand { border-bottom-color: rgba(214, 179, 106, .28); }
+  .mv-page .nav-brand b { color: var(--ivory); }
+  .mv-page .nav-brand i { color: rgba(214, 179, 106, .85); }
+  .mv-page .nav-list li { border-bottom-color: rgba(250, 248, 243, .08); }
+  .mv-page .nav-link { color: rgba(250, 248, 243, .88); }
+}
