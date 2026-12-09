@@ -117,14 +117,16 @@
 
 /* =========================================================
    VISITOR EVENT — 오늘의 교육 퀴즈 & 행운 복권 긁기
+   · 페이지 본문 #event 섹션과 첫 방문 팝업(#eventModal)이
+     같은 위젯 스크립트를 공유합니다.
    ========================================================= */
 (function () {
   'use strict';
 
   var PASS_RATIO = 0.45;            // 복권 공개 기준(긁힌 비율)
   var CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var HIDE_KEY = 'pecEventModalHide';
 
-  /* ---------- 문제 풀: 5지선다형(choice) / 괄호넣기(blank) ---------- */
   var POOL = [
     // --- 5지선다형 ---
     { type: 'choice', cat: '국어 어휘',
@@ -266,7 +268,12 @@
       note: '고교학점제는 학생이 진로에 따라 과목을 선택해 학점을 이수하는 제도입니다.' }
   ];
 
-  /* ---------- 혜택 코드 (방문 1회에 1개) ---------- */
+  function qs(sel, root) { return (root || document).querySelector(sel); }
+  function qsa(sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  }
+
+  /* ---------- 혜택 코드 ---------- */
   function makeCode() {
     var d = new Date();
     var mm = ('0' + (d.getMonth() + 1)).slice(-2);
@@ -277,9 +284,6 @@
     }
     return 'PEC-PSY-' + mm + dd + '-' + tail;
   }
-  var sessionCode = makeCode();
-
-  function $(id) { return document.getElementById(id); }
 
   /* ---------- 코드 복사 ---------- */
   function copyText(text) {
@@ -303,7 +307,8 @@
   }
 
   function initCopyButtons(scope) {
-    Array.prototype.slice.call(scope.querySelectorAll('[data-copy]')).forEach(function (btn) {
+    if (!scope) return;
+    qsa('[data-copy]', scope).forEach(function (btn) {
       btn.addEventListener('click', function () {
         var target = document.querySelector(btn.getAttribute('data-copy'));
         if (!target) return;
@@ -329,29 +334,10 @@
     });
   }
 
-  /* ---------- 오늘의 퀴즈 ---------- */
-  var quizCard = $('quizCard');
-  var quizBody = $('quizBody');
-  var quizCat = $('quizCat');
-  var quizDate = $('quizDate');
-  var quizChoice = $('quizChoice');
-  var quizBlank = $('quizBlank');
-  var quizQuestion = $('quizQuestion');
-  var quizOptions = $('quizOptions');
-  var quizFeedback = $('quizFeedback');
-  var quizNext = $('quizNext');
-  var quizReward = $('quizReward');
-  var quizCode = $('quizCode');
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-quiz-type]'));
-  var blankSentence = $('blankSentence');
-  var blankInput = $('blankInput');
-  var blankSubmit = $('blankSubmit');
-  var blankHintBtn = $('blankHintBtn');
-  var blankHint = $('blankHint');
-
+  /* =========================================================
+     오늘의 교육 퀴즈 (위젯)
+     ========================================================= */
   var LETTERS = ['①', '②', '③', '④', '⑤', '⑥'];
-  var current = 0;
-  var answered = false;
 
   function dayOfYear() {
     var now = new Date();
@@ -380,127 +366,170 @@
       .replace(/[.,!?~'"“”‘’`·ㆍ()\[\]{}<>《》]/g, '');
   }
 
-  function setFeedback(html, isWrong) {
-    if (!quizFeedback) return;
-    quizFeedback.innerHTML = html;
-    quizFeedback.className = 'quiz-feedback' + (isWrong ? ' is-wrong' : '');
-  }
+  function createQuiz(root, opts) {
+    if (!root) return null;
+    var questionEl = qs('[data-quiz-question]', root);
+    var optionsEl = qs('[data-quiz-options]', root);
+    if (!questionEl || !optionsEl) return null;
 
-  function syncTabs(type) {
-    tabs.forEach(function (tab) {
-      var on = tab.getAttribute('data-quiz-type') === type;
-      tab.classList.toggle('is-active', on);
-      tab.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
+    opts = opts || {};
 
-  function showReward() {
-    if (!quizReward) return;
-    quizCode.textContent = sessionCode;
-    quizReward.hidden = false;
-  }
+    var catEl = qs('[data-quiz-cat]', root);
+    var dateEl = qs('[data-quiz-date]', root);
+    var choiceEl = qs('[data-quiz-choice]', root);
+    var blankEl = qs('[data-quiz-blank]', root);
+    var feedbackEl = qs('[data-quiz-feedback]', root);
+    var nextBtn = qs('[data-quiz-next]', root);
+    var rewardEl = qs('[data-reward]', root);
+    var codeEl = qs('[data-code]', root);
+    var sentenceEl = qs('[data-blank-sentence]', root);
+    var inputEl = qs('[data-blank-input]', root);
+    var submitBtn = qs('[data-blank-submit]', root);
+    var hintBtn = qs('[data-blank-hint-btn]', root);
+    var hintEl = qs('[data-blank-hint]', root);
+    var tabs = qsa('[data-quiz-type]', root);
 
-  function renderQuiz() {
-    var q = POOL[current];
-    answered = false;
-    syncTabs(q.type);
-    quizCat.textContent = q.cat;
-    quizDate.textContent = todayLabel();
-    quizReward.hidden = true;
-    setFeedback('');
+    var code = makeCode();
+    var current = 0;
+    var answered = false;
 
-    if (q.type === 'choice') {
-      quizChoice.hidden = false;
-      quizBlank.hidden = true;
-      quizQuestion.textContent = q.q;
-      quizOptions.innerHTML = '';
-      q.options.forEach(function (text, i) {
-        var li = document.createElement('li');
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'quiz-option';
-        var mark = document.createElement('span');
-        mark.className = 'opt-mark';
-        mark.textContent = LETTERS[i];
-        var body = document.createElement('span');
-        body.className = 'opt-text';
-        body.textContent = text;
-        btn.appendChild(mark);
-        btn.appendChild(body);
-        btn.addEventListener('click', function () { chooseOption(i, btn); });
-        li.appendChild(btn);
-        quizOptions.appendChild(li);
+    function navigate() {
+      if (typeof opts.onNavigate === 'function') opts.onNavigate();
+    }
+
+    function setFeedback(html, isWrong) {
+      if (!feedbackEl) return;
+      feedbackEl.innerHTML = html;
+      feedbackEl.className = 'quiz-feedback' + (isWrong ? ' is-wrong' : '');
+    }
+
+    function syncTabs(type) {
+      tabs.forEach(function (tab) {
+        var on = tab.getAttribute('data-quiz-type') === type;
+        tab.classList.toggle('is-active', on);
+        tab.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
-    } else {
-      quizChoice.hidden = true;
-      quizBlank.hidden = false;
-      blankSentence.innerHTML = '';
-      blankSentence.appendChild(document.createTextNode(q.before));
-      var slot = document.createElement('span');
-      slot.className = 'blank-slot';
-      slot.setAttribute('aria-label', '빈칸');
-      blankSentence.appendChild(slot);
-      blankSentence.appendChild(document.createTextNode(q.after));
-      blankInput.value = '';
-      blankInput.disabled = false;
-      blankInput.classList.remove('is-correct');
-      blankSubmit.disabled = false;
-      blankSubmit.hidden = false;
-      blankHint.hidden = true;
-      blankHint.textContent = '';
-      blankHintBtn.textContent = '힌트 보기';
-      blankHintBtn.setAttribute('aria-expanded', 'false');
-      blankHintBtn.hidden = false;
     }
-  }
 
-  function chooseOption(i, btn) {
-    if (answered) return;
-    var q = POOL[current];
-    if (i === q.answer) {
-      answered = true;
-      btn.classList.add('is-correct');
-      Array.prototype.slice.call(quizOptions.querySelectorAll('.quiz-option')).forEach(function (b) {
-        b.disabled = true;
-        b.classList.remove('is-wrong');
-      });
-      setFeedback('<b>정답입니다.</b> ' + q.note);
-      showReward();
-    } else {
-      btn.classList.add('is-wrong');
-      setFeedback('<b>다시 한 번!</b> 힌트 · ' + q.hint, true);
+    function showReward() {
+      if (!rewardEl) return;
+      if (codeEl) codeEl.textContent = code;
+      rewardEl.hidden = false;
     }
-  }
 
-  function submitBlank() {
-    if (answered) return;
-    var q = POOL[current];
-    var value = normalize(blankInput.value);
-    if (!value) {
-      setFeedback('<b>답을 적어 주세요.</b> 빈칸에 들어갈 말을 입력하시면 됩니다.', true);
-      blankInput.focus();
-      return;
-    }
-    var ok = q.answers.some(function (a) { return normalize(a) === value; });
-    if (ok) {
-      answered = true;
-      blankInput.classList.add('is-correct');
-      blankInput.disabled = true;
-      blankSubmit.disabled = true;
-      blankHintBtn.hidden = true;
-      setFeedback('<b>정답입니다.</b> ' + q.note);
-      showReward();
-    } else {
-      blankInput.classList.remove('is-correct');
-      blankHint.hidden = false;
-      blankHint.textContent = '힌트 · ' + q.hint;
-      setFeedback('<b>아직이에요.</b> 힌트를 보고 다시 적어 보세요.', true);
-      blankInput.focus();
-      blankInput.select();
-    }
-  }
+    function renderQuiz() {
+      var q = POOL[current];
+      if (!q) return;
+      answered = false;
+      syncTabs(q.type);
+      if (catEl) catEl.textContent = q.cat;
+      if (dateEl) dateEl.textContent = todayLabel();
+      if (rewardEl) rewardEl.hidden = true;
+      setFeedback('');
 
-  if (quizCard && quizOptions) {
+      if (q.type === 'choice') {
+        if (choiceEl) choiceEl.hidden = false;
+        if (blankEl) blankEl.hidden = true;
+        questionEl.textContent = q.q;
+        optionsEl.innerHTML = '';
+        q.options.forEach(function (text, i) {
+          var li = document.createElement('li');
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-option';
+          var mark = document.createElement('span');
+          mark.className = 'opt-mark';
+          mark.textContent = LETTERS[i];
+          var body = document.createElement('span');
+          body.className = 'opt-text';
+          body.textContent = text;
+          btn.appendChild(mark);
+          btn.appendChild(body);
+          btn.addEventListener('click', function () { chooseOption(i, btn); });
+          li.appendChild(btn);
+          optionsEl.appendChild(li);
+        });
+      } else {
+        if (choiceEl) choiceEl.hidden = true;
+        if (blankEl) blankEl.hidden = false;
+        if (sentenceEl) {
+          sentenceEl.innerHTML = '';
+          sentenceEl.appendChild(document.createTextNode(q.before));
+          var slot = document.createElement('span');
+          slot.className = 'blank-slot';
+          slot.setAttribute('aria-label', '빈칸');
+          sentenceEl.appendChild(slot);
+          sentenceEl.appendChild(document.createTextNode(q.after));
+        }
+        if (inputEl) {
+          inputEl.value = '';
+          inputEl.disabled = false;
+          inputEl.classList.remove('is-correct');
+        }
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.hidden = false;
+        }
+        if (hintEl) {
+          hintEl.hidden = true;
+          hintEl.textContent = '';
+        }
+        if (hintBtn) {
+          hintBtn.textContent = '힌트 보기';
+          hintBtn.setAttribute('aria-expanded', 'false');
+          hintBtn.hidden = false;
+        }
+      }
+    }
+
+    function chooseOption(i, btn) {
+      if (answered) return;
+      var q = POOL[current];
+      if (i === q.answer) {
+        answered = true;
+        btn.classList.add('is-correct');
+        qsa('.quiz-option', optionsEl).forEach(function (b) {
+          b.disabled = true;
+          b.classList.remove('is-wrong');
+        });
+        setFeedback('<b>정답입니다.</b> ' + q.note);
+        showReward();
+      } else {
+        btn.classList.add('is-wrong');
+        setFeedback('<b>다시 한 번!</b> 힌트 · ' + q.hint, true);
+      }
+    }
+
+    function submitBlank() {
+      if (answered || !inputEl) return;
+      var q = POOL[current];
+      var value = normalize(inputEl.value);
+      if (!value) {
+        setFeedback('<b>답을 적어 주세요.</b> 빈칸에 들어갈 말을 입력하시면 됩니다.', true);
+        inputEl.focus();
+        return;
+      }
+      var ok = q.answers.some(function (a) { return normalize(a) === value; });
+      if (ok) {
+        answered = true;
+        inputEl.classList.add('is-correct');
+        inputEl.disabled = true;
+        if (submitBtn) submitBtn.disabled = true;
+        if (hintBtn) hintBtn.hidden = true;
+        setFeedback('<b>정답입니다.</b> ' + q.note);
+        showReward();
+      } else {
+        inputEl.classList.remove('is-correct');
+        if (hintEl) {
+          hintEl.hidden = false;
+          hintEl.textContent = '힌트 · ' + q.hint;
+        }
+        setFeedback('<b>아직이에요.</b> 힌트를 보고 다시 적어 보세요.', true);
+        inputEl.focus();
+        inputEl.select();
+      }
+    }
+
     var choiceIdx = [];
     for (var ci = 0; ci < POOL.length; ci++) {
       if (POOL[ci].type === 'choice') choiceIdx.push(ci);
@@ -513,50 +542,63 @@
         if (POOL[current].type === type) return;
         current = nextOfType(type, current);
         renderQuiz();
+        navigate();
       });
     });
 
-    quizNext.addEventListener('click', function () {
-      current = nextOfType(POOL[current].type, current);
-      renderQuiz();
-      var meta = quizBody.querySelector('.quiz-meta');
-      if (meta) {
-        var box = meta.getBoundingClientRect();
-        if (box.top < 0 || box.bottom > window.innerHeight) {
-          meta.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        }
-      }
-    });
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        current = nextOfType(POOL[current].type, current);
+        renderQuiz();
+        navigate();
+      });
+    }
 
-    blankSubmit.addEventListener('click', submitBlank);
-    blankInput.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); submitBlank(); }
-    });
-    blankHintBtn.addEventListener('click', function () {
-      var open = blankHint.hidden;
-      blankHint.hidden = !open;
-      if (open && !blankHint.textContent) {
-        blankHint.textContent = '힌트 · ' + POOL[current].hint;
-      }
-      blankHintBtn.textContent = open ? '힌트 닫기' : '힌트 보기';
-      blankHintBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+    if (submitBtn) submitBtn.addEventListener('click', submitBlank);
+    if (inputEl) {
+      inputEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); submitBlank(); }
+      });
+    }
+    if (hintBtn) {
+      hintBtn.addEventListener('click', function () {
+        if (!hintEl) return;
+        var open = hintEl.hidden;
+        hintEl.hidden = !open;
+        if (open && !hintEl.textContent) {
+          hintEl.textContent = '힌트 · ' + POOL[current].hint;
+        }
+        hintBtn.textContent = open ? '힌트 닫기' : '힌트 보기';
+        hintBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
 
     renderQuiz();
-    initCopyButtons(quizCard);
+    initCopyButtons(root);
+
+    return { render: renderQuiz };
   }
 
-  /* ---------- 행운 복권 긁기 ---------- */
-  var stage = $('scratchStage');
-  var canvas = $('scratchCanvas');
-  if (stage && canvas && canvas.getContext) {
+  /* =========================================================
+     행운 복권 긁기 (위젯)
+     ========================================================= */
+  function createScratch(root, opts) {
+    if (!root) return null;
+    var stage = qs('.scratch', root);
+    var canvas = qs('[data-scratch-canvas]', root) || qs('.scratch-cover', root);
+    if (!stage || !canvas || !canvas.getContext) return null;
+
+    opts = opts || {};
+
     var ctx = canvas.getContext('2d');
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var luckyReward = $('luckyReward');
-    var luckyCode = $('luckyCode');
-    var scratchHint = $('scratchHint');
-    var btnReveal = $('scratchReveal');
-    var btnReset = $('scratchReset');
+    var rewardEl = qs('[data-reward]', root);
+    var codeEl = qs('[data-code]', root);
+    var hintEl = qs('[data-scratch-hint]', root);
+    var btnReveal = qs('[data-scratch-reveal]', root);
+    var btnReset = qs('[data-scratch-reset]', root);
+    var code = makeCode();
+
     var drawing = false;
     var lastPoint = null;
     var revealed = false;
@@ -565,8 +607,9 @@
 
     function sizeCanvas() {
       var rect = stage.getBoundingClientRect();
-      var w = Math.max(1, Math.round(rect.width));
-      var h = Math.max(1, Math.round(rect.height));
+      var w = Math.round(rect.width);
+      var h = Math.round(rect.height);
+      if (w < 2 || h < 2) return null;           // 화면에 보이지 않는 상태
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -579,6 +622,7 @@
 
     function drawFoil() {
       var size = sizeCanvas();
+      if (!size) return;
       var w = size.w, h = size.h;
       ctx.clearRect(0, 0, w, h);
 
@@ -674,12 +718,15 @@
       revealed = true;
       stage.classList.add('is-revealed');
       canvas.setAttribute('aria-hidden', 'true');
-      luckyCode.textContent = sessionCode;
-      luckyReward.hidden = false;
-      scratchHint.textContent = '혜택이 열렸습니다. 코드를 복사해 네이버 톡톡으로 보내 주세요.';
-      scratchHint.classList.add('is-done');
-      btnReveal.hidden = true;
-      btnReset.hidden = false;
+      if (codeEl) codeEl.textContent = code;
+      if (rewardEl) rewardEl.hidden = false;
+      if (hintEl) {
+        hintEl.textContent = '혜택이 열렸습니다. 코드를 복사해 네이버 톡톡으로 보내 주세요.';
+        hintEl.classList.add('is-done');
+      }
+      if (btnReveal) btnReveal.hidden = true;
+      if (btnReset) btnReset.hidden = false;
+      if (typeof opts.onReveal === 'function') opts.onReveal();
     }
 
     function resetCard() {
@@ -689,11 +736,13 @@
       touched = false;
       stage.classList.remove('is-revealed');
       canvas.removeAttribute('aria-hidden');
-      luckyReward.hidden = true;
-      scratchHint.textContent = '카드를 손가락이나 마우스로 문질러 긁어 보세요. 절반 가까이 긁히면 혜택이 공개됩니다.';
-      scratchHint.classList.remove('is-done');
-      btnReveal.hidden = false;
-      btnReset.hidden = true;
+      if (rewardEl) rewardEl.hidden = true;
+      if (hintEl) {
+        hintEl.textContent = '카드를 손가락이나 마우스로 문질러 긁어 보세요. 절반 가까이 긁히면 혜택이 공개됩니다.';
+        hintEl.classList.remove('is-done');
+      }
+      if (btnReveal) btnReveal.hidden = false;
+      if (btnReset) btnReset.hidden = true;
       drawFoil();
     }
 
@@ -740,8 +789,8 @@
       });
     });
 
-    btnReveal.addEventListener('click', revealCard);
-    btnReset.addEventListener('click', resetCard);
+    if (btnReveal) btnReveal.addEventListener('click', revealCard);
+    if (btnReset) btnReset.addEventListener('click', resetCard);
 
     var resizeTimer = null;
     window.addEventListener('resize', function () {
@@ -757,6 +806,156 @@
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { if (!revealed && !touched) drawFoil(); });
     }
-    initCopyButtons(stage.parentNode);
+    initCopyButtons(root);
+
+    return {
+      relayout: function () { if (!revealed) drawFoil(); },
+      isRevealed: function () { return revealed; }
+    };
   }
+
+  /* =========================================================
+     페이지 본문 #event 섹션
+     ========================================================= */
+  var pageEvent = document.getElementById('event');
+  if (pageEvent) {
+    createQuiz(qs('[data-quiz-widget]', pageEvent), {
+      onNavigate: function () {
+        var meta = qs('.quiz-meta', pageEvent);
+        if (!meta) return;
+        var box = meta.getBoundingClientRect();
+        if (box.top < 0 || box.bottom > window.innerHeight) {
+          meta.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+      }
+    });
+    createScratch(qs('[data-scratch-widget]', pageEvent), {});
+  }
+
+  /* =========================================================
+     첫 방문 이벤트 팝업 (Step 1 행운 복권 → Step 2 오늘의 퀴즈)
+     ========================================================= */
+  (function initEventModal() {
+    var modal = document.getElementById('eventModal');
+    if (!modal) return;
+
+    var dialog = qs('.ev-modal-dialog', modal);
+    var steps = qsa('.ev-step', modal);
+    var scratch = createScratch(qs('.ev-step[data-step="lucky"] [data-scratch-widget]', modal), {});
+    var quiz = createQuiz(qs('.ev-step[data-step="quiz"] [data-quiz-widget]', modal), {
+      onNavigate: function () { if (dialog) dialog.scrollTop = 0; }
+    });
+
+    var isOpen = false;
+    var lastFocus = null;
+
+    function pad2(n) { return ('0' + n).slice(-2); }
+
+    function todayKey() {
+      var d = new Date();
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+
+    function isSnoozed() {
+      try { return window.localStorage.getItem(HIDE_KEY) === todayKey(); } catch (err) { return false; }
+    }
+
+    function snoozeToday() {
+      try { window.localStorage.setItem(HIDE_KEY, todayKey()); } catch (err) {}
+    }
+
+    function showStep(name) {
+      steps.forEach(function (step) {
+        var on = step.getAttribute('data-step') === name;
+        step.hidden = !on;
+        step.classList.toggle('is-active', on);
+      });
+      if (dialog) dialog.scrollTop = 0;
+      if (name === 'lucky' && scratch) {
+        window.requestAnimationFrame(function () { scratch.relayout(); });
+      }
+      var head = qs('.ev-step.is-active h2', modal);
+      if (head && head.focus) {
+        try { head.focus({ preventScroll: true }); } catch (err) { head.focus(); }
+      }
+    }
+
+    function openModal() {
+      if (isOpen) return;
+      isOpen = true;
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('is-modal-open');
+      showStep('lucky');
+      window.requestAnimationFrame(function () {
+        if (scratch) scratch.relayout();
+        var x = qs('.ev-modal-x', modal);
+        if (x && x.focus) {
+          try { x.focus({ preventScroll: true }); } catch (err) { x.focus(); }
+        }
+      });
+    }
+
+    function closeModal() {
+      if (!isOpen) return;
+      isOpen = false;
+      modal.hidden = true;
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('is-modal-open');
+      if (lastFocus && lastFocus.focus) {
+        try { lastFocus.focus({ preventScroll: true }); } catch (err) {}
+      }
+    }
+
+    modal.addEventListener('click', function (e) {
+      var target = e.target && e.target.closest ? e.target.closest('[data-modal-close],[data-modal-snooze],[data-goto]') : null;
+      if (!target) return;
+      if (target.hasAttribute('data-goto')) {
+        showStep(target.getAttribute('data-goto'));
+        return;
+      }
+      if (target.hasAttribute('data-modal-snooze')) {
+        snoozeToday();
+        closeModal();
+        return;
+      }
+      closeModal();
+    });
+
+    function trapFocus(e) {
+      if (!dialog) return;
+      var items = qsa('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])', dialog)
+        .filter(function (el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); });
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal();
+        return;
+      }
+      if (e.key === 'Tab') trapFocus(e);
+    });
+
+    window.__pecEventModal = { open: openModal, close: closeModal, quiz: quiz };
+
+    var forced = /[?&]event=1(&|$)/.test(window.location.search);
+    if (forced || !isSnoozed()) {
+      window.setTimeout(openModal, 450);
+    } else {
+      modal.setAttribute('aria-hidden', 'true');
+    }
+  })();
 })();

@@ -185,11 +185,11 @@
         </header>
         <ul class="program-list">
           <li class="program-item">
-            <span class="program-name">매쓰프로</span>
+            <a class="program-name" href="https://mathpro.co.kr/" target="_blank" rel="noopener noreferrer">매쓰프로</a>
             <span class="program-desc">맞춤형 수학 문제은행</span>
           </li>
           <li class="program-item">
-            <span class="program-name">올타실험과학</span>
+            <a class="program-name" href="https://oltaedu.co.kr/" target="_blank" rel="noopener noreferrer">올타실험과학</a>
             <span class="program-desc">탐구형 실험과학</span>
           </li>
         </ul>
@@ -202,19 +202,19 @@
         </header>
         <ul class="program-list">
           <li class="program-item">
-            <span class="program-name">삼육잉글랩</span>
+            <a class="program-name" href="https://englab.io/" target="_blank" rel="noopener noreferrer">삼육잉글랩</a>
             <span class="program-desc">체계적 영어 커리큘럼</span>
           </li>
           <li class="program-item">
-            <span class="program-name">훈련도감</span>
+            <a class="program-name" href="https://hdogam.co.kr/" target="_blank" rel="noopener noreferrer">훈련도감</a>
             <span class="program-desc">단계적 국어·독해 훈련</span>
           </li>
           <li class="program-item">
-            <span class="program-name">토셀 <em>TOSEL</em></span>
+            <a class="program-name" href="https://tosel.org/" target="_blank" rel="noopener noreferrer">토셀 <em>TOSEL</em></a>
             <span class="program-desc">국제 영어인증</span>
           </li>
           <li class="program-item">
-            <span class="program-name">리드AI</span>
+            <a class="program-name" href="https://readai.kr/" target="_blank" rel="noopener noreferrer">리드AI</a>
             <span class="program-desc">AI 문해력 진단·훈련</span>
           </li>
         </ul>
@@ -227,11 +227,11 @@
         </header>
         <ul class="program-list">
           <li class="program-item">
-            <span class="program-name">학쫑프로</span>
+            <a class="program-name" href="https://landing.hakzzongpro.com/" target="_blank" rel="noopener noreferrer">학쫑프로</a>
             <span class="program-desc">대입 학생부·진로 설계</span>
           </li>
           <li class="program-item">
-            <span class="program-name">쌤페이지</span>
+            <a class="program-name" href="https://www.ssampage.co.kr/" target="_blank" rel="noopener noreferrer">쌤페이지</a>
             <span class="program-desc">학원 맞춤형 자체 교재</span>
           </li>
         </ul>
@@ -272,7 +272,7 @@
 
     <div class="event-grid">
       <!-- ---------- QUIZ ---------- -->
-      <article class="event-card quiz-card reveal" id="quizCard">
+      <article class="event-card quiz-card reveal" id="quizCard" data-quiz-widget>
         <header class="event-card-head">
           <p class="event-tag">Quiz · 오늘의 문제</p>
           <h3>오늘의 교육 퀴즈</h3>
@@ -283,37 +283,37 @@
           <button class="quiz-tab" type="button" data-quiz-type="blank" aria-pressed="false">괄호넣기</button>
         </div>
 
-        <div class="quiz-body" id="quizBody">
+        <div class="quiz-body">
           <p class="quiz-meta">
-            <span class="quiz-cat" id="quizCat">교육 상식</span>
-            <span class="quiz-date" id="quizDate">오늘의 문제</span>
+            <span class="quiz-cat" data-quiz-cat>교육 상식</span>
+            <span class="quiz-date" data-quiz-date>오늘의 문제</span>
           </p>
 
-          <div class="quiz-choice" id="quizChoice">
-            <p class="quiz-question" id="quizQuestion">문제를 불러오는 중입니다.</p>
-            <ul class="quiz-options" id="quizOptions"></ul>
+          <div class="quiz-choice" data-quiz-choice>
+            <p class="quiz-question" data-quiz-question>문제를 불러오는 중입니다.</p>
+            <ul class="quiz-options" data-quiz-options></ul>
           </div>
 
-          <div class="quiz-blank" id="quizBlank" hidden>
+          <div class="quiz-blank" data-quiz-blank hidden>
             <p class="quiz-question">문장의 빈칸에 알맞은 말을 적어 보세요.</p>
-            <p class="blank-sentence" id="blankSentence"></p>
+            <p class="blank-sentence" data-blank-sentence></p>
             <div class="blank-row">
-              <input class="blank-input" id="blankInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="빈칸에 들어갈 답" placeholder="답을 입력하세요">
-              <button class="event-btn event-btn-gold blank-submit" type="button" id="blankSubmit">확인</button>
+              <input class="blank-input" data-blank-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="빈칸에 들어갈 답" placeholder="답을 입력하세요">
+              <button class="event-btn event-btn-gold blank-submit" type="button" data-blank-submit>확인</button>
             </div>
-            <button class="quiz-hint-btn" type="button" id="blankHintBtn" aria-expanded="false">힌트 보기</button>
-            <p class="quiz-hint" id="blankHint" hidden></p>
+            <button class="quiz-hint-btn" type="button" data-blank-hint-btn aria-expanded="false">힌트 보기</button>
+            <p class="quiz-hint" data-blank-hint hidden></p>
           </div>
 
-          <p class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></p>
+          <p class="quiz-feedback" data-quiz-feedback role="status" aria-live="polite"></p>
         </div>
 
-        <div class="reward" id="quizReward" hidden>
+        <div class="reward" data-reward hidden>
           <p class="reward-eyebrow">Benefit Code</p>
           <p class="reward-title">축하합니다 — <b>온라인 심리검사 1회권</b></p>
           <div class="reward-code-row">
             <span class="reward-code-label">혜택 코드</span>
-            <code id="quizCode">PEC-PSY-0000-0000</code>
+            <code id="quizCode" data-code>PEC-PSY-0000-0000</code>
           </div>
           <div class="reward-actions">
             <button class="event-btn event-btn-gold" type="button" data-copy="#quizCode">
@@ -329,13 +329,13 @@
         </div>
 
         <div class="event-actions">
-          <button class="event-btn event-btn-ghost" type="button" id="quizNext">다른 문제 풀기</button>
+          <button class="event-btn event-btn-ghost" type="button" data-quiz-next>다른 문제 풀기</button>
         </div>
       </article>
 
       <div class="event-side">
         <!-- ---------- LUCKY SCRATCH ---------- -->
-        <article class="event-card lucky-card reveal" id="luckyCard">
+        <article class="event-card lucky-card reveal" id="luckyCard" data-scratch-widget>
           <header class="event-card-head">
             <p class="event-tag">Lucky · 스크래치 복권</p>
             <h3>행운 복권 긁기</h3>
@@ -347,22 +347,22 @@
               <b class="scratch-prize-v">온라인 심리검사 1회권</b>
               <span class="scratch-prize-h">아래 코드를 네이버 톡톡으로 보내 주세요</span>
             </div>
-            <canvas class="scratch-cover" id="scratchCanvas" role="img" aria-label="행운 복권 카드. 손가락이나 마우스로 긁으면 혜택이 공개됩니다. 긁기 어려우시면 아래 '바로 확인하기' 버튼을 눌러 주세요."></canvas>
+            <canvas class="scratch-cover" data-scratch-canvas role="img" aria-label="행운 복권 카드. 손가락이나 마우스로 긁으면 혜택이 공개됩니다. 긁기 어려우시면 아래 '바로 확인하기' 버튼을 눌러 주세요."></canvas>
           </div>
 
-          <p class="scratch-hint" id="scratchHint">카드를 손가락이나 마우스로 문질러 긁어 보세요. 절반 가까이 긁히면 혜택이 공개됩니다.</p>
+          <p class="scratch-hint" data-scratch-hint>카드를 손가락이나 마우스로 문질러 긁어 보세요. 절반 가까이 긁히면 혜택이 공개됩니다.</p>
 
           <div class="event-actions">
-            <button class="event-btn event-btn-ghost" type="button" id="scratchReveal">바로 확인하기</button>
-            <button class="event-btn event-btn-ghost" type="button" id="scratchReset" hidden>다시 긁어보기</button>
+            <button class="event-btn event-btn-ghost" type="button" id="scratchReveal" data-scratch-reveal>바로 확인하기</button>
+            <button class="event-btn event-btn-ghost" type="button" data-scratch-reset hidden>다시 긁어보기</button>
           </div>
 
-          <div class="reward reward-lucky" id="luckyReward" hidden>
+          <div class="reward reward-lucky" data-reward hidden>
             <p class="reward-eyebrow">Benefit Code</p>
             <p class="reward-title">당첨 — <b>온라인 심리검사 1회권</b></p>
             <div class="reward-code-row">
               <span class="reward-code-label">혜택 코드</span>
-              <code id="luckyCode">PEC-PSY-0000-0000</code>
+              <code id="luckyCode" data-code>PEC-PSY-0000-0000</code>
             </div>
             <div class="reward-actions">
               <button class="event-btn event-btn-gold" type="button" data-copy="#luckyCode">
@@ -371,7 +371,7 @@
               </button>
               <a class="event-btn event-btn-talk" href="https://talk.naver.com/ct/w5urqp?frm=mnmb#nafullscreen" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 11.4a8.2 8.2 0 0 1-12 7.3l-4.3 1.4 1.4-4.2A8.2 8.2 0 1 1 20.5 11.4Z"/><path d="M8.6 10.2h.01M12 10.2h.01M15.4 10.2h.01"/></svg>
-                <span>네이버 톡톡으로 1회권 받기</span>
+                <span>행운권 당첨번호 네이버톡톡에 보내기</span>
               </a>
             </div>
             <p class="reward-hint">코드나 화면 캡처를 톡톡으로 보내 주시면 사용 방법을 안내드립니다.</p>
@@ -510,6 +510,157 @@
     전화 상담
   </a>
   <a class="mobile-bar-apply" href="#apply">신청 보기</a>
+</div>
+
+<!-- ===================== FIRST-VISIT EVENT MODAL ===================== -->
+<div class="ev-modal" id="eventModal" hidden>
+  <div class="ev-modal-backdrop" data-modal-close aria-hidden="true"></div>
+  <div class="ev-modal-dialog" role="dialog" aria-modal="true" aria-label="파워교육컨설팅 오늘의 이벤트">
+    <button class="ev-modal-x" type="button" data-modal-close aria-label="이벤트 팝업 닫기">&times;</button>
+
+    <div class="ev-modal-main">
+      <!-- ---------- STEP 1 : 행운 복권 ---------- -->
+      <section class="ev-step is-active" data-step="lucky">
+        <header class="ev-modal-head">
+          <p class="eyebrow">Visitor Event · Step 1</p>
+          <h2 tabindex="-1">행운 복권 긁기</h2>
+          <p class="ev-modal-desc">카드를 손가락으로 긁으면 오늘의 혜택이 열립니다.<br>긁기 어려우시면 <b>바로 확인하기</b>를 눌러 주세요.</p>
+        </header>
+
+        <article class="event-card lucky-card" data-scratch-widget>
+          <header class="event-card-head">
+            <p class="event-tag">Lucky · 스크래치 복권</p>
+            <h3>행운 복권 긁기</h3>
+          </header>
+
+          <div class="scratch">
+            <div class="scratch-prize">
+              <span class="scratch-prize-k">오늘의 혜택</span>
+              <b class="scratch-prize-v">온라인 심리검사 1회권</b>
+              <span class="scratch-prize-h">아래 코드를 네이버 톡톡으로 보내 주세요</span>
+            </div>
+            <canvas class="scratch-cover" data-scratch-canvas role="img" aria-label="행운 복권 카드. 손가락이나 마우스로 긁으면 혜택이 공개됩니다. 긁기 어려우시면 아래 '바로 확인하기' 버튼을 눌러 주세요."></canvas>
+          </div>
+
+          <p class="scratch-hint" data-scratch-hint>카드를 손가락이나 마우스로 문질러 긁어 보세요. 절반 가까이 긁히면 혜택이 공개됩니다.</p>
+
+          <div class="event-actions">
+            <button class="event-btn event-btn-ghost" type="button" data-scratch-reveal>바로 확인하기</button>
+            <button class="event-btn event-btn-ghost" type="button" data-scratch-reset hidden>다시 긁어보기</button>
+          </div>
+
+          <div class="reward reward-lucky" data-reward hidden>
+            <p class="reward-eyebrow">Benefit Code</p>
+            <p class="reward-title">당첨 — <b>온라인 심리검사 1회권</b></p>
+            <div class="reward-code-row">
+              <span class="reward-code-label">혜택 코드</span>
+              <code id="evLuckyCode" data-code>PEC-PSY-0000-0000</code>
+            </div>
+            <div class="reward-actions">
+              <button class="event-btn event-btn-gold" type="button" data-copy="#evLuckyCode">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 9V6.5A1.5 1.5 0 0 1 10.5 5h8A1.5 1.5 0 0 1 20 6.5v8a1.5 1.5 0 0 1-1.5 1.5H16"/><rect x="4" y="9" width="12" height="10" rx="1.5"/></svg>
+                <span class="event-btn-label">코드 복사</span>
+              </button>
+              <a class="event-btn event-btn-talk" href="https://talk.naver.com/ct/w5urqp?frm=mnmb#nafullscreen" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 11.4a8.2 8.2 0 0 1-12 7.3l-4.3 1.4 1.4-4.2A8.2 8.2 0 1 1 20.5 11.4Z"/><path d="M8.6 10.2h.01M12 10.2h.01M15.4 10.2h.01"/></svg>
+                <span>행운권 당첨번호 네이버톡톡에 보내기</span>
+              </a>
+            </div>
+            <p class="reward-hint">코드나 화면 캡처를 톡톡으로 보내 주시면 사용 방법을 안내드립니다.</p>
+          </div>
+        </article>
+
+        <div class="ev-bridge">
+          <p><b>지인에게 선물할 심리검사 1회권</b>이 더 필요하신가요?<br>오늘의 교육 퀴즈를 맞히고 <b>심리검사 친구추가권</b>을 받아 보세요.</p>
+          <button class="event-btn event-btn-gold" type="button" data-goto="quiz">심리검사 친구추가권 — 오늘의 교육 퀴즈 도전하기</button>
+        </div>
+      </section>
+
+      <!-- ---------- STEP 2 : 오늘의 교육 퀴즈 ---------- -->
+      <section class="ev-step" data-step="quiz" hidden>
+        <div class="ev-back ev-back-top">
+          <button class="event-btn event-btn-ghost" type="button" data-goto="lucky">&larr; 행운 복권으로 돌아가기</button>
+        </div>
+
+        <header class="ev-modal-head">
+          <p class="eyebrow">Visitor Event · Step 2</p>
+          <h2 tabindex="-1">오늘의 교육 퀴즈</h2>
+          <p class="ev-modal-desc">정답을 맞히면 <b>심리검사 친구추가권</b>(온라인 심리검사 1회권) 혜택 코드가 열립니다.</p>
+        </header>
+
+        <article class="event-card quiz-card" data-quiz-widget>
+          <header class="event-card-head">
+            <p class="event-tag">Quiz · 오늘의 문제</p>
+            <h3>오늘의 교육 퀴즈</h3>
+          </header>
+
+          <div class="quiz-tabs" role="group" aria-label="문제 유형 선택">
+            <button class="quiz-tab is-active" type="button" data-quiz-type="choice" aria-pressed="true">5지선다형</button>
+            <button class="quiz-tab" type="button" data-quiz-type="blank" aria-pressed="false">괄호넣기</button>
+          </div>
+
+          <div class="quiz-body">
+            <p class="quiz-meta">
+              <span class="quiz-cat" data-quiz-cat>교육 상식</span>
+              <span class="quiz-date" data-quiz-date>오늘의 문제</span>
+            </p>
+
+            <div class="quiz-choice" data-quiz-choice>
+              <p class="quiz-question" data-quiz-question>문제를 불러오는 중입니다.</p>
+              <ul class="quiz-options" data-quiz-options></ul>
+            </div>
+
+            <div class="quiz-blank" data-quiz-blank hidden>
+              <p class="quiz-question">문장의 빈칸에 알맞은 말을 적어 보세요.</p>
+              <p class="blank-sentence" data-blank-sentence></p>
+              <div class="blank-row">
+                <input class="blank-input" data-blank-input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="빈칸에 들어갈 답" placeholder="답을 입력하세요">
+                <button class="event-btn event-btn-gold blank-submit" type="button" data-blank-submit>확인</button>
+              </div>
+              <button class="quiz-hint-btn" type="button" data-blank-hint-btn aria-expanded="false">힌트 보기</button>
+              <p class="quiz-hint" data-blank-hint hidden></p>
+            </div>
+
+            <p class="quiz-feedback" data-quiz-feedback role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="reward" data-reward hidden>
+            <p class="reward-eyebrow">Benefit Code</p>
+            <p class="reward-title">축하합니다 — <b>심리검사 친구추가권</b></p>
+            <p class="reward-sub">온라인 심리검사 1회권 · 지인에게 선물하실 수 있습니다.</p>
+            <div class="reward-code-row">
+              <span class="reward-code-label">혜택 코드</span>
+              <code id="evQuizCode" data-code>PEC-PSY-0000-0000</code>
+            </div>
+            <div class="reward-actions">
+              <button class="event-btn event-btn-gold" type="button" data-copy="#evQuizCode">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 9V6.5A1.5 1.5 0 0 1 10.5 5h8A1.5 1.5 0 0 1 20 6.5v8a1.5 1.5 0 0 1-1.5 1.5H16"/><rect x="4" y="9" width="12" height="10" rx="1.5"/></svg>
+                <span class="event-btn-label">코드 복사</span>
+              </button>
+              <a class="event-btn event-btn-talk" href="https://talk.naver.com/ct/w5urqp?frm=mnmb#nafullscreen" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 11.4a8.2 8.2 0 0 1-12 7.3l-4.3 1.4 1.4-4.2A8.2 8.2 0 1 1 20.5 11.4Z"/><path d="M8.6 10.2h.01M12 10.2h.01M15.4 10.2h.01"/></svg>
+                <span>네이버 톡톡으로 1회권 받기</span>
+              </a>
+            </div>
+            <p class="reward-hint">코드나 화면 캡처를 톡톡으로 보내 주시면 사용 방법을 안내드립니다.</p>
+          </div>
+
+          <div class="event-actions">
+            <button class="event-btn event-btn-ghost" type="button" data-quiz-next>다른 문제 풀기</button>
+          </div>
+        </article>
+
+        <div class="ev-back ev-back-bottom">
+          <button class="event-btn event-btn-ghost" type="button" data-goto="lucky">&larr; 행운 복권으로 돌아가기</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="ev-modal-foot">
+      <button type="button" data-modal-snooze>오늘 하루 보지 않기</button>
+      <button type="button" data-modal-close>닫기</button>
+    </div>
+  </div>
 </div>
 
 <script src="script.js"></script>
