@@ -851,6 +851,7 @@ a.program-name:focus-visible { outline: 2px solid var(--gold); outline-offset: 4
               color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
 }
 .event-btn svg { width: 17px; height: 17px; flex: 0 0 auto; }
+.event-btn > span { text-wrap: balance; }
 .event-btn-ghost {
   background: #FFFFFF; border: 1px solid rgba(8, 20, 38, .16); color: var(--ink);
 }
@@ -1182,20 +1183,21 @@ body.is-modal-open { overflow: hidden; }
 .ev-modal-head { padding: 4px 40px 0 0; }
 .ev-modal-head .eyebrow { color: var(--gold-ink); font-size: .68rem; letter-spacing: .26em; }
 .ev-modal-head h2 {
-  margin-top: 8px;
+  margin-top: 6px;
   font-family: var(--font-serif);
   font-size: clamp(1.3rem, 3.4vw, 1.6rem); font-weight: 500; letter-spacing: -0.01em;
   color: var(--ink);
 }
 .ev-modal-head h2:focus { outline: none; }
-.ev-modal-desc { margin-top: 8px; font-size: .85rem; line-height: 1.85; color: var(--ink-soft); }
+.ev-modal-desc { margin-top: 6px; font-size: .85rem; line-height: 1.8; color: var(--ink-soft); }
 .ev-modal-desc b { color: var(--ink); font-weight: 600; }
 
-.ev-step .event-card { margin-top: 16px; padding: clamp(18px, 2.6vw, 26px); }
+.ev-step .event-card { margin-top: 12px; padding: clamp(16px, 2.2vw, 22px); }
+.ev-step .scratch { margin-top: 14px; aspect-ratio: 5 / 2.45; }
 .ev-step .event-card-head { display: none; }
 
 .ev-bridge {
-  margin-top: 14px; padding: 18px 20px;
+  margin-top: 12px; padding: 15px 18px;
   border: 1px dashed rgba(214, 179, 106, .65); border-radius: 2px;
   background: rgba(214, 179, 106, .08);
   text-align: center;
@@ -1203,7 +1205,7 @@ body.is-modal-open { overflow: hidden; }
 .ev-bridge p { font-size: .82rem; line-height: 1.85; color: var(--ink-soft); }
 .ev-bridge p b { color: var(--ink); font-weight: 600; }
 .ev-bridge .event-btn {
-  width: 100%; margin-top: 12px;
+  width: 100%; margin-top: 10px;
   min-height: 52px; padding: 10px 16px; line-height: 1.45;
 }
 
@@ -1213,9 +1215,11 @@ body.is-modal-open { overflow: hidden; }
 .ev-back-bottom { margin-top: 14px; }
 
 .ev-modal-foot {
+  position: sticky; bottom: -2px; z-index: 2;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  margin-top: 16px; padding-top: 12px;
-  border-top: 1px solid var(--line-on-light);
+  margin-top: 12px; padding: 10px 2px 12px;
+  border-top: 1px solid rgba(8, 20, 38, .09);
+  background: linear-gradient(180deg, #FAF7F0 0%, #F6F0E4 100%);
 }
 .ev-modal-foot button {
   font-size: .78rem; color: var(--muted);
