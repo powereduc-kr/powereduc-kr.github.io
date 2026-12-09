@@ -491,7 +491,7 @@
       answered = true;
       blankInput.classList.add('is-correct');
       blankInput.disabled = true;
-      blankSubmit.hidden = true;
+      blankSubmit.disabled = true;
       blankHintBtn.hidden = true;
       setFeedback('<b>정답입니다.</b> ' + q.note);
       showReward();
