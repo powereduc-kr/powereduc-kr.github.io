@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>quiz selftest</title>
+<style>body{font-family:monospace;background:#111;color:#eee;margin:0;padding:12px}iframe{width:900px;height:700px;border:1px solid #555}pre{white-space:pre-wrap}</style>
+</head><body>
+<pre id="out">running…</pre>
+<iframe id="f1" src="index.html"></iframe>
+<iframe id="f2" src="index.html"></iframe>
+<script>
+(function(){
+  var out=[];
+  function log(s){ out.push(s); document.getElementById('out').textContent=out.join('\n'); }
+
+  function waitFrame(win){
+    return new Promise(function(res){
+      if (win.document.readyState==='complete') return setTimeout(res,300);
+      win.addEventListener('load', function(){ setTimeout(res,300); });
+    });
+  }
+  function pause(ms){ return new Promise(function(r){ setTimeout(r, ms||15); }); }
+
+  function qMatch(doc, stages){
+    var t=doc.querySelector('#qzQuestion .qz-qtext');
+    if(!t) return null;
+    var qt=t.textContent;
+    for(var i=0;i<stages.length;i++) for(var j=0;j<stages[i].questions.length;j++)
+      if(stages[i].questions[j].q===qt) return stages[i].questions[j];
+    return null;
+  }
+
+  async function play(win, mode){
+    var doc=win.document;
+    var Q=win.MCVCQuiz;
+    if(!Q){ log('NO API'); return; }
+    doc.getElementById('qzNick').value = mode==='pass' ? '합격테스트' : '탈락테스트';
+    doc.getElementById('qzForm').dispatchEvent(new win.Event('submit',{cancelable:true,bubbles:true}));
+    await pause(30);
+    var steps=0;
+    while(steps++<400){
+      if(!doc.getElementById('qzFinal').hidden) return finish(doc,'FINAL');
+      if(!doc.getElementById('qzStageResult').hidden){
+        var ns=doc.getElementById('qzNextStage');
+        if(ns){ ns.click(); await pause(); continue; }
+        var rt=doc.getElementById('qzRetry');
+        return finish(doc,'FAIL_SCREEN');
+      }
+      if(!doc.getElementById('qzStageIntro').hidden){
+        var b=doc.getElementById('qzStageStart');
+        if(b){ b.click(); await pause(); continue; }
+        return finish(doc,'NO_STAGE_START');
+      }
+      var opt=doc.querySelector('#qzOptions .qz-opt:not([disabled])');
+      if(opt){
+        var q=qMatch(doc,Q.stages);
+        if(!q) return finish(doc,'NO_QMATCH');
+        var correct=q.opts[q.a];
+        var chosen=null;
+        var btns=[].slice.call(doc.querySelectorAll('#qzOptions .qz-opt'));
+        var idx=q.opts.indexOf(correct);
+        // options are shuffled: find visible text
+        btns.forEach(function(el){ var t=el.querySelector('.qz-opt-t'); if(t && t.textContent===correct) chosen=el; });
+        if(mode==='fail'){
+          chosen = btns.filter(function(el){ return el!==chosen; })[0];
+        }
+        if(!chosen) return finish(doc,'NO_OPTION');
+        chosen.click(); await pause();
+        continue;
+      }
+      var nx=doc.getElementById('qzNext');
+      if(nx && !nx.hidden){ nx.click(); await pause(); continue; }
+      return finish(doc,'STUCK');
+    }
+    return finish(doc,'LOOP_LIMIT');
+  }
+
+  function finish(doc, tag){
+    var code=doc.getElementById('qzCode');
+    var res=doc.getElementById('qzFinal').hidden ? doc.getElementById('qzStageResult') : doc.getElementById('qzFinal');
+    var txt=res ? res.textContent.replace(/\s+/g,' ').trim().slice(0,300) : '';
+    return tag+' | '+(code?('code='+code.textContent):'code=none')+' | '+txt;
+  }
+
+  (async function(){
+    var f1=document.getElementById('f1'), f2=document.getElementById('f2');
+    await waitFrame(f1.contentWindow);
+    var a=await play(f1.contentWindow,'pass');
+    log('PASS RUN: '+a);
+    try{
+      var store=f1.contentWindow.MCVCQuiz.store.all();
+      log('records(after pass): '+JSON.stringify(store.map(function(r){return {nick:r.nickname,passed:r.passed,stage:r.stageReached,correct:r.correct,time:r.timeMs,code:r.code,per:r.perStage.length};})));
+      var tbl=f1.contentWindow.document.getElementById('qzHallBody');
+      log('hall rows: '+tbl.rows.length+' | first: '+(tbl.rows[0]?tbl.rows[0].textContent.replace(/\s+/g,' '):''));
+    }catch(e){ log('store read err '+e.message); }
+
+    await waitFrame(f2.contentWindow);
+    var b=await play(f2.contentWindow,'fail');
+    log('FAIL RUN: '+b);
+    document.title='selftest-done';
+    log('DONE');
+  })();
+})();
+</script>
+</body></html>
