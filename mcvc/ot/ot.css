@@ -7,8 +7,8 @@
 /* ---------- HERO ---------- */
 .ot-hero {
   position: relative; overflow: hidden;
-  display: flex; align-items: flex-end;
-  min-height: min(660px, 82svh);
+  display: flex; align-items: center;
+  min-height: min(770px, 90svh);
   padding: calc(var(--header-h) + clamp(66px, 10vh, 112px)) 0 clamp(52px, 7vh, 84px);
   background: var(--navy-deep);
 }
