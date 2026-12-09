@@ -843,8 +843,12 @@
     var dialog = qs('.ev-modal-dialog', modal);
     var steps = qsa('.ev-step', modal);
     function revealInDialog(el) {
-      if (!el || !el.scrollIntoView) return;
-      try { el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (err) { el.scrollIntoView(); }
+      if (!el || !dialog) return;
+      var box = el.getBoundingClientRect();
+      var sbox = dialog.getBoundingClientRect();
+      var top = dialog.scrollTop + (box.top - sbox.top) - 14;
+      if (top < 0) top = 0;
+      try { dialog.scrollTo({ top: top, behavior: 'smooth' }); } catch (err) { dialog.scrollTop = top; }
     }
 
     var scratch = createScratch(qs('.ev-step[data-step="lucky"] [data-scratch-widget]', modal), {
