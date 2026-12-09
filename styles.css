@@ -1271,3 +1271,84 @@ body.is-modal-open { overflow: hidden; }
   .ev-back .event-btn { font-size: .77rem; padding: 0 14px; }
   .ev-modal-foot button { font-size: .74rem; }
 }
+
+
+/* =========================================================
+   LANGUAGE SWITCH (KR | EN)
+   ========================================================= */
+.lang-switch {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center;
+  font-family: var(--font-en);
+  font-size: .94rem; font-weight: 600; letter-spacing: .14em; line-height: 1;
+}
+.lang-switch > span, .lang-switch > a { display: inline-flex; align-items: center; }
+.lang-switch .is-current { color: var(--gold-light); }
+.lang-switch a { color: rgba(250, 248, 243, .54); transition: color .3s var(--ease); }
+.lang-switch a:hover, .lang-switch a:focus-visible { color: var(--gold-light); }
+.lang-switch .lang-sep {
+  padding: 0 7px; font-weight: 400; letter-spacing: 0;
+  color: rgba(214, 179, 106, .42);
+}
+
+/* 데스크톱 헤더 여백 미세 조정 (언어 전환 자리 확보) */
+@media (min-width: 901px) {
+  .nav { gap: 28px; }
+  .nav-list { gap: 30px; }
+}
+
+/* =========================================================
+   GLOBAL BRIDGE (국문 문의 섹션 → 영문 페이지 안내)
+   ========================================================= */
+.global-bridge {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 16px 28px;
+  margin-top: clamp(28px, 3.6vw, 40px);
+  padding: 24px clamp(22px, 3vw, 34px);
+  background: linear-gradient(150deg, #FFFFFF 0%, #FDFAF4 70%, #F8F1E2 100%);
+  border: 1px solid rgba(214, 179, 106, .4);
+  border-left: 2px solid var(--gold);
+  border-radius: 2px;
+  box-shadow: 0 24px 50px -48px rgba(8, 20, 38, .35);
+}
+.gb-title {
+  font-family: var(--font-serif);
+  font-size: 1rem; font-weight: 500; letter-spacing: .01em;
+  color: var(--navy-ink);
+}
+.gb-desc {
+  margin-top: 7px; max-width: 56em;
+  font-size: .87rem; font-weight: 300; line-height: 1.8;
+  color: var(--ink-soft);
+}
+.gb-link {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--font-en); font-size: .95rem; font-weight: 600;
+  letter-spacing: .06em; white-space: nowrap;
+  color: var(--gold-ink);
+  transition: color .3s var(--ease), gap .3s var(--ease);
+}
+.gb-link svg { width: 17px; height: 17px; }
+.gb-link:hover { color: var(--navy-ink); gap: 13px; }
+
+/* =========================================================
+   RESPONSIVE — 언어 전환 · 글로벌 안내
+   ========================================================= */
+@media (max-width: 1080px) and (min-width: 901px) {
+  .nav { gap: 18px; }
+  .nav-list { gap: 20px; }
+  .nav-link { font-size: .86rem; }
+  .nav-cta { padding: 0 16px; font-size: .84rem; }
+  .lang-switch { font-size: .86rem; }
+  .brand-en { font-size: .64rem; letter-spacing: .1em; }
+}
+
+@media (max-width: 900px) {
+  .nav > .lang-switch { margin-top: 30px; align-self: flex-start; font-size: 1.02rem; }
+  .nav > .lang-switch + .nav-cta { margin-top: 22px; }
+}
+
+@media (max-width: 560px) {
+  .global-bridge { flex-direction: column; align-items: flex-start; }
+  .gb-link { font-size: .92rem; }
+}

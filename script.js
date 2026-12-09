@@ -27,12 +27,14 @@
   onScroll();
 
   /* ---------- mobile menu ---------- */
+  var menuOpenLabel = (navToggle && navToggle.getAttribute('data-label-open')) || '메뉴 열기';
+  var menuCloseLabel = (navToggle && navToggle.getAttribute('data-label-close')) || '메뉴 닫기';
   function setMenu(open) {
     if (!nav || !navToggle) return;
     nav.classList.toggle('is-open', open);
     navToggle.classList.toggle('is-open', open);
     navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    navToggle.setAttribute('aria-label', open ? menuCloseLabel : menuOpenLabel);
     document.body.style.overflow = open ? 'hidden' : '';
   }
 

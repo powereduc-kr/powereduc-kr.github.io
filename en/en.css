@@ -1,0 +1,201 @@
+/* =========================================================
+   Power Education Consulting — English edition
+   Typographic adjustments on top of ../styles.css
+   (same deep-navy → ivory gradient, gold & ivory palette)
+   ========================================================= */
+
+/* ---------- English text settings ---------- */
+html[lang="en"] body {
+  word-break: normal;
+  overflow-wrap: break-word;
+  letter-spacing: 0;
+  font-size: 16px;
+}
+
+html[lang="en"] .hero-title,
+html[lang="en"] .section-head h2,
+html[lang="en"] .quote blockquote,
+html[lang="en"] .pec-core,
+html[lang="en"] .program-col-head h3,
+html[lang="en"] .program-name,
+html[lang="en"] .mcvc-title,
+html[lang="en"] .brand-name,
+html[lang="en"] .footer-name,
+html[lang="en"] .gb-title {
+  font-family: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
+  letter-spacing: 0;
+}
+
+html[lang="en"] .brand-name { font-size: 1.02rem; font-weight: 600; letter-spacing: .02em; }
+html[lang="en"] .brand-en {
+  font-family: var(--font-sans); font-size: .68rem; font-weight: 400;
+  letter-spacing: .16em; text-transform: none;
+}
+html[lang="en"] .brand-logo { height: 36px; }
+
+html[lang="en"] .hero-title {
+  font-size: clamp(2.05rem, 4.6vw, 3.7rem);
+  font-weight: 500; line-height: 1.18;
+}
+html[lang="en"] .hero-lead {
+  font-size: clamp(.98rem, 1.15vw, 1.06rem);
+  line-height: 1.85;
+}
+html[lang="en"] .hero-sign { letter-spacing: .1em; }
+html[lang="en"] .hero-sign a {
+  color: rgba(231, 207, 156, .92);
+  border-bottom: 1px solid rgba(214, 179, 106, .35);
+  padding-bottom: 1px;
+  transition: color .3s var(--ease), border-color .3s var(--ease);
+}
+html[lang="en"] .hero-sign a:hover { color: var(--gold-light); border-color: var(--gold); }
+.hero-sign .sign-phone { white-space: nowrap; }
+.hero-sign .sign-dot { margin: 0 .55em; }
+
+html[lang="en"] .section-head h2 {
+  font-size: clamp(1.95rem, 3.5vw, 2.85rem);
+  font-weight: 500; line-height: 1.24;
+}
+html[lang="en"] .section-lead { font-size: 1.01rem; line-height: 1.82; }
+
+html[lang="en"] .quote blockquote {
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  font-style: italic; font-weight: 400; line-height: 1.5;
+}
+html[lang="en"] .quote figcaption { letter-spacing: .14em; }
+
+html[lang="en"] .pec-core { font-size: 1.16rem; font-weight: 600; line-height: 1.55; }
+html[lang="en"] .pec-body { font-size: .95rem; line-height: 1.82; }
+html[lang="en"] .pec-card h3 { letter-spacing: .1em; }
+
+html[lang="en"] .program-col-head h3 { font-size: 1.34rem; line-height: 1.32; }
+html[lang="en"] .program-col-head p { letter-spacing: .14em; }
+html[lang="en"] .program-name { font-size: 1.16rem; font-weight: 600; }
+html[lang="en"] .program-desc { font-size: .89rem; line-height: 1.7; }
+html[lang="en"] .mcvc-title { font-size: clamp(1.35rem, 1.9vw, 1.6rem); font-weight: 600; }
+html[lang="en"] .mcvc-desc { font-size: .93rem; line-height: 1.82; }
+html[lang="en"] .mcvc-note { margin-top: 10px; font-size: .8rem; color: var(--muted); }
+html[lang="en"] .mcvc-badge { letter-spacing: .1em; }
+html[lang="en"] .program-note { font-size: .9rem; line-height: 1.9; }
+
+/* ---------- Global Partnership & Inquiry ---------- */
+.global {
+  background:
+    radial-gradient(58% 44% at 50% 22%, rgba(214, 179, 106, .13), transparent 72%),
+    linear-gradient(180deg, #EAE6DC 0%, #F0EBE1 38%, #F6F2E9 70%, #FAF8F3 100%);
+  color: var(--ink);
+}
+.global::before { display: none; }
+.global .wrap { position: relative; z-index: 1; }
+.global .eyebrow { color: var(--gold-ink); }
+.global .section-lead { color: var(--ink-soft); }
+
+.global-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.global-card {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 9px;
+  padding: 38px 34px 0;
+  background: linear-gradient(160deg, #FFFFFF 0%, #FDFAF3 64%, #FAF4E8 100%);
+  border: 1px solid rgba(214, 179, 106, .46);
+  border-radius: 2px;
+  box-shadow: 0 30px 60px -46px rgba(8, 20, 38, .38);
+  transition: transform .5s var(--ease), border-color .5s var(--ease), box-shadow .5s var(--ease);
+}
+.global-card::before {
+  content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 100%;
+  background: linear-gradient(90deg, var(--gold), rgba(214, 179, 106, .08));
+}
+.global-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(214, 179, 106, .7);
+  box-shadow: 0 36px 70px -48px rgba(8, 20, 38, .45);
+}
+.global-label {
+  font-family: var(--font-en); font-size: .78rem; font-weight: 600;
+  letter-spacing: .24em; text-transform: uppercase; color: var(--gold-ink);
+}
+.global-value {
+  font-family: var(--font-en); font-size: clamp(1.7rem, 2.9vw, 2.15rem);
+  font-weight: 600; letter-spacing: .01em; line-height: 1.2;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  color: var(--navy-ink);
+}
+.global-value.email {
+  font-family: var(--font-sans); font-weight: 500;
+  font-size: clamp(1.12rem, 2vw, 1.45rem); letter-spacing: .01em;
+  overflow-wrap: anywhere;
+}
+.global-hint { font-size: .88rem; line-height: 1.75; color: var(--muted); }
+.global-cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: auto; padding: 18px 0;
+  border-top: 1px solid rgba(8, 20, 38, .1);
+  font-size: .9rem; letter-spacing: .02em; color: var(--navy-ink);
+  transition: color .3s var(--ease);
+}
+.global-cta svg { width: 19px; height: 19px; transition: transform .35s var(--ease); }
+.global-card:hover .global-cta { color: var(--gold-ink); }
+.global-card:hover .global-cta svg { transform: translateX(5px); }
+
+.global-areas { margin-top: clamp(36px, 4.4vw, 56px); }
+.global-areas-title {
+  text-align: center;
+  font-family: var(--font-en); font-size: .78rem; font-weight: 600;
+  letter-spacing: .28em; text-transform: uppercase; color: var(--muted);
+}
+.global-area-list {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  margin-top: 24px;
+}
+.global-area {
+  padding: 28px 26px;
+  background: rgba(255, 255, 255, .74);
+  border: 1px solid rgba(8, 20, 38, .09);
+  border-radius: 2px;
+  transition: background .4s var(--ease), border-color .4s var(--ease), transform .4s var(--ease);
+}
+.global-area:hover { background: #FFFFFF; border-color: rgba(214, 179, 106, .5); transform: translateY(-3px); }
+.global-area h3 {
+  font-family: var(--font-en); font-size: 1.3rem; font-weight: 600;
+  letter-spacing: .01em; color: var(--navy-ink);
+}
+.global-area p { margin-top: 10px; font-size: .9rem; line-height: 1.78; color: var(--ink-soft); }
+
+.global-note {
+  max-width: 780px; margin: clamp(28px, 3.6vw, 40px) auto 0;
+  text-align: center; font-size: .9rem; line-height: 1.9;
+  color: var(--ink-soft);
+}
+
+/* ---------- footer / mobile bar in English ---------- */
+html[lang="en"] .footer-name { font-size: 1.06rem; font-weight: 600; }
+html[lang="en"] .footer-en { font-family: var(--font-sans); letter-spacing: .14em; text-transform: none; }
+html[lang="en"] .footer-copy { letter-spacing: 0; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1080px) {
+  html[lang="en"] .hero-title { font-size: clamp(1.95rem, 4.4vw, 3.1rem); }
+}
+
+@media (max-width: 900px) {
+  .global-grid, .global-area-list { grid-template-columns: 1fr; }
+  .global-card { padding: 30px 24px 0; }
+  .global-area-list { gap: 14px; }
+  html[lang="en"] .nav-brand b { font-size: .96rem; letter-spacing: .04em; }
+  html[lang="en"] .nav-brand i { font-size: .64rem; }
+  html[lang="en"] .hero-title { font-size: clamp(1.9rem, 6.4vw, 2.6rem); }
+}
+
+@media (max-width: 560px) {
+  html[lang="en"] .hero-title { font-size: 1.85rem; line-height: 1.24; }
+  html[lang="en"] .hero-title br { display: none; }
+  html[lang="en"] .hero-sign .sign-phone { display: block; margin-top: 4px; }
+  html[lang="en"] .hero-sign .sign-dot { display: none; }
+  html[lang="en"] .section-head h2 { font-size: 1.75rem; line-height: 1.26; }
+  html[lang="en"] .quote blockquote { font-size: 1.32rem; line-height: 1.55; }
+  html[lang="en"] .brand-name { font-size: .92rem; }
+  html[lang="en"] .brand-en { font-size: .6rem; letter-spacing: .1em; }
+  .global-value { font-size: 1.6rem; }
+  .global-value.email { font-size: 1.05rem; }
+}
