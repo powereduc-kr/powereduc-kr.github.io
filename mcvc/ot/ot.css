@@ -62,7 +62,7 @@
 .ot-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
 /* ---------- SECTION HEAD ---------- */
-.ot-sec { position: relative; padding: clamp(70px, 8vw, 112px) 0; }
+.ot-sec { position: relative; padding: clamp(70px, 8vw, 112px) 0; scroll-margin-top: calc(var(--header-h) + 4px); }
 .ot-sec .ot-kicker {
   font-family: var(--font-en);
   font-size: .78rem; font-weight: 500;
