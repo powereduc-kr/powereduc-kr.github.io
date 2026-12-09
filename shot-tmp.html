@@ -9,7 +9,8 @@
   var map={quiz:'mcvc/quiz/',ot:'mcvc/ot/',mcvc:'mcvc/',home:''};
   var u=map[p.get('u')||'quiz'];
   var h=p.get('h')?('#'+p.get('h')):'';
-  document.getElementById('fr').src=u+h;
+  var q=p.get('r')?('?r='+p.get('r')):'';
+  document.getElementById('fr').src=u+q+h;
 })();
 </script>
 </body></html>
