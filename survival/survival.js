@@ -703,9 +703,8 @@
     });
 
     soloEls.certNote.textContent = perfect
-      ? '만점 없이 완주한 기록은 아니지만, 결승까지 통과했습니다. 인증 카드를 저장해 톡톡으로 보내 주세요.'
-      : '인증 카드를 저장해 네이버 톡톡으로 보내 주시면 확인해 드립니다.';
-    if (perfect) soloEls.certNote.textContent = '결승 라운드 만점 · 전 라운드 통과! 인증 카드를 저장해 톡톡으로 보내 주세요.';
+      ? '결승 라운드 만점 · 세 관문 모두 통과! 인증 카드를 저장해 네이버 톡톡으로 보내 주세요.'
+      : '세 관문을 모두 통과했습니다. 인증 카드를 저장해 네이버 톡톡으로 보내 주시면 확인해 드립니다.';
 
     soloEls.cert.dataset.code = code;
     soloEls.cert.dataset.filename = '파워교육컨설팅_생존인증_' + s.name.replace(/[^\w가-힣]/g, '') + '.png';
@@ -866,6 +865,7 @@
     timer: null,
     qStart: 0,
     me: { id: null, name: '', score: 0, correct: 0, choice: null, answerOk: false, lastDelta: 0 },
+    lastPin: '',
     botTimers: []
   };
 
@@ -1492,7 +1492,7 @@
     els.playerJoinMsg.className = 'sv-joinmsg';
     els.playerJoinBtn.disabled = false;
     els.playerJoinBtn.textContent = '입장하기';
-    els.playerPin.value = '';
+    els.playerPin.value = live.lastPin || '';
     els.playerName.value = localStorage.getItem('pec-sv-nick') || '';
     setTimeout(function () { els.playerPin.focus(); }, 120);
   }
@@ -1506,6 +1506,7 @@
       return;
     }
     localStorage.setItem('pec-sv-nick', name.slice(0, 12));
+    live.lastPin = pin;
     live.me = { id: null, name: name.slice(0, 12), score: 0, correct: 0, choice: null, answerOk: false, lastDelta: 0 };
     els.playerJoinBtn.disabled = true;
     els.playerJoinBtn.textContent = '연결 중…';
