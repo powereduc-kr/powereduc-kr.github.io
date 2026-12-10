@@ -28,14 +28,19 @@
     padding-bottom:132px;
   }
   a{color:inherit}
-  .top{background:var(--navy); color:#fff; padding:20px 18px 22px; border-bottom:3px solid var(--gold)}
+  .top{
+    background:var(--navy); color:#fff; border-bottom:3px solid var(--gold);
+    padding:20px max(18px, calc((100vw - 732px) / 2)) 22px;
+  }
+  .top-in{max-width:788px; margin:0 auto}
   .brand{display:flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.14em; color:#c9d3e3; text-transform:uppercase}
   .brand i{width:22px; height:3px; background:var(--gold); display:block; border-radius:2px}
   .top h1{margin:10px 0 6px; font-size:22px; line-height:1.35; letter-spacing:-.02em}
   .top h1 span{color:var(--gold)}
   .top p{margin:0; font-size:13px; color:#a9b6ca}
   .tabs{
-    position:sticky; top:0; z-index:30; display:flex; gap:8px; padding:10px 12px;
+    position:sticky; top:0; z-index:30; display:flex; gap:8px;
+    padding:10px max(12px, calc((100vw - 736px) / 2));
     background:#faf7f1; border-bottom:1px solid #ddd5c6;
     overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;
   }
@@ -101,8 +106,8 @@
   .hint.warn{color:#ffd27d}
   .hint:empty{display:none}
   @media (min-width:520px){
-    .actions{align-items:center}
-    .btn-body{flex:0 1 420px; font-size:16px}
+    .actions{align-items:center; justify-content:center}
+    .btn-body{flex:0 1 720px; margin:0 auto; font-size:16px}
   }
   @media (max-width:359px){
     .top h1{font-size:19px}
@@ -113,9 +118,11 @@
 <body>
 
 <header class="top">
+  <div class="top-in">
   <div class="brand"><i aria-hidden="true"></i>POWER EDU CONSULTING · ONLY FOR CEO</div>
   <h1>블로그 정보글 6편 <span>원클릭 복사</span></h1>
   <p>제목·본문 서식·해시태그를 버튼 한 번으로 복사합니다. 검색에 노출되지 않는 대표님 전용 페이지입니다.</p>
+  </div>
 </header>
 
 <nav class="tabs" role="tablist" aria-label="편 선택">
