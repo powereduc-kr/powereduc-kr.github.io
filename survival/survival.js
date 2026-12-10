@@ -1111,7 +1111,7 @@
     els.hostStart.disabled = live.players.length === 0;
     els.hostLobbyNote.textContent = live.players.length
       ? '모두 입장하면 게임을 시작하세요. 시작과 동시에 참가자 화면이 문제로 바뀝니다.'
-      : '참가자가 한 명 이상 입장하면 시작할 수 있습니다. 혼자 확인하려면 봇 3명을 추가하세요.';
+      : '참가자가 한 명 이상 입장하면 시작할 수 있습니다. 휴대폰이 2대라면 한 대로 PIN에 접속해 실제 화면을 확인해 보세요. 혼자라면 봇 3명을 추가하세요.';
     renderLobbyList();
   }
 
@@ -1791,7 +1791,7 @@
       live.count = Number(b.getAttribute('data-count'));
     });
     els.hostCopy.addEventListener('click', function () {
-      var text = location.origin + '/survival/';
+      var text = location.origin + '/survival/' + (live.pin ? '?pin=' + live.pin : '');
       copyText(text);
     });
     els.hostStart.addEventListener('click', startHostGame);
@@ -1900,6 +1900,14 @@
     bindEvents();
     var y = $('#year');
     if (y) y.textContent = String(new Date().getFullYear());
+
+    var pm = location.search.match(/[?&]pin=(\d{6})/);
+    if (pm) {
+      openPlayer();
+      els.playerPin.value = pm[1];
+      joinMsg('PIN이 자동으로 입력되었습니다. 닉네임을 적고 입장하세요.', true);
+      setTimeout(function () { els.playerName.focus(); }, 250);
+    }
   }
 
   if (document.readyState === 'loading') {
