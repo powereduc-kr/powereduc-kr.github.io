@@ -482,3 +482,34 @@
   .qz-tag { font-size: .66rem; padding: 2px 6px; white-space: nowrap; }
   .qz-table-wrap { overflow-x: visible; }
 }
+
+/* ---------- 전과목 서바이벌 배너 ---------- */
+.qz-cross {
+  position: relative; display: block;
+  max-width: 640px; margin: 8px auto 30px;
+  padding: 20px 54px 20px 22px;
+  background:
+    radial-gradient(80% 120% at 0% 0%, rgba(214, 179, 106, .16), transparent 70%),
+    linear-gradient(150deg, #0C1D33 0%, #081426 62%, #071121 100%);
+  border: 1px solid rgba(214, 179, 106, .34);
+  border-left: 3px solid var(--gold);
+  transition: border-color .25s var(--ease), transform .25s var(--ease);
+}
+.qz-cross:hover { border-color: rgba(214, 179, 106, .7); transform: translateY(-2px); }
+.qz-cross-k {
+  display: block; font-family: var(--font-en); font-size: .68rem;
+  letter-spacing: .24em; text-transform: uppercase; color: var(--gold);
+}
+.qz-cross-t {
+  display: block; margin-top: 6px;
+  font-family: var(--font-serif); font-size: 1.06rem; font-weight: 600;
+  color: var(--ivory);
+}
+.qz-cross-d {
+  display: block; margin-top: 6px; font-size: .8rem; line-height: 1.7;
+  color: rgba(250, 248, 243, .58);
+}
+.qz-cross-go {
+  position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-en); font-size: 1.2rem; color: var(--gold-light);
+}

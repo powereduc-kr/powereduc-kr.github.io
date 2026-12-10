@@ -1363,3 +1363,72 @@ body.is-modal-open { overflow: hidden; }
   .global-bridge { flex-direction: column; align-items: flex-start; }
   .gb-link { font-size: .92rem; }
 }
+
+/* =========================================================
+   서바이벌 퀴즈배틀 배너 (/survival/)
+   ========================================================= */
+.sv-banner {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px;
+  margin-top: 22px; padding: 24px 26px 24px 30px;
+  background:
+    radial-gradient(70% 120% at 0% 0%, rgba(214, 179, 106, .16), transparent 68%),
+    linear-gradient(150deg, #0C1D33 0%, #081426 62%, #071121 100%);
+  border: 1px solid rgba(214, 179, 106, .34);
+  border-left: 3px solid var(--gold);
+  transition: border-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.sv-banner:hover {
+  border-color: rgba(214, 179, 106, .7); border-left-color: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 26px 54px -44px rgba(0, 0, 0, .95);
+}
+.sv-banner-dots { position: absolute; top: 14px; right: 16px; display: flex; gap: 4px; }
+.sv-banner-dots i { width: 6px; height: 6px; border-radius: 50%; display: block; }
+.sv-banner-dots i:nth-child(1) { background: #B8384F; }
+.sv-banner-dots i:nth-child(2) { background: #2A6AA8; }
+.sv-banner-dots i:nth-child(3) { background: #D9B45E; }
+.sv-banner-dots i:nth-child(4) { background: #1B7F5F; }
+.sv-banner-copy { flex: 1 1 340px; min-width: 0; }
+.sv-banner-tag {
+  font-family: var(--font-en); font-size: .7rem; letter-spacing: .26em;
+  text-transform: uppercase; color: var(--gold);
+}
+.sv-banner-copy h3 {
+  margin-top: 6px;
+  font-family: var(--font-serif); font-size: clamp(1.04rem, 2.1vw, 1.28rem);
+  font-weight: 600; line-height: 1.45; letter-spacing: -.01em; color: var(--ivory);
+}
+.sv-banner-desc {
+  margin-top: 8px; font-size: .84rem; line-height: 1.8; font-weight: 300;
+  color: rgba(250, 248, 243, .64); word-break: keep-all;
+}
+.sv-banner-desc b { font-weight: 600; color: var(--gold-light); }
+.sv-banner-cta {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 20px;
+  background: linear-gradient(135deg, #E7CF9C, #D6B36A 55%, #C29C52);
+  color: #081426; font-size: .88rem; font-weight: 600; letter-spacing: .01em;
+  border-radius: 2px; white-space: nowrap;
+}
+.sv-banner-cta span { transition: transform .25s var(--ease); }
+.sv-banner:hover .sv-banner-cta span { transform: translateX(4px); }
+
+@media (max-width: 720px) {
+  .sv-banner { padding: 20px 18px 20px 20px; gap: 14px; }
+  .sv-banner-copy { flex: 1 1 100%; }
+  .sv-banner-cta { flex: 1 1 100%; justify-content: center; }
+}
+
+/* ---------- 초소형 화면(420px 이하) 헤더: 브랜드가 메뉴 버튼을 밀지 않도록 ---------- */
+@media (max-width: 420px) {
+  .header-inner { gap: 10px; }
+  .brand { flex: 0 1 auto; min-width: 0; gap: 9px; }
+  .brand-symbol, .brand-logo { height: 34px; }
+  .brand-text { min-width: 0; }
+  .brand-name { font-size: 1rem; white-space: nowrap; }
+  .brand-en { font-size: .58rem; letter-spacing: .12em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 64vw; }
+  .nav-toggle { flex: 0 0 auto; margin-left: auto; }
+}
+@media (max-width: 360px) {
+  .brand-en { display: none; }
+}
