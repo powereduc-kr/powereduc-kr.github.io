@@ -34,7 +34,7 @@
 
 /* ---------- reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--navy);
@@ -647,9 +647,11 @@ a.program-name:focus-visible { outline: 2px solid var(--gold); outline-offset: 4
 .footer-info { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: .85rem; color: rgba(250, 248, 243, .56); }
 .footer-info a:hover { color: var(--gold-light); }
 .footer-copy {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0; max-width: 100%;
   margin-left: auto;
   font-size: .74rem; letter-spacing: .04em; color: rgba(250, 248, 243, .56);
+  overflow-wrap: break-word; word-break: keep-all;
 }
 .footer-staff {
   display: inline-block;
@@ -821,6 +823,7 @@ a.program-name:focus-visible { outline: 2px solid var(--gold); outline-offset: 4
   .channel { padding: 11px 18px; font-size: .84rem; }
   .footer-inner { gap: 18px; }
   .footer-info { gap: 6px 18px; font-size: .8rem; }
+  .footer-copy { flex: 1 1 100%; margin-left: 0; text-align: left; line-height: 1.9; }
 }
 
 @media (prefers-reduced-motion: reduce) {
