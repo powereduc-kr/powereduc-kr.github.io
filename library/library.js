@@ -9,7 +9,7 @@
   var SALT = 'pec-library-v1|';                 // 비밀번호 앞에 붙는 문자열
   var HASH = '25b19720337a74e5a3a1a9a174292e8e3bbe5efa45491279b50b950a719a1152';
   var KEY = 'PEC-LIBRARY-2601';                 // DATA 복원 키
-  var DATA = 'K2clQiAtJyBjaHtFRkJAQmpqbEk+IDQ3bzU2QlVaVR8zKi4CKDsrJCR9P0JeUlVDI2pyTiQBKmIjEQ5pWXJ9aQAOKEQ7cTs5EwsSewRbZ1Q/LhUPYGsnMS4nN1kQDBJZJDEzXnZmbTFsIjZfRldcUjNrJk4jPCwmbzE2QB0UHBM5MSZAP2t4CRwv';
+  var DATA = 'K2clQiAtJyBjaHtFRkJAQmpqbEk+IDQ3bzU2QlVaVR8zKi4CKDsrJCR9P0JeUlVDI2pyTiQBKmIjEQ5pWXJ9aQAOKEQ7cTs5EwsSewRbZ1Q/LhUPYGsnMS4nN1kQDBJZJDEzXnZmbTFsIjZfRldcHzUmLFgiPWwxLj92Dx4UWUU1KDAPdhIfLw==';
   var STORE = 'pec.library.open';
 
   var lockPanel = document.getElementById('lockPanel');
