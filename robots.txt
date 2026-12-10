@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /blog-copy/
 
 Sitemap: https://powereduc-kr.github.io/sitemap.xml

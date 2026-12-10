@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>블로그 원클릭 복사 | 파워교육컨설팅</title>
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#081426">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#081426; --navy2:#12233d; --gold:#c8a96a; --ivory:#faf7f1;
+    --line:#e3ddd2; --ink:#1a2233; --muted:#6b7280;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--ivory); color:var(--ink);
+    font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    font-size:16px; line-height:1.6;
+    overflow-x:hidden;
+    padding-bottom:132px;
+  }
+  a{color:inherit}
+  .top{background:var(--navy); color:#fff; padding:20px 18px 22px; border-bottom:3px solid var(--gold)}
+  .brand{display:flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.14em; color:#c9d3e3; text-transform:uppercase}
+  .brand i{width:22px; height:3px; background:var(--gold); display:block; border-radius:2px}
+  .top h1{margin:10px 0 6px; font-size:22px; line-height:1.35; letter-spacing:-.02em}
+  .top h1 span{color:var(--gold)}
+  .top p{margin:0; font-size:13px; color:#a9b6ca}
+  .tabs{
+    position:sticky; top:0; z-index:30; display:flex; gap:8px; padding:10px 12px;
+    background:#faf7f1; border-bottom:1px solid #ddd5c6;
+    overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto; display:flex; flex-direction:column; gap:1px; align-items:center;
+    border:1px solid var(--line); background:#fff; color:#4a5568;
+    padding:7px 13px; border-radius:10px; font-family:inherit; cursor:pointer; line-height:1.25;
+  }
+  .tab b{font-size:14px; font-weight:700}
+  .tab small{font-size:10px; color:#8a94a6; white-space:nowrap}
+  .tab[aria-selected="true"]{background:var(--navy); border-color:var(--navy); color:#fff}
+  .tab[aria-selected="true"] small{color:var(--gold)}
+  main{padding:16px 14px 8px; max-width:760px; margin:0 auto}
+  .panel-top{display:flex; align-items:center; gap:8px; margin-bottom:8px}
+  .badge{background:var(--navy); color:var(--gold); font-size:11px; font-weight:700; padding:3px 8px; border-radius:5px}
+  .panel-label{font-size:12px; color:var(--muted)}
+  .title-row{display:flex; align-items:flex-start; gap:10px; margin:0 0 14px}
+  .art-title{
+    flex:1 1 auto; margin:0; font-size:19px; line-height:1.45; letter-spacing:-.01em; color:#111827;
+    word-break:keep-all;
+  }
+  .mini{
+    flex:0 0 auto; margin-top:2px; padding:8px 11px; border-radius:9px; cursor:pointer;
+    border:1px solid #d8d0c2; background:#fff; color:#33415c; font-family:inherit;
+    font-size:12px; font-weight:700; line-height:1; white-space:nowrap;
+  }
+  .mini:active{transform:translateY(1px)}
+  .mini.done{background:#12402c; border-color:#12402c; color:#c9f5da}
+  .tag-row{display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:14px 0 0}
+  .tag-hint{font-size:12px; color:#8a94a6}
+  .thumb{margin:0 0 16px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px}
+  .thumb img{display:block; width:100%; max-width:260px; height:auto; margin:0 auto; border-radius:8px}
+  .thumb figcaption{margin-top:8px; text-align:center; font-size:12px; color:var(--muted)}
+  .thumb figcaption a{color:#1a56db; text-decoration:underline}
+  .pv-label{margin:0 0 8px; font-size:12px; font-weight:700; color:#4a5568; letter-spacing:.02em}
+  .pv-label span{font-weight:400; color:#9aa3b2}
+  .preview{
+    background:#fff; border:1px solid var(--line); border-radius:12px;
+    padding:18px 16px 22px; overflow-wrap:break-word; word-break:keep-all;
+    -webkit-user-select:text; user-select:text; touch-action:manipulation;
+  }
+  .preview p,.preview div{margin-top:0}
+  .long-note{margin:12px 0 0; font-size:12px; line-height:1.6; color:#8a94a6}
+  .actions{
+    position:fixed; left:0; right:0; bottom:0; z-index:40;
+    background:#081426; border-top:1px solid #23324a;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    display:flex; flex-wrap:wrap; gap:8px;
+    box-shadow:0 -8px 22px rgba(8,20,38,.28);
+  }
+  .actions button{
+    font-family:inherit; border-radius:10px; cursor:pointer; border:1px solid transparent;
+    font-weight:700; letter-spacing:-.01em; transition:transform .06s ease, background .15s ease;
+  }
+  .actions button:active{transform:translateY(1px)}
+  .btn-body{flex:1 1 100%; min-height:50px; padding:14px 12px; font-size:15px; background:var(--gold); color:#1b1206; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .btn-body.done{background:#2f8f5b; color:#fff; font-size:14px}
+  .hint{
+    flex:1 1 100%; margin:0; min-height:17px; text-align:center;
+    font-size:12px; line-height:1.45; color:#c9d3e3;
+  }
+  .hint.warn{color:#ffd27d}
+  .hint:empty{display:none}
+  @media (min-width:520px){
+    .actions{align-items:center}
+    .btn-body{flex:0 1 420px; font-size:16px}
+  }
+  @media (max-width:359px){
+    .top h1{font-size:19px}
+    .art-title{font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><i aria-hidden="true"></i>POWER EDU CONSULTING · ONLY FOR CEO</div>
+  <h1>블로그 정보글 6편 <span>원클릭 복사</span></h1>
+  <p>제목·본문 서식·해시태그를 버튼 한 번으로 복사합니다. 검색에 노출되지 않는 대표님 전용 페이지입니다.</p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="편 선택">
+      <button class="tab" id="tab-1" role="tab" aria-selected="true" aria-controls="panel-1" data-num="1"><b>1편</b><small>2028 권장과목</small></button>
+      <button class="tab" id="tab-2" role="tab" aria-selected="false" aria-controls="panel-2" data-num="2"><b>2편</b><small>지방국립대 등록금</small></button>
+      <button class="tab" id="tab-3" role="tab" aria-selected="false" aria-controls="panel-3" data-num="3"><b>3편</b><small>수능 성적표 일정</small></button>
+      <button class="tab" id="tab-4" role="tab" aria-selected="false" aria-controls="panel-4" data-num="4"><b>4편</b><small>국가장학금 5구간</small></button>
+      <button class="tab" id="tab-5" role="tab" aria-selected="false" aria-controls="panel-5" data-num="5"><b>5편</b><small>학원 교습비</small></button>
+      <button class="tab" id="tab-6" role="tab" aria-selected="false" aria-controls="panel-6" data-num="6"><b>6편</b><small>선행학습 규제</small></button>
+</nav>
+
+<main>
+  <div class="panel-wrap">
+      <section class="panel" id="panel-1" data-num="1" role="tabpanel" aria-labelledby="tab-1">
+        <div class="panel-top">
+          <span class="badge">제 1편</span>
+          <span class="panel-label">2028 권장과목</span>
+        </div>
+        <div class="title-row">
+          <h2 class="art-title" id="title-1">2028 대입 권장과목 총정리｜공대 가려면 물리 꼭 들어야 하나</h2>
+          <button class="mini" type="button" data-copy="title">제목 복사</button>
+        </div>
+        <figure class="thumb">
+          <img src="img/1.png" alt="제 1편 대표 이미지" width="1080" height="1080" loading="lazy" decoding="async">
+          <figcaption>본문 첫머리에 넣는 1:1 이미지 · <a href="img/1.png" download="1편_이미지.png">휴대폰에 저장</a></figcaption>
+        </figure>
+        <p class="pv-label">본문 미리보기 <span>— 이 모양 그대로 붙여 넣어집니다</span></p>
+        <div class="preview" id="body-1">
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">2028학년도 대입을 준비하는 학부모님들이 요즘 가장 많이 묻는 질문이 있습니다. "공대에 가려면 물리를 꼭 들어야 하나요?"</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">결론부터 말씀드리면, <strong>물리는 지원 자격이 아닙니다</strong>. 다만 대학이 전공별로 권장과목을 정해 두고, 그 과목을 이수했는지를 수시 서류평가와 정시 교과역량평가에서 함께 본다는 점이 달라졌습니다. 일부 대학은 정시에서 이수 학점에 가산점까지 줍니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">왜 이 이야기가 올해부터 중요해졌는지, 확인된 자료로 정리해 드리겠습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">3줄 요약</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 2028학년도 수능부터 국어·수학·탐구의 선택과목이 폐지되고, 미적분Ⅱ·기하와 과학Ⅱ 과목은 수능 출제 범위에서 빠집니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 그래서 대학이 학생부의 과목 이수 내역으로 전공 기초를 확인합니다. 서울대·연세대는 전공 연계 권장과목을, 경희대는 정시 가산점을 도입했습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 전기전자·기계·반도체는 물리학, 화공·신소재는 화학이 권장과목입니다. 컴퓨터·인공지능 계열은 대학에 따라 자율선택입니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">1. 2028 수능에서 과학은 어떻게 바뀌나</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">교육부가 2023년 12월 27일 확정한 2028 대학입시제도 개편안에 따르면, 2028학년도 수능부터 국어·수학·사회·과학탐구 영역의 선택과목이 폐지됩니다. 사회·과학탐구는 통합사회와 통합과학을 모든 응시자가 함께 봅니다. 과목당 문항 수와 시간도 20문항 30분에서 25문항 40분으로 늘어납니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">수학은 대수·미적분Ⅰ·확률과 통계가 범위이고, 심화수학에 해당하는 미적분Ⅱ와 기하는 수능에 출제되지 않습니다. 과학탐구도 물리학Ⅱ·화학Ⅱ·생명과학Ⅱ·지구과학Ⅱ 같은 진로선택 과목이 아니라 통합과학으로 출제됩니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">정리하면 이렇습니다. <strong>수능만 놓고 보면 물리를 듣지 않아도 공대에 지원할 수 있습니다</strong>. 대신 대학이 학생부에서 무엇을 배웠는지를 보게 되었고, 그 기준이 전공별 권장과목입니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">2. 서울대 — 권장과목은 지원자격이 아니지만 평가에는 반영</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">서울대는 2025년 7월 1일 2028학년도 전공 연계 과목 선택 안내를 발표했습니다. 자연계열 모집단위(유형②)는 수학 교과에서 기하와 미적분Ⅱ를, 과학 교과의 진로선택 과목 중 3과목 이상을 이수하도록 권장합니다. 의예과는 여기에 세포와 물질대사, 생물의 유전을 포함하도록 과목명까지 지정했습니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">일반선택 과목은 모집단위 특성에 따라 물리학·화학·생명과학·지구과학 가운데 우선 이수 과목을 제시합니다. 모집단위에 따라 우선 이수 과목이 다릅니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">서울대는 이 권장과목이 지원 자격과는 무관하다고 분명히 밝혔습니다. 다만 모집단위가 권장하는 과목의 이수 여부는 수시모집 서류평가와 정시모집 교과역량평가에 반영된다고 안내했습니다. 지원은 되지만, 평가에서는 읽히는 셈입니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">3. 연세대 — 같은 공대 안에서도 물리와 화학이 갈린다</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">연세대는 2026년 4월 2028학년도 전공연계과목 선택 가이드라인을 내놓았습니다. 자연계열과 의·치·약학 계열은 공통으로 수학 진로선택에서 기하와 미적분Ⅱ, 과학 진로선택에서 3과목 이상을 권장합니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">과학 일반선택 권장과목은 모집단위별로 이렇게 나뉩니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 물리학 — 물리학과, 전기전자공학부, 기계공학부, 시스템반도체공학과, 디스플레이융합공학과</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 화학 — 화학과, 화공생명공학부, 신소재공학부</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 지구과학 — 지구시스템과학과, 천문우주학과, 대기과학과</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 생명과학 — 생명과학부, 시스템생물학과, 생화학과, 생명공학과, 의예과</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 생명과학 또는 화학 — 약학과, 첨단약과학과</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 자율선택 — 수학과, 건축공학과, 도시공학과, 사회환경시스템공학부, 산업공학과, 컴퓨터과학과, 인공지능학과, 인공지능시스템학과, IT융합공학전공, 지능형반도체전공, 모빌리티시스템전공 등</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">공대 지원자에게 중요한 부분입니다. 전기전자나 기계는 물리학이, 화공생명이나 신소재는 화학이 권장과목입니다. 컴퓨터·인공지능 계열은 물리·화학·생명과학·지구과학 중에서 학생이 고르면 됩니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">연세대는 특정 과목을 이수하지 않았을 때 적용하는 감점이나 과목별 가산점을 제시하지 않았습니다. 대신 같은 과목이라도 학교에 개설되어 있는데 이수하지 않은 경우와, 개설되지 않아 이수할 수 없었던 경우를 구분해 평가한다고 밝혔습니다. 학교 여건상 과목이 없어 공동교육과정에 참여하는 등 이수 노력을 보인 경우에는 긍정적으로 평가할 수 있다고 안내했습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">4. 경희대 — 정시에서 최대 8점 가산</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">경희대는 2028학년도 정시 일반전형을 수능형과 수능·학생부형으로 나눴습니다. 수능·학생부형은 수능 90%와 학생부 10%로 선발하고, 자연계열 지원자에게는 교과 이수 가산점을 줍니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 수학 선택과목 18학점 또는 5과목 이상 — 4점</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 과학 선택과목 20학점 또는 6과목 이상 — 4점</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 두 조건을 모두 채우면 최대 8점</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">적용 범위는 3학년 2학기까지의 선택과목이며 일반선택·진로선택·융합선택이 모두 포함됩니다. 공통과목은 가산점 산정에서 빠집니다. 학점과 과목 수를 동시에 채워야 하는 것이 아니라, 각 교과에서 둘 중 하나만 충족하면 됩니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">수능형에는 이 가산점이 없습니다. 같은 경희대 정시라도 어느 전형으로 지원하느냐에 따라 고교 과목 이수의 값이 달라지는 구조입니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">5. 그래서 물리를 들어야 하나</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">세 가지로 나눠 보면 답이 분명해집니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">첫째, 지원할 수 있는가. 물리 이수는 지원 자격이 아닙니다. 물리를 듣지 않아도 전기전자공학과에 원서를 낼 수 있습니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">둘째, 평가에서 읽히는가. 읽힙니다. 서울대처럼 권장과목 이수 여부를 서류평가와 교과역량평가에 반영한다고 밝힌 대학이 있고, 연세대처럼 개설 여부까지 구분해 살피는 대학도 있습니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">셋째, 점수가 붙는가. 대학별로 다릅니다. 경희대 자연계열 수능·학생부형처럼 학점과 과목 수에 가산점을 주는 전형이 있으므로, 목표 대학의 2028학년도 전형계획에서 가산점 조항을 직접 확인하셔야 합니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">그래서 정리하면, <strong>물리는 필수가 아니라 유리함의 문제입니다</strong>. 전기전자·기계·반도체·디스플레이처럼 물리가 직접 쓰이는 학과를 노린다면 이수하는 편이 좋습니다. 화공·신소재는 화학이, 컴퓨터·인공지능은 대학이 자율로 둔 경우가 많아 학생의 다른 이수 과목과 성취도를 함께 보는 편이 낫습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">6. 학교에 그 과목이 없으면 어떻게 하나</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">일반고 가운데는 미적분Ⅱ나 과학 진로선택 과목을 3과목 이상 열지 않는 학교도 있습니다. 이때 무리하게 다른 학교 학생과 같은 과목 수를 맞추려 하기보다, 두 가지를 먼저 확인하시길 권합니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 우리 학교 교육과정 편제표에 어떤 과목이 열리는지</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 공동교육과정이나 온라인학교로 들을 수 있는 과목이 있는지</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">서울대와 연세대 모두 이수 여부만이 아니라 주도적인 학습 수행과 깊이를 함께 본다고 밝혔습니다. 개설되지 않은 과목을 듣지 못한 것을 불이익으로 삼기보다는, 열린 과목 안에서 전공과 연결되는 선택을 얼마나 충실히 했는가가 평가의 중심입니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">학부모 체크포인트</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 목표 학과가 물리학을 권장하는지, 화학을 권장하는지부터 확인하세요. 같은 공대 안에서도 갈립니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 지원할 전형이 정시 수능형인지 수능·학생부형인지에 따라 과목 이수의 값이 달라질 수 있습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 2학년 2학기 과목 선택 전에 목표 대학 3~4곳의 2028학년도 전형계획과 권장과목 자료를 함께 펼쳐 놓고 비교하세요.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 최종 기준은 각 대학의 2028학년도 모집요강입니다. 전형계획 단계의 내용은 대교협 심의와 학사구조 개편에 따라 바뀔 수 있습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">자주 묻는 질문</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 물리를 안 들으면 공대에 아예 지원할 수 없나요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 아닙니다. 서울대와 연세대 모두 권장과목은 지원 자격과 무관하다고 밝혔습니다. 다만 이수 여부가 평가 자료로 쓰이므로, 지원하는 대학이 어떤 방식으로 반영하는지는 확인하셔야 합니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 전기전자를 노리는데 화학을 들으면 많이 불리한가요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 대학이 감점을 두는 경우는 확인되지 않았습니다. 다만 전기전자공학부의 권장과목은 물리학이므로, 물리를 들을 수 있는데도 듣지 않은 경우와 개설되지 않아 듣지 못한 경우를 대학이 구분해 본다는 점은 기억하시는 편이 좋습니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 지금 고1인데 3학년 때 물리를 들을 수 있을까요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 학교의 과목 개설 여부에 달려 있습니다. 2학년 2학기 수강신청 전에 3학년 편제표를 학교에 확인하고, 개설되지 않는다면 공동교육과정 등 대안을 진로 담당 선생님과 상의하시길 권합니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">정리하면</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">2028 대입에서 <strong>물리는 문턱이 아니라 신호입니다</strong>. 지원 자격을 막는 과목이 아니라, 이 학생이 전공에 필요한 기초를 준비했는지를 대학에 보여 주는 자료입니다. 그래서 "물리를 꼭 들어야 하나"보다 "우리 아이가 갈 학과가 무엇을 권장하고, 우리 학교에서 무엇을 들을 수 있는가"를 먼저 확인하는 편이 실제로 도움이 됩니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">교육·입시 정보는 계속 정리해 올리겠습니다. 파워교육컨설팅 김미경 대표였습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">참고 자료 (근거 출처)</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 교육부 「2028 입시부터 국어·수학·사회·과학 선택과목 없는 통합형 수능, 내신 5등급 체제 확정」 (2023. 12. 27.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/22ap7e3u" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/22ap7e3u</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 교육부·한국교육과정평가원 「2028학년도 수능 예시문항 문제지 안내」 (2025. 4. 21.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/2cax3qv9" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/2cax3qv9</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 서울대학교 「2028학년도 서울대학교 전공 연계 과목 선택 안내 발표」 (2025. 7. 1.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/2356ksuv" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/2356ksuv</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 연세대학교 입학처 「2028학년도 연세대학교 전공연계과목 선택 가이드라인 안내」 (2026. 4.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/27o3cbek" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/27o3cbek</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 경희대학교 입학처 「2028학년도 경희대학교 대학입학전형계획 주요사항」</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/2bysx4no" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/2bysx4no</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 조선에듀 「경희대, 자연계열 정시에 수학·과학 이수학점 가산점 신설」 (2026. 5. 27.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/2yuyh6nd" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/2yuyh6nd</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 한입신문 「[2028정시] 경희대 수능전형 2221명.. 일반 '수능학생부형' '수능형' 이원화」 (2026. 12. 1.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/257q4wwh" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/257q4wwh</a></p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;line-height:1.7;color:#6b7280;margin:18px 0 0;">※ 이 글은 2026년 12월 8일 기준으로 확인한 내용입니다. 대학별 권장과목과 전형 방법, 가산점은 각 대학의 2028학년도 최종 모집요강에서 다시 확인하시기 바랍니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.9;color:#1f6feb;margin:24px 0 0;word-break:keep-all;">#2028대입 #권장과목 #전공연계과목 #고교학점제 #물리학 #화학 #공대진학 #전기전자공학 #화공생명공학 #경희대정시 #연세대권장과목 #서울대권장과목 #예비고2 #고1학부모 #입시정보 #파워교육컨설팅</p>
+        </div>
+        <div class="tag-row">
+          <button class="mini" type="button" data-copy="tags">해시태그 복사</button>
+          <span class="tag-hint">해시태그는 본문 맨 끝에 이미 들어 있어요</span>
+        </div>
+        <p class="long-note">자동 복사가 안 되면 위 본문을 손가락으로 길게 눌러 <b>전체 선택 → 복사</b>한 뒤 네이버 블로그에 붙여 넣으셔도 같은 서식으로 들어갑니다.</p>
+      </section>
+      <section class="panel" id="panel-2" data-num="2" role="tabpanel" aria-labelledby="tab-2" hidden>
+        <div class="panel-top">
+          <span class="badge">제 2편</span>
+          <span class="panel-label">지방국립대 등록금</span>
+        </div>
+        <div class="title-row">
+          <h2 class="art-title" id="title-2">지방국립대 등록금 전액 지원｜우리 아이가 받으려면 확인할 3가지</h2>
+          <button class="mini" type="button" data-copy="title">제목 복사</button>
+        </div>
+        <figure class="thumb">
+          <img src="img/2.png" alt="제 2편 대표 이미지" width="1080" height="1080" loading="lazy" decoding="async">
+          <figcaption>본문 첫머리에 넣는 1:1 이미지 · <a href="img/2.png" download="2편_이미지.png">휴대폰에 저장</a></figcaption>
+        </figure>
+        <p class="pv-label">본문 미리보기 <span>— 이 모양 그대로 붙여 넣어집니다</span></p>
+        <div class="preview" id="body-2">
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">2027학년도 대입을 준비하는 가정이라면 새로 생긴 제도 하나를 반드시 확인하셔야 합니다. 지방국립대 신입생의 등록금을 전액 지원하는 장학금이 2027년부터 시작됩니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">2027년도 교육부 예산이 2026년 12월 2일 국회 본회의를 통과하면서, 지역균형발전장학금 4,885억 원이 신설됐습니다. 이 가운데 2,130억 원으로 지방국립대 신입생 약 6만 명의 등록금을 전액 지원합니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">다만 이름만 보고 준비하면 놓치는 조건이 있습니다. 대상 대학, 제외 학과, 신청 절차를 순서대로 정리해 드리겠습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">3줄 요약</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 2027학년도부터 지방국립대(30개교) 신입생은 학자금 지원구간과 관계없이 등록금 전액을 지원받습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 의대·치대·한의대·약대·수의대는 제외되며, 국가장학금 신청이 필수입니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 2027년 1학년을 시작으로 2030년에는 1~4학년까지 단계적으로 확대됩니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">1. 얼마가 지원되나</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">지원 금액은 <strong>등록금 범위 안에서 전액입니다</strong>. 다만 등록금을 통째로 한 장학금으로 주는 방식이 아니라, 국가장학금 Ⅰ유형과 다자녀 국가장학금 같은 기본지원금에 교내장학금을 더하고, 그래도 남는 금액을 추가지원금으로 채우는 구조입니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">예를 들어 등록금 250만 원, 교내장학금 25만 원, 국가장학금 220만 원인 나 구간 학생이라면 5만 원이 부족합니다. 이 부족분을 추가지원금으로 채워 등록금 전액을 맞춥니다. 반대로 국가장학금만으로 등록금이 다 채워지는 가 구간 학생은 추가지원금이 없습니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">여기서 중요한 조건이 하나 있습니다. <strong>추가지원금을 받으려면 국가장학금 신청 때 추가지원 약정에 동의해야 합니다</strong>. 약정에 동의하지 않으면 기본지원금만 받게 됩니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">2. 누가 받을 수 있나</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">지원 대상은 지방 거점 국립대학교 30개교의 신입학생입니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 2027학년도 신입생부터 시작해 매년 지원 학년이 늘어납니다. 2027년 1학년, 2028년 1~2학년, 2029년 1~3학년, 2030년 1~4학년입니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 편입학생은 2029년 이후 편입학생부터 지원합니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 재입학생은 지방국립대 최초 입학연도가 2027년 이후인 경우 대상입니다.</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">대학은 지역별로 이렇습니다. 강원대·춘천교대, 경상국립대·국립창원대·진주교대, 국립경국대·국립금오공과대·경북대·대구교대, 국립한밭대·충남대, 국립부경대·국립한국해양대·부산대·부산교대, 전남대·국립목포대·국립목포해양대·국립순천대·광주교대, 국립군산대·전북대·전주교대, 제주대, 국립공주대·공주교대, 국립한국교통대·충북대·한국교원대·청주교대입니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">수도권 소재 국립대, 공립대, UNIST 같은 특별법상 대학은 대상이 아닙니다. 또 본교가 지방에 있어도 캠퍼스가 수도권이면 본교만 지원합니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">3. 의약학 계열은 빠진다</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">지원 대상 학과는 의대, 치대, 한의대, 약대, 수의대를 제외한 모든 학과입니다. 의약학 계열은 선호도가 높아 별도로 제외했습니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">다만 이 학생들도 기존 국가장학금 Ⅰ유형이나 다자녀 국가장학금은 받을 수 있습니다. 전액 장학금 대상에서 빠지는 것이지, 국가장학금 자체를 못 받는 것은 아닙니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">4. 신청은 언제, 어떻게 하나</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">2027학년도 1학기 국가장학금 1차 신청 기간은 2026년 11월 24일 오전 9시부터 2027년 1월 7일 오후 6시까지입니다. 서류 제출과 가구원 동의는 2027년 1월 14일 오후 6시까지입니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 신청처: 한국장학재단 홈페이지 또는 모바일 앱</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 신청 대상: 재학생, 신입생(고3·재수생 등 입학예정자), 편입생, 재입학생, 복학생 등 모든 대학생</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 2차 신청: 2027년 2월 2일부터 3월 16일까지, 서류 제출과 가구원 동의는 3월 23일까지</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">수시에 합격해 대학이 정해졌다면 1차 기간에 신청하는 편이 안전합니다. 수시 합격자 발표가 12월 18일까지이므로, 1차 마감 전에 신청할 시간이 충분합니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">5. 성적 기준과 주의할 점</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 신입생은 첫 학기에 한해 성적 기준이 적용되지 않습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 재학생은 직전 학기 12학점 이상 이수하고 100점 만점에 80점 이상을 받아야 합니다. 기초생활수급자와 차상위계층은 70점 이상입니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 학자금 지원구간은 반드시 산정되어야 합니다. 구간이 산정되지 않으면 마 구간으로 간주되어 추가지원금 산정에서 불리해질 수 있습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 자퇴나 제적 등으로 학교를 그만두면 받은 추가지원금은 전액 환수됩니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">6. 사립대도 길이 있다 — 지역인재장학금</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">지방사립대 재학생을 위한 지역인재장학금도 함께 늘었습니다. 지원 대상이 기존 4,000명에서 3만 명으로 확대됐습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 대상: 비수도권(서울·경기·인천 제외) 소재 사립대학</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 선발: 국가장학금 신청자 가운데 대학이 자체 기준으로 선발</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 지원: 학자금 지원구간 9구간(라 구간) 이하 학생은 학기당 최대 400만 원, 연 800만 원</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 기간: 6구간(나 구간) 이하 학생은 4년, 7~9구간(다·라 구간) 학생은 2년</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">같은 지방 대학이라도 국립대는 등록금 전액, 사립대는 선발 인원과 구간에 따른 지원이라는 차이가 있습니다. 지방사립대에서는 형평성 문제를 제기하는 목소리도 나왔습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">학부모 체크포인트</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 우리 아이가 지원한 대학이 30개 대상 대학에 들어가는지 먼저 확인하세요.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 의약학 계열은 전액 지원 대상이 아닙니다. 같은 대학이라도 학과에 따라 다릅니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 국가장학금 신청과 추가지원 약정 동의를 모두 마쳐야 등록금 전액이 채워집니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· <strong>2027년 1월 7일 오후 6시가 1차 신청 마감입니다</strong>. 등록금 고지서가 나온 뒤에 움직이면 늦을 수 있습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">자주 묻는 질문</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 성적이 좋지 않아도 받을 수 있나요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 신입생은 첫 학기에 성적 기준이 적용되지 않습니다. 다만 2학기부터는 직전 학기 12학점 이상, 80점 이상 기준이 적용되므로 입학 후 학점 관리가 필요합니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 수시에 합격하지 못하고 정시로 가면 언제 신청하나요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 1차 신청 기간에 대학이 정해지지 않았더라도 신청할 수 있습니다. 정시 합격 후 2차 신청(2027년 2월 2일~3월 16일)으로도 가능하지만, 1차에 신청해 두는 편이 심사 일정에서 여유가 있습니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 지방 국립대라면 모두 해당되나요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 아닙니다. 한국장학재단이 안내한 30개교에 한정되며, 수도권 소재 국립대와 공립대는 제외됩니다. 재단 홈페이지의 지원 대학 명단에서 우리 아이 학교를 직접 확인하세요.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">정리하면</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">이 제도는 등록금 부담을 크게 낮추는 대신, 신청과 약정이라는 절차를 요구합니다. <strong>조건을 갖추고도 신청하지 않아 받지 못하는 경우가 가장 아깝습니다</strong>. 2027학년도 입학을 앞둔 가정이라면 자녀와 함께 재단 홈페이지에서 대상 대학과 학과를 확인하고, 1차 신청 기간에 맞춰 준비하시길 권합니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">교육·입시 정보는 계속 정리해 올리겠습니다. 파워교육컨설팅 김미경 대표였습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">참고 자료 (근거 출처)</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 교육부 「2027년도 교육부 예산 119조 2,288억 원 영유아부터 고등·평생교육까지 전 생애주기에 걸쳐 균형 잡힌 교육투자 실현」 (2026. 12. 3.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/2644pmn7" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/2644pmn7</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 한국장학재단 「지방 국립대학 전액장학금」</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/2yvvoek2" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/2yvvoek2</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 한국장학재단 「2027년 지방 국립대 신입생 전액 장학금 지원 안내」 (2026. 9. 2.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/259nc7t6" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/259nc7t6</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 한국장학재단 국가장학금 FAQ 「지방국립대학 전액장학금」</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/2xkcevpl" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/2xkcevpl</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 뉴시스 「교육부 예산 119조 확정…55년 만에 내국세 연동 폐지」 (2026. 12. 3.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/22988sdn" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/22988sdn</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 매일신문 「지방국립대 신입생 6만명 '등록금 0원' 현실화…2130억원 투입, 지방사립대 역차별 논란」 (2026. 12. 3.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/2c8g5882" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/2c8g5882</a></p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;line-height:1.7;color:#6b7280;margin:18px 0 0;">※ 이 글은 2026년 12월 8일 기준으로 확인한 내용입니다. 지원 대학·학과와 신청 일정은 한국장학재단 홈페이지에서 다시 확인하시기 바랍니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.9;color:#1f6feb;margin:24px 0 0;word-break:keep-all;">#지방국립대 #등록금전액지원 #지역균형발전장학금 #지방국립대전액장학금 #국가장학금 #한국장학재단 #지역인재장학금 #2027대입 #수시합격 #정시 #대학등록금 #학부모정보 #입시정보 #파워교육컨설팅</p>
+        </div>
+        <div class="tag-row">
+          <button class="mini" type="button" data-copy="tags">해시태그 복사</button>
+          <span class="tag-hint">해시태그는 본문 맨 끝에 이미 들어 있어요</span>
+        </div>
+        <p class="long-note">자동 복사가 안 되면 위 본문을 손가락으로 길게 눌러 <b>전체 선택 → 복사</b>한 뒤 네이버 블로그에 붙여 넣으셔도 같은 서식으로 들어갑니다.</p>
+      </section>
+      <section class="panel" id="panel-3" data-num="3" role="tabpanel" aria-labelledby="tab-3" hidden>
+        <div class="panel-top">
+          <span class="badge">제 3편</span>
+          <span class="panel-label">수능 성적표 일정</span>
+        </div>
+        <div class="title-row">
+          <h2 class="art-title" id="title-3">2027 수능 성적표 12월 11일｜확인 방법과 정시 일정 한 장 정리</h2>
+          <button class="mini" type="button" data-copy="title">제목 복사</button>
+        </div>
+        <figure class="thumb">
+          <img src="img/3.png" alt="제 3편 대표 이미지" width="1080" height="1080" loading="lazy" decoding="async">
+          <figcaption>본문 첫머리에 넣는 1:1 이미지 · <a href="img/3.png" download="3편_이미지.png">휴대폰에 저장</a></figcaption>
+        </figure>
+        <p class="pv-label">본문 미리보기 <span>— 이 모양 그대로 붙여 넣어집니다</span></p>
+        <div class="preview" id="body-3">
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">2027학년도 대학수학능력시험 <strong>성적통지표가 2026년 12월 11일 금요일에 나옵니다</strong>. 수험생과 학부모님이 가장 궁금해하는 것은 두 가지입니다. 성적표를 어디서 언제 받는지, 그리고 성적이 나온 뒤 정시까지 어떤 일정이 남았는지입니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">한국교육과정평가원의 시행세부계획과 한국대학교육협의회 일정을 기준으로, 날짜와 시각을 한 번에 정리해 드리겠습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">3줄 요약</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 성적통지표는 12월 11일 금요일에 배부되며, 졸업생은 오전 9시부터, 재학생은 오후 2시부터 온라인으로 발급받을 수 있습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 온라인 성적통지표 발급은 2027년 1월 7일 오후 6시에 마감되고, 성적증명서는 12월 11일 오후 6시부터 발급됩니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 수시 등록이 12월 21일부터 23일까지, 정시 원서접수는 2027년 1월 4일부터 7일 사이에 대학별로 진행됩니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">1. 성적표, 언제 어디서 받나</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">평가원 시행세부계획에 따른 발급 일정은 다음과 같습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 재학생 — 12월 11일 소속 학교에서 성적통지표 1부를 교부받고, 같은 날 오후 2시부터 온라인(mycsat.re.kr)에서도 발급받을 수 있습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 졸업생·검정고시 합격자 등 — 12월 11일 오전 9시부터 온라인(mycsat.re.kr)에서 발급받습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 온라인 발급 마감 — 2027년 1월 7일 오후 6시</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 성적증명서 — 12월 11일 오후 6시부터 csatreportcard.kice.re.kr에서 발급</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 정보취약계층 현장 발급 — 12월 14일부터 18일까지 원서접수처(학교 또는 교육지원청)에서 발급</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">온라인 발급에는 본인인증 수단이 필요합니다. 휴대전화 인증이나 공동인증서 등을 미리 준비해 두시면 당일 시간을 아낄 수 있습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">2. 성적표에는 무엇이 찍히나</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">응시한 영역과 선택과목명, 영역·과목별 표준점수·백분위·등급이 표기됩니다. 영어, 한국사, 제2외국어·한문은 절대평가라 등급만 표기됩니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">한국사에 응시하지 않으면 시험 전체가 무효 처리되어 성적통지표가 제공되지 않습니다. 수능을 치렀는데 성적표가 나오지 않는다면 이 부분을 먼저 확인하셔야 합니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">3. 수시 마무리 일정</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">성적표가 나온 뒤 가장 먼저 닥치는 일은 수시 마무리입니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 수시 합격자 발표 — 12월 18일까지</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 수시 합격자 등록 — 12월 21일부터 23일까지</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 수시 미등록 충원 합격 통보 — 12월 24일부터 29일 오후 6시까지</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 수시 충원 등록 마감 — 12월 30일 오후 10시</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">충원 합격 통보 기간에는 대학 홈페이지 발표가 오후 2시까지이고, 오후 2시부터 6시까지는 개별 통보만 가능합니다. 12월 말에는 모르는 번호의 전화도 받으셔야 합니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">여기서 가장 중요한 규칙이 있습니다. <strong>수시에 합격하면 등록을 하지 않아도, 등록을 포기해도 정시와 추가모집에 지원할 수 없습니다</strong>. 최초 합격자와 충원 합격자 모두 해당됩니다. 정시까지 생각하고 있다면 수시 원서를 낼 때부터 이 점을 전제로 판단하셔야 합니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">4. 정시 일정</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 정시 원서접수 — 2027년 1월 4일부터 7일까지, 대학별로 3일 이상</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 가군 전형 — 1월 11일부터 17일까지</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 나군 전형 — 1월 18일부터 24일까지</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 다군 전형 — 1월 25일부터 31일까지</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 정시 합격자 발표 — 2월 5일까지</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 정시 합격자 등록 — 2월 10일부터 12일까지</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 정시 미등록 충원 통보 — 2월 13일부터 17일 오후 6시까지</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 정시 충원 등록 마감 — 2월 18일 오후 10시</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 추가모집 — 2월 19일부터 26일까지, 등록 마감 2월 26일 오후 10시</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;"><strong>원서접수 기간이 나흘인데 대학마다 3일 이상만 받습니다</strong>. 어떤 대학은 1월 4일에 시작해 6일에 마감하고, 어떤 대학은 7일까지 받습니다. "7일까지 접수한다"고 기억하면 6일에 끝나는 대학의 원서를 놓칠 수 있습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">5. 원서 넣기 전에 확인할 것</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 지원 대학의 접수 시작일과 마감 시각 — 대학마다 다릅니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 수시 이월 인원 — 수시에서 채우지 못한 인원이 정시로 넘어오면 모집인원이 달라집니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 서류 제출 마감 — 원서접수 마감과 다를 수 있습니다. 일부 대학은 원서접수 다음 날까지 서류를 받습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 등록 마감 시각 — 공통 일정의 오후 10시보다 대학 자체 기준이 더 빠른 경우가 있습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">학부모 체크포인트</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 성적표는 12월 11일 오전 9시(졸업생)와 오후 2시(재학생)를 기억하세요.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 온라인 성적통지표는 2027년 1월 7일 오후 6시에 닫힙니다. 제출용 출력은 미리 해 두세요.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 수시에 합격하면 정시 지원이 막힙니다. 등록 포기로 풀리지 않습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 정시 원서는 대학별 마감일이 다릅니다. 원서접수 첫날에 지원 대학의 마감 시각을 표로 적어 두세요.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">자주 묻는 질문</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 성적표를 잃어버렸는데 다시 받을 수 있나요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 온라인으로 다시 발급받을 수 있습니다. 다만 발급 기간이 2027년 1월 7일 오후 6시까지이므로, 그 이후에는 성적증명서 발급처를 이용해야 합니다. 제출용이라면 기간 안에 미리 출력해 두시길 권합니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 수시 충원 합격을 기다리다 정시 원서를 못 내면 어떻게 되나요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 충원 합격 통보는 12월 29일까지, 등록은 12월 30일까지이고 정시 원서접수는 1월 4일부터입니다. 순서상 겹치지 않으므로 충원 결과를 확인한 뒤 정시 원서를 낼 수 있습니다. 다만 충원 합격을 받으면 그 시점에 정시 지원 자격이 사라집니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 정시 원서를 4일 중 아무 날이나 내도 되나요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 대학이 정한 3일 이상의 기간 안에서만 가능합니다. 4일 시작하지 않는 대학도 있습니다. 지원할 대학 입학처의 모집요강에서 접수 시작일과 마감 시각을 직접 확인하세요.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">정리하면</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">12월 11일 성적표를 받으면 그날로 2027 대입은 정시 국면으로 넘어갑니다. 그 전에 수시 등록과 충원 일정을 달력에 표시해 두고, 정시 지원 대학의 접수 기간과 서류 마감을 함께 적어 두시면 마감일에 쫓기는 일을 줄일 수 있습니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">교육·입시 정보는 계속 정리해 올리겠습니다. 파워교육컨설팅 김미경 대표였습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">참고 자료 (근거 출처)</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 한국교육과정평가원 「2027학년도 대학수학능력시험 시행세부계획 공고」 (2026. 7. 1.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/26flw9w8" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/26flw9w8</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 한국교육과정평가원 대학수학능력시험 홈페이지 보도자료</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/28q8snyt" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/28q8snyt</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 한국대학교육협의회 대입정보포털 어디가</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/2xzfmaag" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/2xzfmaag</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 한입신문 「[2027대입] 수능 이후 일정 총정리.. 수시 등록부터 2월 추가모집까지」 (2026. 11. 16.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/28ydbbmp" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/28ydbbmp</a></p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;line-height:1.7;color:#6b7280;margin:18px 0 0;">※ 이 글은 2026년 12월 8일 기준으로 확인한 내용입니다. 대학별 접수 기간과 마감 시각, 서류 제출 기한은 각 대학의 2027학년도 정시 모집요강이 최종 기준입니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.9;color:#1f6feb;margin:24px 0 0;word-break:keep-all;">#2027수능 #수능성적표 #성적통지표 #12월11일 #정시일정 #정시원서접수 #수시등록 #수시충원 #가군나군다군 #수능성적발표 #예비수험생 #고3학부모 #입시일정 #파워교육컨설팅</p>
+        </div>
+        <div class="tag-row">
+          <button class="mini" type="button" data-copy="tags">해시태그 복사</button>
+          <span class="tag-hint">해시태그는 본문 맨 끝에 이미 들어 있어요</span>
+        </div>
+        <p class="long-note">자동 복사가 안 되면 위 본문을 손가락으로 길게 눌러 <b>전체 선택 → 복사</b>한 뒤 네이버 블로그에 붙여 넣으셔도 같은 서식으로 들어갑니다.</p>
+      </section>
+      <section class="panel" id="panel-4" data-num="4" role="tabpanel" aria-labelledby="tab-4" hidden>
+        <div class="panel-top">
+          <span class="badge">제 4편</span>
+          <span class="panel-label">국가장학금 5구간</span>
+        </div>
+        <div class="title-row">
+          <h2 class="art-title" id="title-4">국가장학금 5구간 개편｜내 구간과 받을 수 있는 금액 정리</h2>
+          <button class="mini" type="button" data-copy="title">제목 복사</button>
+        </div>
+        <figure class="thumb">
+          <img src="img/4.png" alt="제 4편 대표 이미지" width="1080" height="1080" loading="lazy" decoding="async">
+          <figcaption>본문 첫머리에 넣는 1:1 이미지 · <a href="img/4.png" download="4편_이미지.png">휴대폰에 저장</a></figcaption>
+        </figure>
+        <p class="pv-label">본문 미리보기 <span>— 이 모양 그대로 붙여 넣어집니다</span></p>
+        <div class="preview" id="body-4">
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">2027년 1학기부터 국가장학금의 학자금 지원구간이 10구간에서 5구간으로 바뀝니다. 1구간부터 10구간까지 익숙했던 표가 가, 나, 다, 라, 마 다섯 칸으로 줄어듭니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">구간이 줄면 지원금도 줄어드는 것 아니냐는 걱정이 많습니다. 결론부터 말씀드리면, <strong>같은 구간 안에서는 지원 단가가 그대로 유지됩니다</strong>. 한국장학재단도 지급 금액이 감소하지 않는다고 안내했습니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">다만 내 구간이 어디로 묶이는지, 신청 기간이 언제까지인지는 정확히 알아 두셔야 합니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">3줄 요약</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 2027년 1학기부터 학자금 지원구간이 1~10구간에서 가~마 5구간으로 개편됩니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· Ⅰ유형 연간 최대 지원금은 가 구간 600만 원, 나 440만 원, 다 360만 원, 라 100만 원이며 마 구간은 지원하지 않습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 2027년 1학기 1차 신청은 2026년 11월 24일 오전 9시부터 2027년 1월 7일 오후 6시까지입니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">1. 구간은 이렇게 묶인다</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 1~3구간 → 가 구간</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 4~6구간 → 나 구간</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 7~8구간 → 다 구간</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 9구간 → 라 구간</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 10구간 → 마 구간</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">기존 구간 가운데 국가장학금 지급 단가가 같았던 구간을 하나로 합친 것입니다. 그래서 구간 번호는 바뀌지만 받는 금액은 그대로입니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">2. 구간별 지원금액</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">2027학년도 국가장학금 Ⅰ유형의 연간 최대 지원금은 다음과 같습니다. 등록금 필수경비를 넘지 않는 범위에서 지원합니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 기초생활수급자·차상위계층 — 등록금 전액</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 가 구간 — 연 600만 원, 학기 300만 원</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 나 구간 — 연 440만 원, 학기 220만 원</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 다 구간 — 연 360만 원, 학기 180만 원</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 라 구간 — 연 100만 원, 학기 50만 원</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 마 구간 — 미지원</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">다자녀 가구는 금액이 더 높습니다. 첫째·둘째 자녀 기준으로 가 구간 610만 원, 나 구간 505만 원, 다 구간 465만 원, 라 구간 135만 원입니다. 셋째 이상은 가~다 구간에서 등록금 전액, 라 구간에서 200만 원까지 지원됩니다. 다만 다자녀 국가장학금과 Ⅰ유형은 중복 수혜가 되지 않습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">3. 내 구간은 어떻게 정해지나</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">구간은 소득과 재산을 월 소득으로 환산한 소득인정액으로 정해집니다. 2026년 기준 경곗값은 다음과 같습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 가 구간 — 월 454만 6,317원 이하 (기준 중위소득 70%)</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 나 구간 — 월 844만 3,159원 이하 (130%)</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 다 구간 — 월 1,298만 9,476원 이하 (200%)</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 라 구간 — 월 1,948만 4,214원 이하 (300%)</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 마 구간 — 월 1,948만 4,214원 초과</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">2027년 구간 경곗값은 아직 확정 전입니다. 재단은 2027년 기준 중위소득(4인 가구 월 692만 9,885원)을 반영해 추후 확정한다고 안내하고 있습니다. 위 금액은 2026년 기준이므로 참고로만 보시기 바랍니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;"><strong>구간은 신청만으로 정해지지 않습니다</strong>. 소득·재산 조사와 가구원 동의가 필요합니다. 가구원 동의를 하지 않으면 심사가 진행되지 않습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">4. 신청 일정</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 1차 신청 — 2026년 11월 24일 오전 9시부터 2027년 1월 7일 오후 6시까지</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 서류 제출·가구원 동의 — 2026년 11월 24일 오전 9시부터 2027년 1월 14일 오후 6시까지</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 2차 신청 — 2027년 2월 2일부터 3월 16일까지, 서류 제출·가구원 동의는 3월 23일까지</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">신청은 한국장학재단 홈페이지나 모바일 앱에서 합니다. 주말과 공휴일에도 24시간 신청할 수 있지만, <strong>마감일은 오후 6시에 닫힙니다</strong>.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">재학생은 1차 신청이 원칙입니다. 재학 중 두 번에 한해 2차 신청으로도 수혜할 수 있지만, 등록금 우선감면을 받으려면 1차에 신청하는 편이 안전합니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">5. 성적 기준</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">국가장학금 Ⅰ유형은 소득 기준만 보지 않습니다. 재학생은 직전 학기 12학점 이상 이수하고 100점 만점에 80점 이상을 받아야 합니다. 기초생활수급자와 차상위계층은 70점 이상입니다. 신입생과 편입생은 첫 학기에 한해 성적 기준이 적용되지 않습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">6. 지방국립대 전액 장학금도 이 신청으로</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">2027학년도부터 지방국립대 신입생에게 등록금 전액을 지원하는 장학금도 국가장학금의 한 유형입니다. 이 장학금을 받으려면 국가장학금을 반드시 신청해야 하고, 추가지원 약정에도 동의해야 합니다. 구간과 관계없이 전액을 지원하지만, 구간이 산정되지 않으면 마 구간으로 간주되어 추가지원금 계산에서 불리해집니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">학부모 체크포인트</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 구간이 5개로 줄어도 같은 구간의 지원금은 그대로입니다. 금액이 줄었다는 안내를 받았다면 소득·재산 변동에 따른 구간 이동인지 확인하세요.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 가구원 동의를 하지 않으면 심사 자체가 진행되지 않습니다. 가구원은 미혼이면 부모, 기혼이면 배우자입니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 마감일은 오후 6시입니다. 마감일 당일 밤에 신청하려다 놓치는 경우가 많습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 지방국립대 전액 장학금 대상자라면 추가지원 약정 동의까지 확인하세요.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">자주 묻는 질문</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 구간이 5개로 줄면 지원금이 깎이나요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 아닙니다. 지급 단가가 같았던 구간을 묶은 것이라 같은 구간 안에서는 금액이 유지됩니다. 재단도 불이익이 없다고 안내하고 있습니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 소득이 조금 늘었는데 구간이 두 단계 올라갈 수 있나요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 구간이 5개로 굵어지면서 경계가 되는 금액 폭은 넓어졌습니다. 다만 소득·재산이 늘면 구간이 바뀔 수 있고, 그에 따라 지원금도 달라집니다. 재단 홈페이지에서 소득인정액과 경곗값을 확인하실 수 있습니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 2차 신청만 하면 등록금이 늦게 깎이나요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 2차 신청자는 심사 일정상 등록금 고지서에서 우선감면이 되지 않고, 등록금을 먼저 낸 뒤 장학금을 돌려받는 방식이 될 수 있습니다. 가능하면 1차에 신청하세요.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">정리하면</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">제도가 바뀌어도 준비할 일은 세 가지입니다. 1차 기간에 신청하고, 가구원 동의와 서류 제출을 마치고, 내 구간과 지원금을 확인하는 것입니다. 구간 표가 낯설어 보여도 <strong>숫자보다 중요한 것은 신청 시기입니다</strong>.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">교육·입시 정보는 계속 정리해 올리겠습니다. 파워교육컨설팅 김미경 대표였습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">참고 자료 (근거 출처)</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 한국장학재단 「학자금 지원구간 개편 안내」 (2026. 11. 23.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/2ave8uzc" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/2ave8uzc</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 한국장학재단 「학자금 지원구간 경곗값 확인」</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/2a3wsfob" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/2a3wsfob</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 한국장학재단 「국가장학금 Ⅰ유형(학생직접지원형)」</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/2cpybgmh" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/2cpybgmh</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 한국장학재단 국가장학금 FAQ 「소득구간(분위)안내」</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/24uh25kd" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/24uh25kd</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 한국장학재단 국가장학금 FAQ 「국가장학금(Ⅰ,Ⅱ유형, 다자녀, 지방인재)」</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/27rhwogx" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/27rhwogx</a></p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;line-height:1.7;color:#6b7280;margin:18px 0 0;">※ 이 글은 2026년 12월 8일 기준으로 확인한 내용입니다. 2027학년도 지원금액은 정부예산 확정에 따라 달라질 수 있으며, 구간 경곗값은 한국장학재단 홈페이지에서 최신 값을 확인하시기 바랍니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.9;color:#1f6feb;margin:24px 0 0;word-break:keep-all;">#국가장학금 #학자금지원구간 #5구간개편 #가구간 #나구간 #다구간 #라구간 #마구간 #국가장학금1유형 #다자녀국가장학금 #한국장학재단 #대학등록금 #2027학년도 #학부모정보 #파워교육컨설팅</p>
+        </div>
+        <div class="tag-row">
+          <button class="mini" type="button" data-copy="tags">해시태그 복사</button>
+          <span class="tag-hint">해시태그는 본문 맨 끝에 이미 들어 있어요</span>
+        </div>
+        <p class="long-note">자동 복사가 안 되면 위 본문을 손가락으로 길게 눌러 <b>전체 선택 → 복사</b>한 뒤 네이버 블로그에 붙여 넣으셔도 같은 서식으로 들어갑니다.</p>
+      </section>
+      <section class="panel" id="panel-5" data-num="5" role="tabpanel" aria-labelledby="tab-5" hidden>
+        <div class="panel-top">
+          <span class="badge">제 5편</span>
+          <span class="panel-label">학원 교습비</span>
+        </div>
+        <div class="title-row">
+          <h2 class="art-title" id="title-5">학원 교습비 기준단가 인상｜우리 동네 학원비는 얼마나 오르나</h2>
+          <button class="mini" type="button" data-copy="title">제목 복사</button>
+        </div>
+        <figure class="thumb">
+          <img src="img/5.png" alt="제 5편 대표 이미지" width="1080" height="1080" loading="lazy" decoding="async">
+          <figcaption>본문 첫머리에 넣는 1:1 이미지 · <a href="img/5.png" download="5편_이미지.png">휴대폰에 저장</a></figcaption>
+        </figure>
+        <p class="pv-label">본문 미리보기 <span>— 이 모양 그대로 붙여 넣어집니다</span></p>
+        <div class="preview" id="body-5">
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">학원비가 오른다는 뉴스를 보면 가장 먼저 드는 생각은 "우리 아이 다니는 학원도 오르나"입니다. 2026년 12월 3일 광주 동·서부교육지원청이 교습비 기준단가 조정안을 발표하면서 학부모와 원장님 모두 관심이 커졌습니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">먼저 짚어야 할 것이 있습니다. <strong>기준단가는 학원이 받는 실제 수강료가 아니라, 교육지원청이 교습비가 적정한지 판단하는 기준입니다</strong>. 그래서 기준단가가 올랐다고 모든 학원의 수강료가 같은 비율로 오르는 것은 아닙니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">이번 조정안의 숫자와 의미를 정리해 드리겠습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">3줄 요약</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 광주 동·서부교육지원청이 초·중등 보습 등 일부 교습과정의 분당 기준단가를 올리는 조정안을 행정예고했습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 초등 보습은 8.0%, 중등 보습은 11.4% 오르고, 고등 보습·외국어·개인과외 등은 동결됩니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 12월 31일 고시 후 2027년 1월 1일부터 시행 예정이며, 실제 수강료 인상 여부는 학원이 결정합니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">1. 무엇이 얼마나 오르나</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">분당 기준단가는 다음과 같이 조정됩니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 초등 보습 — 148원 (8.0% 인상)</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 중등 보습 — 166원 (11.4% 인상)</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 초급 음악 — 128원 (5.8% 인상)</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 초급 미술 — 125원 (4.2% 인상)</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 바둑 — 95원 (11.8% 인상)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">동결되는 과정도 있습니다. 고등 보습, 외국어, 중등 예능, 독서실, 개인과외교습은 현행 기준을 유지합니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">또 하나 중요한 변화가 있습니다. 그동안 별도 기준이 없던 유아 대상 교습과정에 기준단가가 새로 생깁니다. 초등 과정과 같은 단가를 적용합니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">2. 왜 지금 오르나</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">광주 지역 교습비 기준단가는 2019년부터 6년간 동결되었다가 2024년 11월에 조정됐고, 이번이 약 2년 만의 조정입니다. 교육지원청은 물가와 최저임금 상승에 따른 학원 운영 여건을 반영하되, 학부모의 사교육비 부담을 고려해 인상 대상을 일부 과정으로 한정했다고 설명했습니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">절차도 정해져 있습니다. 12월 4일부터 24일까지 행정예고로 의견을 받고, 접수된 의견을 검토한 뒤 12월 31일 기준을 고시합니다. 시행은 2027년 1월 1일부터입니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">3. 기준단가가 오르면 수강료도 오르나</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">여기가 가장 헷갈리는 부분입니다. <strong>기준단가는 적정성 판단 기준입니다</strong>. 교육지원청은 이 기준으로 학원의 교습비가 적정한지 판단하고, 기준을 크게 넘는 교습비는 조정 대상이 될 수 있습니다. 학원은 그 범위 안에서 수강료를 정합니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">그래서 실제 수강료는 학원이 결정합니다. 학원이 교습비를 바꾸면 관할 교육지원청에 변경 등록이나 신고를 해야 합니다. <strong>기준단가가 8% 올랐다고 모든 초등 보습 학원의 수강료가 8% 오르는 것은 아닙니다</strong>.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">참고로 단순 계산을 해 보면 이렇습니다. 초등 보습 기준단가 148원을 60분 수업에 적용하면 한 번에 8,880원입니다. 한 달 12회 수업이라면 10만 6,560원이 됩니다. 실제 수강료는 여기에 교재비, 반 인원, 주당 수업 횟수, 학원의 운영 방식이 더해져 달라집니다. 이 계산은 기준단가의 크기를 가늠하기 위한 예시일 뿐입니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">4. 학부모 입장에서 확인할 것</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 우리 아이가 다니는 학원의 교습비 변경 안내가 왔는지</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 변경된다면 언제부터인지, 인상 폭과 근거가 무엇인지</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 교재비·재료비 등 별도 비용이 함께 오르는지</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">학원은 교습비를 변경할 때 학부모에게 알리고 등록·신고 절차를 거쳐야 합니다. 안내 없이 인상된 경우에는 관할 교육지원청에 문의하실 수 있습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">5. 원장님 입장에서 확인할 것</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 우리 학원이 있는 지역의 기준단가가 얼마인지</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 이번 조정 대상 과정에 해당하는지</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 교습비를 변경할 경우 변경 등록·신고 일정</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">기준단가는 지역마다 다릅니다. 이번 조정안은 광주 동·서부교육지원청 관할이며, 전남 지역에는 적용되지 않습니다. 다른 지역은 각 교육지원청의 고시 내용을 확인하셔야 합니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">또 이번 조정은 일부 과정만 대상입니다. 고등 보습과 외국어처럼 동결된 과정은 기준이 그대로이므로, 학원에서 수강료를 올리려면 다른 근거가 필요합니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">학부모 체크포인트</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 기준단가 인상은 곧 수강료 인상이 아닙니다. 학원의 변경 안내를 받았는지가 기준입니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 초등 보습 148원, 중등 보습 166원은 분당 단가입니다. 수업 시간과 횟수를 곱해 대략의 크기를 가늠해 보세요.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 유아 대상 교습과정은 이번에 기준이 새로 생겼습니다. 유아반을 운영하는 학원은 확인이 필요합니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 다른 지역은 기준단가와 시행 시기가 다릅니다. 우리 지역 교육지원청 고시를 확인하세요.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">자주 묻는 질문</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 기준단가가 오르면 학원비도 반드시 오르나요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 아닙니다. 기준단가는 적정성 판단 기준이고, 실제 수강료는 학원이 정합니다. 학원이 교습비를 변경하면 교육지원청에 등록·신고하고 학부모에게 안내해야 합니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 고등 보습은 왜 오르지 않나요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 이번 조정은 학부모 부담을 고려해 인상 대상을 일부 과정으로 한정했습니다. 고등 보습, 외국어, 중등 예능, 독서실, 개인과외는 현행 기준이 유지됩니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 서울이나 경기도도 같은 시기에 오르나요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 지역별로 다릅니다. 교습비 기준단가는 시·도교육청과 교육지원청이 각각 정하고 고시합니다. 이번에 확인된 것은 광주 동·서부교육지원청 조정안입니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">정리하면</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">학원비 인상 뉴스는 숫자보다 구조를 보는 것이 도움이 됩니다. 기준단가는 적정성을 판단하는 기준이고, 실제 수강료는 학원이 정하며, 변경에는 등록·신고와 학부모 안내가 따라야 합니다. 2027년 1월부터 학원비 안내문을 받으시면 인상 폭과 근거를 함께 확인해 보시길 권합니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">교육 정보는 계속 정리해 올리겠습니다. 파워교육컨설팅 김미경 대표였습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">참고 자료 (근거 출처)</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 광주서부교육지원청 「학교교과교습학원 및 교습소 교습비 조정기준 조정 행정예고」 (2026. 12. 4.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/27x3j9lw" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/27x3j9lw</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 연합뉴스 「광주권 학원·교습소 교습비 기준단가 인상」 (2026. 12. 3.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/23wlfu6g" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/23wlfu6g</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 전남일보 「광주 학원비 인상안 행정예고…실제 수강료는 학원이 결정」 (2026. 12. 3.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/2bfj4vzp" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/2bfj4vzp</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 전남광주교육통신 「광주동·서부교육지원청, 학원 등 교습비 기준단가 조정안 행정예고」 (2026. 12. 3.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/22ogc7vv" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/22ogc7vv</a></p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;line-height:1.7;color:#6b7280;margin:18px 0 0;">※ 이 글은 2026년 12월 8일 기준으로 확인한 내용입니다. 조정안은 행정예고 단계이며, 최종 기준은 12월 31일 고시됩니다. 우리 지역 기준단가는 관할 교육지원청 고시에서 확인하시기 바랍니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.9;color:#1f6feb;margin:24px 0 0;word-break:keep-all;">#학원비 #교습비기준단가 #학원교습비 #광주학원 #초등보습 #중등보습 #학원비인상 #사교육비 #학원운영 #학원원장 #학부모정보 #교육지원청 #2027학년도 #파워교육컨설팅</p>
+        </div>
+        <div class="tag-row">
+          <button class="mini" type="button" data-copy="tags">해시태그 복사</button>
+          <span class="tag-hint">해시태그는 본문 맨 끝에 이미 들어 있어요</span>
+        </div>
+        <p class="long-note">자동 복사가 안 되면 위 본문을 손가락으로 길게 눌러 <b>전체 선택 → 복사</b>한 뒤 네이버 블로그에 붙여 넣으셔도 같은 서식으로 들어갑니다.</p>
+      </section>
+      <section class="panel" id="panel-6" data-num="6" role="tabpanel" aria-labelledby="tab-6" hidden>
+        <div class="panel-top">
+          <span class="badge">제 6편</span>
+          <span class="panel-label">선행학습 규제</span>
+        </div>
+        <div class="title-row">
+          <h2 class="art-title" id="title-6">학원 선행학습 규제 법안｜무엇이 바뀌고 어디까지 규제되나</h2>
+          <button class="mini" type="button" data-copy="title">제목 복사</button>
+        </div>
+        <figure class="thumb">
+          <img src="img/6.png" alt="제 6편 대표 이미지" width="1080" height="1080" loading="lazy" decoding="async">
+          <figcaption>본문 첫머리에 넣는 1:1 이미지 · <a href="img/6.png" download="6편_이미지.png">휴대폰에 저장</a></figcaption>
+        </figure>
+        <p class="pv-label">본문 미리보기 <span>— 이 모양 그대로 붙여 넣어집니다</span></p>
+        <div class="preview" id="body-6">
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">학원에서 학교 진도보다 앞선 내용을 가르치는 것을 직접 규제하는 법안이 국회에 올라와 있습니다. 지금까지는 선행학습을 부추기는 광고만 규제 대상이었는데, 이 법안은 실제 교습과 학생 모집 행위까지 규제 범위를 넓힙니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;"><strong>아직 법이 아닙니다</strong>. 2026년 9월 28일 발의되어 국회 교육위원회 심사 중입니다. 그래서 지금 확인해야 할 것은 "무엇이 통과되었나"가 아니라 "무엇이 제안되었고, 어디서 쟁점이 되는가"입니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">3줄 요약</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 학원·교습소·개인과외교습자가 선행학습을 유발하는 교습과 모집 행위를 하지 못하도록 하는 개정안이 발의되었습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 위반하면 교육감이 6개월 이내 기간을 정해 교습의 전부 또는 일부 정지를 명할 수 있습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 겨울방학 중 고등학생 대상 선행교습은 예외로 두었고, 법안은 아직 교육위원회 심사 단계입니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">1. 현행법은 무엇을 규제하나</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">공교육 정상화 촉진 및 선행교육 규제에 관한 특별법은 학교에서 이뤄지는 선행교육과 선행학습 유발 행위를 금지합니다. 학교가 교육과정을 앞서 가르치거나, 범위를 벗어난 시험을 내는 것을 제한합니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">반면 학원·교습소·개인과외교습자에 대해서는 선행학습을 유발하는 광고나 선전만 규제합니다. 상급 학년 내용을 가르쳤다는 사실만으로는 이 법에 따른 교습정지를 내릴 수 없습니다. <strong>이 공백을 메우는 것이 개정안의 핵심입니다</strong>.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">2. 개정안이 바꾸는 것</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">의안번호 2221602, 김문수 의원 등 11인이 대표 발의한 공교육 정상화 촉진 및 선행교육 규제에 관한 특별법 일부개정법률안의 주요 내용입니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 학원, 교습소, 개인과외교습자는 선행학습을 유발하는 교습을 하거나, 학습자를 모집하는 과정에서 선행학습을 유발하는 행위를 할 수 없습니다. (제8조 제5항 신설)</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 이를 위반하면 교육감이 대통령령으로 정하는 바에 따라 6개월 이내의 기간을 정해 교습의 전부 또는 일부 정지를 명할 수 있습니다. (제14조 제4항 신설)</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 다만 겨울방학 중 고등학교 학생에 대해서는 이 금지가 적용되지 않습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 방과후학교에서 선행교육을 할 수 있는 범위도 조정됩니다. 고등학교 겨울방학 중 편성·운영되는 경우로 한정되고, 그동안 예외였던 농산어촌·도시 저소득층 밀집 학교 등의 경우는 삭제됩니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 초등학교 1학년과 2학년의 영어 방과후학교 과정은 적용 배제 대상에서 빠져 규제 대상에 포함됩니다.</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">지금까지는 "선행반", "상위학년 과정" 같은 광고 문구를 단속하는 수준이었다면, 앞으로는 상담이나 모집 과정에서 상위 학년 과정을 사실상 요구하거나 유도하는 행위까지 문제가 될 수 있습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">3. 지금 어디까지 왔나</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 2026년 9월 28일 — 발의</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 2026년 9월 29일 — 국회 교육위원회 회부</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 2026년 9월 30일부터 10월 10일 — 입법예고</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 2026년 11월 16일 — 교육위원회 상정, 심사 진행 중</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 현재 — 계류 상태로 본회의 표결 전</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">이 법안은 유아교육을 이 법의 규율 범위에 넣는 별도 개정안(의안번호 2221289)이 통과되는 것을 전제로 설계됐습니다. 두 법안 가운데 하나가 수정되거나 부결되면 다른 법안도 함께 조정되어야 합니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">4. 쟁점은 무엇인가</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">찬성 쪽은 사교육비 경감과 공교육 정상화를 기대합니다. 서울시교육청은 학생·학부모·교사 2만 5,487명을 조사한 뒤 선행교육 금지 규정을 어긴 학원에 행정처분을 내릴 수 있도록 법을 고쳐 달라고 요청해 왔습니다. 개정안의 행정제재 방향과 맞닿아 있습니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">반대 쪽은 기준의 불명확성과 음성화를 걱정합니다. 한국학원총연합회는 개정안 전체 부결을 요구하고 있습니다. 학생 보호 취지에는 공감하지만, 선행학습을 유발하는 교습의 범위가 불명확하고, 최장 6개월 교습정지가 영업과 생존을 위협한다는 것입니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">실무적으로 가장 어려운 지점은 기준입니다. 중학교 2학년에게 중3 개념을 일부 가르치는 수업이 언제부터 위반인지, 고교 내신 대비로 다음 학기 과정을 미리 훑는 수업은 어디까지 허용되는지, 영재·심화교육과 선행교육을 어떻게 구분할지가 법안에 담겨 있지 않습니다. 2024년 유사 법안을 검토할 때도 서울·경기교육청은 선행 여부를 판단할 기준이 모호하다는 의견을 냈습니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">또 하나의 쟁점은 수요의 이동입니다. 학원만 묶으면 개인과외, 온라인 강의, 소규모 비공개 교습으로 수요가 옮겨갈 수 있다는 우려가 있습니다. 교육부 장관도 사교육이 음성화되고 학습권이 침해될 수 있어 신중해야 한다는 입장을 밝힌 바 있습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:20px;font-weight:700;color:#111827;line-height:1.5;margin:34px 0 14px;">5. 학원을 운영한다면 준비할 것</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">법이 통과되기 전에 미리 점검해 둘 수 있는 것들이 있습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 교습계획서와 교재가 학교 교육과정의 범위와 어떻게 연결되는지 정리해 두기</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 모집 공고와 상담 자료에 상위 학년 과정을 필수처럼 표현한 문구가 있는지 점검하기</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 겨울방학 고등부 특강과 그 외 학년 특강의 운영 기준을 구분해 두기</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 방과후학교 위탁 과정이 새 기준에 해당하는지 확인하기</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">법안이 통과되면 교육감의 처분 기준과 절차는 대통령령으로 정해집니다. 세부 기준이 나오는 시점에 다시 정리해 드리겠습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">학부모 체크포인트</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 아직 시행된 법이 아닙니다. 학원에 바로 적용되는 규제로 이해하시면 안 됩니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 통과되면 학원의 실제 교습 내용과 모집 방식까지 규제 대상이 됩니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 겨울방학 고등부 선행특강은 예외로 남아 있습니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 판단 기준과 처분 절차는 하위 법령과 교육청 지침에서 구체화될 예정입니다.</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">자주 묻는 질문</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 지금 학원에서 선행수업을 받고 있는데 문제가 되나요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 현재는 법이 시행되지 않았습니다. 현행법은 선행학습을 유발하는 광고를 규제하는 수준입니다. 국회 심사 결과와 시행 시기를 지켜보시면 됩니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 초등 저학년 영어학원도 규제 대상인가요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 개정안은 방과후학교의 초등 1·2학년 영어 과정을 규제 대상에 포함합니다. 일반 학원의 초등 영어 교습은 선행학습에 해당하는지에 따라 판단이 달라지므로, 세부 기준이 나와야 명확해집니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#111827;font-weight:700;margin:0 0 6px;">Q. 법이 통과되면 언제부터 적용되나요?</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">A. 공포 후 시행일은 법안 부칙에 따릅니다. 이 법안은 다른 개정안의 의결을 전제로 하고 있어, 통과 시점과 시행 시기는 국회 심사 결과를 함께 봐야 합니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">정리하면</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">이 법안은 <strong>광고 규제에서 교습 규제로 규제의 성격을 바꾸는 시도입니다</strong>. 방향에는 공감대가 넓지만, 어디까지를 선행으로 볼지에 대한 기준이 비어 있어 심사에서 이 부분이 핵심이 될 것으로 보입니다. 학부모와 원장님 모두 확정된 내용과 제안된 내용을 구분해서 보실 필요가 있습니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.85;color:#222222;margin:0 0 16px;">교육·입시 정보는 계속 정리해 올리겠습니다. 파워교육컨설팅 김미경 대표였습니다.</p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:18px;font-weight:700;color:#111827;line-height:1.5;margin:30px 0 12px;">참고 자료 (근거 출처)</div>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 국회 의안정보시스템 입법예고 「공교육 정상화 촉진 및 선행교육 규제에 관한 특별법 일부개정법률안(김문수의원 등 11인)」 의안번호 2221602 (2026. 9. 28. 발의)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/26tmdg23" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/26tmdg23</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 교육을 비추다 「학원 '선행 수업'하면 최장 6개월 교습정지?… 공교육정상화법 개정안, 취지엔 공감·기준은 공백」 (2026. 10. 31.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/2cgsuxjz" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/2cgsuxjz</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· TV조선 「민주당 김문수 의원, 사교육 선행학습 금지법 발의」 (2026. 10. 30.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/27uw5z2t" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/27uw5z2t</a></p>
+<div style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.8;color:#222222;margin:0 0 8px;padding-left:14px;">· 프레스데일리 「학원 선행교습·모집행위도 규제 추진…위반 시 최대 6개월 정지」 (2026. 9. 29.)</div>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;line-height:1.7;color:#1a56db;margin:0 0 14px;word-break:break-all;"><a href="https://tinyurl.com/23pq49wo" style="color:#1a56db;text-decoration:underline;" target="_blank" rel="noopener">https://tinyurl.com/23pq49wo</a></p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;line-height:1.7;color:#6b7280;margin:18px 0 0;">※ 이 글은 2026년 12월 8일 기준으로 확인한 내용입니다. 법안은 국회 교육위원회 심사 중이며, 확정 내용은 국회 의안정보시스템의 심사 결과와 공포된 법률로 확인하시기 바랍니다.</p>
+<p style="font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.9;color:#1f6feb;margin:24px 0 0;word-break:keep-all;">#선행학습규제 #공교육정상화법 #학원규제 #선행학습금지 #교습정지 #국회교육위원회 #학원운영 #학원원장 #초등선행 #사교육비 #교육정책 #2027학년도 #입시정보 #파워교육컨설팅</p>
+        </div>
+        <div class="tag-row">
+          <button class="mini" type="button" data-copy="tags">해시태그 복사</button>
+          <span class="tag-hint">해시태그는 본문 맨 끝에 이미 들어 있어요</span>
+        </div>
+        <p class="long-note">자동 복사가 안 되면 위 본문을 손가락으로 길게 눌러 <b>전체 선택 → 복사</b>한 뒤 네이버 블로그에 붙여 넣으셔도 같은 서식으로 들어갑니다.</p>
+      </section>
+  </div>
+</main>
+
+<div class="actions" id="actions">
+  <button class="btn-body" id="copy-body" type="button" data-copy="body">서식 포함 본문 복사</button>
+  <p class="hint" id="hint" role="status" aria-live="polite">1편부터 순서대로 복사해 붙여 넣으시면 됩니다.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var current = 1;
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+  var hint = document.getElementById("hint");
+  var btns = Array.prototype.slice.call(document.querySelectorAll("[data-copy]"));
+  var timers = {};
+
+  function showHint(text, warn) {
+    hint.textContent = text || "";
+    hint.classList.toggle("warn", !!warn);
+  }
+
+  function flash(btn, done) {
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent.trim();
+    btn.textContent = done;
+    btn.classList.add("done");
+    clearTimeout(timers[btn.dataset.uid]);
+    timers[btn.dataset.uid] = setTimeout(function () {
+      btn.textContent = btn.dataset.label;
+      btn.classList.remove("done");
+    }, 2600);
+  }
+
+  btns.forEach(function (b, i) { b.dataset.uid = "b" + i; });
+
+  function selectPanel(num) {
+    current = num;
+    tabs.forEach(function (t) {
+      t.setAttribute("aria-selected", String(Number(t.dataset.num) === num));
+    });
+    panels.forEach(function (p) {
+      if (Number(p.dataset.num) === num) { p.removeAttribute("hidden"); }
+      else { p.setAttribute("hidden", ""); }
+    });
+    showHint("");
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { selectPanel(Number(t.dataset.num)); });
+    t.addEventListener("keydown", function (e) {
+      var n = Number(t.dataset.num);
+      if (e.key === "ArrowRight") { selectPanel(n === 6 ? 1 : n + 1); }
+      if (e.key === "ArrowLeft") { selectPanel(n === 1 ? 6 : n - 1); }
+    });
+  });
+
+  function panel(num) { return document.getElementById("body-" + num); }
+
+  /* 화면에 렌더링된 본문 영역을 Range로 선택해 복사 (안드로이드 크롬·삼성 인터넷 호환) */
+  function copyByRange(el) {
+    var sel = window.getSelection();
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    if (ok) { sel.removeAllRanges(); }
+    return ok;
+  }
+
+  function plainOf(el) {
+    return (el.innerText || el.textContent || "").replace(/\u00a0/g, " ").trim();
+  }
+
+  function copyRich(el) {
+    var html = el.innerHTML;
+    var text = plainOf(el);
+    var itemSupported = !!(navigator.clipboard && window.ClipboardItem && navigator.clipboard.write);
+    if (!itemSupported) return Promise.resolve(copyByRange(el));
+    var item;
+    try {
+      item = new ClipboardItem({
+        "text/html": new Blob([html], { type: "text/html" }),
+        "text/plain": new Blob([text], { type: "text/plain" })
+      });
+    } catch (err) {
+      return Promise.resolve(copyByRange(el));
+    }
+    return navigator.clipboard.write([item]).then(function () {
+      return true;
+    }).catch(function () {
+      return copyByRange(el);
+    });
+  }
+
+  function copyPlain(text, el) {
+    function fallback() {
+      if (!el) return false;
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        return document.execCommand("copy");
+      } catch (err) { return false; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; })
+        .catch(function () { return fallback(); });
+    }
+    return Promise.resolve(fallback());
+  }
+
+  function tagsEl() {
+    var el = panel(current);
+    return el ? el.querySelector("p:last-of-type") : null;
+  }
+
+  function fail(btn) {
+    showHint("자동 복사가 막혔어요. 본문을 길게 눌러 ‘전체 선택 → 복사’ 해 주세요.", true);
+    btn.classList.remove("done");
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-copy]");
+    if (!btn) return;
+    var kind = btn.dataset.copy;
+    if (kind === "body") {
+      var el = panel(current);
+      copyRich(el).then(function (ok) {
+        if (ok) {
+          flash(btn, "복사 완료! 블로그에 붙여넣기 하세요");
+          showHint(current + "편 본문 서식 복사 완료 · 네이버 블로그 본문에 붙여 넣으세요");
+        } else { fail(btn); copyByRange(el); }
+      });
+      return;
+    }
+    if (kind === "title") {
+      var t = document.getElementById("title-" + current);
+      copyPlain(t.textContent.trim()).then(function (ok) {
+        if (ok) { flash(btn, "복사 완료!"); showHint(current + "편 제목 복사 완료 · 제목란에 붙여 넣으세요"); }
+        else { fail(btn); }
+      });
+      return;
+    }
+    if (kind === "tags") {
+      var te = tagsEl();
+      copyPlain(te ? te.textContent.trim() : "").then(function (ok) {
+        if (ok) { flash(btn, "복사 완료!"); showHint(current + "편 해시태그 복사 완료 · 본문 맨 끝에 붙여 넣으세요"); }
+        else { fail(btn); }
+      });
+    }
+  });
+
+  /* 첫 화면 안내 */
+  showHint("1편부터 순서대로 복사해 붙여 넣으시면 됩니다.");
+})();
+</script>
+</body>
+</html>
