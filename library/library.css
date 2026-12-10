@@ -202,6 +202,44 @@
 .lb-folder:hover .lb-folder-cta { filter: brightness(1.05); }
 .lb-folder-cta svg { width: 14px; height: 14px; stroke-width: 1.8; }
 
+/* challenge shortcut */
+.lb-challenge {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px 20px;
+  padding: clamp(18px, 3vw, 24px) clamp(18px, 3vw, 26px);
+  background: linear-gradient(135deg, rgba(214, 179, 106, .12) 0%, rgba(250, 248, 243, .04) 62%);
+  border: 1px solid rgba(214, 179, 106, .5); border-radius: 3px;
+  transition: border-color .28s var(--ease), transform .28s var(--ease), background .28s var(--ease);
+}
+.lb-challenge:hover {
+  border-color: rgba(214, 179, 106, .85);
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, rgba(214, 179, 106, .18) 0%, rgba(250, 248, 243, .06) 62%);
+}
+.lb-challenge-tag {
+  display: block;
+  font-family: var(--font-en); font-size: .6rem; letter-spacing: .26em;
+  text-transform: uppercase; color: rgba(214, 179, 106, .8);
+}
+.lb-challenge-title {
+  display: block; margin-top: 6px;
+  font-family: var(--font-serif); font-weight: 500;
+  font-size: 1.06rem; letter-spacing: .03em; color: var(--ivory);
+}
+.lb-challenge-desc {
+  display: block; margin-top: 5px;
+  font-size: .78rem; line-height: 1.6; color: rgba(250, 248, 243, .55);
+}
+.lb-challenge-cta {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  padding: 11px 18px; border-radius: 2px;
+  background: rgba(250, 248, 243, .07);
+  border: 1px solid rgba(214, 179, 106, .42);
+  font-size: .82rem; font-weight: 500; letter-spacing: .04em; color: var(--gold-light);
+  transition: background .25s var(--ease);
+}
+.lb-challenge:hover .lb-challenge-cta { background: rgba(250, 248, 243, .12); }
+.lb-challenge-cta svg { width: 13px; height: 13px; stroke-width: 1.8; }
+
 /* material cards */
 .lb-sec { margin-top: clamp(24px, 3.4vw, 30px); }
 .lb-sec-title {
@@ -298,6 +336,8 @@
   .lb-brand i { font-size: .56rem; letter-spacing: .16em; }
   .lb-folder { grid-template-columns: 1fr; gap: 16px; }
   .lb-folder-cta { width: 100%; justify-content: center; }
+  .lb-challenge { grid-template-columns: 1fr; gap: 12px; }
+  .lb-challenge-cta { width: 100%; justify-content: center; }
   .lb-grid { grid-template-columns: 1fr 1fr; }
   .lb-page .site-footer { padding-bottom: clamp(24px, 2.6vw, 32px); }
   .footer-copy { margin-left: 0; }

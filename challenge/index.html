@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>오늘의 도전코너 | 파워교육컨설팅</title>
+<meta name="description" content="파워교육컨설팅 대표님 전용 오늘의 도전코너입니다. 비밀번호로 입장이 제한됩니다.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="author" content="파워교육컨설팅">
+<meta name="theme-color" content="#081426">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="도전코너">
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../styles.css?v=20261210d">
+<link rel="stylesheet" href="challenge.css?v=20261210a">
+</head>
+<body class="ch-page">
+
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<!-- ===================== HEADER ===================== -->
+<header class="ch-header">
+  <div class="ch-header-inner">
+    <a class="ch-brand" href="../library/" aria-label="자료실로">
+      <img src="../assets/pec-symbol.png" alt="" width="360" height="336" aria-hidden="true">
+      <span>
+        <b>파워교육컨설팅</b>
+        <i>Daily Challenge</i>
+      </span>
+    </a>
+    <a class="ch-back" href="../library/">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H6M11 6l-6 6 6 6"/></svg>
+      <span>자료실로</span>
+    </a>
+  </div>
+</header>
+
+<main id="main" class="ch-main">
+
+  <!-- ===================== 잠금 화면 ===================== -->
+  <section class="ch-lock" id="lockPanel" aria-labelledby="lockTitle">
+    <div class="ch-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8.25 10.5V7.5a3.75 3.75 0 0 1 7.5 0v3"/><path d="M12 14.5v2.5"/></svg>
+    </div>
+    <p class="ch-eyebrow">Representative Access</p>
+    <h1 id="lockTitle">오늘의 도전코너</h1>
+    <p class="ch-lede">대표님 전용 오늘의 연락 순서와 원장님 안내 문자를 모아 둔 비공개 공간입니다.<br>비밀번호를 입력해 주세요.</p>
+
+    <form class="ch-form" id="lockForm" novalidate>
+      <div class="ch-field">
+        <label class="ch-sr" for="pw">입장 비밀번호</label>
+        <input class="ch-input" id="pw" name="pw" type="password" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="비밀번호" aria-describedby="lockMsg" required>
+        <button class="ch-submit" id="lockSubmit" type="submit">들어가기</button>
+      </div>
+      <p class="ch-msg" id="lockMsg" role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="ch-hint">비밀번호를 잊으셨다면 대표님께 문의해 주세요.<br><a href="mailto:powereduc@daum.net">powereduc@daum.net</a></p>
+  </section>
+
+  <!-- ===================== 잠금 해제 후 ===================== -->
+  <section class="ch-app" id="app" aria-labelledby="appTitle" hidden>
+
+    <div class="ch-app-head">
+      <p class="ch-eyebrow">Power Education Consulting</p>
+      <h1 id="appTitle">오늘의 도전코너</h1>
+      <p class="ch-date" id="appDate"></p>
+    </div>
+
+    <div class="ch-install" id="installWrap">
+      <button class="ch-install-btn" id="installBtn" type="button">
+        <span class="ch-install-icon" aria-hidden="true">📱</span>
+        <span class="ch-install-text">홈 화면에 바로가기 추가</span>
+      </button>
+      <p class="ch-install-hint" id="installHint" hidden>
+        삼성 인터넷은 <b>우측 상단 메뉴 → 현재 페이지 추가 → 홈 화면</b>, 크롬은 <b>메뉴 → 홈 화면에 추가</b>를 눌러 주세요.
+      </p>
+    </div>
+
+    <nav class="ch-tabs" id="tabs" role="tablist" aria-label="과목·브랜드 선택"></nav>
+
+    <div class="ch-panels" id="panels"></div>
+
+    <div class="ch-progress" id="progress" hidden>
+      <div class="ch-progress-head">
+        <span class="ch-progress-label">오늘 연락 완료</span>
+        <span class="ch-progress-count"><b id="doneCount">0</b> / <span id="doneTotal">0</span></span>
+      </div>
+      <div class="ch-bar" role="img" aria-label="연락 진행률"><i id="doneBar"></i></div>
+    </div>
+
+    <p class="ch-secnote">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 5 6.2v5.3c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6.2z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>
+      <span>전화번호·영업 메모·문자 문구는 암호화되어 보관됩니다. 연락 완료 표시는 이 기기에만 저장되고, 페이지를 새로 열어도 그대로 남습니다.</span>
+    </p>
+
+    <div class="ch-actions">
+      <button class="ch-reset" id="resetBtn" type="button">연락 기록 초기화</button>
+      <button class="ch-relock" id="relock" type="button">다시 잠그기</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="ch-footer">
+  <p>파워교육컨설팅 · 대표 김미경</p>
+  <p class="ch-foot-note">Daily Challenge · &copy; 2026 파워교육컨설팅</p>
+</footer>
+
+<div class="ch-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="challenge.js?v=20261210a"></script>
+</body>
+</html>
