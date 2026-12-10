@@ -1018,7 +1018,7 @@
       els.hostDemo.disabled = false;
       els.hostRoomState.textContent = '연습 중';
       els.hostPin.textContent = '연습';
-      els.hostPinSub.textContent = '봇 3명과 진행하는 연습 모드입니다. 실제 배포에서는 PIN이 표시됩니다.';
+      els.hostPinSub.textContent = '봇 3명과 진행하는 연습 모드입니다. 실제 게임에서는 이 자리에 6자리 PIN이 표시됩니다.';
       els.hostJoinUrl.textContent = '연습 모드 — 실제 게임은 방 만들기 → PIN 공유로 진행합니다';
       els.hostCopy.style.display = 'none';
       addBots(3);
