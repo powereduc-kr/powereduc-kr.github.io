@@ -7,7 +7,7 @@
   'use strict';
 
   var SALT = 'pec-library-v1|';                 // 비밀번호 앞에 붙는 문자열
-  var HASH = '540452fd6a0997725d21f16b87aa9585d11d15bdd807e6e7a62090304e10fc91';
+  var HASH = '25b19720337a74e5a3a1a9a174292e8e3bbe5efa45491279b50b950a719a1152';
   var KEY = 'PEC-LIBRARY-2601';                 // DATA 복원 키
   var DATA = 'K2clQiAtJyBjaHtFRkJAQmpqbEk+IDQ3bzU2QlVaVR8zKi4CKDsrJCR9P0JeUlVDI2pyTiQBKmIjEQ5pWXJ9aQAOKEQ7cTs5EwsSewRbZ1Q/LhUPYGsrJiQ/Kg8IbW1M';
   var STORE = 'pec.library.open';
