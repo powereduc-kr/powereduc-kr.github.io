@@ -26,7 +26,6 @@ service cloud.firestore {
       allow update: if signedIn() && request.auth.uid == uid
         && request.resource.data.id == resource.data.id
         && request.resource.data.phone == resource.data.phone;
-      allow delete: if false;
     }
 
     // 소통 게시판: 로그인 회원만 읽기, 작성자 본인만 수정·삭제
@@ -50,7 +49,7 @@ service cloud.firestore {
 
     // 공동구매 신청: 본인 신청만 만들고 읽을 수 있다(수정·삭제 불가).
     match /groupbuy_orders/{orderId} {
-      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+      allow read: if signedIn() && (resource == null || resource.data.uid == request.auth.uid);
       allow create: if signedIn()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.memberId is string
