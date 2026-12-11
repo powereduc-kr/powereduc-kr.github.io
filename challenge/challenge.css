@@ -192,13 +192,14 @@
 }
 .ch-install-hint b { color: rgba(231, 207, 156, .92); font-weight: 600; }
 
-/* 탭 */
+/* 탭 — 8개 브랜드를 4×2로 고르게 배치(넓은 화면은 한 줄) */
 .ch-tabs {
   margin-top: 20px;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); gap: 5px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
 }
 .ch-tab {
-  min-height: 42px; padding: 9px 6px; text-align: center;
+  min-height: 42px; padding: 9px 4px; text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   border: 1px solid rgba(214, 179, 106, .28); border-radius: 2px;
   font-size: .82rem; letter-spacing: .02em; color: rgba(250, 248, 243, .6);
   background: rgba(250, 248, 243, .03);
@@ -470,7 +471,7 @@
   .ch-main { padding-left: 14px; padding-right: 14px; }
   .ch-header-inner { padding: 0 14px; }
   .ch-name { font-size: 1rem; }
-  .ch-tab { padding: 9px 4px; font-size: .78rem; letter-spacing: -.01em; }
+  .ch-tab { padding: 9px 2px; font-size: .78rem; letter-spacing: -.04em; }
   .ch-btn { font-size: .79rem; }
 }
 @media (max-width: 350px) {
@@ -478,6 +479,8 @@
   .ch-submit { width: 100%; }
 }
 @media (min-width: 700px) {
+  .ch-tabs { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .ch-tab { padding: 9px 4px; font-size: .8rem; letter-spacing: -.035em; }
   .ch-card { padding: 17px 18px 15px; }
   .ch-acts { grid-template-columns: 1.4fr 1fr 1fr; }
   .ch-btn-call { grid-column: auto; }
