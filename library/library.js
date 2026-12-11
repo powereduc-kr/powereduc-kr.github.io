@@ -9,7 +9,7 @@
   var SALT = 'pec-library-v1|';                 // 비밀번호 앞에 붙는 문자열
   var HASH = '25b19720337a74e5a3a1a9a174292e8e3bbe5efa45491279b50b950a719a1152';
   var KEY = 'PEC-LIBRARY-2601';                 // DATA 복원 키
-  var DATA = 'K2clQiAtJyBjaHtFRkJAQmpqbEk+IDQ3bzU2QlVaVR8zKi4CKDsrJCR9P0JeUlVDI2pyTiQBKmIjEQ5pWXJ9aQAOKEQ7cTs5EwsSewRbZ1Q/LhUPYGsnMS4nN1kQDBJZJDEzXnZmbTFsIjZfRldcHzUmLFgiPWwxLj92Dx4UWUU1KDAPdhIfLw==';
+  var DATA = 'K2clQiAtJyBjaHtFRkJAQmpqbEk+IDQ3bzU2QlVaVR8zKi4CKDsrJCR9P0JeUlVDI2pyTiQBKmIjEQ5pWXJ9aQAOKEQ7cTs5EwsSewRbZ1Q/LhUPYGsnMS4nN1kQDBJZJDEzXnZmbTFsIjZfRldcHzUmLFgiPWwxLj92Dx4UR1QyLSJfKGt4cCkmLV1BDB8ePysvVGI+JzApMytJHFVfHzs3bEEjLis8Y357REZTXUJyfxhwMQ==';
   var STORE = 'pec.library.open';
 
   var lockPanel = document.getElementById('lockPanel');
@@ -20,6 +20,7 @@
   var msg = document.getElementById('lockMsg');
   var folderCard = document.getElementById('folderCard');
   var ecountCard = document.getElementById('ecountCard');
+  var webhardCard = document.getElementById('webhardCard');
   var matSection = document.getElementById('matSection');
   var matGrid = document.getElementById('matGrid');
   var relock = document.getElementById('relock');
@@ -104,6 +105,11 @@
     if (data && data.ecount && ecountCard) {
       ecountCard.setAttribute('href', data.ecount);
       ecountCard.hidden = false;
+    }
+    /* 훈련도감 웹하드 바로가기도 잠금 해제 뒤에만 주소를 넣고 보여 준다 */
+    if (data && data.webhard && webhardCard) {
+      webhardCard.setAttribute('href', data.webhard);
+      webhardCard.hidden = false;
     }
     if (data) buildCards(data);
     ready = true;
