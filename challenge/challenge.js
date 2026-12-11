@@ -371,7 +371,7 @@
 
     var head = document.createElement('summary');
     head.className = 'ch-day-head';
-    head.appendChild(el('span', 'ch-day-arrow', '\u25BE'));
+    head.appendChild(el('span', 'ch-day-arrow', '\u25B8'));
     head.appendChild(el('span', 'ch-day-label', day.label || day.date || ''));
     if (day.today) head.appendChild(el('span', 'ch-day-today', '오늘'));
     head.appendChild(el('span', 'ch-day-count', '0 / ' + total));

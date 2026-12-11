@@ -250,7 +250,7 @@
   font-size: .7rem; line-height: 1; color: rgba(214, 179, 106, .75);
   transition: transform .2s var(--ease);
 }
-.ch-day[open] > .ch-day-head .ch-day-arrow { transform: rotate(180deg); }
+.ch-day[open] > .ch-day-head .ch-day-arrow { transform: rotate(90deg); }
 .ch-day-label {
   font-family: var(--font-serif); font-size: .95rem; letter-spacing: .04em;
   color: rgba(250, 248, 243, .74);
