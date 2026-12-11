@@ -329,7 +329,10 @@ function renderAuthUI() {
   } else {
     btn.classList.remove('is-member');
     btn.textContent = '로그인';
-    btn.onclick = () => openSheet('sheetLogin');
+    btn.onclick = () => {
+      if (state.fbError) { toast('회원 서비스는 오픈 준비 중입니다. 곧 열어 드릴게요.'); return; }
+      openSheet('sheetLogin');
+    };
   }
   const hero = $('#heroActions');
   if (hero) {
@@ -340,6 +343,8 @@ function renderAuthUI() {
       hero.innerHTML = '<button class="btn btn-gold" type="button" data-open="join">회원가입</button><button class="btn btn-line" type="button" data-open="login">로그인</button>';
     }
   }
+  const note = $('#heroNote');
+  if (note) note.hidden = !state.fbError;
   const name = member?.name;
   $('#heroTitle').innerHTML = member
     ? `${esc(name)}님,<br>오늘의 새 소식을 확인해 보세요.`
@@ -350,7 +355,7 @@ function renderAuthUI() {
 async function loadFeed() {
   if (state.feed) return state.feed;
   try {
-    const res = await fetch('feed.json?v=20261211a', { cache: 'no-cache' });
+    const res = await fetch('feed.json?v=20261211b', { cache: 'no-cache' });
     if (!res.ok) throw new Error('feed ' + res.status);
     state.feed = await res.json();
   } catch {
