@@ -393,10 +393,18 @@
     return zone + '차';
   }
 
-  /* 그룹의 지역 문구('강남 · 서초 · 송파 · 강동')에서 구 이름만 골라낸다. */
+  /* 그룹의 지역 문구('강남 · 서초 · 송파 · 강동' 또는 '마포구')에서 구 이름만
+     골라낸다. '구'를 빼고 적힌 이름(강남·서대문)에는 '구'를 붙여 맞춘다. */
   function guListOf(region) {
-    return String(region || '').split(/[·,\/]/).map(function (s) { return s.trim(); })
-      .filter(function (s) { return /^[가-힣]{1,5}구$/.test(s); });
+    var out = [];
+    String(region || '').split(/[·,\/]/).forEach(function (raw) {
+      var s = raw.trim();
+      if (!s) return;
+      if (s.charAt(s.length - 1) !== '구') s += '구';
+      if (!/^[가-힣]{2,5}구$/.test(s)) return;
+      if (out.indexOf(s) === -1) out.push(s);
+    });
+    return out;
   }
 
   function dataYear() {
