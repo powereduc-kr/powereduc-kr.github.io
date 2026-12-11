@@ -123,7 +123,7 @@
   }
 
   var cbSeq = 0;
-  function jsonp(payload) {
+  function jsonp(payload, anonymous) {
     return new Promise(function (resolve, reject) {
       if (!API_URL) { reject(new Error('no_api')); return; }
       var name = '__pecLibCb' + (++cbSeq) + '_' + Math.floor(Math.random() * 1e6);
@@ -143,7 +143,7 @@
 
       window[name] = function (data) { finish(data); };
       script.onerror = function () { finish(null); };
-      script.crossOrigin = 'anonymous';
+      if (anonymous) script.crossOrigin = 'anonymous';
       script.src = query(payloadWithCallback(payload, name));
       (document.body || document.head).appendChild(script);
     });
@@ -205,7 +205,9 @@
     var k;
     if (params) { for (k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k]; } }
     payload.action = action;
-    return jsonp(payload).catch(function () {
+    return jsonp(payload, true).catch(function () {
+      return jsonp(payload, false);
+    }).catch(function () {
       return getJson(payload);
     }).catch(function () {
       return popupGet(payload);
