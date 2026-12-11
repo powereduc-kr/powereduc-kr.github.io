@@ -114,9 +114,18 @@
       }
       pairs.push('callback=' + encodeURIComponent(name));
       pairs.push('_t=' + Date.now());
-      script.src = API_URL + (API_URL.indexOf('?') < 0 ? '?' : '&') + pairs.join('&');
       script.onerror = function () { finish({ ok: false, code: 'script_error' }); };
-      document.head.appendChild(script);
+      script.src = API_URL + (API_URL.indexOf('?') < 0 ? '?' : '&') + pairs.join('&');
+      (document.body || document.head).appendChild(script);
+    });
+  }
+
+  function jsonpRetry(payload, times) {
+    return jsonp(payload).catch(function (e) {
+      if (times > 1) {
+        return new Promise(function (r) { setTimeout(r, 400); }).then(function () { return jsonpRetry(payload, times - 1); });
+      }
+      throw e;
     });
   }
 
@@ -125,7 +134,7 @@
     var k;
     if (params) { for (k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k]; } }
     payload.action = action;
-    return jsonp(payload).catch(function (e1) {
+    return jsonpRetry(payload, 2).catch(function (e1) {
       return postJson(payload).catch(function (e2) {
         var err = new Error('network');
         err.detail = (e1 && (e1.name + ':' + e1.message) || 'x') + ' / ' + (e2 && (e2.name + ':' + e2.message) || 'y');
