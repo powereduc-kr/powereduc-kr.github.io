@@ -60,13 +60,13 @@
       <form class="lb-form" id="lockForm" novalidate>
         <div class="lb-field">
           <label class="sr-only" for="pw" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">입장 비밀번호</label>
-          <input class="lb-input" id="pw" name="pw" type="password" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="비밀번호" aria-describedby="lockMsg" required>
+          <input class="lb-input" id="pw" name="pw" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" placeholder="비밀번호" aria-describedby="lockMsg" required>
           <button class="lb-submit" id="lockSubmit" type="submit">들어가기</button>
         </div>
         <p class="lb-msg" id="lockMsg" role="status" aria-live="polite"></p>
       </form>
 
-      <p class="lb-hint">비밀번호를 잊으셨다면 대표님께 문의해 주세요.<br><a href="mailto:powereduc@daum.net">powereduc@daum.net</a></p>
+      <p class="lb-hint">비밀번호는 서버에서 확인합니다. 잊으셨다면 대표님께 문의해 주세요.<br><a href="mailto:powereduc@daum.net">powereduc@daum.net</a></p>
     </section>
 
     <!-- ===================== 잠금 해제 후 ===================== -->
@@ -75,9 +75,38 @@
         <p class="lb-eyebrow">Power Education Consulting</p>
         <h1 id="vaultTitle">자료실</h1>
         <p class="lb-vault-sub">원장님·내부용 자료를 한곳에서 열람·다운로드하실 수 있습니다.</p>
+        <p class="lb-role-row">
+          <span class="lb-role" id="roleBadge" data-role="guest" hidden>게스트</span>
+          <span class="lb-role-note" id="roleNote">공용 할일 메모장은 이 화면에서 바로 확인·작성하실 수 있습니다.</span>
+        </p>
       </header>
 
       <div class="lb-stack">
+
+        <!-- ============ 공용 할일 메모장 ============ -->
+        <section class="lb-memo" id="memoSection" aria-labelledby="memoTitle">
+          <div class="lb-memo-head">
+            <h2 class="lb-memo-title" id="memoTitle"><span aria-hidden="true">📝</span> 공용 할일 메모장</h2>
+            <div class="lb-memo-tools">
+              <span class="lb-memo-count" id="memoCount"></span>
+              <button class="lb-memo-refresh" id="memoRefresh" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4.5V11h-6.2"/></svg>
+                새로고침
+              </button>
+            </div>
+          </div>
+
+          <form class="lb-memo-form" id="memoForm" novalidate>
+            <label class="sr-only" for="memoInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">새 할일</label>
+            <input class="lb-memo-input" id="memoInput" type="text" maxlength="300" autocomplete="off" placeholder="새 할일을 입력하세요 (예: 화요일 원장님 안내 문자 발송)">
+            <button class="lb-memo-add" id="memoAdd" type="submit">추가</button>
+          </form>
+
+          <ul class="lb-memo-list" id="memoList"></ul>
+          <p class="lb-memo-empty" id="memoEmpty" hidden>아직 등록된 할일이 없습니다. 첫 할일을 적어 보세요.</p>
+          <p class="lb-memo-msg" id="memoMsg" role="status" aria-live="polite"></p>
+          <p class="lb-memo-foot">폰·PC에서 같은 목록을 함께 봅니다. 완료한 일은 체크해 두세요.</p>
+        </section>
 
         <!-- 대표님 전용 도전코너 -->
         <a class="lb-challenge" href="../challenge/">
@@ -158,8 +187,27 @@
 
         <p class="lb-secnote">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 5 6.2v5.3c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6.2z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>
-          <span>이 페이지는 비밀번호로 입장을 제한하고 있습니다. 다만 정적 웹페이지의 특성상 소스 확인으로 비밀번호가 드러날 수 있으므로, 실제 자료 보호는 구글 드라이브 폴더의 비공개 설정과 계정별 접근 권한으로 이루어집니다.</span>
+          <span>이 페이지는 비밀번호로 입장을 제한하고 있습니다. 비밀번호는 구글 Apps Script 서버에서 확인하며 페이지 소스에는 담기지 않습니다. 실제 자료 보호는 구글 드라이브 폴더의 비공개 설정과 계정별 접근 권한으로 이루어집니다.</span>
         </p>
+
+        <!-- ============ 관리자 전용: 비밀번호 변경 ============ -->
+        <section class="lb-admin" id="pwSection" aria-labelledby="pwTitle" hidden>
+          <h2 class="lb-admin-title" id="pwTitle"><span aria-hidden="true">🔑</span> 비밀번호 변경 <em>관리자 전용</em></h2>
+          <p class="lb-admin-lede">바꿀 칸만 입력하고 변경하기를 누르세요. 비워 둔 칸은 그대로 유지됩니다.<br>폰에서는 숫자 키패드로 입력되니 <b>숫자로만</b> 정하시는 편이 편합니다.</p>
+          <form class="lb-admin-form" id="pwForm" novalidate>
+            <div class="lb-admin-row">
+              <label class="lb-admin-label" for="newAdminPw">새 관리자 비밀번호</label>
+              <input class="lb-admin-input" id="newAdminPw" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" placeholder="숫자 4자 이상">
+            </div>
+            <div class="lb-admin-row">
+              <label class="lb-admin-label" for="newGuestPw">새 게스트 비밀번호</label>
+              <input class="lb-admin-input" id="newGuestPw" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" placeholder="숫자 4자 이상">
+            </div>
+            <button class="lb-admin-submit" id="pwSubmit" type="submit">변경하기</button>
+            <p class="lb-admin-msg" id="pwMsg" role="status" aria-live="polite"></p>
+          </form>
+          <p class="lb-admin-foot">관리자: 자료실 열람 · 할일 작성·체크·수정·삭제 · 비밀번호 변경 / 게스트: 자료실 열람 · 할일 조회·작성·완료 체크</p>
+        </section>
 
         <div class="lb-actions">
           <button class="lb-relock" id="relock" type="button">다시 잠그기</button>
@@ -189,6 +237,6 @@
   </div>
 </footer>
 
-<script src="library.js?v=20261211d"></script>
+<script src="library.js?v=20261211e"></script>
 </body>
 </html>
