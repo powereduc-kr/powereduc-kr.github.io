@@ -121,10 +121,8 @@
     var k;
     if (params) { for (k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k]; } }
     payload.action = action;
-    return postJson(payload).then(function (data) {
-      return data;
-    }, function (e1) {
-      return jsonp(payload).catch(function (e2) {
+    return jsonp(payload).catch(function (e1) {
+      return postJson(payload).catch(function (e2) {
         var err = new Error('network');
         err.detail = (e1 && (e1.name + ':' + e1.message) || 'x') + ' / ' + (e2 && (e2.name + ':' + e2.message) || 'y');
         throw err;
