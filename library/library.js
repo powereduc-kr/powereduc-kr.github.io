@@ -64,7 +64,9 @@
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload),
       redirect: 'follow',
-      cache: 'no-store'
+      cache: 'no-store',
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer'
     };
     if (ctrl) opts.signal = ctrl.signal;
     return fetch(API_URL, opts).then(function (res) {
@@ -96,7 +98,7 @@
     if (!window.fetch || !API_URL) return Promise.reject(new Error('nofetch'));
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
-    var opts = { method: 'GET', redirect: 'follow', cache: 'no-store' };
+    var opts = { method: 'GET', redirect: 'follow', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' };
     if (ctrl) opts.signal = ctrl.signal;
     return fetch(query(payload), opts).then(function (res) {
       return res.text();
@@ -187,6 +189,8 @@
       window[name] = function (data) { finish(data); };
 
       script.onerror = function () { finish(null); };
+      script.referrerPolicy = 'no-referrer';
+      script.crossOrigin = 'anonymous';
       script.src = query(payloadWithCallback(payload, name));
       (document.body || document.head).appendChild(script);
     });
