@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="hub.css?v=20261211f">
-<link rel="stylesheet" href="admin.css?v=20261211b">
+<link rel="stylesheet" href="admin.css?v=20261211c">
 </head>
 <body class="admin-body">
 <div class="adm-shell">
@@ -148,6 +148,10 @@
         <p class="adm-err" id="ordersErr" hidden></p>
         <div class="adm-tablewrap">
           <table class="adm-table" id="ordersTable">
+            <colgroup>
+              <col style="width:124px"><col style="width:106px"><col style="width:78px"><col style="width:150px">
+              <col style="width:112px"><col style="width:52px"><col><col style="width:180px">
+            </colgroup>
             <thead><tr>
               <th>신청일시</th><th>아이디</th><th>이름</th><th>소속</th><th>연락처</th><th>수량</th><th>메모</th><th>공동구매</th>
             </tr></thead>
@@ -173,6 +177,10 @@
         <p class="adm-err" id="membersErr" hidden></p>
         <div class="adm-tablewrap">
           <table class="adm-table" id="membersTable">
+            <colgroup>
+              <col style="width:104px"><col style="width:82px"><col style="width:96px"><col style="width:120px">
+              <col style="width:112px"><col style="width:150px"><col><col style="width:86px">
+            </colgroup>
             <thead><tr>
               <th>아이디</th><th>이름</th><th>구분</th><th>학원 / 학교명</th><th>연락처</th><th>이메일</th><th>관심사</th><th>가입일</th>
             </tr></thead>
@@ -192,6 +200,6 @@
 
 </div>
 <div class="adm-toast-wrap" id="admToast"></div>
-<script type="module" src="admin.js?v=20261211c"></script>
+<script type="module" src="admin.js?v=20261211d"></script>
 </body>
 </html>
