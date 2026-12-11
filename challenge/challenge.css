@@ -221,8 +221,8 @@
 }
 .ch-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .ch-chip-row { display: contents; }
-.ch-chip.is-zero { color: rgba(250, 248, 243, .4); border-color: rgba(214, 179, 106, .16); }
-.ch-chip.is-zero b { opacity: .45; }
+.ch-chip.is-zero { color: rgba(250, 248, 243, .48); border-color: rgba(214, 179, 106, .2); }
+.ch-chip.is-zero b { opacity: .6; }
 .ch-chip.is-zero:hover { color: var(--gold-light); border-color: rgba(214, 179, 106, .55); }
 .ch-chip {
   display: inline-flex; align-items: center; gap: 3px;
