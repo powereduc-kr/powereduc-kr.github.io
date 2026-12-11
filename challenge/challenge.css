@@ -253,17 +253,19 @@
 }
 .ch-day[open] > .ch-day-head .ch-day-arrow { transform: rotate(90deg); }
 .ch-day-label {
+  flex: 0 0 auto;
   font-family: var(--font-serif); font-size: .95rem; letter-spacing: .04em;
   color: rgba(250, 248, 243, .74);
 }
 .ch-day.is-today .ch-day-label { color: var(--ivory); }
 .ch-day-today {
+  flex: 0 0 auto;
   padding: 2px 7px; border-radius: 2px;
   background: linear-gradient(135deg, #E2C486 0%, #D6B36A 60%, #C7A455 100%);
   color: #081426; font-size: .64rem; font-weight: 700; letter-spacing: .06em;
 }
 .ch-day-count {
-  margin-left: auto; font-size: .67rem; letter-spacing: 0; white-space: nowrap;
+  flex: 0 0 auto; margin-left: auto; font-size: .67rem; letter-spacing: 0; white-space: nowrap;
   color: rgba(250, 248, 243, .48);
 }
 .ch-day-count .c-sms { color: rgba(163, 200, 224, .82); }
