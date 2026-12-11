@@ -401,7 +401,7 @@
       var s = raw.trim();
       if (!s) return;
       if (s.charAt(s.length - 1) !== '구') s += '구';
-      if (!/^[가-힣]{2,5}구$/.test(s)) return;
+      if (!/^[가-힣]{1,5}구$/.test(s)) return;
       if (out.indexOf(s) === -1) out.push(s);
     });
     return out;
