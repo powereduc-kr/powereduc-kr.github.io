@@ -81,6 +81,37 @@
     });
   }
 
+  function query(payload) {
+    var pairs = [];
+    for (var k in payload) {
+      if (!Object.prototype.hasOwnProperty.call(payload, k)) continue;
+      if (payload[k] === undefined || payload[k] === null) continue;
+      pairs.push(encodeURIComponent(k) + '=' + encodeURIComponent(String(payload[k])));
+    }
+    pairs.push('_t=' + Date.now());
+    return API_URL + (API_URL.indexOf('?') < 0 ? '?' : '&') + pairs.join('&');
+  }
+
+  function getJson(payload) {
+    if (!window.fetch || !API_URL) return Promise.reject(new Error('nofetch'));
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+    var opts = { method: 'GET', redirect: 'follow', cache: 'no-store' };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(query(payload), opts).then(function (res) {
+      return res.text();
+    }).then(function (text) {
+      if (timer) clearTimeout(timer);
+      var data;
+      try { data = JSON.parse(text); } catch (e) { throw new Error('bad_response'); }
+      if (!data || typeof data.ok !== 'boolean') throw new Error('bad_response');
+      return data;
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
   var cbSeq = 0;
   function jsonp(payload) {
     return new Promise(function (resolve, reject) {
@@ -106,24 +137,25 @@
 
       window[name] = function (data) { finish(data); };
 
-      var pairs = [];
-      for (var k in payload) {
-        if (!Object.prototype.hasOwnProperty.call(payload, k)) continue;
-        if (payload[k] === undefined || payload[k] === null) continue;
-        pairs.push(encodeURIComponent(k) + '=' + encodeURIComponent(String(payload[k])));
-      }
-      pairs.push('callback=' + encodeURIComponent(name));
-      pairs.push('_t=' + Date.now());
-      script.onerror = function () { finish({ ok: false, code: 'script_error' }); };
-      script.src = API_URL + (API_URL.indexOf('?') < 0 ? '?' : '&') + pairs.join('&');
+      script.onerror = function () { finish(null); };
+      script.src = query(payloadWithCallback(payload, name));
       (document.body || document.head).appendChild(script);
     });
+  }
+
+  function payloadWithCallback(payload, name) {
+    var copy = {};
+    for (var k in payload) {
+      if (Object.prototype.hasOwnProperty.call(payload, k)) copy[k] = payload[k];
+    }
+    copy.callback = name;
+    return copy;
   }
 
   function jsonpRetry(payload, times) {
     return jsonp(payload).catch(function (e) {
       if (times > 1) {
-        return new Promise(function (r) { setTimeout(r, 400); }).then(function () { return jsonpRetry(payload, times - 1); });
+        return new Promise(function (r) { setTimeout(r, 350); }).then(function () { return jsonpRetry(payload, times - 1); });
       }
       throw e;
     });
@@ -134,11 +166,13 @@
     var k;
     if (params) { for (k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k]; } }
     payload.action = action;
-    return jsonpRetry(payload, 2).catch(function (e1) {
-      return postJson(payload).catch(function (e2) {
-        var err = new Error('network');
-        err.detail = (e1 && (e1.name + ':' + e1.message) || 'x') + ' / ' + (e2 && (e2.name + ':' + e2.message) || 'y');
-        throw err;
+    return getJson(payload).catch(function (e0) {
+      return jsonpRetry(payload, 2).catch(function (e1) {
+        return postJson(payload).catch(function (e2) {
+          var err = new Error('network');
+          err.detail = (e0 && (e0.name + ':' + e0.message) || 'x') + ' / ' + (e1 && (e1.name + ':' + e1.message) || 'y') + ' / ' + (e2 && (e2.name + ':' + e2.message) || 'z');
+          throw err;
+        });
       });
     });
   }
