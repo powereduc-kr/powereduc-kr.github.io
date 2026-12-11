@@ -466,11 +466,12 @@
   border: 1px solid rgba(214, 179, 106, .5); border-radius: 3px;
 }
 .lb-admin-title {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
   font-family: var(--font-serif); font-weight: 500;
   font-size: 1rem; letter-spacing: .06em; color: var(--ivory);
 }
 .lb-admin-title em {
-  font-style: normal; margin-left: 8px; padding: 2px 8px;
+  font-style: normal; margin-left: 0; padding: 2px 8px;
   border: 1px solid rgba(214, 179, 106, .55); border-radius: 2px;
   font-family: var(--font-body, inherit); font-size: .62rem; letter-spacing: .14em;
   color: var(--gold-light);
