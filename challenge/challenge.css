@@ -602,10 +602,10 @@
 @media (max-width: 480px) {
   .ch-filters { padding: 9px 9px 8px; }
   .ch-chips { gap: 0; }
-  .ch-chip-row-zones { display: flex; flex-wrap: wrap; gap: 4px; }
+  .ch-chip-row-zones { display: flex; flex-wrap: wrap; gap: 4px; flex: 0 0 100%; width: 100%; }
   .ch-chip-row-gus {
     display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 4px; margin-top: 5px;
+    gap: 4px; margin-top: 5px; flex: 0 0 100%; width: 100%;
   }
   .ch-chip-row-zones .ch-chip { flex: 1 1 0; min-width: 0; }
   .ch-chip-row .ch-chip {
