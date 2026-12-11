@@ -340,34 +340,54 @@
   word-break: keep-all;
 }
 
-.ch-acts { margin-top: 11px; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-.ch-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 42px; padding: 10px 6px; border-radius: 2px;
-  font-size: .82rem; font-weight: 500; letter-spacing: .01em; white-space: nowrap;
-  transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+/* 카드 버튼 — 딱 한 줄: 왼쪽 문자칸 / 오른쪽 전화칸, 각 칸 = 실행 + 완료 ✓ */
+.ch-acts {
+  margin-top: 11px;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 390px에서도 항상 두 칸, 줄바꿈 없음 */
+  gap: 8px;
 }
-.ch-btn-call {
-  min-height: 44px;
+.ch-duo {
+  display: grid; grid-template-columns: minmax(0, 1fr) 32px;
+  height: 44px; min-height: 44px; border-radius: 3px; overflow: hidden;
+  border: 1px solid rgba(8, 20, 38, .16); background: #FFFFFF;
+}
+.ch-duo-main {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-width: 0; padding: 0 4px; border: 0; background: none;
+  font-family: inherit; font-size: .82rem; font-weight: 500; letter-spacing: -.02em;
+  color: var(--navy-ink); white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background .2s var(--ease), color .2s var(--ease);
+}
+.ch-duo-main:hover { background: rgba(8, 20, 38, .035); }
+.ch-duo-check {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; margin: 0; border: 0; border-left: 1px solid rgba(8, 20, 38, .14);
+  background: rgba(8, 20, 38, .045); color: #93A0B0;
+  font-family: inherit; font-size: .92rem; font-weight: 700; line-height: 1;
+  cursor: pointer;
+  transition: background .2s var(--ease), color .2s var(--ease);
+}
+.ch-duo-check:hover { background: rgba(8, 20, 38, .09); color: #3E6E5A; }
+.ch-duo-check[aria-pressed="true"] {
+  background: #1B6B52; border-left-color: #15543F; color: #F6FBF8;
+}
+/* 전화칸 — 남색 바탕에 금색 글씨 */
+.ch-duo-call {
+  border-color: rgba(214, 179, 106, .42);
   background: linear-gradient(135deg, #102741 0%, #081426 100%);
-  color: var(--gold-light); font-weight: 600; letter-spacing: .04em;
-  border: 1px solid rgba(214, 179, 106, .42);
 }
-.ch-btn-call:hover { background: #132C4A; color: var(--gold); }
-.ch-btn-sms {
-  background: #FFFFFF; color: var(--navy-ink);
-  border: 1px solid rgba(8, 20, 38, .16);
+.ch-duo-call .ch-duo-main {
+  color: var(--gold-light); font-weight: 600; letter-spacing: .01em;
 }
-.ch-btn-sms:hover { border-color: rgba(214, 179, 106, .7); }
-.ch-btn-sms-done, .ch-btn-call-done {
-  background: rgba(8, 20, 38, .04); color: #3E4756;
-  border: 1px solid rgba(8, 20, 38, .14);
+.ch-duo-call .ch-duo-main:hover { background: rgba(214, 179, 106, .12); color: var(--gold); }
+.ch-duo-call .ch-duo-check {
+  border-left-color: rgba(214, 179, 106, .3);
+  background: rgba(214, 179, 106, .12); color: rgba(226, 196, 134, .85);
 }
-.ch-btn-sms-done:hover { border-color: rgba(44, 110, 155, .5); color: #2C6E9B; }
-.ch-btn-call-done:hover { border-color: rgba(27, 127, 95, .45); color: #1B7F5F; }
-.ch-btn-sms-done[aria-pressed="true"],
-.ch-btn-call-done[aria-pressed="true"] {
-  background: #1B6B52; color: #F6FBF8; border-color: #1B6B52; font-weight: 600;
+.ch-duo-call .ch-duo-check:hover { background: rgba(214, 179, 106, .24); color: var(--gold); }
+.ch-duo-call .ch-duo-check[aria-pressed="true"] {
+  background: #1B6B52; border-left-color: #15543F; color: #F6FBF8;
 }
 
 /* 문자 미리보기 */
@@ -491,15 +511,18 @@
   .ch-header-inner { padding: 0 14px; }
   .ch-name { font-size: 1rem; }
   .ch-tab { padding: 9px 2px; font-size: .78rem; letter-spacing: -.04em; }
-  .ch-btn { font-size: .79rem; }
+  .ch-duo-main { font-size: .78rem; }
+  .ch-day-count { font-size: .64rem; }
 }
 @media (max-width: 350px) {
   .ch-field { flex-direction: column; }
   .ch-submit { width: 100%; }
+  .ch-duo { grid-template-columns: minmax(0, 1fr) 28px; }
+  .ch-duo-main { font-size: .73rem; }
 }
 @media (min-width: 700px) {
   .ch-tabs { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   .ch-tab { padding: 9px 4px; font-size: .8rem; letter-spacing: -.035em; }
   .ch-card { padding: 17px 18px 15px; }
-  .ch-acts { max-width: 520px; }
+  .ch-acts { max-width: 460px; }
 }

@@ -388,24 +388,40 @@
     if (card.point) wrap.appendChild(el('p', 'ch-point', card.point));
 
     var acts = el('div', 'ch-acts');
-    var call = el('a', 'ch-btn ch-btn-call', '📞 전화 걸기');
-    call.href = telHref(card.phone);
-    acts.appendChild(call);
 
-    var callDoneBtn = el('button', 'ch-btn ch-btn-call-done', '📞 통화 완료');
-    callDoneBtn.type = 'button';
-    callDoneBtn.setAttribute('aria-pressed', 'false');
-    acts.appendChild(callDoneBtn);
-
-    var smsBtn = el('button', 'ch-btn ch-btn-sms', '💬 문자 복사');
+    /* 왼쪽 문자칸 — [💬 문자] 복사 + [✓] 문자 완료 */
+    var smsDuo = el('div', 'ch-duo ch-duo-sms');
+    var smsBtn = el('button', 'ch-duo-main', '💬 문자');
     smsBtn.type = 'button';
+    smsBtn.setAttribute('aria-label', '문자 복사');
+    smsBtn.title = '문자 복사';
     smsBtn.addEventListener('click', function () { copySms(card, smsBtn); });
-    acts.appendChild(smsBtn);
+    smsDuo.appendChild(smsBtn);
 
-    var smsDoneBtn = el('button', 'ch-btn ch-btn-sms-done', '💬 문자 완료');
+    var smsDoneBtn = el('button', 'ch-duo-check', '✓');
     smsDoneBtn.type = 'button';
     smsDoneBtn.setAttribute('aria-pressed', 'false');
-    acts.appendChild(smsDoneBtn);
+    smsDoneBtn.setAttribute('aria-label', '문자 완료 표시');
+    smsDoneBtn.title = '문자 완료';
+    smsDuo.appendChild(smsDoneBtn);
+    acts.appendChild(smsDuo);
+
+    /* 오른쪽 전화칸 — [📞 전화] 발신 + [✓] 통화 완료 */
+    var callDuo = el('div', 'ch-duo ch-duo-call');
+    var call = el('a', 'ch-duo-main', '📞 전화');
+    call.href = telHref(card.phone);
+    call.setAttribute('aria-label', (card.name || '') + ' ' + (card.phone || '') + ' 전화 걸기');
+    call.title = '전화 걸기';
+    callDuo.appendChild(call);
+
+    var callDoneBtn = el('button', 'ch-duo-check', '✓');
+    callDoneBtn.type = 'button';
+    callDoneBtn.setAttribute('aria-pressed', 'false');
+    callDoneBtn.setAttribute('aria-label', '통화 완료 표시');
+    callDoneBtn.title = '통화 완료';
+    callDuo.appendChild(callDoneBtn);
+    acts.appendChild(callDuo);
+
     wrap.appendChild(acts);
 
     if (card.sms) {
@@ -422,8 +438,8 @@
       wrap.classList.toggle('is-sms', st.sms);
       wrap.classList.toggle('is-call', st.call);
       wrap.classList.toggle('is-done', both);
-      setPress(smsDoneBtn, st.sms, '💬 문자 완료', '문자 완료 ✓');
-      setPress(callDoneBtn, st.call, '📞 통화 완료', '통화 완료 ✓');
+      setPress(smsDoneBtn, st.sms, '✓', '✓');
+      setPress(callDoneBtn, st.call, '✓', '✓');
       flag.textContent = both ? '✓ 연락 완료'
         : st.sms ? '💬 문자 완료'
         : st.call ? '📞 통화 완료'
