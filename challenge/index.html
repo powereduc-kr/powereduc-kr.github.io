@@ -60,7 +60,7 @@
     <form class="ch-form" id="lockForm" novalidate>
       <div class="ch-field">
         <label class="ch-sr" for="pw">입장 비밀번호</label>
-        <input class="ch-input" id="pw" name="pw" type="password" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="비밀번호" aria-describedby="lockMsg" required>
+        <input class="ch-input" id="pw" name="pw" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="16" placeholder="비밀번호" aria-describedby="lockMsg" required>
         <button class="ch-submit" id="lockSubmit" type="submit">들어가기</button>
       </div>
       <p class="ch-msg" id="lockMsg" role="status" aria-live="polite"></p>
