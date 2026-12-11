@@ -121,7 +121,15 @@
     var k;
     if (params) { for (k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k]; } }
     payload.action = action;
-    return postJson(payload).catch(function () { return jsonp(payload); });
+    return postJson(payload).then(function (data) {
+      return data;
+    }, function (e1) {
+      return jsonp(payload).catch(function (e2) {
+        var err = new Error('network');
+        err.detail = (e1 && (e1.name + ':' + e1.message) || 'x') + ' / ' + (e2 && (e2.name + ':' + e2.message) || 'y');
+        throw err;
+      });
+    });
   }
 
   /* ================= 화면 준비 ================= */
@@ -275,8 +283,9 @@
     }
   }
 
-  function netError() {
-    return '지금 서버 연결이 지연되고 있습니다. 인터넷 상태를 확인한 뒤 다시 시도해 주세요.';
+  function netError(e) {
+    var d = e && e.detail ? ' [diag ' + e.detail + ']' : '';
+    return '지금 서버 연결이 지연되고 있습니다. 인터넷 상태를 확인한 뒤 다시 시도해 주세요.' + d;
   }
 
   function handleApiError(res, fallback) {
@@ -314,10 +323,10 @@
       } else {
         fail(res && res.error ? res.error : '비밀번호가 맞지 않습니다. 다시 확인해 주세요.');
       }
-    }).catch(function () {
+    }).catch(function (err) {
       busy = false;
       submit.disabled = false;
-      fail(netError());
+      fail(netError(err));
     });
   });
 
