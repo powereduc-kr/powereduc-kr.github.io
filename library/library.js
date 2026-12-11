@@ -96,6 +96,10 @@
         clearTimeout(timer);
         try { delete window[name]; } catch (e) { window[name] = undefined; }
         if (script.parentNode) script.parentNode.removeChild(script);
+        try {
+          window.__pecDbg = window.__pecDbg || [];
+          window.__pecDbg.push({ src: String(script.src || '').slice(-110), data: data });
+        } catch (e3) {}
         if (data && typeof data.ok === 'boolean') resolve(data);
         else reject(new Error('jsonp_failed:' + (data && data.code ? data.code : 'null') + '@' + (script.src || '').slice(-70)));
       }
