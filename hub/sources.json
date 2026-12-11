@@ -1,0 +1,63 @@
+{
+  "_comment": "채널 피드 허브의 연동 채널 정의. scripts/fetch_hub_feed.py 가 이 파일과 블로그·유튜브 RSS를 읽어 feed.json 을 만든다.",
+  "blog": {
+    "name": "네이버 블로그",
+    "label": "블로그",
+    "url": "https://blog.naver.com/neatwibest",
+    "rss": "https://rss.blog.naver.com/neatwibest.xml",
+    "handle": "neatwibest",
+    "note": "김미경의 파워인터뷰 · 파워교육컨설팅 공식 블로그"
+  },
+  "youtube": {
+    "name": "유튜브",
+    "label": "유튜브",
+    "url": "https://www.youtube.com/@powereduc",
+    "channel_id": "UCRTfg0QuWDf6fEBY06WxIsQ",
+    "rss": "https://www.youtube.com/feeds/videos.xml?channel_id=UCRTfg0QuWDf6fEBY06WxIsQ",
+    "handle": "@powereduc",
+    "note": "설명회·프로그램 소개 영상과 쇼츠"
+  },
+  "instagram": {
+    "name": "인스타그램",
+    "label": "인스타",
+    "url": "https://www.instagram.com/poweredu.c/",
+    "handle": "@poweredu.c",
+    "note": "카드뉴스·현장 사진을 가장 먼저 올리는 채널입니다."
+  },
+  "store": {
+    "name": "스마트스토어",
+    "label": "스토어",
+    "url": "https://smartstore.naver.com/powereduc",
+    "handle": "powereduc",
+    "note": "VR 집중력 콘텐츠 등 파워교육컨설팅 프로그램을 바로 구매할 수 있습니다.",
+    "products": [
+      {
+        "title": "VR 집중력 컨텐츠",
+        "url": "https://smartstore.naver.com/powereduc"
+      }
+    ]
+  },
+  "place": [
+    {
+      "name": "파워교육컨설팅 압구정점",
+      "label": "플레이스",
+      "url": "https://map.naver.com/p/entry/place/1514293863",
+      "address": "서울 강남구 압구정로18길 5 3층",
+      "note": "상담·설명회 진행",
+      "thumb": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20251224_42%2F1766516926709DymBk_PNG%2FKakaoTalk_20251222_145638842.png"
+    },
+    {
+      "name": "파워교육컨설팅 용산점",
+      "label": "플레이스",
+      "url": "https://map.naver.com/p/entry/place/1189766154",
+      "address": "서울 용산구 원효로77길 10 엠케이빌딩 B01호",
+      "note": "교육원·교육센터",
+      "thumb": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fnaverbooking-phinf.pstatic.net%2F20250411_12%2F1744378314868Wkrio_JPEG%2F%25C6%25C4%25BF%25F6%25B1%25B3%25C0%25B0%25C4%25C1%25BC%25B3%25C6%25C3%25B7%25CE%25B0%25ED.jpg"
+    }
+  ],
+  "band": {
+    "name": "네이버 밴드",
+    "url": "https://band.us/band/61574425",
+    "note": "원장님들과 자료·일정을 나누는 비공개 밴드입니다."
+  }
+}

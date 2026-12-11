@@ -1,0 +1,62 @@
+rules_version = '2';
+// 파워교육컨설팅 소식·회원 허브 — Cloud Firestore 보안 규칙
+// collections: counters(가입 순번) / members / posts / groupbuys / groupbuy_orders
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // 가입 순번 카운터: 로그인(익명 포함) 사용자가 1씩만 올릴 수 있다.
+    match /counters/{docId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.seq == 1001;
+      allow update: if signedIn()
+        && request.resource.data.seq == resource.data.seq + 1;
+      allow delete: if false;
+    }
+
+    // 회원 정보: 본인 문서만 읽고 만들 수 있다. 아이디·연락처는 변경 불가.
+    match /members/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.id is string
+        && request.resource.data.phone is string;
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.phone == resource.data.phone;
+      allow delete: if false;
+    }
+
+    // 소통 게시판: 로그인 회원만 읽기, 작성자 본인만 수정·삭제
+    match /posts/{postId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() <= 80
+        && request.resource.data.body is string
+        && request.resource.data.body.size() <= 2000;
+      allow update, delete: if signedIn()
+        && resource.data.authorUid == request.auth.uid;
+    }
+
+    // 공동구매 목록: 누구나 읽기, 쓰기는 관리자 콘솔에서만(클라이언트 쓰기 금지)
+    match /groupbuys/{gbId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // 공동구매 신청: 본인 신청만 만들고 읽을 수 있다(수정·삭제 불가).
+    match /groupbuy_orders/{orderId} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.memberId is string
+        && request.resource.data.phone is string
+        && request.resource.data.qty is number;
+      allow update, delete: if false;
+    }
+  }
+}

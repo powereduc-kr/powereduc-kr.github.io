@@ -1,0 +1,794 @@
+{
+ "updated": "2026-12-11T15:52:38+09:00",
+ "counts": {
+  "blog": 50,
+  "youtube": 15,
+  "total": 65
+ },
+ "feeds": {
+  "blog": {
+   "ok": true,
+   "count": 50
+  },
+  "youtube": {
+   "ok": true,
+   "count": 15
+  }
+ },
+ "channels": {
+  "blog": {
+   "name": "네이버 블로그",
+   "label": "블로그",
+   "url": "https://blog.naver.com/neatwibest",
+   "handle": "neatwibest",
+   "note": "김미경의 파워인터뷰 · 파워교육컨설팅 공식 블로그"
+  },
+  "youtube": {
+   "name": "유튜브",
+   "label": "유튜브",
+   "url": "https://www.youtube.com/@powereduc",
+   "handle": "@powereduc",
+   "note": "설명회·프로그램 소개 영상과 쇼츠"
+  },
+  "instagram": {
+   "name": "인스타그램",
+   "label": "인스타",
+   "url": "https://www.instagram.com/poweredu.c/",
+   "handle": "@poweredu.c",
+   "note": "카드뉴스·현장 사진을 가장 먼저 올리는 채널입니다."
+  },
+  "store": {
+   "name": "스마트스토어",
+   "label": "스토어",
+   "url": "https://smartstore.naver.com/powereduc",
+   "handle": "powereduc",
+   "note": "VR 집중력 콘텐츠 등 파워교육컨설팅 프로그램을 바로 구매할 수 있습니다.",
+   "products": [
+    {
+     "title": "VR 집중력 컨텐츠",
+     "url": "https://smartstore.naver.com/powereduc"
+    }
+   ]
+  },
+  "place": [
+   {
+    "name": "파워교육컨설팅 압구정점",
+    "label": "플레이스",
+    "url": "https://map.naver.com/p/entry/place/1514293863",
+    "address": "서울 강남구 압구정로18길 5 3층",
+    "note": "상담·설명회 진행",
+    "thumb": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20251224_42%2F1766516926709DymBk_PNG%2FKakaoTalk_20251222_145638842.png"
+   },
+   {
+    "name": "파워교육컨설팅 용산점",
+    "label": "플레이스",
+    "url": "https://map.naver.com/p/entry/place/1189766154",
+    "address": "서울 용산구 원효로77길 10 엠케이빌딩 B01호",
+    "note": "교육원·교육센터",
+    "thumb": "https://search.pstatic.net/common/?autoRotate=true&quality=100&type=f640_380&src=https%3A%2F%2Fnaverbooking-phinf.pstatic.net%2F20250411_12%2F1744378314868Wkrio_JPEG%2F%25C6%25C4%25BF%25F6%25B1%25B3%25C0%25B0%25C4%25C1%25BC%25B3%25C6%25C3%25B7%25CE%25B0%25ED.jpg"
+   }
+  ],
+  "band": {
+   "name": "네이버 밴드",
+   "url": "https://band.us/band/61574425",
+   "note": "원장님들과 자료·일정을 나누는 비공개 밴드입니다."
+  }
+ },
+ "items": [
+  {
+   "id": "blog-224511030875",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "2027 수능 성적표 12월 11일｜확인 방법과 정시 일정 한 장 정리",
+   "url": "https://blog.naver.com/neatwibest/224511030875",
+   "date": "2026-12-10T12:34:47+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjEyMTBfMjcg/MDAxNzk2ODczNTI3NzU2.TrZKTzo1simvLHsAP06M9RKDDIZOlQhFOyKSEJhDqhIg.GTdwQjZ7VOiYgwfda2c4Pwq1U2FzMFgfxro1gycKZ_gg.PNG/900_3%C6%ED_%C0%CC%B9%CC%C1%F6.png?type=s3",
+   "summary": "파워교육컨설팅입니다. 2027학년도 대학수학능력시험 성적통지표가 2026년 12월 11일 금요일에 나옵니다. 수험생과 학부모님이 가장 궁금해하는 것은 두 가지입니다. 성적표를 어디서 언제 받는지, 그리고 성적이 나온 뒤 정시까지 어떤 일정이 남았는지입니다. 한국교육과정평가원의 시행세부계획과 한국대학교육협의회 일정을 기준으로, 날짜와 시각을 한 번에 정리해 ",
+   "tag": "입시뉴스.컨설팅"
+  },
+  {
+   "id": "yt-gIG0XLOkouo",
+   "type": "youtube",
+   "source": "유튜브",
+   "title": "[2026 초등 설명회] '초등국어', 이제 제대로 가르치겠습니다 | 압구정국어논술학원 (12/17 목 오전 11시)",
+   "url": "https://www.youtube.com/watch?v=gIG0XLOkouo",
+   "date": "2026-12-07T15:03:15+09:00",
+   "thumb": "https://i4.ytimg.com/vi/gIG0XLOkouo/hqdefault.jpg",
+   "summary": "[2026 초등 설명회] '초등국어', 이제 제대로 가르치겠습니다 | 압구정국어논술학원 (12/17 목 오전 11시) 우리 아이, 지금 진정한 국어 공부를 하고 있습니까? 단계적 훈련으로 완성하는 진정한 초등 국어, 23년 전통의 압구정국어논술학원이 시작합니다. 초등 시기 제대로 잡힌 문해력과 독해 습관이 중·고등 국어 실력의 탄탄한 밑바탕이 됩니다. 20",
+   "tag": "영상"
+  },
+  {
+   "id": "yt-WfaBNxfKaS8",
+   "type": "youtube",
+   "source": "유튜브",
+   "title": "🎄 올겨울 우리 아이 문해력 점검! 제2회 전국 문해력 역량평가 (예비초~중학생) #쇼츠 #리드AI",
+   "url": "https://www.youtube.com/watch?v=WfaBNxfKaS8",
+   "date": "2026-12-05T23:25:33+09:00",
+   "thumb": "https://i4.ytimg.com/vi/WfaBNxfKaS8/hqdefault.jpg",
+   "summary": "",
+   "tag": "영상"
+  },
+  {
+   "id": "blog-224505397745",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "에듀조선과 함께하는 리드AI 제2회 전국 문해력 역량평가 안내 (예비초~중학생)",
+   "url": "https://blog.naver.com/neatwibest/224505397745",
+   "date": "2026-12-05T21:07:40+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjEyMDVfMjQx/MDAxNzk2NDcyNDU5NDQ3.bbKC6Tf_2BCG8iamSeFwpPG_dwLeR0rs3oyCvEoNQ2Ag.z0GPogkYSlyZpCZbB21dX67o7a5QldzF6wyFxcGPW7Ug.PNG/900_pickle-1796387781203.png?type=s3",
+   "summary": "안녕하세요, 파워교육컨설팅 김미경 대표입니다. 우리 아이 문해력이 전국에서 어느 정도 위치인지, 단순히 문제를 맞히고 틀리는 결과를 넘어 '어떻게 읽고 이해하는지'까지 객관적으로 확인해 볼 수 있는 평가 일정을 안내해 드립니다. 에듀조선과 함께하는 리드AI 제2회 전국 문해력 역량평가가 곧 시작됩니다. 1. 평가 일정 및 대상 평가 기간: 2026년 12월",
+   "tag": "문해력 독서지도 문의"
+  },
+  {
+   "id": "blog-224495348120",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "[올타실험과학] 12월 8일(화) 오전 11시 유튜브 라이브 사업설명회 안내｜파워교육컨설팅",
+   "url": "https://blog.naver.com/neatwibest/224495348120",
+   "date": "2026-11-28T03:10:28+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjExMjhfMzcg/MDAxNzk1ODAzMDI3NTc2.5iJby7IgBGEL047CwMmOIIrkYN6pXbmjPDzKFDE7ayAg.kKoIP2TNF_Uv8w0IhI30jB46QWbvsFXeE2zmRtuKmN8g.PNG/900_pickle-1795801865120.png?type=s3",
+   "summary": "안녕하세요, 파워교육컨설팅 김미경 대표입니다. 학부모님들께 자주 듣는 질문 중 하나가 “원장님, 실험 과학은 어느 학원으로 보내면 좋을까요?”입니다. 하지만 막상 과학반을 열려고 하면 첫 수업 다음부터가 고민이 됩니다. “다음 주엔 무슨 실험을 하지?”, “실험 재료는 언제 다 구해서 소분하지?” 수업 준비와 재료 구매에 매주 많은 시간이 들기 때문입니다.",
+   "tag": "문해력 독서지도 문의"
+  },
+  {
+   "id": "blog-224494922078",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "2027학년도 수능 성적 발표일과 12월 수시·정시 일정 총정리 (성적표 발급·충원·원서접수까지)",
+   "url": "https://blog.naver.com/neatwibest/224494922078",
+   "date": "2026-11-27T18:45:28+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjExMjdfMjcg/MDAxNzk1NzcyNzI3ODQ3.v3WhKwJmYoGaJphJAXn6hhn066riOxZ1Ru3mB4pnvGUg.oRHTNDQrw5oB8VR-_MGnK9GyrkjlEsQOanwsn5Ll45Mg.PNG/900_pickle-1795772111724.png?type=s3",
+   "summary": "안녕하세요, 파워교육컨설팅입니다. 2027학년도 대학수학능력시험(11월 19일)이 끝나고 이제 본격적인 성적 발표와 수시·정시 일정이 이어집니다. 12월부터 2월까지는 발표·등록·충원 일정이 하루 이틀 차이로 촘촘하게 붙어 있어 날짜를 한눈에 정리해 두는 것이 중요합니다. 한국교육과정평가원(평가원)과 한국대학교육협의회(대교협) 공식 발표 기준으로 수험생과 ",
+   "tag": "입시뉴스.컨설팅"
+  },
+  {
+   "id": "blog-224494901817",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "삼육잉글랩 1:1 맞춤컨설팅 신청",
+   "url": "https://blog.naver.com/neatwibest/224494901817",
+   "date": "2026-11-27T18:25:19+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjExMjdfNjkg/MDAxNzk1NzcxNTE4Njc4.DDxHEBX7XHWzxw5zn1nQCN_sWF2BitvUjy1rpK6qNRMg.FEHW3N1tNJInA5L6lpFJfYcwLN0YGeqh2kUCkx26R_wg.PNG/900_pickle-1795770380043.png?type=s3",
+   "summary": "안녕하세요, 학원의 성장을 함께 설계하는 파워교육컨설팅입니다. 영어학원 원장님들과 상담을 나누다 보면 “우리 학원 커리큘럼과 원생 구성에 맞는 프로그램을 찾고 싶다”, “설명회 일정에 맞추기 어려워 개별적으로 자세히 들어보고 싶다”는 말씀을 많이 주십니다. 그래서 이번에는 공개 설명회뿐만 아니라, 우리 학원 상황에 딱 맞춰 구체적으로 짚어드리는 SDA 삼육",
+   "tag": "영어교육 문의.자료공유"
+  },
+  {
+   "id": "blog-224492037818",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "2028 대입개편 & 고교학점제 총정리편",
+   "url": "https://blog.naver.com/neatwibest/224492037818",
+   "date": "2026-11-25T21:01:26+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjExMjVfMjU0/MDAxNzk1NjA4MDg0MjE0.16NfAspVUny9J00AMm_1Fyb_X2rZBDP37ou8Yppvmxsg.Sni7Bqtve4kJe6bmM5YDxvN3t0gHWYA2qQ8ZT9sJTFAg.PNG/900_pickle-1795606532657.png?type=s3",
+   "summary": "2026년 11월 19일 2027학년도 수능이 끝났습니다. 그리고 이 시험은 현행 '공통과목 + 선택과목' 체제로 치르는 마지막 수능이었습니다. 2028학년도 수능부터는 2022 개정 교육과정에 맞춘 새 체제가 적용됩니다. 바뀌는 것은 시험 과목만이 아닙니다. 내신 등급 체계(9등급 → 5등급)가 바뀌고, 대학별 전형 방법이 달라지고, 고교학점제 이수 기준",
+   "tag": "입시뉴스.컨설팅"
+  },
+  {
+   "id": "yt-sDfGU1c90PY",
+   "type": "youtube",
+   "source": "유튜브",
+   "title": "[D-1 | 대치명인 훈련도감 사업설명회]원장님, 내일 오전10시 30분, 송파우성어반타워 803호에서 가입비 인상 전 마지막 ‘훈련도감’ 사업설명회가 열립니다! 참석예약 문자신청",
+   "url": "https://www.youtube.com/watch?v=sDfGU1c90PY",
+   "date": "2026-11-25T16:08:16+09:00",
+   "thumb": "https://i4.ytimg.com/vi/sDfGU1c90PY/hqdefault.jpg",
+   "summary": "[D-1 | 대치명인 훈련도감 사업설명회] 원장님, 안녕하세요. 파워교육컨설팅 김미경 대표입니다. 내일 오전 10시 30분, 가입비 인상 전 마지막 ‘훈련도감’ 사업설명회가 열립니다! • 일시: 2026. 11. 26 (목) 오전 10:30 • 장소: 서울 송파구 위례송파로 77, 위례우성어반타워 803호 (주차 가능) • 신청: 010-6325-2769 ",
+   "tag": "영상"
+  },
+  {
+   "id": "blog-224491119356",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "정부24 '온동네 돌봄' 겨울방학 신청 가이드 [겨울방학 초등 돌봄, 이제 정부24 한 곳에서｜늘봄학교·다함께돌봄·지역아동센터 한눈에 비교]",
+   "url": "https://blog.naver.com/neatwibest/224491119356",
+   "date": "2026-11-25T10:27:45+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjExMjVfNTUg/MDAxNzk1NTc3MzkxNzA5.B8fxQ-R_wEhbdoakarcmKhrVhOS5pE_C9_PUdzMrT8Ug.ZnTZ7Ze0aOP9L2TczrzAHSarSVZl4snzUWuyMjES7wwg.PNG/900_pickle-1795575436938.png?type=s3",
+   "summary": "겨울방학이 한 달 앞으로 다가왔습니다. 맞벌이 가정에서 가장 먼저 고민되는 것이 \"방학 동안 아이를 어디에 맡길 것인가\"입니다. 그런데 올해는 확인할 곳이 조금 달라집니다. 12월 1일부터 정부24에 '온동네 돌봄'이라는 통합 창구가 열립니다. 지금까지는 학교 돌봄은 교육부, 다함께돌봄센터·지역아동센터·청소년방과후아카데미 같은 마을 돌봄은 보건복지부와 성평",
+   "tag": "교육뉴스"
+  },
+  {
+   "id": "blog-224491079233",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "‘원생 100명 이상 학원으로 성장하는 방법과 운영 전략’",
+   "url": "https://blog.naver.com/neatwibest/224491079233",
+   "date": "2026-11-25T10:01:57+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjExMjVfMTcy/MDAxNzk1NTY4NTE1ODc5.oew85yE0BNm5dZZRe2vk5jAhPPc2qspG121mDOMRIK0g.A3XZB1T2Z91QqVDoA5G4uCif_tkOKuJTm5kNCKsmdLQg.PNG/900_pickle-1795233117361.png?type=s3",
+   "summary": "안녕하세요, 좋은 아침입니다. 오늘 오전 11시, 수원 소재 GLT 영수학원 원장님을 모시고 ‘원생 100명 이상 학원으로 성장하는 방법과 운영 전략’을 주제로 초청 설명회를 진행합니다. 설명회와 더불어 참석 선생님들에 한해 제공되는 특별 가입 혜택도 안내드릴 예정입니다. 잠시 후 오전 10시 30분경 참석 링크를 공유드릴 예정이오니, 관심 있는 선생님들 ",
+   "tag": "수학교육 문의"
+  },
+  {
+   "id": "blog-224487225371",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "2026 수능 국어 만점자 단 261명! 국어학원 원장님, 교재·커리큘럼·상담 고민 이대로 괜찮을까요?",
+   "url": "https://blog.naver.com/neatwibest/224487225371",
+   "date": "2026-11-22T18:22:01+09:00",
+   "thumb": "https://phinf.pstatic.net/image.nmv/blog_2026_11_22_682/qpj7y2xstF_03.jpg?type=f480x480",
+   "summary": "2026 수능 국어 만점자 단 261명! 국어학원 원장님, 교재·커리큘럼·상담 고민 이대로 괜찮을까요? 대치명인 국어 일원화 시스템 ‘훈련도감’ 하나로 해결하세요! ✅ 초등부터 고3까지 전 학년 국어 일원화 로드맵 (아이언~챌린저) ✅ 기초 문해력부터 수능 실전까지 ‘e-훈련도감’ 맞춤 학습 관리 ✅ 지금 도입 시 현판·에코백·브로슈어·도서세트·강사교육·홍",
+   "tag": "문해력 독서지도 문의"
+  },
+  {
+   "id": "yt-nPtq-jerZ-U",
+   "type": "youtube",
+   "source": "유튜브",
+   "title": "국어학원 원장님 필독! 초등~고3 국어 일원화 ‘훈련도감’ 사업설명회 (11/26)",
+   "url": "https://www.youtube.com/watch?v=nPtq-jerZ-U",
+   "date": "2026-11-22T18:08:17+09:00",
+   "thumb": "https://i3.ytimg.com/vi/nPtq-jerZ-U/hqdefault.jpg",
+   "summary": "",
+   "tag": "영상"
+  },
+  {
+   "id": "yt-N_UhduwYv-4",
+   "type": "youtube",
+   "source": "유튜브",
+   "title": "수학학원 시험지 5초 완성 매쓰프로 강남송파지사 무료체험 010-6325-2769",
+   "url": "https://www.youtube.com/watch?v=N_UhduwYv-4",
+   "date": "2026-11-22T11:58:09+09:00",
+   "thumb": "https://i3.ytimg.com/vi/N_UhduwYv-4/hqdefault.jpg",
+   "summary": "",
+   "tag": "영상"
+  },
+  {
+   "id": "blog-224486876768",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "수학학원 원장님, 시험지 만들고 기출 찾는 일 아직도 직접 하세요? 시중교재·학교 교과서 100% 매칭, 75만 문제에서 골라 5초 만에 시험지 완성!",
+   "url": "https://blog.naver.com/neatwibest/224486876768",
+   "date": "2026-11-22T11:49:18+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjExMjJfMjg0/MDAxNzk1MzE1NzU2NDgy.PcRRLK51jUbyziffJyWYKod4xTur-h5e9657vzvRXMEg.vid13SLBzg_5WyqLUFN4kC7QFdWT7ztjFBoRGZWSSUEg.JPEG/900_Screenshot_20261108_230136_Polaris_Office.jpg?type=s3",
+   "summary": "수학학원 원장님, 시험지 만들고 기출 찾는 일 아직도 직접 하세요? 시중교재·학교 교과서 100% 매칭, 75만 문제에서 골라 5초 만에 시험지 완성! 오답 클리닉·학부모 모바일 리포트까지 — 매쓰프로 강남송파지사가 바로 세팅해 드립니다. 무료 체험·도입 문의 (직통): 010-6325-2769 https://www.instagram.com/reel/DgB",
+   "tag": "수학교육 문의"
+  },
+  {
+   "id": "blog-224486098032",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "[초등영어] 11월 24일(화) 삼육잉글랩 파트너 학원 모집 (010-6325-2769)",
+   "url": "https://blog.naver.com/neatwibest/224486098032",
+   "date": "2026-11-21T16:41:07+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjExMjFfMTU5/MDAxNzk1MjQ2ODY2ODcx.B6fMpByjrFcWZJ5QKSim6GwqAjTBg25trviHlFTGclQg.KxXKpXk-6U9GYOgt5b95oZxl9m-M_VYIxEqO3mTJp-4g.PNG/900_pickle-1794971196530.png?type=s3",
+   "summary": "안녕하세요 파워교육컨설팅 김미경 대표입니다. 다가오는 11월 24일(화) 오전 10시 30분에 강남구 유진빌딩에서 56년 전통의 삼육과 새로운 AI 초등 영어 교육이 결합된 「삼육잉글랩」 사업설명회가 열립니다. 초등 영어 원장님과 예비 창업 원장님들께 실제 학원 운영과 신규 원생 모집에 바로 도움이 되는 커리큘럼과 도입 혜택을 직접 확인하실 수 있는 자리로",
+   "tag": "영어교육 문의.자료공유"
+  },
+  {
+   "id": "blog-224485994948",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "우리학원에 맞는 프로그램 찾기",
+   "url": "https://blog.naver.com/neatwibest/224485994948",
+   "date": "2026-11-21T14:51:53+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjExMjFfNDgg/MDAxNzk1MjQwMzEyNzY0._2iI17VUgREAIWaiHEhCc8Fa6iwL9V18o-RVuwNz06gg.rOc5W9A1fiE8n_CvMx-Y2foyyKXvsLjz6g0yUgOU76Ug.PNG/900_pickle-1795233111986.png?type=s3",
+   "summary": "학원을 운영하시는 원장님들, 이런 고민 한 번쯤 있으셨죠? 수학은 매쓰프로, 국어는 훈련도감… 등등 프로그램은 많은데 우리 학원에 뭐가 맞는지 모르겠네ㅠㅠ 문해력·수행평가·학생부까지 학부모 상담 때 설명할 거리가 자꾸 늘고 새로운 프로그램을 들이려면 비용도 부담되고 가성비와 효과를 동시에 고려해야 해서 쉽게 결정하지 못하겠네 파워교육컨설팅은 그 고민을 한 ",
+   "tag": "교육소식"
+  },
+  {
+   "id": "blog-224466166931",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "예비고 윈터스쿨 5차시 운영방법, 수행평가대비 자료문의",
+   "url": "https://blog.naver.com/neatwibest/224466166931",
+   "date": "2026-11-05T16:58:45+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjExMDVfMTg5/MDAxNzkzODY1NTI0MzUx.FUYCkvH6nqYoOa3rr1G2Ut0p2a-d2slYCR4p5-lB2q0g.NMwg3L3iFDmFtE0jUcJtGEv0N4UBWXQeOYA8Uf3jJwkg.JPEG/900_0_Screenshot_20261105_163519_Polaris_Office.jpg?type=s3",
+   "summary": "파워교육컨설팅입니다. 미리 대비하신 학원들은 학생과 학부모님의 입소문을 타고 지역강자로 자리매김합니다. 예비고 학부모님들께서 학설에서 많이 질문하시는 내용과 답을 듣고 안심하시는 이유를 공개해드립니다. 희망하시는 기관은 일정 문의주시기 바랍니다. ■ 문의 - 파워교육컨설팅 010-6325-2769 ■ 장소 - 한국교육파트너스 본사 3층 세미나실 C (서울특",
+   "tag": "진로상담"
+  },
+  {
+   "id": "blog-224463734604",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "NAVER & TOSEL 영어인증시험 IBT 어드벤스드 한시(11.23~11.30) 무료 체험이벤트 신청",
+   "url": "https://blog.naver.com/neatwibest/224463734604",
+   "date": "2026-11-03T17:49:02+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjExMDNfMjMz/MDAxNzkzNjk1NzQxNzc1.LbP-7-01_3UzE8H-xOarKfT_CquqsmyDe3TLdqUgnMUg.9tBIctCkLbvMn78l7QZWSyeDYc3o9MrWGNkjBECb_Sgg.PNG/0_image.png?type=s3",
+   "summary": "안녕하세요 에듀토셀 서울6본부장 김미경입니다. 내년 2027년도 네이버와 함께 진행 할 토셀 성인시장 진입에 앞서 대상 레벨인 \"어드벤스드\"를 IBT형태의 시험을 DB 추출을 위하여 무료로 1회 진행하고자 합니다. 학원 및 관계자 분들에게 전달하여 이번기회에 실력을 테스트 해보실 수 있는 기회를 적극 활용하시길 바라며 안내드립니다. 시험 기간은 11월 23",
+   "tag": "토셀 영어인증시험"
+  },
+  {
+   "id": "blog-224448954253",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "대치명인 훈련도감 강동송파 사업설명회 안내 [26. 11. 26.(목) ]",
+   "url": "https://blog.naver.com/neatwibest/224448954253",
+   "date": "2026-10-21T14:19:12+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjExMjFfMTc0/MDAxNzk1MjQ0MjIyMzk2.qs4pB1T153SpfXiHktguJonn5AfFRYNInIfo4Jy2F74g.tmObC0w-qfq4yhsVKQGPMUbNoPCDvyP8S-kW7zK2wfQg.PNG/900_pickle-1795178216554.png?type=s3",
+   "summary": "안녕하세요 파워교육컨설팅입니다. 국어에 관심있으신 분들께 유익한 내용 올려드립니다. [대치명인] 국어학원 원장님 초청 훈련도감 사업설명회 안내 안녕하십니까 원장님! 대치동 국어의 기준, '대치명인 훈련도감' 사업설명회에 원장님을 정중히 초청합니다. 본 설명회에서는 변화하는 입시 제도에 맞춘 압도적인 국어 커리큘럼과 학원 성장 전략을 공개합니다. 제한된 좌석",
+   "tag": "국어 영역별 자료 문의"
+  },
+  {
+   "id": "blog-224425768190",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "커리어패스포트 알아보기",
+   "url": "https://blog.naver.com/neatwibest/224425768190",
+   "date": "2026-09-29T12:04:54+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA5MjlfMTEx/MDAxNzkwNjUxMDkyOTQ2.L-pfF02bVlOfTK909rzwMqCIfWMhf9F1386kAuRk8J4g.pbDpzwPMqAp53eJjjLq_sl8fPAhKgELPJbLGcHcxMJog.PNG/900_1790650818082.png?type=s3",
+   "summary": "RS라이프 패스포트 서비스 사업설명회 신청링크 => https://forms.gle/uX9zwzqP4uiMFsNA7 리드ai 사용방법 https://visualcamp.notion.site/RoCAT-17d2facb40e18075af70d65cc558a88b 올타실험과학 https://m.blog.naver.com/neatwibest/223828394264",
+   "tag": "입시뉴스.컨설팅"
+  },
+  {
+   "id": "blog-224418587526",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "교육뉴스[20260921] 공유",
+   "url": "https://blog.naver.com/neatwibest/224418587526",
+   "date": "2026-09-21T12:50:55+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA5MjFfMTQ4/MDAxNzg5OTYyNjU0MTEw.MkTwY75Xxu0C5Pj5GS0ZOy4lc6HDGgUWrdIOuq75oNkg.Tr9Ppgd4q8PhDZl7OY4gEFK-ZwVmz3429rMJH4v4OTYg.JPEG/900_Resized_AI%BF%A1_%B4%E4%BA%CE%C5%CD_%B9%AF%B4%C2_%DA%B8%C7%D0%BB%FD%B5%E9%26hellip%3B%BC%F6%C7%D0%BD%C7%B7%C2__1789962464119.jpg?type=s3",
+   "summary": "교육뉴스 공유드립니다. 생각노트 알아보기 https://m.blog.naver.com/neatwibest/223830299418 올타실험과학 https://m.blog.naver.com/neatwibest/223828394264 학쫑프로 https://m.blog.naver.com/neatwibest/224411438962",
+   "tag": "교육뉴스"
+  },
+  {
+   "id": "blog-224414692263",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "공유 교육뉴스[20260917]",
+   "url": "https://blog.naver.com/neatwibest/224414692263",
+   "date": "2026-09-17T11:23:56+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA5MTdfMjg1/MDAxNzg5NjExODM0ODE1.X2BUFaQmVOwvmxcr1bG2BTvf2gKsUVAjrDtHaaDg0KAg.lGXDBUiyOasyXWZq7h6ZGK1Biv2E5PN74PmBeAmKRqog.JPEG/900_Resized_10%B3%E2_%C0%C7%B9%AB%BA%B9%B9%AB_%C1%F6%BF%AA%C0%C7%BB%E7_%C3%B9%C7%D8_%B0%E6%C0%EF%B7%FC_11_1789611750111.jpg?type=s3",
+   "summary": "",
+   "tag": "교육뉴스"
+  },
+  {
+   "id": "blog-224411438962",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "학쫑프로설명회 [26.11.5(목)11시] ; 수행평가 최근 활용방법 상세 설명 포함]",
+   "url": "https://blog.naver.com/neatwibest/224411438962",
+   "date": "2026-09-14T17:10:03+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA5MTVfMTU0/MDAxNzg5NDQ5NTMxNDMy.6GHpAfStxs-hQbbgSfH4jhA3qdt_jZHVNxoqbLblpSAg.g2KouAFICSYyaOh4kwPEppwlrOkwH-CPUZyl2wa1Bskg.PNG/900_IMG_6699.PNG?type=s3",
+   "summary": "원장님, 안녕하세요. 한국교육파트너스 학쫑프로 & 파워교육컨설팅에서 준비한 11. 5.(목) 11시 설명회에 초대합니다. 내년 치러지는 2028학년도 대입부터 5등급제 내신이 처음 반영됩니다. 내신의 변별력이 낮아지면서 이제는 단순히 ‘몇 등급인가’뿐 아니라 학생이 어떤 과목을 이수하고, 수업과 수행평가에서 무엇을 했는지가 더욱 중요해집니다. 특히 학생부 ",
+   "tag": "입시뉴스.컨설팅"
+  },
+  {
+   "id": "blog-224411047617",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "교육뉴스 공유 [20260914]",
+   "url": "https://blog.naver.com/neatwibest/224411047617",
+   "date": "2026-09-14T12:11:25+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA5MTRfMjYx/MDAxNzg5MzU1NDg0NzU3.VcrBrqByVFGngIJVvGNN0zQ9k3c-rGWrwKQCzkSAcDAg.ZVfO733OJzGf3gb9aQGH_Eibf-5DADrPLqLaNDp05YUg.JPEG/900_27%B1%B9%B8%B3%B4%EB%BC%F6%BD%C3%B0%E6%C0%EF%B7%FC_1789355048098.jpg?type=s3",
+   "summary": "교육뉴스 공유 [20260914]입니다. 교육현장에서 오늘도 보람있는 날 되시길 바랍니다. 올타실험과학 https://m.blog.naver.com/neatwibest/223828394264 생각노트 알아보기 https://m.blog.naver.com/neatwibest/223830299418 삼육잉글랩은 https://m.blog.naver.com/ne",
+   "tag": "교육뉴스"
+  },
+  {
+   "id": "blog-224405772641",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "삼육잉글랩 9.9. 설명회 진행중~~",
+   "url": "https://blog.naver.com/neatwibest/224405772641",
+   "date": "2026-09-09T11:25:32+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA5MDlfMTM5/MDAxNzg4OTIwNzMwOTI5.8P9uAgzdzItMIGp7X8jNIKpo39gP6aHyl560yDaPSkMg.5zPi-iHrixZsHT4MvtqaYFOOqrYE7eTOBdsaz_Zn3o4g.JPEG/900_20260909_111756371.jpg?type=s3",
+   "summary": "우리 학생들 영어 문해력 수준 어떤가요~? AI 시대에 맞는 우리 아이들의 영어교육 이제는 제대로 변화해야 합니다♡ 잘 읽고 잘 이해하여 잘 말하며 생각을 잘 표현해서 진짜 영어를 하도록 지도하는 영어학습! 만나보세요! 문의 : 파워교육 010-6325-2769 올타실험과학 https://m.blog.naver.com/neatwibest/2238283942",
+   "tag": "영어교육 문의.자료공유"
+  },
+  {
+   "id": "blog-224405094660",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "교육뉴스 260907",
+   "url": "https://blog.naver.com/neatwibest/224405094660",
+   "date": "2026-09-08T18:35:22+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA5MDhfMTQ4/MDAxNzg4ODYwMTIxNDY5.kHT3q-QkwF6phCq9pInQS_cWPGYhZ9sNzqZO9iLa8ikg.u_bQxsA5odVuXPlLc63jCIJlNdRbZX9P8Udwy3kRU3Ug.JPEG/900_Resized_4%C1%B6_%C5%F5%C0%D4_%B0%C5%C1%A1_%B1%B9%B8%B3%B4%EB%2C_%B0%E6%C0%EF%B7%FC%26middot%3B%C7%D5%B0%DD%BC%B1__1788859997998.jpg?type=s3",
+   "summary": "생각노트 알아보기 https://m.blog.naver.com/neatwibest/223830299418 올타실험과학 https://m.blog.naver.com/neatwibest/223828394264 토셀랩 알아보기 https://m.blog.naver.com/neatwibest/223872956132",
+   "tag": "교육뉴스"
+  },
+  {
+   "id": "blog-224400878232",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "[공유] ♧RS에듀 YDMC 줌멘토링♧ 9월 4일 금 저녁 6시 - 컴퓨터과학과",
+   "url": "https://blog.naver.com/neatwibest/224400878232",
+   "date": "2026-09-04T14:34:29+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA5MDRfMjA5/MDAxNzg4NTAwMDY4MzMz.8VfQCSVI8odIcfPwkeWLfwYTMg9hVnba4ZX8cKF_a-Qg.u-TznhdbTw6gZgPAsLdOuaLETqpPQmRVqNVxMXa7RCgg.PNG/900_1788499908806.png?type=s3",
+   "summary": "♧RS에듀 YDMC 줌멘토링♧ 9월 4일 금 저녁 6시 - 컴퓨터과학과 https://us06web.zoom.us/j/82063305975?pwd=uSfl5noRJmvEITN18OP9gTqlD5tr06.1 올타실험 영재발굴단 https://m.blog.naver.com/neatwibest/224392049293 올타실험과학 https://m.blog.nav",
+   "tag": "진로상담"
+  },
+  {
+   "id": "blog-224394325261",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "삼육잉글랩 가입소식이 계속되는 2026. 8. 29. 부산 벡스코 교육박람회 현장소식입니다.",
+   "url": "https://blog.naver.com/neatwibest/224394325261",
+   "date": "2026-08-29T18:07:14+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA4MjlfMjk1/MDAxNzg3OTk0NDMxNjMw.QAQ2C0TDRPLWQQbFgQi53mwPYGCEnzsIZ2DyqfPoLlgg.YzsHnbKjPKOxXxGLYDUed0jJ6kZL2xZZ_ZHzotDBX-Mg.JPEG/900_1787993600959.jpg?type=s3",
+   "summary": "삼육잉글랩 가입소식이 계속되는 2026. 8. 29. 부산 벡스코 교육박람회 현장소식을 공유드립니다. 이제 9월 9일에는 서울 설명회에서 만나요! 원장님들의 뜨거운 관심과 요청에 따라 긴급 오프라인 서울 설명회 개최! - 원어민 없이 발화량을 높이는 스피킹 시스템 - 문해력에서 표현력까지 이어지는 커리큘럼 - AI와 교실수업을 연결한 3-Step 학습 - ",
+   "tag": "영어교육 문의.자료공유"
+  },
+  {
+   "id": "blog-224392049293",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "영재발굴단 [과학영재] 지원 올타실험과학 문의 안내",
+   "url": "https://blog.naver.com/neatwibest/224392049293",
+   "date": "2026-08-27T14:53:22+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA4MjdfMTIz/MDAxNzg3ODEwMDAxMTY5.ayDQANOpuFZ1fbbKklEPoFEI7R43vn9UyXLauDPKxG4g.ty0VcZR4RLtAuotPxheho_LwU78NWUnj0KXVQrWpLEUg.PNG/900_1787808234651.png?type=s3",
+   "summary": "[SBS 지원서] https://forms.gle/psqabTKSTQUExzB29 [내용] 안녕하세요. SBS 팀입니다. SBS 은 다양한 분야의 영재들을 소개하고, 아이들이 가진 재능과 가능성을 발견하여 응원하고자 하는 취지의 프로그램입니다. 이번에 이 새로운 시즌을 맞아 과학 분야의 영재들을 집중적으로 조명하고자 합니다. 그러던 중 올타 실험과학에서 진",
+   "tag": "과학 실험 문의"
+  },
+  {
+   "id": "blog-224382049074",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "[공유자료] 교육뉴스20260818",
+   "url": "https://blog.naver.com/neatwibest/224382049074",
+   "date": "2026-08-18T12:26:04+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA4MThfMTgw/MDAxNzg3MDIzNTU1NjY2.NIdrZLZhFaa5aHpslr5gsGpFjKxoZbDOPTKab0XQa3kg.1vVpT8WsWuASVI9NvUUY0TxypWH7YPH3MSGi1namheMg.JPEG/900_Resized_%BD%BA%B8%B6%C6%AE%C6%F9_%BE%F8%B4%C2_%C7%D0%B1%B3_2%C7%D0%B1%E2%BA%CE%C5%CD_%C0%FC%B1%B9_%C8%AE_1787023340955.jpg?type=s3",
+   "summary": "교육뉴스 20260818 공유드립니다! 토셀랩 알아보기 https://m.blog.naver.com/neatwibest/223872956132 [리드 AI 알아보기] https://m.blog.naver.com/neatwibest/224284537284 생각노트 알아보기 https://m.blog.naver.com/neatwibest/223830299418",
+   "tag": "교육뉴스"
+  },
+  {
+   "id": "blog-224374338301",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "매쓰프로! 차별화된 고품질 문항제작 문제 퀄리티는 직접 체험해보셔요^^",
+   "url": "https://blog.naver.com/neatwibest/224374338301",
+   "date": "2026-08-10T20:15:02+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA4MTBfMTA1/MDAxNzg2MzYwNTAxNDgy.BsTsr4nqWsdhWbzl6L5PqDUldY4N-JMcruZZKKTgfg4g.eQr6OYte7m9F0ujtv72ktK5IUKBaDxzQqBtSm7qHq4Ag.PNG/900_1786331073926.png?type=s3",
+   "summary": "체험신청은 010.6325.2769입니다. 안녕하세요 파워교육컨설팅 대표 김미경입니다. 교육사업에 필요한 교과 학습컨텐츠, 비교과 학생부 관리,학부모상담 툴 및 운영전반 문의주시면 귀원의 성장과 발전에 협력하겠습니다. 학교내신기출 원문제 있으니 체험해보시고요. 최고의 가입조건입니다 8월 방특도 잘하시고 무더위에 힘내시길 응원드립니다. #매쓰프로 수학 #SD",
+   "tag": "수학교육 문의"
+  },
+  {
+   "id": "blog-224373787992",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "교육뉴스[20260810]공유",
+   "url": "https://blog.naver.com/neatwibest/224373787992",
+   "date": "2026-08-10T11:40:43+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA4MTBfNjUg/MDAxNzg2MzI5NjQxNjQy.hvizIJd2BAPVwl1IoOX1cR-WsvsI59IPtXUOHSVUHEkg.6sicrgGlUpvYUg3uvTeSS6c0jU4j-2EY775flByMceog.JPEG/900_%B3%BB%B3%E2_%C0%C7%B4%EB_%BD%C5%C0%D4%BB%FD_%C0%FD%B9%DD%C0%BA_%C1%F6%B9%E6_%C7%D0%BB%FD%C0%B8%B7%CE_1786329400173.jpg?type=s3",
+   "summary": "안녕하세요^^ 교육뉴스 공유드립니다 . 무더위 건강관리 잘하시고요~ 토셀랩 알아보기 https://m.blog.naver.com/neatwibest/223872956132 생각노트 알아보기 https://m.blog.naver.com/neatwibest/223830299418",
+   "tag": "교육뉴스"
+  },
+  {
+   "id": "blog-224359138821",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "교육뉴스 [20260727]",
+   "url": "https://blog.naver.com/neatwibest/224359138821",
+   "date": "2026-07-27T11:48:42+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA3MjdfNzgg/MDAxNzg1MTIwNTIwNzkw.kCnuLymZqZS9cRQtkTHCpmS3PwFG7Kgaj3XrZEPmqtsg.9QQFm4M6Cm_aHNdCeLBkGhwWeXQffRCbYruGR0GS8FAg.JPEG/900_Resized_%B4%EB%C7%D0_%BF%D6_%B0%A1%B3%AA%BF%E4_%26hellip%3B_%C3%EB%BE%F7_%C8%F1%B8%C1_%B0%ED%B1%B3%BB%FD_2%B3%E2_1785119956837.jpg?type=s3",
+   "summary": "교육뉴스 공유드립니다. 무더위에 건강 잘 지키시고 좋은 날 되시길 바랍니다^^ 훈련도감 안내 블로그 https://m.blog.naver.com/neatwibest/224312950865 생각노트 알아보기 https://m.blog.naver.com/neatwibest/223830299418 [리드 AI 알아보기] https://m.blog.naver.co",
+   "tag": "교육뉴스"
+  },
+  {
+   "id": "blog-224338953293",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "토셀 오승연 교수님 채널과 공동 기획한 [AI 시대 영어학원 탐구 시리즈]",
+   "url": "https://blog.naver.com/neatwibest/224338953293",
+   "date": "2026-07-07T10:38:17+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA3MDdfMTYg/MDAxNzgzMzg4Mjk1OTcy.EVUY9Hw1lDY7kEpS_h0Tnt2mIUIm8uaoSjNq3Hda2Q0g.CEXhzXu4v9offNHDcyxIFHuP1b6LfnqiYJcD5g_4lbwg.PNG/900_BandPhoto_2024_11_20_13_40_00_3.png?type=s3",
+   "summary": "안녕하세요 파워교육컨설팅 김미경입니다. 토셀 오승연 교수님 채널과 공동 기획한 [AI 시대 영어학원 탐구 시리즈] 신규 숏폼 영상을 공유해 드립니다. 대형 프랜차이즈 간판 없이 오직 TOSEL Lab의 공신력과 데이터 시스템만으로 중소도시에서 대박 난 원장님의 생생한 실제 성공 스토리입니다. [영상 링크 공유하기] - 인스타그램 릴스: https://www",
+   "tag": "토셀 영어인증시험"
+  },
+  {
+   "id": "blog-224338122714",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "[공유] 대한민국 NO.1 올타실험과학 온라인 사업설명회",
+   "url": "https://blog.naver.com/neatwibest/224338122714",
+   "date": "2026-07-06T15:33:22+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA3MDZfMTgg/MDAxNzgzMzE5NjAwMzE5.UCDqlTAsz6xokUD5XPKbjQIp4EHFVP7dI-2tI6_AXqog.uQCHchgph8AH75M4Hqq4d6i_y5r1CIj2WUvHwR2U5SQg.JPEG/BandPhoto_2024_09_21_21_06_39.jpg?type=s3",
+   "summary": "대한민국 NO.1 올타실험과학 온라인 사업설명회 ▶ 전국 300개 학원이 선택한 이유, 직접 확인해 보십시오. ✔ 아이들이 즐거워하고 ✔ 학부모가 신뢰하며 ✔ 학원의 수익까지 높이는 올타실험과학의 차별화된 운영 시스템을 공개합니다. ▶ 왜 올타실험과학일까요? ✔ 초등 교과과정 100% 연계 실험과학 ✔ 본사의 체계적인 매월 실험 교육영상 제공 ✔ 초보 원장",
+   "tag": "과학 실험 문의"
+  },
+  {
+   "id": "blog-224335464736",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "TOSEL2학기 학원 브랜딩 전환의 골든타임 - TOSEL Lab 심사신청",
+   "url": "https://blog.naver.com/neatwibest/224335464736",
+   "date": "2026-07-03T16:40:15+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA3MDNfMjQ4/MDAxNzgzMDY0NDEzNTMx.oS3PoX3pEGqS1ZluWvzZeykSPRyb0VRZl0mf_wmjUJEg.FZn2er2NduX9bV99qKgXoS43NyVPYb72G-9kY1fOOtIg.PNG/900_1740710624950.png?type=s3",
+   "summary": "TOSEL [7월, 2학기 학원 브랜딩 전환의 골든타임 - TOSEL Lab 심사신청] ■ 여름방학 등록 시즌, 학원 브랜딩을 바꿀 절호의 타이밍 7월은 학부모들이 2학기 학원을 결정하는 골든타임입니다. ■ 고려대학교 인증 TOSEL 누적 응시 데이터 100만 건, 지역 독점 운영권 학원 브랜딩의 기준을 바꿀 지정교육기관, 지금 심사신청 하세요. ■ 7월 ",
+   "tag": "토셀 영어인증시험"
+  },
+  {
+   "id": "blog-224335406239",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "[공유] [SDA삼육잉글랩 사업설명회 초대]",
+   "url": "https://blog.naver.com/neatwibest/224335406239",
+   "date": "2026-07-03T15:49:47+09:00",
+   "thumb": "",
+   "summary": "[SDA삼육잉글랩 사업설명회 초대] 공식 론칭 단 한 달 만에 30개점 달성! 이미 많은 원장님들이 선택하고 있는, SDA삼육잉글랩의 경쟁력을 사업설명회에서 직접 확인하세요! ◎왜 SDA삼육잉글랩일까요? ▶56년 업력의 탄탄한 브랜드 신뢰도 ▶3-Step 시스템으로 수업 운영 효율 극대화 ▶최신 AI 기술을 접목한 지속 업데이트형 러닝 프로그램 지금 영어교",
+   "tag": "영어교육 문의.자료공유"
+  },
+  {
+   "id": "blog-224332128007",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "수시 상담 준비로 아직도 밤새워 생기부 읽으시나요?",
+   "url": "https://blog.naver.com/neatwibest/224332128007",
+   "date": "2026-06-30T19:53:15+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA2MzBfNDYg/MDAxNzgyODE2Nzk0NTM1.UkGy2nH7e8FLZFyINKj2HObQb66g8Y-FUZM-Qg3onKYg.t3F9BSxPP5OjZ1JRENVTwhrk29No48iEtp5-NwYhoNMg.PNG/900_1782816388861.png?type=s3",
+   "summary": "수시 상담 준비로 아직도 밤새워 생기부 읽으시나요? 기말고사 종료와 동시에 시작되는 상담 시즌, '바이브온A'가 원장님의 상담 준비 부담을 ZERO로 만들어 드립니다. 원장님은 번거로운 서류 취합도, 학교별 입시 요강 하나하나 찾아보실 필요도 없습니다. - 원장님 부담 ZERO: 학생이 자기 생기부(PDF)를 직접 등록하면, 원장님은 마우스 클릭 한 번으로",
+   "tag": "입시뉴스.컨설팅"
+  },
+  {
+   "id": "blog-224330524286",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "교육뉴스[20260629]공유",
+   "url": "https://blog.naver.com/neatwibest/224330524286",
+   "date": "2026-06-29T13:27:48+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA2MjlfMjcz/MDAxNzgyNzA3MjY2MzU5.ZBWm3aoqTT1OIi-Pe81OvkiU5zqt8zNBGpR1QCAeRogg.1ohoeC-7d2wBzKJtCxy5mihZkANH61iSSgQvcB6a8-Qg.JPEG/Resized_%C4%DA%B7%CE%B3%AA_%BC%BC%B4%EB%C0%C7_%C7%D0%B7%C2_%B0%E1%BC%D5_%BF%A9%C6%C4_%C1%DF3_%BC%F6%C7%D0__1782704588037.jpg?type=s3",
+   "summary": "생각노트 알아보기 https://m.blog.naver.com/neatwibest/223830299418",
+   "tag": "교육뉴스"
+  },
+  {
+   "id": "blog-224327860324",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "교육뉴스[20260626]공유",
+   "url": "https://blog.naver.com/neatwibest/224327860324",
+   "date": "2026-06-26T12:23:32+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA2MjZfMjY1/MDAxNzgyNDQ0MjEwODcx.xUBFApNIMj6UqwHz6UssM8X4NKpSNwQcQvTUchJWMqEg.6BDbVA-CPhVaLxw2-fmZ9SJhX_giWtNH5biI_N6-umYg.JPEG/900_Resized_%BA%F1%BE%EE%B0%A1%B4%C2_%C3%CA%B5%EE%B1%B3%26hellip%3B_4%B0%F7_%C1%DF_1%B0%F7_%C7%D0%BB%FD_60%B8%ED__1782444120180.jpg?type=s3",
+   "summary": "생각노트 알아보기 https://m.blog.naver.com/neatwibest/223830299418",
+   "tag": "교육뉴스"
+  },
+  {
+   "id": "blog-224323263385",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "교육뉴스[20260622]공유",
+   "url": "https://blog.naver.com/neatwibest/224323263385",
+   "date": "2026-06-22T12:04:40+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA2MjJfNSAg/MDAxNzgyMDk3NDc4ODM5.SsNXoVlWPOn_meqd5K08-YvaKJU2WEcGfUhz_I0VQaYg.ixhsM4hqQHaQekAcG4C2UxybY9ME4jSjp-5mUy8ArJsg.JPEG/900_Resized_AI%BD%C3%B4%EB_%C3%CA%B5%EE%BB%FD_%C4%A1%B8%A6_%BC%F6%B4%C9%2C_%C0%FD%B4%EB%C6%F2%B0%A1%26middot%3B%B3%ED_1782097269863.jpg?type=s3",
+   "summary": "안녕하세요. 파워교육컨설팅입니다. 교육뉴스 공유드립니다. 생각노트 알아보기 https://m.blog.naver.com/neatwibest/223830299418",
+   "tag": "교육뉴스"
+  },
+  {
+   "id": "blog-224317931340",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "훈련도감 입문교육 유튜브 라이브 링크 공지드립니다.",
+   "url": "https://blog.naver.com/neatwibest/224317931340",
+   "date": "2026-06-16T19:02:21+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA2MTZfMjMw/MDAxNzgxNjA0MTQwMjY4.FTD3FZGCqlJXqfGiOQ9VXl2ezNTu2xD3cLfVAoAUvFcg.ro0n7d3E6a43X29qp8ksZRvtdYCW80ZDOwpb0tt6pAAg.JPEG/900_1781078816632.jpg?type=s3",
+   "summary": "내일 교육 참석자는 샘플교재 또는 견본 교재 챙겨서 오시고요. 원장님과 강사님은 꼭 아래 해당 영상도 미리 보고 오시면 면 도움이 되십니다. 국어 학습프로그램 '훈련도감' 안내입니다. ‘훈련도감’은 입시 명문 대치명인학원이 만든 차별화 된 국어 전문 학습 프로그램으로 학원의 경쟁력을 올려줄 유용한 도구라 생각됩니다. 훈련도감과의 만남은 기회가 될 것입니다.",
+   "tag": "문해력 독서지도 문의"
+  },
+  {
+   "id": "blog-224312950865",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "훈련도감 7월 14일 압구정 설명회",
+   "url": "https://blog.naver.com/neatwibest/224312950865",
+   "date": "2026-06-11T16:25:05+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA3MTJfMzcg/MDAxNzgzODQxNTA5MzQx.VmzmLpunquzgTH7xmSEWOFtDaNH_3koMD2xoCC3x9d0g.eJt45DeUbdy6JVhUnCIvmHWMRb207j_JzQEnAn2niyYg.JPEG/900_1783841045831.jpg?type=s3",
+   "summary": "안녕하세요 파워교육컨설팅입니다. 국어 성적향상에 도움되실 내용입니다. 프리미엄국어 훈련도감 7월 설명회 안내 7월 강남 압구정 설명회를 개최합니다. 조기 마감이 예상되오니 지금 예약바랍니다. 일시: 7 월 14일 (화요일) 오전 10:30 ~ 12:00 장소: 파워교육컨설팅 압구정점 서울시 강남구 압구정로 18길 5. 3층 문의 및 신청 예약 접수 파워교육",
+   "tag": "문해력 독서지도 문의"
+  },
+  {
+   "id": "blog-224304838208",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "[공유] 공간 활용 방법",
+   "url": "https://blog.naver.com/neatwibest/224304838208",
+   "date": "2026-06-03T16:25:48+09:00",
+   "thumb": "",
+   "summary": "공간 활용은 수직 공간 적극 활용, 다기능 가구 사용, 그리고 죽은 자투리 공간(코너, 틈새)을 공략하는 것이 핵심입니다. 바닥 면적을 비워 개방감을 확보하고, 수납 효율을 높여 좁은 공간도 넓고 쾌적하게 사용할 수 있습니다. 주요 공간 활용 아이디어 1. 수직 공간 활용 벽면 수납: 바닥에 가구를 두는 대신 벽 선반을 설치해 책, 소품, 자주 쓰는 물건을",
+   "tag": "일상이야기"
+  },
+  {
+   "id": "blog-224304812662",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "교육뉴스공유[260601]",
+   "url": "https://blog.naver.com/neatwibest/224304812662",
+   "date": "2026-06-03T15:51:41+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA2MDNfMTkw/MDAxNzgwNDY5NDk4OTM2.DqRgsm7rxgMbHD7vO1X1R3RX4gfyv-lW2Tz7naQyq0Qg.wwS4uq7OlIjpG5T1B_HjpJJr8DI0yo-8-kpswOpNb_4g.PNG/26%BF%B5%C0%E7%C7%D0%B1%B3%B0%E6%C0%EF%B7%FC_1780469144481.png?type=s3",
+   "summary": "교육뉴스[260601] 공유드립니다. 탑재가 늦어졌습니다. 6월 모평이 내일이네요. 학생들, 학부모님들, 선생님들 모두 힘내시고 다가오는 기말고사 준비도 잘하시길 응원드립니다.",
+   "tag": "교육뉴스"
+  },
+  {
+   "id": "blog-224299159703",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "영어 단어는 외우면서 국어 어휘는 그냥 당연히 알게 되나?",
+   "url": "https://blog.naver.com/neatwibest/224299159703",
+   "date": "2026-05-28T16:48:42+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA1MjhfMTA2/MDAxNzc5OTU0NTIwNTky.Z2-8LYl_ZkDFBUJvcPbFryAs0L-kn7weIsmtJ0ndJr8g.RfPaSWmUaWx3WsL613BZwWonMzv5weqf08zE-PcnyX8g.PNG/900_BandPhoto_2026_05_28_16_40_50_5.png?type=s3",
+   "summary": "[리드 AI 알아보기] https://m.blog.naver.com/neatwibest/224284537284",
+   "tag": "문해력 독서지도 문의"
+  },
+  {
+   "id": "blog-224297180315",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "[공유] [SDA삼육잉글랩 사업설명회 초대]",
+   "url": "https://blog.naver.com/neatwibest/224297180315",
+   "date": "2026-05-26T20:16:57+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA1MjZfMjg3/MDAxNzc5Nzk0MjE2NjYw.3vu0WhL1ztdAFHG6570rxfnHldS6z6sP9KOb4yxmAW4g.l-_gAj018prsYHnz8IV4DUiI0SLR-WDJ9pARLWmra-Mg.PNG/900_1779794206205.png?type=s3",
+   "summary": "[SDA삼육잉글랩 사업설명회 초대] 공식 론칭 단 한 달 만에 30개점 달성! 이미 많은 원장님들이 선택하고 있는, SDA삼육잉글랩의 경쟁력을 사업설명회에서 직접 확인하세요! ◎왜 SDA삼육잉글랩일까요? ▶56년 업력의 탄탄한 브랜드 신뢰도 ▶3-Step 시스템으로 수업 운영 효율 극대화 ▶최신 AI 기술을 접목한 지속 업데이트형 러닝 프로그램 지금 영어교",
+   "tag": "영어교육 문의.자료공유"
+  },
+  {
+   "id": "blog-224293240665",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "교육뉴스 공유[20260522]",
+   "url": "https://blog.naver.com/neatwibest/224293240665",
+   "date": "2026-05-22T11:05:33+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA1MjJfMjA5/MDAxNzc5NDE1NTMyMDIz.gQ0tOS4YFX6Ya0e5n75-Joauv9H7Hm18FnCkrSa5pxQg.3NblG6pMrs3CLyekJV38KNHwTR33J410K1HUy1XAMzAg.JPEG/%C7%D0%B1%B3%BF%A1_%BE%F8%B4%C2_%B0%FA%B8%F1%C0%BA_%BF%C2%B6%F3%C0%CE%C0%B8%B7%CE_1779415337361.jpg?type=s3",
+   "summary": "●학생부 교과전형 https://m.naeil.com/news/read/589246",
+   "tag": "교육뉴스"
+  },
+  {
+   "id": "blog-224286625227",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "[공유] [학쫑프로] 학생부 관리의 마스터키, 온라인 사업설명회 초청 안내",
+   "url": "https://blog.naver.com/neatwibest/224286625227",
+   "date": "2026-05-15T17:36:07+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA1MTVfMjAg/MDAxNzc4ODM0MTY1Nzg2.IwaSgzARTTAmWclPhorQRWgSoNYLCy9QPl2RK0ER6-0g.MGz6oJWMAzX5wUaHaPrAmBaAzhqUobH8fqNX_ZDUEdcg.PNG/900_%C1%A6%B8%F1%C0%BB-%C0%D4%B7%C2%C7%D8%C1%D6%BC%BC%BF%E4_.png?type=s3",
+   "summary": "[학쫑프로] 학생부 관리의 마스터키, 온라인 사업설명회 초청 안내 안녕하세요, 원장님! 중간고사가 끝나고 곧바로 이어지는 '수행평가 시즌', 어떻게 진행하고 계시나요? 한 가지 더! 학쫑프로가 완벽하게 리뉴얼된 사실 알고 계신가요? 저희 학쫑프로에서 학원의 경쟁력을 확실하게 올려줄 온라인 사업설명회를 준비했습니다. 이번 설명회를 통해 변화된 입시의 핵심을 ",
+   "tag": "입시뉴스.컨설팅"
+  },
+  {
+   "id": "blog-224285701911",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "평생커리어 관리서비스",
+   "url": "https://blog.naver.com/neatwibest/224285701911",
+   "date": "2026-05-14T20:43:32+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA1MTRfMTUg/MDAxNzc4NzU5MDExMTcz.GQgDvfOybofFgY1eK30YLnr-VxOv8mnGrrvuoces9KIg.SDdTqBblJ02fC5sT0LWDFEz4wQT9WAcK9UDFbNbfcDEg.PNG/900_1778758637349.png?type=s3",
+   "summary": "",
+   "tag": "진로상담"
+  },
+  {
+   "id": "blog-224284578664",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "디지털배지",
+   "url": "https://blog.naver.com/neatwibest/224284578664",
+   "date": "2026-05-13T21:27:18+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA1MTNfMTQ3/MDAxNzc4Njc1MjM2OTE3.WCbooN21LFmvb0dL86vjEJDmD-vtJX6v_mhrrXUhW1sg.q-IA2Gdv2AS8qWO8LYWKhCx-AWeEaaRDkUMx_OWVSUkg.PNG/1778675012927.png?type=s3",
+   "summary": "[언제 어디서나 꺼내보는 나의 커리어 리스트] 그동안 열심히 쌓은 커리어를 인증 배지로 바로 공유합니다. 자세한 활용방법은 문의주시기 바랍니다.",
+   "tag": "진로상담"
+  },
+  {
+   "id": "blog-224284537284",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "문해력 솔루션은 리드 AI",
+   "url": "https://blog.naver.com/neatwibest/224284537284",
+   "date": "2026-05-13T20:39:35+09:00",
+   "thumb": "https://phinf.pstatic.net/image.nmv/blog_2026_05_13_3965/Oruylo5zTk_03.jpg?type=f480x480",
+   "summary": "로켓진단 체험 신청 희망하시는 분은 요청하시기 바랍니다.",
+   "tag": "문해력 독서지도 문의"
+  },
+  {
+   "id": "blog-224280743134",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "코칭으로 키우는 아이 출판기념회",
+   "url": "https://blog.naver.com/neatwibest/224280743134",
+   "date": "2026-05-10T15:14:03+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjA1MTBfMjE4/MDAxNzc4MzkzNjM5ODI0.PyfEbiX3m8FI4thLY8LF1htr94rnk-I8zXY319TLQFQg.m65pdm7kUWOloY57rkjGYfv9vF4x2rPvhWUInuP5Gc0g.JPEG/900_1778393412941.jpg?type=s3",
+   "summary": "",
+   "tag": "일상이야기"
+  },
+  {
+   "id": "blog-224279214852",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "[공유] 국민성장펀드 알아보기",
+   "url": "https://blog.naver.com/neatwibest/224279214852",
+   "date": "2026-05-08T18:54:29+09:00",
+   "thumb": "",
+   "summary": "국민성장펀드는 AI·반도체 등 첨단 산업 육성을 위해 5년간 총 150조 원 규모로 조성되는 정부 주도 정책 펀드입니다. 2026년 5월 말 출시 예정이며, 3년 이상 투자 시 최대 40% 소득공제 및 배당소득 9% 분리과세 혜택을 제공하여 직장인 및 개인 투자자에게 유망한 절세 상품입니다. 국민성장펀드 핵심 상세정보 (2026년 기준) 투자 대상 및 목표",
+   "tag": "일상이야기"
+  },
+  {
+   "id": "yt-D7AzeqjAhEQ",
+   "type": "youtube",
+   "source": "유튜브",
+   "title": "2025년 11월 25일",
+   "url": "https://www.youtube.com/watch?v=D7AzeqjAhEQ",
+   "date": "2025-11-25T16:04:30+09:00",
+   "thumb": "https://i1.ytimg.com/vi/D7AzeqjAhEQ/hqdefault.jpg",
+   "summary": "",
+   "tag": "영상"
+  },
+  {
+   "id": "yt-VRWt5jlInfM",
+   "type": "youtube",
+   "source": "유튜브",
+   "title": "비둘기 참치캔",
+   "url": "https://www.youtube.com/watch?v=VRWt5jlInfM",
+   "date": "2024-06-18T11:26:13+09:00",
+   "thumb": "https://i3.ytimg.com/vi/VRWt5jlInfM/hqdefault.jpg",
+   "summary": "",
+   "tag": "영상"
+  },
+  {
+   "id": "yt-AMnkxs8QH00",
+   "type": "youtube",
+   "source": "유튜브",
+   "title": "지사가 뭉치면 법안 통과됩니다!!! 선배지사장님의 격려",
+   "url": "https://www.youtube.com/watch?v=AMnkxs8QH00",
+   "date": "2023-08-08T11:08:45+09:00",
+   "thumb": "https://i2.ytimg.com/vi/AMnkxs8QH00/hqdefault.jpg",
+   "summary": "시급한 지사보호법안 통과를 위한 지사 당면과제 (국회청문회 진행과정 및 지사의 법적보호 입법을 위한 방향제시)",
+   "tag": "영상"
+  },
+  {
+   "id": "yt-17AIoD8U77E",
+   "type": "youtube",
+   "source": "유튜브",
+   "title": "법의 사각지대 안타까운 전국 지사들 (지사법안에 대한 설명영상)",
+   "url": "https://www.youtube.com/watch?v=17AIoD8U77E",
+   "date": "2023-08-07T21:41:11+09:00",
+   "thumb": "https://i2.ytimg.com/vi/17AIoD8U77E/hqdefault.jpg",
+   "summary": "",
+   "tag": "영상"
+  },
+  {
+   "id": "yt-RHqFDSjhuk8",
+   "type": "youtube",
+   "source": "유튜브",
+   "title": "소리만 먼저 들어보세요 이것은 어떤 소리일까요?",
+   "url": "https://www.youtube.com/watch?v=RHqFDSjhuk8",
+   "date": "2023-03-23T23:58:13+09:00",
+   "thumb": "https://i3.ytimg.com/vi/RHqFDSjhuk8/hqdefault.jpg",
+   "summary": "정답은 낙지.쭈꾸미 볶음요리를 할 때 소리였습니다.^^",
+   "tag": "영상"
+  },
+  {
+   "id": "yt-bYhfhpnlw8E",
+   "type": "youtube",
+   "source": "유튜브",
+   "title": "온라인심리검사 진로적성검사 로그인부터 결과보기까지 #RS에듀컨설팅 #심리검사 #파워교육컨설팅 #vita편집 #아동청소년심리지원서비스",
+   "url": "https://www.youtube.com/watch?v=bYhfhpnlw8E",
+   "date": "2023-03-13T14:47:57+09:00",
+   "thumb": "https://i3.ytimg.com/vi/bYhfhpnlw8E/hqdefault.jpg",
+   "summary": "[검사종류 예시] RS애니어그램 RS성격특질 RS스트레스 RS의사소통유형 RS행복지수 RS정서검사 RS심리검사측정 RS AT 종합적성검사 RS LEDI 학습정서검사 RS 학부모 자녀교육 역량검사 RS 커플진단검사/결혼생활 만족도 검사 RS 발달검사 RS 학습자 유형검사 RS DISC 검사 RS 이고그램 검사",
+   "tag": "영상"
+  },
+  {
+   "id": "yt-MOv1c6QYj10",
+   "type": "youtube",
+   "source": "유튜브",
+   "title": "심리검사 로그인방법 RS진로적성검사 검사방법",
+   "url": "https://www.youtube.com/watch?v=MOv1c6QYj10",
+   "date": "2023-03-13T14:07:38+09:00",
+   "thumb": "https://i2.ytimg.com/vi/MOv1c6QYj10/hqdefault.jpg",
+   "summary": "아이디.비번을 입력하고 로그인후 원하시는 심리검사를 하실 때 참고하실 영상입니다. 검사가 완료되면 결과보기가 바로 가능하기 때문에 상담선생님께서는 이 점 유의하시길 바랍니다.",
+   "tag": "영상"
+  },
+  {
+   "id": "yt-PXVFptWLsm8",
+   "type": "youtube",
+   "source": "유튜브",
+   "title": "심리검사방법",
+   "url": "https://www.youtube.com/watch?v=PXVFptWLsm8",
+   "date": "2023-03-09T21:43:21+09:00",
+   "thumb": "https://i1.ytimg.com/vi/PXVFptWLsm8/hqdefault.jpg",
+   "summary": "RS에듀 심리검사 회원등록방법과 검사종류 간략안내",
+   "tag": "영상"
+  },
+  {
+   "id": "yt-TwpzL14cxik",
+   "type": "youtube",
+   "source": "유튜브",
+   "title": "3.1절은 역사적으로 어떤 의미가 있나요? #3.1절 #Chat Gpt",
+   "url": "https://www.youtube.com/watch?v=TwpzL14cxik",
+   "date": "2023-03-01T23:43:56+09:00",
+   "thumb": "https://i1.ytimg.com/vi/TwpzL14cxik/hqdefault.jpg",
+   "summary": "Chat Gpt와의 대화 3.1절의 역사적 의미",
+   "tag": "영상"
+  },
+  {
+   "id": "yt-eIyxSyYGMBE",
+   "type": "youtube",
+   "source": "유튜브",
+   "title": "책읽기 비잔티움제국 잠을 자지 않는 황제",
+   "url": "https://www.youtube.com/watch?v=eIyxSyYGMBE",
+   "date": "2022-11-23T17:34:32+09:00",
+   "thumb": "https://i2.ytimg.com/vi/eIyxSyYGMBE/hqdefault.jpg",
+   "summary": "책읽기 일부 나폴레옹 이야기 세계사 글 이잠 그림 조신애",
+   "tag": "영상"
+  }
+ ]
+}

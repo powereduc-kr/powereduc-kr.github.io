@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>소식·회원 허브 | 파워교육컨설팅</title>
+<meta name="description" content="파워교육컨설팅 회원 허브 — 블로그·유튜브·인스타·스토어·플레이스 소식을 한 곳에서 보고, 회원 소통과 콘텐츠 공동구매에 참여하세요.">
+<meta name="theme-color" content="#FAF8F3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="파워교육컨설팅">
+<meta property="og:title" content="소식·회원 허브 | 파워교육컨설팅">
+<meta property="og:description" content="블로그·유튜브·인스타·스토어·플레이스 소식을 한 곳에서. 회원 소통과 콘텐츠 공동구매까지.">
+<meta property="og:url" content="https://powereduc-kr.github.io/hub/">
+<meta property="og:image" content="https://powereduc-kr.github.io/assets/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://powereduc-kr.github.io/hub/">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hub.css?v=20261211a">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 5.6A2.6 2.6 0 0 0 12.4 3H6.6A2.6 2.6 0 0 0 4 5.6v5.8A2.6 2.6 0 0 0 6.6 14"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-feed" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.4"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a7.5 7.5 0 0 1-10.9 6.7L4.5 20l1.3-4.3A7.5 7.5 0 1 1 20 12z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="12" rx="2"/><path d="M3.5 12.5h17M12 8.5V20"/><path d="M12 8.5S10.8 4 8.4 4a2.2 2.2 0 0 0 0 4.5zM12 8.5S13.2 4 15.6 4a2.2 2.2 0 0 1 0 4.5z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></symbol>
+    <symbol id="i-blog" viewBox="0 0 24 24"><path d="M5 4.5h10l4 4v11H5z"/><path d="M8 10h8M8 13.5h8M8 17h5"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3.4"/><path d="m10.6 9.4 4.4 2.6-4.4 2.6z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.8"/><circle cx="12" cy="12" r="3.9"/><circle cx="16.9" cy="7.1" r=".9"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4.5 8.5h15l-1 11.5h-13z"/><path d="M8.7 8.5V6.6a3.3 3.3 0 0 1 6.6 0v1.9"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-5.6 6.5-10.2A6.5 6.5 0 1 0 5.5 10.8C5.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.4"/></symbol>
+    <symbol id="i-band" viewBox="0 0 24 24"><circle cx="8" cy="9" r="2.6"/><circle cx="16" cy="9" r="2.6"/><path d="M3.4 19c.6-2.6 2.4-4 4.6-4s4 1.4 4.6 4M13 19c.5-2 2-3.2 3.8-3.2S20 17 20.4 19"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </defs>
+</svg>
+
+<header class="hub-top">
+  <a class="hub-brand" href="#home" aria-label="파워교육컨설팅 소식·회원 허브 홈">
+    <img src="../assets/pec-symbol.png" alt="" width="360" height="336">
+    <span class="brand-lock">
+      <b>파워교육컨설팅</b>
+      <i>Members Hub</i>
+    </span>
+  </a>
+
+  <nav class="top-menu" aria-label="허브 메뉴">
+    <a href="#feed" data-route="feed">피드</a>
+    <a href="#talk" data-route="talk">소통</a>
+    <a href="#groupbuy" data-route="groupbuy">공동구매</a>
+    <a href="#me" data-route="me">마이</a>
+  </nav>
+
+  <div class="top-actions">
+    <button class="icon-btn" id="noticeBtn" type="button" aria-label="새 소식 알림">
+      <svg><use href="#i-bell"/></svg>
+      <span class="dot" id="noticeDot" hidden></span>
+    </button>
+    <button class="auth-btn" id="authBtn" type="button">로그인</button>
+  </div>
+</header>
+
+<main class="hub-main" id="main">
+
+  <!-- ================= HOME ================= -->
+  <section class="view" id="view-home">
+    <div class="home-hero">
+      <p class="hero-kicker">Power Education Consulting</p>
+      <h2 id="heroTitle">학원 성장의 다음 장을,<br>회원님과 함께 엽니다.</h2>
+      <p id="heroLead">블로그·유튜브·인스타·스토어·플레이스의 새 소식을 한 곳에서 보고, 원장님·선생님들과 소통하고, 콘텐츠 공동구매에 참여하세요.</p>
+      <div class="hero-actions" id="heroActions">
+        <button class="btn btn-gold" type="button" data-open="join">회원가입</button>
+        <button class="btn btn-line" type="button" data-open="login">로그인</button>
+      </div>
+    </div>
+
+    <div class="chip-row" id="homeChannels"></div>
+
+    <div class="sec-head">
+      <h3 class="sec-title">최신 소식</h3>
+      <a class="sec-more" href="#feed">전체 보기 <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="mini-list" id="homeFeed"></div>
+
+    <div class="sec-head">
+      <h3 class="sec-title">진행 중인 공동구매</h3>
+      <a class="sec-more" href="#groupbuy">모두 보기 <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div id="homeGroupbuys"></div>
+
+    <div class="sec-head">
+      <h3 class="sec-title">최근 소통</h3>
+      <a class="sec-more" href="#talk">게시판 <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="mini-list" id="homePosts"></div>
+  </section>
+
+  <!-- ================= FEED ================= -->
+  <section class="view" id="view-feed" hidden>
+    <div class="tabs" id="feedTabs" role="tablist" aria-label="채널 선택">
+      <button class="tab is-active" type="button" role="tab" data-cat="all" aria-selected="true">전체</button>
+      <button class="tab" type="button" role="tab" data-cat="blog" aria-selected="false">블로그</button>
+      <button class="tab" type="button" role="tab" data-cat="youtube" aria-selected="false">유튜브</button>
+      <button class="tab" type="button" role="tab" data-cat="instagram" aria-selected="false">인스타</button>
+      <button class="tab" type="button" role="tab" data-cat="store" aria-selected="false">스토어</button>
+      <button class="tab" type="button" role="tab" data-cat="place" aria-selected="false">플레이스</button>
+      <span class="tab-search">
+        <button class="icon-btn" id="searchBtn" type="button" aria-label="검색">
+          <svg><use href="#i-search"/></svg>
+        </button>
+      </span>
+    </div>
+
+    <div class="search-bar" id="searchBar">
+      <input type="search" id="searchInput" placeholder="제목·태그로 검색" aria-label="피드 검색">
+      <button class="icon-btn" id="searchClose" type="button" aria-label="검색 닫기"><svg><use href="#i-close"/></svg></button>
+    </div>
+
+    <div class="feed-meta">
+      <p class="count" id="feedCount">전체 <b>0</b>건</p>
+      <p class="sort">최신 발행 순 <svg><use href="#i-chevron"/></svg></p>
+    </div>
+    <div class="feed-list" id="feedList"></div>
+    <div class="feed-empty" id="feedEmpty" hidden><b>아직 표시할 소식이 없어요</b>다음 갱신 때 새 글이 여기에 담깁니다.</div>
+    <div id="channelExtras"></div>
+  </section>
+
+  <!-- ================= TALK ================= -->
+  <section class="view" id="view-talk" hidden>
+    <div class="view-head">
+      <div>
+        <h2 class="view-title">소통</h2>
+        <p class="view-sub">질문·후기·의견을 나누는 회원 게시판입니다.</p>
+      </div>
+      <button class="btn btn-navy btn-sm" type="button" id="writeBtn">
+        <svg style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2"><use href="#i-plus"/></svg> 글쓰기
+      </button>
+    </div>
+
+    <div class="login-note" id="talkLoginNote" hidden>
+      <span class="ln-text">회원 로그인 후 글을 읽고 남길 수 있어요. 아이디는 가입할 때 발급된 <b>P2026…</b> 번호입니다.</span>
+      <button class="btn btn-outline btn-sm" type="button" data-open="login">로그인</button>
+    </div>
+
+    <div class="filter-row" id="talkFilters">
+      <button class="fchip is-active" type="button" data-cat="all">전체</button>
+      <button class="fchip" type="button" data-cat="질문">질문</button>
+      <button class="fchip" type="button" data-cat="후기">후기</button>
+      <button class="fchip" type="button" data-cat="의견">의견</button>
+    </div>
+
+    <div class="post-list" id="postList"></div>
+    <div class="feed-empty" id="postEmpty" hidden><b>첫 글을 남겨 주세요</b>학원 운영·프로그램에 대한 질문과 후기를 기다리고 있어요.</div>
+  </section>
+
+  <!-- ================= GROUP BUY ================= -->
+  <section class="view" id="view-groupbuy" hidden>
+    <div class="view-head">
+      <div>
+        <h2 class="view-title">콘텐츠 공동구매</h2>
+        <p class="view-sub">회원이 함께 모여 더 좋은 조건으로 진행하는 콘텐츠 공동구매입니다.</p>
+      </div>
+    </div>
+    <div class="gb-intro">
+      <b>신청 방법</b> — 진행 중인 공동구매에서 <b>신청하기</b>를 누르면 회원 정보(이름·연락처)로 바로 접수됩니다.
+      마감 후 담당자가 문자로 안내드립니다.
+    </div>
+    <div id="gbList"></div>
+    <div class="sec-head" id="myOrderHead" hidden><h3 class="sec-title">내 신청 내역</h3></div>
+    <div class="info-card" id="myOrders" hidden></div>
+  </section>
+
+  <!-- ================= MY ================= -->
+  <section class="view" id="view-me" hidden>
+    <div class="view-head">
+      <div>
+        <h2 class="view-title">마이페이지</h2>
+        <p class="view-sub">회원 아이디와 관심사, 내 활동을 확인할 수 있어요.</p>
+      </div>
+    </div>
+
+    <div id="meGuest">
+      <div class="gb-intro">
+        <b>아직 로그인 전이에요.</b> 회원 아이디(`P` + 연도 + 월 + 1000번대)로 로그인하거나, 가입 후 아이디를 발급받아 주세요.
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn btn-navy btn-block" type="button" data-open="login">로그인</button>
+        <button class="btn btn-outline btn-block" type="button" data-open="join">회원가입</button>
+      </div>
+    </div>
+
+    <div id="meMember" hidden>
+      <div class="member-card">
+        <p class="mc-label">Member ID</p>
+        <div class="mc-id"><span id="meId">P0000000000</span>
+          <button type="button" id="copyId" aria-label="회원 아이디 복사"><svg><use href="#i-copy"/></svg></button>
+        </div>
+        <p class="mc-name" id="meName">이름</p>
+        <p class="mc-org" id="meOrg">소속</p>
+        <div class="mc-grid">
+          <div class="mc-cell"><b>연락처</b><span id="mePhone">-</span></div>
+          <div class="mc-cell"><b>이메일</b><span id="meEmail">-</span></div>
+          <div class="mc-cell"><b>가입일</b><span id="meSince">-</span></div>
+        </div>
+        <div class="interest-tags" id="meInterests"></div>
+      </div>
+
+      <div class="sec-head"><h3 class="sec-title">내 활동</h3></div>
+      <div class="info-card"><div class="my-list" id="mePosts"></div></div>
+      <div class="info-card"><div class="my-list" id="meOrders"></div></div>
+
+      <div class="sec-head"><h3 class="sec-title">계정</h3></div>
+      <div class="info-card">
+        <div class="info-row"><span class="k">비밀번호</span><button class="btn btn-outline btn-sm" type="button" id="pwBtn">변경하기</button></div>
+        <div class="info-row"><span class="k">로그아웃</span><button class="btn btn-outline btn-sm" type="button" id="logoutBtn">로그아웃</button></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="hub-foot">
+    <div class="foot-links">
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+      <a href="../">파워교육컨설팅 홈</a>
+    </div>
+    <p>파워교육컨설팅 · 대표 김미경 · 010-6325-2769 · powereduc@daum.net</p>
+    <p>&copy; 2026 Power Education Consulting. All rights reserved.</p>
+  </footer>
+</main>
+
+<!-- ================= BOTTOM NAV ================= -->
+<nav class="bottom-nav" aria-label="하단 메뉴">
+  <a class="bn-item" href="#home" data-route="home"><svg><use href="#i-home"/></svg><span>홈</span></a>
+  <a class="bn-item" href="#feed" data-route="feed"><svg><use href="#i-feed"/></svg><span>피드</span></a>
+  <a class="bn-item" href="#talk" data-route="talk"><svg><use href="#i-chat"/></svg><span>소통</span></a>
+  <a class="bn-item" href="#groupbuy" data-route="groupbuy"><svg><use href="#i-gift"/></svg><span>공동구매</span></a>
+  <a class="bn-item" href="#me" data-route="me"><svg><use href="#i-user"/></svg><span>마이</span></a>
+</nav>
+
+<!-- ================= SHEETS ================= -->
+<div class="sheet-wrap" id="sheetLogin" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="loginTitle">회원 로그인</h2>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <p class="sheet-desc">가입할 때 발급된 회원 아이디와 비밀번호를 입력해 주세요.</p>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginId">회원 아이디</label>
+        <input class="input" id="loginId" name="id" inputmode="text" autocomplete="username" placeholder="P2026121001" required>
+      </div>
+      <div class="field">
+        <label for="loginPw">비밀번호</label>
+        <input class="input" id="loginPw" name="pw" type="password" inputmode="numeric" autocomplete="current-password" placeholder="휴대폰 번호 가운데 4자리" required>
+        <p class="hint">초기 비밀번호는 가입하신 <b>휴대폰 번호 가운데 4자리</b>입니다. (예: 010-1234-5678 → 1234)</p>
+      </div>
+      <p class="err" id="loginErr" hidden></p>
+      <button class="btn btn-navy btn-block" type="submit" id="loginSubmit" style="margin-top:18px">로그인</button>
+    </form>
+    <div style="text-align:center;margin-top:16px;font-size:12.5px;color:var(--muted)">
+      아직 회원이 아니신가요? <button type="button" data-open="join" style="color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:2px">회원가입</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheetJoin" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="joinTitle">회원가입</h2>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <p class="sheet-desc">가입 즉시 <b>회원 아이디(P2026…)</b>가 발급됩니다. 1분이면 충분해요.</p>
+    <form id="joinForm" novalidate>
+      <div class="field">
+        <span class="field-label">대상 구분<span class="req">*</span></span>
+        <div class="seg" id="orgSeg">
+          <label><input type="radio" name="orgType" value="학원" checked><span>학원</span></label>
+          <label><input type="radio" name="orgType" value="학교"><span>학교</span></label>
+          <label><input type="radio" name="orgType" value="기타"><span>기관·기타</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="orgRole">세부 역할<span class="req">*</span></label>
+        <select class="select" id="orgRole" name="orgRole" required></select>
+      </div>
+
+      <div class="field" id="orgNameField">
+        <label for="orgName" id="orgNameLabel">학원명<span class="req">*</span></label>
+        <input class="input" id="orgName" name="orgName" placeholder="예: 압구정OO학원" autocomplete="organization">
+      </div>
+
+      <div class="field">
+        <label for="joinName">이름<span class="req">*</span></label>
+        <input class="input" id="joinName" name="name" placeholder="홍길동" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="joinPhone">연락처<span class="req">*</span></label>
+        <input class="input" id="joinPhone" name="phone" type="tel" inputmode="numeric" placeholder="010-1234-5678" autocomplete="tel" required>
+        <p class="hint">문자를 받으실 수 있는 번호를 적어 주세요. <b>이 번호 가운데 4자리가 초기 비밀번호</b>가 됩니다.</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label">관심사 카테고리 <span style="font-weight:400;color:var(--muted)">(복수 선택)</span></span>
+        <div class="checks" id="interestChecks"></div>
+      </div>
+
+      <div class="field">
+        <label for="joinEmail">이메일<span class="req">*</span></label>
+        <input class="input" id="joinEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+      </div>
+
+      <div class="field">
+        <label class="agree"><input type="checkbox" id="agreePrivacy" required><span><a href="privacy.html" target="_blank" rel="noopener">개인정보 수집·이용</a> 및 <a href="terms.html" target="_blank" rel="noopener">이용약관</a>에 동의합니다. (필수)</span></label>
+        <label class="agree" style="margin-top:8px"><input type="checkbox" id="agreeNews"><span>새 소식·설명회 안내를 문자로 받겠습니다. (선택)</span></label>
+      </div>
+
+      <p class="err" id="joinErr" hidden></p>
+      <button class="btn btn-gold btn-block" type="submit" id="joinSubmit" style="margin-top:18px">가입하고 회원 아이디 받기</button>
+      <p class="hint" style="text-align:center;margin-top:12px">만 14세 미만은 보호자 동의가 필요합니다.</p>
+    </form>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheetIdDone" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="idDoneTitle">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="idDoneTitle">가입 완료</h2>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="id-result">
+      <div class="ok-icon"><svg><use href="#i-check"/></svg></div>
+      <p style="font-family:var(--serif);font-size:16px;color:var(--navy);font-weight:600">회원 아이디가 발급되었습니다</p>
+      <div class="id-box">
+        <p class="lbl">Your Member ID</p>
+        <p class="val" id="issuedId">P2026121001</p>
+        <button class="copy" type="button" id="copyIssued"><svg><use href="#i-copy"/></svg> 아이디 복사</button>
+      </div>
+      <p class="id-msg">초기 비밀번호는 <b>휴대폰 번호 가운데 4자리</b>입니다. 로그인 후 마이페이지에서 비밀번호를 바꾸실 수 있어요. 아이디를 꼭 저장해 주세요.</p>
+      <button class="btn btn-navy btn-block" type="button" id="idDoneGo" style="margin-top:18px">마이페이지로 가기</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheetWrite" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="writeTitle">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="writeTitle">글쓰기</h2>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <form id="writeForm" novalidate>
+      <div class="field">
+        <label for="postCat">분류</label>
+        <select class="select" id="postCat"><option>질문</option><option>후기</option><option>의견</option></select>
+      </div>
+      <div class="field">
+        <label for="postTitle">제목</label>
+        <input class="input" id="postTitle" maxlength="80" placeholder="예: 매쓰프로 도입 후 어떤 점이 좋으셨나요?">
+      </div>
+      <div class="field">
+        <label for="postBody">내용</label>
+        <textarea class="textarea" id="postBody" maxlength="2000" placeholder="회원님의 경험과 의견을 남겨 주세요."></textarea>
+      </div>
+      <p class="err" id="writeErr" hidden></p>
+      <button class="btn btn-navy btn-block" type="submit" id="writeSubmit" style="margin-top:16px">등록하기</button>
+    </form>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheetPost" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="postSheetTitle">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="postSheetTitle">글</h2>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="post-top" style="margin-top:2px"><span class="post-tag" id="postSheetTag">질문</span><span class="post-foot" id="postSheetMeta" style="margin:0"></span></div>
+    <div id="postSheetBody" style="margin-top:12px;font-size:13.5px;line-height:1.75;color:var(--ink);white-space:pre-wrap"></div>
+    <button class="btn btn-outline btn-block" type="button" id="postSheetDelete" style="margin-top:20px" hidden>삭제하기</button>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheetGb" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gbTitle">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="gbTitle">공동구매 신청</h2>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <p class="sheet-desc" id="gbSheetDesc"></p>
+    <form id="gbForm" novalidate>
+      <div class="field">
+        <label for="gbQty">수량</label>
+        <select class="select" id="gbQty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
+      </div>
+      <div class="field">
+        <label for="gbPhone">연락처</label>
+        <input class="input" id="gbPhone" inputmode="numeric" readonly>
+        <p class="hint">회원 정보의 연락처로 접수됩니다.</p>
+      </div>
+      <div class="field">
+        <label for="gbMemo">메모 (선택)</label>
+        <textarea class="textarea" id="gbMemo" maxlength="300" style="min-height:80px" placeholder="예: 학원명, 희망 수령 방식"></textarea>
+      </div>
+      <p class="err" id="gbErr" hidden></p>
+      <button class="btn btn-gold btn-block" type="submit" id="gbSubmit" style="margin-top:16px">신청하기</button>
+    </form>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheetPw" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="pwTitle">비밀번호 변경</h2>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <form id="pwForm" novalidate>
+      <div class="field">
+        <label for="pwNow">현재 비밀번호</label>
+        <input class="input" id="pwNow" type="password" inputmode="numeric" autocomplete="current-password" placeholder="가운데 4자리 또는 변경한 비밀번호">
+      </div>
+      <div class="field">
+        <label for="pwNew">새 비밀번호</label>
+        <input class="input" id="pwNew" type="password" autocomplete="new-password" placeholder="숫자 4~12자리">
+        <p class="hint">기억하기 쉬운 숫자 4자리 이상으로 정해 주세요.</p>
+      </div>
+      <p class="err" id="pwErr" hidden></p>
+      <button class="btn btn-navy btn-block" type="submit" id="pwSubmit" style="margin-top:16px">변경하기</button>
+    </form>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheetNotice" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <div class="sheet-grab"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="noticeTitle">새 소식</h2>
+      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <p class="sheet-desc">블로그·유튜브에 새로 올라온 소식입니다.</p>
+    <div class="mini-list" id="noticeList"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script type="module" src="app.js?v=20261211a"></script>
+</body>
+</html>
