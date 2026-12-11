@@ -189,8 +189,6 @@
       window[name] = function (data) { finish(data); };
 
       script.onerror = function () { finish(null); };
-      script.referrerPolicy = 'no-referrer';
-      script.crossOrigin = 'anonymous';
       script.src = query(payloadWithCallback(payload, name));
       (document.body || document.head).appendChild(script);
     });
@@ -742,4 +740,11 @@
       /* 연결이 안 되면 잠금 화면을 그대로 둔다 */
     });
   })();
+
+  /* 임시 진단: 페이지 로드 직후 같은 코드 경로로 1회 호출 */
+  api('check').then(function (d) {
+    window.__pecAuto = { ok: true, d: d };
+  }).catch(function (e) {
+    window.__pecAuto = { ok: false, m: e && e.detail ? e.detail : String(e && e.message) };
+  });
 })();
