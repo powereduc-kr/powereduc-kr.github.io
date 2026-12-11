@@ -114,51 +114,48 @@
     });
   }
 
-  function b64Json(text) {
-    var bin = atob(text);
-    var bytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return JSON.parse(new TextDecoder().decode(bytes));
-  }
 
+  /* ── 통신: 정적 JSONP를 same-origin srcdoc iframe 안에서 실행 ──
+     일부 브라우저가 페이지 스크립트의 script.google.com 직접 요청을 막기 때문에,
+     iframe 문서에 <script src>를 정적으로 넣고 부모로 결과를 넘겨받는다. */
   function frameGet(payload) {
     return new Promise(function (resolve, reject) {
       if (!API_URL) { reject(new Error('no_api')); return; }
       var token = 'f' + Date.now() + Math.floor(Math.random() * 1e6);
+      var cbName = '__pecCb' + token;
+      var holder = '__pecFrame' + token;
+
       var copy = {};
       for (var k in payload) {
         if (Object.prototype.hasOwnProperty.call(payload, k)) copy[k] = payload[k];
       }
-      copy.transport = 'frame';
-      copy.token = token;
+      copy.callback = cbName;
+
+      var src = query(copy).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
       var iframe = document.createElement('iframe');
       iframe.setAttribute('aria-hidden', 'true');
+      iframe.setAttribute('tabindex', '-1');
       iframe.style.cssText = 'position:absolute;left:-9999px;top:0;width:1px;height:1px;border:0';
       var done = false;
       var timer = setTimeout(function () { stop(null); }, 15000);
 
-      function onMessage(ev) {
-        var d = ev && ev.data;
-        if (!d || d.__pec !== token) return;
-        var data = null;
-        if (d.b64) { try { data = b64Json(d.b64); } catch (e) { data = null; } }
-        else if (d.result) data = d.result;
-        stop(data);
-      }
+      window[holder] = function (data) { stop(data); };
 
       function stop(data) {
         if (done) return;
         done = true;
         clearTimeout(timer);
-        window.removeEventListener('message', onMessage);
+        try { delete window[holder]; } catch (e) { window[holder] = undefined; }
         if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
         if (data && typeof data.ok === 'boolean') resolve(data);
         else reject(new Error('frame_failed'));
       }
 
-      window.addEventListener('message', onMessage);
-      iframe.src = query(copy);
+      iframe.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>'
+        + '<script>window.' + cbName + '=function(d){try{parent.' + holder + '(d);}catch(e){}};<\/script>'
+        + '<script src="' + src + '"><\/script>'
+        + '</body></html>';
       (document.body || document.head).appendChild(iframe);
     });
   }
@@ -178,16 +175,11 @@
         clearTimeout(timer);
         try { delete window[name]; } catch (e) { window[name] = undefined; }
         if (script.parentNode) script.parentNode.removeChild(script);
-        try {
-          window.__pecDbg = window.__pecDbg || [];
-          window.__pecDbg.push({ src: String(script.src || ''), data: data, api: API_URL, parent: !!script.parentNode });
-        } catch (e3) {}
         if (data && typeof data.ok === 'boolean') resolve(data);
-        else reject(new Error('jsonp_failed:' + (data && data.code ? data.code : 'null') + '@' + (script.src || '').slice(-70)));
+        else reject(new Error('jsonp_failed'));
       }
 
       window[name] = function (data) { finish(data); };
-
       script.onerror = function () { finish(null); };
       script.src = query(payloadWithCallback(payload, name));
       (document.body || document.head).appendChild(script);
@@ -203,30 +195,17 @@
     return copy;
   }
 
-  function jsonpRetry(payload, times) {
-    return jsonp(payload).catch(function (e) {
-      if (times > 1) {
-        return new Promise(function (r) { setTimeout(r, 350); }).then(function () { return jsonpRetry(payload, times - 1); });
-      }
-      throw e;
-    });
-  }
-
   function api(action, params) {
     var payload = {};
     var k;
     if (params) { for (k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k]; } }
     payload.action = action;
-    return frameGet(payload).catch(function (eF) {
-      return getJson(payload).catch(function (e0) {
-        return jsonpRetry(payload, 2).catch(function (e1) {
-          return postJson(payload).catch(function (e2) {
-            var err = new Error('network');
-            err.detail = (eF && (eF.name + ':' + eF.message) || 'f') + ' / ' + (e0 && (e0.name + ':' + e0.message) || 'x') + ' / ' + (e1 && (e1.name + ':' + e1.message) || 'y') + ' / ' + (e2 && (e2.name + ':' + e2.message) || 'z');
-            throw err;
-          });
-        });
-      });
+    return frameGet(payload).catch(function () {
+      return getJson(payload);
+    }).catch(function () {
+      return jsonp(payload);
+    }).catch(function () {
+      return postJson(payload);
     });
   }
 
@@ -381,9 +360,8 @@
     }
   }
 
-  function netError(e) {
-    var d = e && e.detail ? ' [diag ' + e.detail + ']' : '';
-    return '지금 서버 연결이 지연되고 있습니다. 인터넷 상태를 확인한 뒤 다시 시도해 주세요.' + d;
+  function netError() {
+    return '지금 서버 연결이 지연되고 있습니다. 인터넷 상태를 확인한 뒤 다시 시도해 주세요.';
   }
 
   function handleApiError(res, fallback) {
@@ -741,33 +719,4 @@
     });
   })();
 
-  /* 임시 진단: 페이지 로드 직후 같은 코드 경로로 1회 호출 */
-  window.__pecProbe = {};
-  function probe(name, url) {
-    fetch(url, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
-      window.__pecProbe[name] = { ok: true, len: t.length, head: t.slice(0, 40) };
-    }).catch(function (e) {
-      window.__pecProbe[name] = { ok: false, m: String(e) };
-    });
-  }
-  probe('jsdelivr', 'https://cdn.jsdelivr.net/npm/htmx.org@1.9.12/package.json');
-  probe('gapis', 'https://www.googleapis.com/discovery/v1/apis');
-  probe('exec', API_URL + '?action=check');
-
-  function probeScript(key, cbName) {
-    var el = document.createElement('script');
-    el.onload = function () { window.__pecProbe[key] = 'loaded'; };
-    el.onerror = function () { window.__pecProbe[key] = 'onerror'; };
-    window[cbName] = function (d) { window.__pecProbe[key] = 'callback ' + JSON.stringify(d).slice(0, 40); };
-    el.src = API_URL + '?action=check&callback=' + cbName;
-    document.body.appendChild(el);
-  }
-  probeScript('dynSimple', 'pecBootX');
-  probeScript('dynUnder', '__pecBootY');
-
-  api('check').then(function (d) {
-    window.__pecAuto = { ok: true, d: d };
-  }).catch(function (e) {
-    window.__pecAuto = { ok: false, m: e && e.detail ? e.detail : String(e && e.message) };
-  });
 })();
