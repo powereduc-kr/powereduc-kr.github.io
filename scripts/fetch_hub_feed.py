@@ -155,6 +155,21 @@ def main() -> int:
         return 1
 
     items.sort(key=lambda x: x.get("date") or "", reverse=True)
+
+    # 새 글이 없으면 파일을 그대로 둔다(불필요한 커밋 방지).
+    prev = None
+    if OUT.exists():
+        try:
+            prev = json.loads(OUT.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            prev = None
+    signature = lambda xs: [(i.get("id"), i.get("title"), i.get("date")) for i in xs]  # noqa: E731
+    if prev and signature(prev.get("items", [])) == signature(items[:80]):
+        print(f"변경 없음 — feed.json 유지 (총 {len(prev.get('items', []))}건)")
+        if any(not v.get("ok") for v in status.values()):
+            print(f"일부 채널 실패: {status}", file=sys.stderr)
+        return 0
+
     feed = {
         "updated": iso_kst(datetime.now(KST)),
         "counts": {
