@@ -754,6 +754,17 @@
   probe('gapis', 'https://www.googleapis.com/discovery/v1/apis');
   probe('exec', API_URL + '?action=check');
 
+  function probeScript(key, cbName) {
+    var el = document.createElement('script');
+    el.onload = function () { window.__pecProbe[key] = 'loaded'; };
+    el.onerror = function () { window.__pecProbe[key] = 'onerror'; };
+    window[cbName] = function (d) { window.__pecProbe[key] = 'callback ' + JSON.stringify(d).slice(0, 40); };
+    el.src = API_URL + '?action=check&callback=' + cbName;
+    document.body.appendChild(el);
+  }
+  probeScript('dynSimple', 'pecBootX');
+  probeScript('dynUnder', '__pecBootY');
+
   api('check').then(function (d) {
     window.__pecAuto = { ok: true, d: d };
   }).catch(function (e) {
