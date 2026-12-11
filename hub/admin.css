@@ -91,6 +91,10 @@
   color: var(--gold); background: rgba(176, 138, 69, .12); border-radius: 999px; padding: 1px 6px;
 }
 .adm-tabs button[aria-selected="true"] .n { color: var(--gold-soft); background: rgba(214, 179, 106, .18); }
+@media (max-width: 480px) {
+  .adm-tabs button { min-width: 0; flex: 1 1 0; padding: 9px 6px; font-size: 12.5px; letter-spacing: -.02em; }
+  .adm-tabs button .n { margin-left: 4px; padding: 1px 5px; font-size: 10.5px; }
+}
 
 /* ---------------- cards ---------------- */
 .adm-card {
