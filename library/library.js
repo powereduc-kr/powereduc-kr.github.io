@@ -1,18 +1,29 @@
 /* =========================================================
    파워교육컨설팅 · 자료실(Staff Library)
-   - 입장 비밀번호는 Apps Script 웹앱에서 확인합니다(페이지 소스에 비밀번호·해시 없음).
+   - 입장 비밀번호는 Firebase(Firestore)에서 확인합니다(페이지 소스에 평문·해시 없음).
+       · library_settings/public : { salt }                    ← 공개(솔트만)
+       · library_settings/auth   : { adminHash, guestHash }    ← 클라이언트 읽기 불가, 보안 규칙이 대조
+       · library_sessions/{uid}  : { role, proof }             ← 비번 확인 후 생성(규칙이 해시 대조)
    - 드라이브 주소는 감싼 문자열로만 보관한다.
    - 자료를 추가할 때는 scripts/library_payload.py 를 실행해 DATA 값을 바꾼다.
    ========================================================= */
 (function () {
   'use strict';
 
-  /* ── Apps Script 웹앱 주소 (배포 후 채웁니다) ── */
-  var API_URL = 'https://script.google.com/macros/s/AKfycbwGc799_8-OTD8ClQVpXaI_vBGUZEvU1yGE5qsYUoqJDh2azB2vz9G60LY8wdxBkTg/exec';
+  /* ── Firebase(허브와 같은 프로젝트: powereduc-hub) ── */
+  var FB_VERSION = '10.12.2';
+  var FIREBASE_CONFIG = {
+    apiKey: 'AIzaSyDfqb7pE7fuUJq2DMs3LRsR_RqLrq4GEMU',
+    authDomain: 'powereduc-hub.firebaseapp.com',
+    projectId: 'powereduc-hub',
+    storageBucket: 'powereduc-hub.firebasestorage.app',
+    messagingSenderId: '904139821840',
+    appId: '1:904139821840:web:7cc6f512b4fb346ec30b95'
+  };
 
   var KEY = 'PEC-LIBRARY-2601';                 // DATA 복원 키
   var DATA = 'K2clQiAtJyBjaHtFRkJAQmpqbEk+IDQ3bzU2QlVaVR8zKi4CKDsrJCR9P0JeUlVDI2pyTiQBKmIjEQ5pWXJ9aQAOKEQ7cTs5EwsSewRbZ1Q/LhUPYGsnMS4nN1kQDBJZJDEzXnZmbTFsIjZfRldcHzUmLFgiPWwxLj92Dx4UR1QyLSJfKGt4cCkmLV1BDB8ePysvVGI+JzApMytJHFVfHzs3bEEjLis8Y357REZTXUJyfxhwMQ==';
-  var AUTH = 'pec.library.auth.v2';             // {pw, role} — 탭을 닫으면 사라짐
+  var SESSION_KEY = 'pec.library.session.v3';   // {uid, role} — 탭을 닫으면 사라짐
 
   var lockPanel = document.getElementById('lockPanel');
   var vault = document.getElementById('vault');
@@ -46,173 +57,234 @@
   if (!lockPanel || !vault || !form) return;
 
   var ready = false;        // 폴더 주소를 한 번만 풀어 두기 위한 표시
-  var auth = null;          // { pw, role }
+  var role = null;          // 'admin' | 'guest'
+  var user = null;          // 익명 인증 사용자
   var todos = [];
   var busy = false;
+  var saltCache = null;
+  var fbReady = null;
+  var authResolved = null;
+  var sessionQueue = Promise.resolve();
 
   var ROLE_LABEL = { admin: '관리자', guest: '게스트' };
   var AUTHOR_LABEL = { admin: '관리자', guest: '게스트' };
 
-  /* ================= 서버 통신 ================= */
+  /* ================= Firebase 연결 ================= */
 
-  function postJson(payload) {
-    if (!window.fetch || !API_URL) return Promise.reject(new Error('nofetch'));
-    var ctrl = window.AbortController ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
-    var opts = {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload),
-      redirect: 'follow',
-      cache: 'no-store',
-      credentials: 'omit',
-      referrerPolicy: 'no-referrer'
-    };
-    if (ctrl) opts.signal = ctrl.signal;
-    return fetch(API_URL, opts).then(function (res) {
-      return res.text();
-    }).then(function (text) {
-      if (timer) clearTimeout(timer);
-      var data;
-      try { data = JSON.parse(text); } catch (e) { throw new Error('bad_response'); }
-      if (!data || typeof data.ok !== 'boolean') throw new Error('bad_response');
-      return data;
-    }, function (err) {
-      if (timer) clearTimeout(timer);
+  function ensureFB() {
+    if (fbReady) return fbReady;
+    fbReady = Promise.all([
+      import('https://www.gstatic.com/firebasejs/' + FB_VERSION + '/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/' + FB_VERSION + '/firebase-auth.js'),
+      import('https://www.gstatic.com/firebasejs/' + FB_VERSION + '/firebase-firestore.js')
+    ]).then(function (mods) {
+      var appMod = mods[0], authMod = mods[1], fsMod = mods[2];
+      var app = appMod.initializeApp(FIREBASE_CONFIG);
+      var fb = {
+        authMod: authMod,
+        fsMod: fsMod,
+        auth: authMod.getAuth(app),
+        db: fsMod.getFirestore(app)
+      };
+      return fb;
+    }).catch(function (err) {
+      fbReady = null;
       throw err;
     });
+    return fbReady;
   }
 
-  function query(payload) {
-    var pairs = [];
-    for (var k in payload) {
-      if (!Object.prototype.hasOwnProperty.call(payload, k)) continue;
-      if (payload[k] === undefined || payload[k] === null) continue;
-      pairs.push(encodeURIComponent(k) + '=' + encodeURIComponent(String(payload[k])));
+  /* 저장된 로그인(익명 인증) 상태가 확정될 때까지 기다린다. */
+  function authReady() {
+    return ensureFB().then(function (fb) {
+      if (authResolved) return authResolved;
+      authResolved = new Promise(function (resolve) {
+        var settled = false;
+        var unsub = fb.authMod.onAuthStateChanged(fb.auth, function (u) {
+          if (settled) return;
+          settled = true;
+          try { unsub(); } catch (e) {}
+          resolve(u || null);
+        });
+      });
+      return authResolved;
+    });
+  }
+
+  function ensureUser() {
+    return authReady().then(function (u) {
+      if (u) { user = u; return u; }
+      return ensureFB().then(function (fb) {
+        return fb.authMod.signInAnonymously(fb.auth).then(function (cred) {
+          user = cred.user;
+          authResolved = Promise.resolve(user);
+          return user;
+        });
+      });
+    });
+  }
+
+  function isDenied(err) {
+    var code = err && err.code ? String(err.code) : '';
+    return code === 'permission-denied' || code.indexOf('permission-denied') >= 0;
+  }
+
+  /* 로그인(익명 인증) 확정 후 Firestore 작업 실행 */
+  function withFB(fn) {
+    return ensureUser().then(function () {
+      return ensureFB().then(fn);
+    });
+  }
+
+  /* ================= 비밀번호 확인 ================= */
+
+  function getSalt() {
+    if (saltCache) return Promise.resolve(saltCache);
+    return ensureFB().then(function (fb) {
+      return fb.fsMod.getDoc(fb.fsMod.doc(fb.db, 'library_settings', 'public'));
+    }).then(function (snap) {
+      if (!snap.exists()) throw new Error('no_settings');
+      var salt = snap.data().salt;
+      if (!salt) throw new Error('no_settings');
+      saltCache = salt;
+      return salt;
+    });
+  }
+
+  function sha256(text) {
+    if (!(window.crypto && window.crypto.subtle && window.crypto.subtle.digest)) {
+      return Promise.reject(new Error('no_crypto'));
     }
-    pairs.push('_t=' + Date.now());
-    return API_URL + (API_URL.indexOf('?') < 0 ? '?' : '&') + pairs.join('&');
-  }
-
-  function getJson(payload) {
-    if (!window.fetch || !API_URL) return Promise.reject(new Error('nofetch'));
-    var ctrl = window.AbortController ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
-    var opts = { method: 'GET', redirect: 'follow', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' };
-    if (ctrl) opts.signal = ctrl.signal;
-    return fetch(query(payload), opts).then(function (res) {
-      return res.text();
-    }).then(function (text) {
-      if (timer) clearTimeout(timer);
-      var data;
-      try { data = JSON.parse(text); } catch (e) { throw new Error('bad_response'); }
-      if (!data || typeof data.ok !== 'boolean') throw new Error('bad_response');
-      return data;
-    }, function (err) {
-      if (timer) clearTimeout(timer);
-      throw err;
+    var bytes = new TextEncoder().encode(text);
+    return window.crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
+      var arr = new Uint8Array(buf), out = '';
+      for (var i = 0; i < arr.length; i++) out += ('0' + arr[i].toString(16)).slice(-2);
+      return out;
     });
   }
 
-
-  function b64Json(text) {
-    var bin = atob(text);
-    var bytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return JSON.parse(new TextDecoder().decode(bytes));
+  function hashPw(pw) {
+    return getSalt().then(function (salt) { return sha256(salt + ':' + pw); });
   }
 
-  var cbSeq = 0;
-  function jsonp(payload, anonymous) {
-    return new Promise(function (resolve, reject) {
-      if (!API_URL) { reject(new Error('no_api')); return; }
-      var name = '__pecLibCb' + (++cbSeq) + '_' + Math.floor(Math.random() * 1e6);
-      var script = document.createElement('script');
-      var done = false;
-      var timer = setTimeout(function () { finish(null); }, 8000);
+  /* 비번 → 해시 → 세션 문서 생성(보안 규칙이 저장된 해시와 대조) */
+  function sessionOp(fn) {
+    var run = function () { return fn(); };
+    sessionQueue = sessionQueue.then(run, run);
+    return sessionQueue;
+  }
 
-      function finish(data) {
-        if (done) return;
-        done = true;
-        clearTimeout(timer);
-        try { delete window[name]; } catch (e) { window[name] = undefined; }
-        if (script.parentNode) script.parentNode.removeChild(script);
-        if (data && typeof data.ok === 'boolean') resolve(data);
-        else reject(new Error('jsonp_failed'));
-      }
-
-      window[name] = function (data) { finish(data); };
-      script.onerror = function () { finish(null); };
-      if (anonymous) script.crossOrigin = 'anonymous';
-      script.src = query(payloadWithCallback(payload, name));
-      (document.body || document.head).appendChild(script);
+  function createSession(uid, nextRole, proof) {
+    return sessionOp(function () {
+      return ensureFB().then(function (fb) {
+        return fb.fsMod.setDoc(fb.fsMod.doc(fb.db, 'library_sessions', uid), {
+          role: nextRole,
+          proof: proof,
+          at: fb.fsMod.serverTimestamp()
+        });
+      });
     });
   }
 
-  function payloadWithCallback(payload, name) {
-    var copy = {};
-    for (var k in payload) {
-      if (Object.prototype.hasOwnProperty.call(payload, k)) copy[k] = payload[k];
-    }
-    copy.callback = name;
-    return copy;
-  }
-
-  /* 창(팝업)으로 요청 → 서버가 opener로 결과를 postMessage 한 뒤 창을 닫는다.
-     일부 브라우저가 페이지 스크립트의 script.google.com 직접 요청을 막는 경우의 최후 수단. */
-  function popupGet(payload) {
-    return new Promise(function (resolve, reject) {
-      if (!API_URL) { reject(new Error('no_api')); return; }
-      var token = 'w' + Date.now() + Math.floor(Math.random() * 1e6);
-      var copy = {};
-      for (var k in payload) {
-        if (Object.prototype.hasOwnProperty.call(payload, k)) copy[k] = payload[k];
-      }
-      copy.transport = 'frame';
-      copy.token = token;
-
-      var win = null;
-      try { win = window.open(query(copy), 'pecapi', 'width=460,height=340,noopener=no'); } catch (e) { win = null; }
-      if (!win) { reject(new Error('popup_blocked')); return; }
-
-      var done = false;
-      var timer = setTimeout(function () { stop(null); }, 20000);
-
-      function onMessage(ev) {
-        var d = ev && ev.data;
-        if (!d || d.__pec !== token) return;
-        var data = null;
-        if (d.b64) { try { data = b64Json(d.b64); } catch (e) { data = null; } }
-        stop(data);
-      }
-
-      function stop(data) {
-        if (done) return;
-        done = true;
-        clearTimeout(timer);
-        window.removeEventListener('message', onMessage);
-        try { if (win && !win.closed) win.close(); } catch (e) {}
-        if (data && typeof data.ok === 'boolean') resolve(data);
-        else reject(new Error('popup_failed'));
-      }
-
-      window.addEventListener('message', onMessage);
+  function verifyPassword(pw) {
+    var uid = null;
+    return ensureUser().then(function (u) {
+      uid = u.uid;
+      return hashPw(pw);
+    }).then(function (proof) {
+      return createSession(uid, 'admin', proof).then(function () {
+        return 'admin';
+      }, function (err) {
+        if (!isDenied(err)) throw err;
+        return createSession(uid, 'guest', proof).then(function () {
+          return 'guest';
+        }, function (err2) {
+          if (isDenied(err2)) throw new Error('bad_password');
+          throw err2;
+        });
+      });
     });
   }
 
-  function api(action, params) {
-    var payload = {};
-    var k;
-    if (params) { for (k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k]; } }
-    payload.action = action;
-    return jsonp(payload, true).catch(function () {
-      return jsonp(payload, false);
-    }).catch(function () {
-      return getJson(payload);
-    }).catch(function () {
-      return popupGet(payload);
-    }).catch(function () {
-      return postJson(payload);
+  function removeSession() {
+    var uid = user && user.uid;
+    if (!uid) return;
+    sessionOp(function () {
+      return ensureFB().then(function (fb) {
+        return fb.fsMod.deleteDoc(fb.fsMod.doc(fb.db, 'library_sessions', uid));
+      });
+    }).catch(function () { /* 무시 */ });
+  }
+
+  function deleteTodoDoc(id) {
+    return withFB(function (fb) {
+      return fb.fsMod.deleteDoc(fb.fsMod.doc(fb.db, 'library_todos', id));
+    });
+  }
+
+  function updateTodoDoc(id, data) {
+    return withFB(function (fb) {
+      data.updatedAt = fb.fsMod.serverTimestamp();
+      return fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, 'library_todos', id), data);
+    });
+  }
+
+  /* ================= 공용 할일 메모장 ================= */
+
+  function fmtTime(v) {
+    var d = null;
+    if (v && typeof v.toDate === 'function') d = v.toDate();
+    else if (v instanceof Date) d = v;
+    if (!d) return '';
+    var mm = ('0' + (d.getMonth() + 1)).slice(-2);
+    var dd = ('0' + d.getDate()).slice(-2);
+    var hh = ('0' + d.getHours()).slice(-2);
+    var mi = ('0' + d.getMinutes()).slice(-2);
+    return d.getFullYear() + '-' + mm + '-' + dd + ' ' + hh + ':' + mi;
+  }
+
+  function loadTodos(showLoading) {
+    if (!role) return Promise.resolve();
+    if (showLoading) setMemoMsg('불러오는 중…', 'ok');
+    return withFB(function (fb) {
+      var q = fb.fsMod.query(
+        fb.fsMod.collection(fb.db, 'library_todos'),
+        fb.fsMod.orderBy('createdAt', 'asc')
+      );
+      return fb.fsMod.getDocs(q);
+    }).then(function (snap) {
+      todos = [];
+      snap.forEach(function (d) {
+        var data = d.data() || {};
+        todos.push({
+          id: d.id,
+          text: data.text || '',
+          done: !!data.done,
+          author: data.author || 'guest',
+          created_at: fmtTime(data.createdAt)
+        });
+      });
+      renderTodos();
+      setMemoMsg('', '');
+      if (showLoading) setMemoMsg('불러왔습니다.', 'ok');
+    }).catch(function (err) {
+      if (isDenied(err)) {
+        lockAgain('로그인 정보가 만료되었습니다. 비밀번호를 다시 입력해 주세요.');
+        return;
+      }
+      setMemoMsg(netError(err), 'err');
+    });
+  }
+
+  function addTodo(text) {
+    return withFB(function (fb) {
+      return fb.fsMod.addDoc(fb.fsMod.collection(fb.db, 'library_todos'), {
+        text: text,
+        done: false,
+        author: role,
+        createdAt: fb.fsMod.serverTimestamp(),
+        updatedAt: fb.fsMod.serverTimestamp()
+      });
     });
   }
 
@@ -289,22 +361,22 @@
 
   /* ================= 잠금/해제 ================= */
 
-  function remember(next) {
-    auth = next;
-    if (!next) {
-      try { sessionStorage.removeItem(AUTH); } catch (e) {}
-      return;
-    }
-    try { sessionStorage.setItem(AUTH, JSON.stringify(next)); } catch (e) {}
+  function rememberSession(nextRole) {
+    try {
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+        uid: (user && user.uid) || '',
+        role: nextRole
+      }));
+    } catch (e) { /* 무시 */ }
   }
 
-  function savedAuth() {
+  function savedSession() {
     try {
-      var raw = sessionStorage.getItem(AUTH);
+      var raw = sessionStorage.getItem(SESSION_KEY);
       if (!raw) return null;
       var parsed = JSON.parse(raw);
-      if (parsed && parsed.pw && parsed.role) return parsed;
-    } catch (e) {}
+      if (parsed && parsed.role && (parsed.role === 'admin' || parsed.role === 'guest')) return parsed;
+    } catch (e) { /* 무시 */ }
     return null;
   }
 
@@ -326,15 +398,20 @@
     vault.hidden = true;
     vault.classList.remove('is-in');
     lockPanel.hidden = false;
-    remember(null);
+    removeSession();
+    try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { /* 무시 */ }
+    role = null;
     todos = [];
     memoList.textContent = '';
     memoMsg.textContent = '';
+    memoMsg.className = 'lb-memo-msg';
+    if (memoCount) memoCount.textContent = '';
+    memoEmpty.hidden = true;
     pwSection.hidden = true;
     pwMsg.textContent = '';
     pwNewAdmin.value = '';
     pwNewGuest.value = '';
-    msg.textContent = silent ? '' : '';
+    msg.textContent = '';
     msg.className = 'lb-msg';
     input.value = '';
     input.removeAttribute('aria-invalid');
@@ -342,11 +419,11 @@
   }
 
   function renderRole() {
-    if (!roleBadge || !auth) return;
-    roleBadge.textContent = ROLE_LABEL[auth.role] || '게스트';
-    roleBadge.setAttribute('data-role', auth.role);
+    if (!roleBadge || !role) return;
+    roleBadge.textContent = ROLE_LABEL[role] || '게스트';
+    roleBadge.setAttribute('data-role', role);
     roleBadge.hidden = false;
-    if (pwSection) pwSection.hidden = auth.role !== 'admin';
+    if (pwSection) pwSection.hidden = role !== 'admin';
   }
 
   function fail(text) {
@@ -367,16 +444,15 @@
     }
   }
 
-  function netError() {
-    return '지금 서버 연결이 지연되고 있습니다. 인터넷 상태를 확인한 뒤 다시 시도해 주세요.';
-  }
-
-  function handleApiError(res, fallback) {
-    if (res && res.code === 'bad_password') {
-      lockAgain('비밀번호가 바뀌었거나 세션이 만료되었습니다. 다시 입력해 주세요.');
-      return true;
+  function netError(err) {
+    var code = err && err.code ? String(err.code) : '';
+    if (code === 'no_crypto') {
+      return '이 브라우저에서는 보안 연결(https)이 아니어서 비밀번호를 확인할 수 없습니다. 주소를 그대로 열어 주세요.';
     }
-    return false;
+    if (code === 'no_settings' || (err && err.message === 'no_settings')) {
+      return '자료실 설정을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    }
+    return '지금 서버 연결이 지연되고 있습니다. 인터넷 상태를 확인한 뒤 다시 시도해 주세요.';
   }
 
   form.addEventListener('submit', function (event) {
@@ -394,21 +470,23 @@
     msg.textContent = '확인 중…';
     msg.className = 'lb-msg is-ok';
 
-    api('verify', { pw: value }).then(function (res) {
+    verifyPassword(value).then(function (nextRole) {
       busy = false;
       submit.disabled = false;
-      if (res.ok && res.role) {
-        input.removeAttribute('aria-invalid');
-        msg.textContent = '';
-        msg.className = 'lb-msg';
-        remember({ pw: value, role: res.role });
-        openVault();
-      } else {
-        fail(res && res.error ? res.error : '비밀번호가 맞지 않습니다. 다시 확인해 주세요.');
-      }
+      input.value = '';
+      input.removeAttribute('aria-invalid');
+      msg.textContent = '';
+      msg.className = 'lb-msg';
+      role = nextRole;
+      rememberSession(nextRole);
+      openVault();
     }).catch(function (err) {
       busy = false;
       submit.disabled = false;
+      if (err && err.message === 'bad_password') {
+        fail('비밀번호가 맞지 않습니다. 다시 확인해 주세요.');
+        return;
+      }
       fail(netError(err));
     });
   });
@@ -423,30 +501,11 @@
 
   if (relock) relock.addEventListener('click', function () { closeVault(false); });
 
-  /* ================= 공용 할일 메모장 ================= */
+  /* ================= 할일 목록 그리기 ================= */
 
   function setMemoMsg(text, kind) {
     memoMsg.textContent = text || '';
     memoMsg.className = 'lb-memo-msg' + (kind ? ' is-' + kind : '');
-  }
-
-  function loadTodos(showLoading) {
-    if (!auth) return Promise.resolve();
-    if (showLoading) setMemoMsg('불러오는 중…', 'ok');
-    return api('list', { pw: auth.pw }).then(function (res) {
-      if (!res.ok) {
-        if (handleApiError(res)) return;
-        setMemoMsg(res && res.error ? res.error : '할일을 불러오지 못했습니다.', 'err');
-        return;
-      }
-      if (res.role && res.role !== auth.role) { auth.role = res.role; renderRole(); }
-      todos = res.todos || [];
-      renderTodos();
-      setMemoMsg('', '');
-      if (showLoading) setMemoMsg('불러왔습니다.', 'ok');
-    }).catch(function () {
-      setMemoMsg(netError(), 'err');
-    });
   }
 
   function renderTodos() {
@@ -497,7 +556,7 @@
     label.appendChild(body);
     li.appendChild(label);
 
-    if (auth && auth.role === 'admin') {
+    if (role === 'admin') {
       var actions = document.createElement('span');
       actions.className = 'lb-todo-actions';
 
@@ -505,13 +564,13 @@
       edit.type = 'button';
       edit.className = 'lb-todo-btn';
       edit.textContent = '수정';
-      edit.addEventListener('click', function (_) { startEdit(li, todo); });
+      edit.addEventListener('click', function () { startEdit(li, todo); });
 
       var del = document.createElement('button');
       del.type = 'button';
       del.className = 'lb-todo-btn is-del';
       del.textContent = '삭제';
-      del.addEventListener('click', function (_) { removeTodo(todo); });
+      del.addEventListener('click', function () { removeTodo(todo); });
 
       actions.appendChild(edit);
       actions.appendChild(del);
@@ -525,19 +584,18 @@
     var previous = !!todo.done;
     todo.done = done;
     renderTodos();
-    api('toggle', { pw: auth.pw, id: todo.id, done: done ? 'true' : 'false' }).then(function (res) {
-      if (!res.ok) {
-        todo.done = previous;
-        renderTodos();
-        if (handleApiError(res)) return;
-        setMemoMsg(res && res.error ? res.error : '완료 표시를 바꾸지 못했습니다.', 'err');
-        return;
-      }
+    updateTodoDoc(todo.id, {
+      done: done
+    }).then(function () {
       setMemoMsg('', '');
-    }).catch(function () {
+    }).catch(function (err) {
       todo.done = previous;
       renderTodos();
-      setMemoMsg(netError(), 'err');
+      if (isDenied(err)) {
+        lockAgain('로그인 정보가 만료되었습니다. 비밀번호를 다시 입력해 주세요.');
+        return;
+      }
+      setMemoMsg(netError(err), 'err');
     });
   }
 
@@ -570,19 +628,18 @@
       var next = (field.value || '').trim();
       if (!next) { setMemoMsg('할일 내용을 입력해 주세요.', 'err'); return; }
       save.disabled = true;
-      api('edit', { pw: auth.pw, id: todo.id, text: next }).then(function (res) {
+      updateTodoDoc(todo.id, { text: next }).then(function () {
         save.disabled = false;
-        if (!res.ok) {
-          if (handleApiError(res)) return;
-          setMemoMsg(res && res.error ? res.error : '수정하지 못했습니다.', 'err');
-          return;
-        }
         todo.text = next;
         setMemoMsg('수정했습니다.', 'ok');
         loadTodos(false);
-      }).catch(function () {
+      }).catch(function (err) {
         save.disabled = false;
-        setMemoMsg(netError(), 'err');
+        if (isDenied(err)) {
+          lockAgain('로그인 정보가 만료되었습니다. 비밀번호를 다시 입력해 주세요.');
+          return;
+        }
+        setMemoMsg(netError(err), 'err');
       });
     });
 
@@ -601,25 +658,24 @@
 
   function removeTodo(todo) {
     if (!window.confirm('이 할일을 삭제할까요?\n\n' + todo.text)) return;
-    api('delete', { pw: auth.pw, id: todo.id }).then(function (res) {
-      if (!res.ok) {
-        if (handleApiError(res)) return;
-        setMemoMsg(res && res.error ? res.error : '삭제하지 못했습니다.', 'err');
-        loadTodos(false);
-        return;
-      }
+    deleteTodoDoc(todo.id).then(function () {
       todos = todos.filter(function (t) { return t.id !== todo.id; });
       renderTodos();
       setMemoMsg('삭제했습니다.', 'ok');
-    }).catch(function () {
-      setMemoMsg(netError(), 'err');
+    }).catch(function (err) {
+      if (isDenied(err)) {
+        lockAgain('로그인 정보가 만료되었습니다. 비밀번호를 다시 입력해 주세요.');
+        return;
+      }
+      setMemoMsg(netError(err), 'err');
+      loadTodos(false);
     });
   }
 
   if (memoForm) {
     memoForm.addEventListener('submit', function (event) {
       event.preventDefault();
-      if (!auth) return;
+      if (!role) return;
       var text = (memoInput.value || '').trim();
       if (!text) {
         setMemoMsg('할일 내용을 입력해 주세요.', 'err');
@@ -628,22 +684,21 @@
       }
       memoAdd.disabled = true;
       memoInput.disabled = true;
-      api('add', { pw: auth.pw, text: text }).then(function (res) {
+      addTodo(text).then(function () {
         memoAdd.disabled = false;
         memoInput.disabled = false;
-        if (!res.ok) {
-          if (handleApiError(res)) return;
-          setMemoMsg(res && res.error ? res.error : '할일을 추가하지 못했습니다.', 'err');
-          return;
-        }
         memoInput.value = '';
         setMemoMsg('추가했습니다.', 'ok');
         loadTodos(false);
         memoInput.focus();
-      }).catch(function () {
+      }).catch(function (err) {
         memoAdd.disabled = false;
         memoInput.disabled = false;
-        setMemoMsg(netError(), 'err');
+        if (isDenied(err)) {
+          lockAgain('로그인 정보가 만료되었습니다. 비밀번호를 다시 입력해 주세요.');
+          return;
+        }
+        setMemoMsg(netError(err), 'err');
       });
     });
   }
@@ -660,7 +715,7 @@
   if (pwForm) {
     pwForm.addEventListener('submit', function (event) {
       event.preventDefault();
-      if (!auth || auth.role !== 'admin') return;
+      if (!role || role !== 'admin') return;
       var nextAdmin = (pwNewAdmin.value || '').trim();
       var nextGuest = (pwNewGuest.value || '').trim();
 
@@ -684,26 +739,38 @@
       pwMsg.textContent = '변경 중…';
       pwMsg.className = 'lb-admin-msg is-ok';
 
-      api('passwords', { pw: auth.pw, newAdmin: nextAdmin, newGuest: nextGuest }).then(function (res) {
+      var jobs = [];
+      if (nextAdmin) jobs.push(hashPw(nextAdmin).then(function (h) { return ['adminHash', h]; }));
+      if (nextGuest) jobs.push(hashPw(nextGuest).then(function (h) { return ['guestHash', h]; }));
+
+      Promise.all(jobs).then(function (pairs) {
+        var payload = {};
+        pairs.forEach(function (pair) { payload[pair[0]] = pair[1]; });
+        return withFB(function (fb) {
+          payload.updatedAt = fb.fsMod.serverTimestamp();
+          return fb.fsMod.setDoc(fb.fsMod.doc(fb.db, 'library_settings', 'auth'), payload, { merge: true });
+        });
+      }).then(function () {
         pwSubmit.disabled = false;
-        if (!res.ok) {
-          if (handleApiError(res)) return;
-          pwMsg.textContent = res && res.error ? res.error : '비밀번호를 바꾸지 못했습니다.';
-          pwMsg.className = 'lb-admin-msg is-err';
-          return;
-        }
-        var changed = res.changed || [];
         var names = [];
-        if (changed.indexOf('admin') >= 0) names.push('관리자');
-        if (changed.indexOf('guest') >= 0) names.push('게스트');
-        if (nextAdmin) remember({ pw: nextAdmin, role: 'admin' });
+        if (nextAdmin) names.push('관리자');
+        if (nextGuest) names.push('게스트');
         pwNewAdmin.value = '';
         pwNewGuest.value = '';
-        pwMsg.textContent = names.join('·') + ' 비밀번호를 변경했습니다. 이제 새 비밀번호로 입장하세요.';
+        if (nextAdmin) {
+          /* 관리자 비번이 바뀌면 기존 관리자 세션은 모두 무효가 되므로 다시 입장한다. */
+          lockAgain(names.join('·') + ' 비밀번호를 변경했습니다. 새 비밀번호로 다시 입장해 주세요.');
+          return;
+        }
+        pwMsg.textContent = names.join('·') + ' 비밀번호를 변경했습니다. 게스트는 새 비밀번호로 다시 입장해 주세요.';
         pwMsg.className = 'lb-admin-msg is-ok';
-      }).catch(function () {
+      }).catch(function (err) {
         pwSubmit.disabled = false;
-        pwMsg.textContent = netError();
+        if (isDenied(err)) {
+          lockAgain('관리자 로그인이 만료되었습니다. 다시 입장해 주세요.');
+          return;
+        }
+        pwMsg.textContent = netError(err);
         pwMsg.className = 'lb-admin-msg is-err';
       });
     });
@@ -712,18 +779,10 @@
   /* ================= 다시 열 때 세션 확인 ================= */
 
   (function restore() {
-    var saved = savedAuth();
+    var saved = savedSession();
     if (!saved) return;
-    api('verify', { pw: saved.pw }).then(function (res) {
-      if (res.ok && res.role) {
-        remember({ pw: saved.pw, role: res.role });
-        openVault();
-      } else {
-        remember(null);
-      }
-    }).catch(function () {
-      /* 연결이 안 되면 잠금 화면을 그대로 둔다 */
-    });
+    role = saved.role;
+    openVault();
   })();
 
 })();

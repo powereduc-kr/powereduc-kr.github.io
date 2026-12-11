@@ -1,6 +1,7 @@
 rules_version = '2';
 // 파워교육컨설팅 소식·회원 허브 — Cloud Firestore 보안 규칙
 // collections: counters(가입 순번) / members / posts / groupbuys / groupbuy_orders
+//              + 자료실(/library/): library_settings, library_sessions, library_todos
 // 관리자: /hub/admin.html 전용 계정 admin@powereduc.local (아래 ADMIN_UID)
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -72,6 +73,93 @@ service cloud.firestore {
         && request.resource.data.phone is string
         && request.resource.data.qty is number;
       allow update, delete: if isAdmin();
+    }
+
+    /* =====================================================================
+       자료실(/library/) — 관리자·게스트 비밀번호 + 공용 할일 메모장
+       · library_settings/public : { salt }                 (솔트 공개)
+       · library_settings/auth   : { adminHash, guestHash }  (클라이언트 읽기 불가)
+       · library_sessions/{uid}  : { role, proof }           (비번 확인 후 생성)
+       · library_todos/{todoId}  : 공용 할일
+       비밀번호는 솔트+SHA-256 해시로 저장하고, 위 규칙이 세션의 proof 와 대조한다.
+       (클라이언트 소스에는 평문·해시가 담기지 않는다. 관리자 비번 변경은 코드 수정·재배포 없이
+        자료실 화면에서 바로 되며, 바뀐 비번의 세션은 자동으로 무효가 된다.)
+       ===================================================================== */
+    function libAuth() {
+      return get(/databases/$(database)/documents/library_settings/auth).data;
+    }
+
+    function libSess() {
+      return get(/databases/$(database)/documents/library_sessions/$(request.auth.uid)).data;
+    }
+
+    function libHasSession() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/library_sessions/$(request.auth.uid));
+    }
+
+    function libIsAdmin() {
+      return libHasSession()
+        && libSess().role == 'admin'
+        && libSess().proof == libAuth().adminHash;
+    }
+
+    function libIsGuest() {
+      return libHasSession()
+        && libSess().role == 'guest'
+        && libSess().proof == libAuth().guestHash;
+    }
+
+    function libValid() {
+      return libIsAdmin() || libIsGuest();
+    }
+
+    // 솔트만 공개한다(해시는 공개하지 않는다).
+    match /library_settings/public {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // 비밀번호 해시: 읽기 불가. 관리자 세션만 새 해시로 바꿀 수 있다(부분 갱신 허용).
+    match /library_settings/auth {
+      allow read: if false;
+      allow create: if false;
+      allow update: if libIsAdmin()
+        && request.resource.data.adminHash is string
+        && request.resource.data.adminHash.size() == 64
+        && request.resource.data.guestHash is string
+        && request.resource.data.guestHash.size() == 64;
+      allow delete: if false;
+    }
+
+    // 기기(익명 인증)별 세션: 저장된 해시와 일치하는 proof 로만 만들 수 있다.
+    match /library_sessions/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid && (
+        (request.resource.data.role == 'admin'
+          && request.resource.data.proof == libAuth().adminHash)
+        || (request.resource.data.role == 'guest'
+          && request.resource.data.proof == libAuth().guestHash)
+      );
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    // 공용 할일: 관리자·게스트 모두 읽기·추가·완료 체크, 수정·삭제는 관리자만.
+    match /library_todos/{todoId} {
+      allow read: if libValid();
+      allow create: if (
+        (libIsAdmin() && request.resource.data.author == 'admin')
+        || (libIsGuest() && request.resource.data.author == 'guest')
+      )
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 300
+        && request.resource.data.done == false
+        && request.resource.data.createdAt is timestamp;
+      allow update: if libIsAdmin()
+        || (libIsGuest()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done', 'updatedAt']));
+      allow delete: if libIsAdmin();
     }
   }
 }
