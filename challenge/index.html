@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="../styles.css?v=20261210d">
-<link rel="stylesheet" href="challenge.css?v=20261211c">
+<link rel="stylesheet" href="challenge.css?v=20261211d">
 </head>
 <body class="ch-page">
 
@@ -94,15 +94,22 @@
 
     <div class="ch-progress" id="progress" hidden>
       <div class="ch-progress-head">
-        <span class="ch-progress-label">오늘 연락 완료</span>
-        <span class="ch-progress-count"><b id="doneCount">0</b> / <span id="doneTotal">0</span></span>
+        <span class="ch-progress-label">오늘 진행</span>
+        <span class="ch-progress-sum" id="progressSum">문자 0 / 0 · 통화 0 / 0</span>
       </div>
-      <div class="ch-bar" role="img" aria-label="연락 진행률"><i id="doneBar"></i></div>
+      <div class="ch-progress-row">
+        <span class="ch-progress-tag">💬 문자</span>
+        <div class="ch-bar ch-bar-sms" role="img" aria-label="문자 완료 진행률"><i id="smsBar"></i></div>
+      </div>
+      <div class="ch-progress-row">
+        <span class="ch-progress-tag">📞 통화</span>
+        <div class="ch-bar ch-bar-call" role="img" aria-label="통화 완료 진행률"><i id="callBar"></i></div>
+      </div>
     </div>
 
     <p class="ch-secnote">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 5 6.2v5.3c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6.2z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>
-      <span>전화번호·영업 메모·문자 문구는 암호화되어 보관됩니다. 연락 완료 표시는 이 기기에만 저장되고, 페이지를 새로 열어도 그대로 남습니다.</span>
+      <span>전화번호·영업 메모·문자 문구는 암호화되어 보관됩니다. 문자 완료·통화 완료 표시는 서로 따로 이 기기에만 저장되고, 페이지를 새로 열어도 그대로 남습니다.</span>
     </p>
 
     <div class="ch-actions">
@@ -121,6 +128,6 @@
 
 <div class="ch-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="challenge.js?v=20261211c"></script>
+<script src="challenge.js?v=20261211d"></script>
 </body>
 </html>

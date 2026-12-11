@@ -24,9 +24,9 @@
   var panelsEl = document.getElementById('panels');
   var appDate = document.getElementById('appDate');
   var progressEl = document.getElementById('progress');
-  var doneCountEl = document.getElementById('doneCount');
-  var doneTotalEl = document.getElementById('doneTotal');
-  var doneBar = document.getElementById('doneBar');
+  var progressSum = document.getElementById('progressSum');
+  var smsBar = document.getElementById('smsBar');
+  var callBar = document.getElementById('callBar');
   var resetBtn = document.getElementById('resetBtn');
   var relockBtn = document.getElementById('relock');
   var installWrap = document.getElementById('installWrap');
@@ -37,6 +37,7 @@
   if (!lockPanel || !app || !form) return;
 
   var state = { data: null, active: null, done: [] };
+  var refreshers = [];
   var deferredPrompt = null;
   var toastTimer = 0;
   var tabButtons = {};
@@ -113,61 +114,111 @@
     return 'tel:' + String(phone || '').replace(/[^0-9+]/g, '');
   }
 
-  /* ---------------- 연락 완료 기록 (브랜드·날짜별) ---------------- */
+  /* ---------------- 문자·통화 완료 기록 (브랜드·날짜·종류별) ----------------
+     저장 모양: { '2026-12-11': { sms: ['학원명', ...], call: ['학원명', ...] } }
+     문자 완료와 통화 완료는 서로 영향을 주지 않고 따로 토글된다.
+     (1인교습소는 수업 중 통화가 어려워 "문자는 완료, 통화는 보류"가 흔하다) */
   function doneKey(brandId) {
-    return 'pec.challenge.done2.' + (brandId || 'x');
+    return 'pec.challenge.done3.' + (brandId || 'x');
+  }
+
+  function readJSON(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function emptyDay() { return { sms: [], call: [] }; }
+
+  function normDay(value) {
+    var out = emptyDay();
+    if (!value) return out;
+    /* 예전 형식(단일 "연락 완료" 배열)은 문자·통화 둘 다 완료로 승계 */
+    if (Array.isArray(value)) {
+      out.sms = value.slice();
+      out.call = value.slice();
+      return out;
+    }
+    if (Array.isArray(value.sms)) out.sms = value.sms.slice();
+    if (Array.isArray(value.call)) out.call = value.call.slice();
+    return out;
   }
 
   function loadDone(brandId) {
     var map = {};
-    try {
-      var raw = localStorage.getItem(doneKey(brandId));
-      var parsed = raw ? JSON.parse(raw) : null;
-      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) map = parsed;
-    } catch (e) { map = {}; }
-    /* 이전 버전(날짜 하나)에 남긴 기록도 살린다 */
+    var parsed = readJSON(doneKey(brandId));
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      Object.keys(parsed).forEach(function (k) { map[k] = normDay(parsed[k]); });
+    }
+
+    /* 이전 버전(단일 "연락 완료")에 남긴 기록도 살린다 — 문자·통화 모두 완료로 승계 */
+    var prev = readJSON('pec.challenge.done2.' + (brandId || 'x'));
+    if (!prev || typeof prev !== 'object' || Array.isArray(prev)) prev = {};
+
+    var changed = false;
     var brand = findBrand(brandId) || {};
     (brand.days || []).forEach(function (d) {
-      if (map[d.date]) return;
-      try {
-        var legacy = localStorage.getItem('pec.challenge.done.' + d.date);
-        var list = legacy ? JSON.parse(legacy) : null;
-        if (Array.isArray(list) && list.length) map[d.date] = list;
-      } catch (e) {}
+      var date = d.date || '';
+      if (map[date]) return;
+      var list = Array.isArray(prev[date]) ? prev[date] : null;
+      if (!list) {
+        var legacy = readJSON('pec.challenge.done.' + date);
+        list = Array.isArray(legacy) ? legacy : null;
+      }
+      if (list && list.length) {
+        map[date] = normDay(list);
+        changed = true;
+      }
     });
+    if (changed) saveDone(map, brandId);
     return map;
   }
 
-  function saveDone(map) {
-    try { localStorage.setItem(doneKey(state.active), JSON.stringify(map || {})); } catch (e) {}
+  function saveDone(map, brandId) {
+    try {
+      localStorage.setItem(doneKey(brandId || state.active), JSON.stringify(map || {}));
+    } catch (e) {}
   }
 
-  function isDone(name, day) {
-    var list = (state.done && state.done[day]) || [];
+  function dayRec(dayId) {
+    var map = state.done || {};
+    if (!map[dayId]) {
+      map[dayId] = emptyDay();
+      state.done = map;
+    }
+    return map[dayId];
+  }
+
+  function isDone(name, dayId, kind) {
+    var rec = (state.done && state.done[dayId]) || null;
+    var list = (rec && rec[kind]) || [];
     return list.indexOf(name) > -1;
   }
 
-  function applyDone(card, btn, on) {
-    card.classList.toggle('is-done', !!on);
-    if (btn) {
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      btn.textContent = on ? '연락 완료 ✓' : '✅ 연락 완료';
-    }
+  function statusOf(name, dayId) {
+    return { sms: isDone(name, dayId, 'sms'), call: isDone(name, dayId, 'call') };
   }
 
-  function toggleDone(name, day, card, btn) {
-    var map = state.done || {};
-    var list = (map[day] || []).slice();
+  function setPress(btn, on, idle, active) {
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? active : idle;
+  }
+
+  function toggleChannel(name, dayId, kind, refresh) {
+    var rec = dayRec(dayId);
+    var list = (rec[kind] || []).slice();
     var i = list.indexOf(name);
     var on = i === -1;
     if (on) list.push(name); else list.splice(i, 1);
-    map[day] = list;
-    state.done = map;
-    saveDone(map);
-    applyDone(card, btn, on);
+    rec[kind] = list;
+    saveDone(state.done);
+    if (refresh) refresh();
     updateProgress();
     updateDayCounts();
-    toast(on ? '연락 완료로 표시했어요.' : '연락 완료 표시를 풀었습니다.');
+    var word = kind === 'sms' ? '문자' : '통화';
+    toast(on ? word + ' 완료로 표시했어요.' : word + ' 완료 표시를 풀었습니다.');
   }
 
   function todayDay(brand) {
@@ -178,15 +229,26 @@
     return days[0] || null;
   }
 
-  function countDay(day) {
-    var total = 0, done = 0;
-    ((day && day.groups) || []).forEach(function (g) {
-      (g.cards || []).forEach(function (c) {
-        total++;
-        if (isDone(c.name, day.date)) done++;
+  function countDay(day, dayId) {
+    var total = 0, sms = 0, call = 0, both = 0;
+    var key = dayId != null ? dayId : (day && day.date) || '';
+    function tally(name) {
+      total++;
+      var st = statusOf(name, key);
+      if (st.sms) sms++;
+      if (st.call) call++;
+      if (st.sms && st.call) both++;
+    }
+    if (day && day.groups) {
+      day.groups.forEach(function (g) {
+        (g.cards || []).forEach(function (c) { tally(c.name); });
       });
-    });
-    return { total: total, done: done };
+    }
+    return { total: total, sms: sms, call: call, both: both };
+  }
+
+  function pct(n, total) {
+    return total ? (n / total * 100).toFixed(1) + '%' : '0%';
   }
 
   function updateProgress() {
@@ -196,23 +258,25 @@
       return;
     }
     var focus = todayDay(brand);
-    var total = 0, done = 0;
-    if (focus) {
-      var c = countDay(focus);
-      total = c.total;
-      done = c.done;
-    } else {
+    var c = focus ? countDay(focus) : null;
+    if (!c) {
+      c = { total: 0, sms: 0, call: 0, both: 0 };
       (brand.groups || []).forEach(function (g) {
         (g.cards || []).forEach(function (x) {
-          total++;
-          if (isDone(x.name, '')) done++;
+          c.total++;
+          var st = statusOf(x.name, '');
+          if (st.sms) c.sms++;
+          if (st.call) c.call++;
+          if (st.sms && st.call) c.both++;
         });
       });
     }
     progressEl.hidden = false;
-    doneCountEl.textContent = String(done);
-    doneTotalEl.textContent = String(total);
-    doneBar.style.width = total ? (done / total * 100).toFixed(1) + '%' : '0%';
+    if (progressSum) {
+      progressSum.textContent = '문자 ' + c.sms + ' / ' + c.total + ' · 통화 ' + c.call + ' / ' + c.total;
+    }
+    if (smsBar) smsBar.style.width = pct(c.sms, c.total);
+    if (callBar) callBar.style.width = pct(c.call, c.total);
   }
 
   function updateDayCounts() {
@@ -221,13 +285,20 @@
       var node = nodes[i];
       var total = Number(node.getAttribute('data-total') || 0);
       var cards = node.querySelectorAll('.ch-card');
-      var done = 0;
+      var sms = 0, call = 0, both = 0;
       for (var j = 0; j < cards.length; j++) {
-        if (cards[j].classList.contains('is-done')) done++;
+        if (cards[j].classList.contains('is-sms')) sms++;
+        if (cards[j].classList.contains('is-call')) call++;
+        if (cards[j].classList.contains('is-done')) both++;
       }
       var badge = node.querySelector('.ch-day-count');
-      if (badge) badge.textContent = done + ' / ' + total;
-      node.classList.toggle('is-complete', total > 0 && done === total);
+      if (badge) {
+        badge.textContent = '';
+        badge.appendChild(el('span', 'c-sms', '문자 ' + sms + '/' + total));
+        badge.appendChild(document.createTextNode(' · '));
+        badge.appendChild(el('span', 'c-call', '통화 ' + call + '/' + total));
+      }
+      node.classList.toggle('is-complete', total > 0 && both === total);
     }
   }
 
@@ -293,7 +364,8 @@
     var top = el('div', 'ch-card-top');
     var rank = el('span', 'ch-rank', card.rank + '순위');
     top.appendChild(rank);
-    top.appendChild(el('span', 'ch-flag', '✓ 연락 완료'));
+    var flag = el('span', 'ch-flag', '');
+    top.appendChild(flag);
     wrap.appendChild(top);
 
     wrap.appendChild(el('h3', 'ch-name', card.name));
@@ -320,15 +392,20 @@
     call.href = telHref(card.phone);
     acts.appendChild(call);
 
+    var callDoneBtn = el('button', 'ch-btn ch-btn-call-done', '📞 통화 완료');
+    callDoneBtn.type = 'button';
+    callDoneBtn.setAttribute('aria-pressed', 'false');
+    acts.appendChild(callDoneBtn);
+
     var smsBtn = el('button', 'ch-btn ch-btn-sms', '💬 문자 복사');
     smsBtn.type = 'button';
     smsBtn.addEventListener('click', function () { copySms(card, smsBtn); });
     acts.appendChild(smsBtn);
 
-    var doneBtn = el('button', 'ch-btn ch-btn-done', '✅ 연락 완료');
-    doneBtn.type = 'button';
-    doneBtn.setAttribute('aria-pressed', 'false');
-    acts.appendChild(doneBtn);
+    var smsDoneBtn = el('button', 'ch-btn ch-btn-sms-done', '💬 문자 완료');
+    smsDoneBtn.type = 'button';
+    smsDoneBtn.setAttribute('aria-pressed', 'false');
+    acts.appendChild(smsDoneBtn);
     wrap.appendChild(acts);
 
     if (card.sms) {
@@ -339,8 +416,27 @@
       wrap.appendChild(det);
     }
 
-    if (isDone(card.name, dayId)) applyDone(wrap, doneBtn, true);
-    doneBtn.addEventListener('click', function () { toggleDone(card.name, dayId, wrap, doneBtn); });
+    function refresh() {
+      var st = statusOf(card.name, dayId);
+      var both = st.sms && st.call;
+      wrap.classList.toggle('is-sms', st.sms);
+      wrap.classList.toggle('is-call', st.call);
+      wrap.classList.toggle('is-done', both);
+      setPress(smsDoneBtn, st.sms, '💬 문자 완료', '문자 완료 ✓');
+      setPress(callDoneBtn, st.call, '📞 통화 완료', '통화 완료 ✓');
+      flag.textContent = both ? '✓ 연락 완료'
+        : st.sms ? '💬 문자 완료'
+        : st.call ? '📞 통화 완료'
+        : '';
+    }
+    refresh();
+    refreshers.push(refresh);
+    smsDoneBtn.addEventListener('click', function () {
+      toggleChannel(card.name, dayId, 'sms', refresh);
+    });
+    callDoneBtn.addEventListener('click', function () {
+      toggleChannel(card.name, dayId, 'call', refresh);
+    });
 
     return wrap;
   }
@@ -375,13 +471,10 @@
     head.appendChild(el('span', 'ch-day-arrow', '\u25B8'));
     head.appendChild(el('span', 'ch-day-label', day.label || day.date || ''));
     if (day.today) head.appendChild(el('span', 'ch-day-today', '오늘'));
-    head.appendChild(el('span', 'ch-day-count', '0 / ' + total));
+    head.appendChild(el('span', 'ch-day-count', ''));
     wrap.appendChild(head);
 
     var body = el('div', 'ch-day-body');
-    var counted = countDay(day);
-    var badge = head.querySelector('.ch-day-count');
-    if (badge) badge.textContent = counted.done + ' / ' + total;
     (day.groups || []).forEach(function (g) { body.appendChild(renderGroup(g, day)); });
     wrap.appendChild(body);
     return wrap;
@@ -407,6 +500,7 @@
 
   function renderPanel(brand) {
     panelsEl.textContent = '';
+    refreshers = [];
     var panel = el('div', 'ch-panel is-in');
     panel.id = 'panel-' + brand.id;
     panel.setAttribute('role', 'tabpanel');
@@ -572,19 +666,17 @@
   resetBtn.addEventListener('click', function () {
     var has = false;
     Object.keys(state.done || {}).forEach(function (k) {
-      if ((state.done[k] || []).length) has = true;
+      var rec = state.done[k] || {};
+      if ((rec.sms || []).length || (rec.call || []).length) has = true;
     });
     if (!has) {
       toast('초기화할 연락 기록이 없어요.');
       return;
     }
-    if (!window.confirm('이 코너의 연락 완료 표시를 모두 지울까요?')) return;
+    if (!window.confirm('이 코너의 문자·통화 완료 표시를 모두 지울까요?')) return;
     state.done = {};
     saveDone({});
-    var cards = panelsEl.querySelectorAll('.ch-card');
-    for (var i = 0; i < cards.length; i++) {
-      applyDone(cards[i], cards[i].querySelector('.ch-btn-done'), false);
-    }
+    refreshers.forEach(function (fn) { fn(); });
     updateProgress();
     updateDayCounts();
     toast('연락 기록을 초기화했어요.');
