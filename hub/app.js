@@ -542,6 +542,7 @@ async function loadPosts() {
   }
   renderPosts();
   if (route() === 'home') renderHomePosts();
+  if (route() === 'me') renderMe();
 }
 
 function postTime(p) {
