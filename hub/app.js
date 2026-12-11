@@ -84,6 +84,16 @@ function dateOnly(iso) {
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
 }
 
+function tsToDate(v) {
+  if (!v) return null;
+  if (typeof v === 'string') { const d = new Date(v); return Number.isNaN(d.getTime()) ? null : d; }
+  if (typeof v === 'object' && typeof v.toDate === 'function') return v.toDate();
+  if (typeof v === 'object' && typeof v.seconds === 'number') return new Date(v.seconds * 1000);
+  if (v instanceof Date) return v;
+  return null;
+}
+function tsMillis(v) { const d = tsToDate(v); return d ? d.getTime() : 0; }
+
 const digits = (s) => String(s || '').replace(/\D/g, '');
 const phoneMid4 = (phone) => digits(phone).slice(-8, -4);
 const formatPhone = (v) => {
@@ -510,7 +520,7 @@ function renderHomePosts() {
   const list = state.posts.slice(0, 3);
   box.innerHTML = list.length
     ? list.map((p) => `<a class="mini-item" href="#talk" data-post="${esc(p.id)}">
-        <div class="mi-main"><h4>${esc(p.title)}</h4><p class="mi-meta">${esc(p.category)} · ${esc(p.authorName || '회원')} · ${relTime(p.createdAt?.toDate?.().toISOString?.() || p.createdAt)}</p></div>
+        <div class="mi-main"><h4>${esc(p.title)}</h4><p class="mi-meta">${esc(p.category)} · ${esc(p.authorName || '회원')} · ${postTime(p)}</p></div>
       </a>`).join('')
     : '<div class="mini-list"><p class="mini-empty">첫 글을 남겨 주세요.</p></div>';
   $$('#homePosts [data-post]').forEach((a) => {
@@ -535,7 +545,7 @@ async function loadPosts() {
 }
 
 function postTime(p) {
-  const t = p.createdAt?.toDate?.();
+  const t = tsToDate(p.createdAt);
   return t ? relTime(t.toISOString()) : '';
 }
 
@@ -586,7 +596,7 @@ $('#postSheetDelete').addEventListener('click', async () => {
 /* ---------------- groupbuys ---------------- */
 function gbStateText(g) {
   const now = Date.now();
-  const end = g.deadline?.toDate?.();
+  const end = tsToDate(g.deadline);
   if (g.status === 'closed') return '마감';
   if (end && end.getTime() < now) return '마감';
   if (g.status === 'soon') return '곧 시작';
@@ -600,7 +610,7 @@ function gbFactsHTML(g) {
   const out = [];
   if (g.price) out.push(`<span>단가 <b>${esc(g.price)}</b></span>`);
   if (g.minQty) out.push(`<span>최소 <b>${esc(String(g.minQty))}명</b></span>`);
-  const end = g.deadline?.toDate?.();
+  const end = tsToDate(g.deadline);
   if (end) out.push(`<span>마감 <b>${dateOnly(end.toISOString())}</b></span>`);
   return out.join('');
 }
@@ -659,7 +669,7 @@ async function loadOrders() {
     const q = fb.query(fb.collection(fb.db, 'groupbuy_orders'), fb.where('uid', '==', state.user.uid));
     const snap = await fb.getDocs(q);
     state.orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
-      .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+      .sort((a, b) => tsMillis(b.createdAt) - tsMillis(a.createdAt));
   } catch (err) {
     console.warn('orders load failed', err);
     state.orders = [];
@@ -680,7 +690,7 @@ function renderMyOrders() {
   if (!state.member || !state.orders.length) { box.innerHTML = ''; return; }
   box.innerHTML = state.orders.map((o) => {
     const g = state.groupbuys.find((x) => x.id === o.groupbuyId);
-    const t = o.createdAt?.toDate?.();
+    const t = tsToDate(o.createdAt);
     return `<div class="my-item"><div><p class="mi-t">${esc(g?.title || o.title || o.groupbuyId)}</p>
       <p class="mi-d">${esc(String(o.qty || 1))}개 · ${t ? dateOnly(t.toISOString()) : ''} 신청</p></div>
       <span class="post-tag">접수</span></div>`;
@@ -698,7 +708,7 @@ function renderMe() {
   $('#meOrg').textContent = [member.orgType, member.orgRole, member.orgName].filter(Boolean).join(' · ');
   $('#mePhone').textContent = member.phone || '-';
   $('#meEmail').textContent = member.email || '-';
-  const t = member.createdAt?.toDate?.();
+  const t = tsToDate(member.createdAt);
   $('#meSince').textContent = t ? dateOnly(t.toISOString()) : '-';
   $('#meInterests').innerHTML = (member.interests || []).map((i) => `<span>${esc(i)}</span>`).join('');
 
@@ -710,7 +720,7 @@ function renderMe() {
   $('#meOrders').innerHTML = state.orders.length
     ? state.orders.slice(0, 5).map((o) => {
       const g = state.groupbuys.find((x) => x.id === o.groupbuyId);
-      const d = o.createdAt?.toDate?.();
+      const d = tsToDate(o.createdAt);
       return `<div class="my-item"><div><p class="mi-t">${esc(g?.title || o.title || '공동구매')}</p><p class="mi-d">${esc(String(o.qty || 1))}개 · ${d ? dateOnly(d.toISOString()) : ''}</p></div><span class="post-tag">접수</span></div>`;
     }).join('')
     : '<div class="my-item"><p class="mi-d">신청한 공동구매가 없어요.</p></div>';
