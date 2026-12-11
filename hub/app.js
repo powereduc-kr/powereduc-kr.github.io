@@ -41,6 +41,7 @@ const state = {
   fb: null,
   fbError: null,
   booted: false,
+  gbLoaded: false,
 };
 
 /* ---------------- helpers ---------------- */
@@ -622,9 +623,11 @@ async function loadGroupbuys() {
     const q = fb.query(fb.collection(fb.db, 'groupbuys'), fb.orderBy('createdAt', 'desc'), fb.limit(20));
     const snap = await fb.getDocs(q);
     state.groupbuys = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    state.gbLoaded = true;
   } catch (err) {
     console.warn('groupbuys load failed', err);
     state.groupbuys = [];
+    state.gbLoaded = true;
   }
   renderGroupbuys();
   if (route() === 'home') renderHomeGroupbuys();
@@ -632,6 +635,10 @@ async function loadGroupbuys() {
 
 function renderGroupbuys() {
   const box = $('#gbList');
+  if (!state.gbLoaded) {
+    box.innerHTML = '<div class="gb-card"><p class="gb-desc">공동구매 목록을 불러오는 중입니다…</p></div>';
+    return;
+  }
   if (!state.groupbuys.length) {
     box.innerHTML = `<div class="gb-card"><h3>준비 중입니다</h3><p class="gb-desc">다음 콘텐츠 공동구매를 준비하고 있어요. 회원으로 가입해 두시면 새 공동구매가 열릴 때 가장 먼저 안내받으실 수 있습니다.</p><button class="btn btn-outline btn-sm" type="button" data-open="join">회원가입</button></div>`;
     return;
