@@ -143,6 +143,7 @@
 
       window[name] = function (data) { finish(data); };
       script.onerror = function () { finish(null); };
+      script.crossOrigin = 'anonymous';
       script.src = query(payloadWithCallback(payload, name));
       (document.body || document.head).appendChild(script);
     });
@@ -204,8 +205,8 @@
     var k;
     if (params) { for (k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k]; } }
     payload.action = action;
-    return getJson(payload).catch(function () {
-      return jsonp(payload);
+    return jsonp(payload).catch(function () {
+      return getJson(payload);
     }).catch(function () {
       return popupGet(payload);
     }).catch(function () {
