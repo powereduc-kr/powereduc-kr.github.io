@@ -642,6 +642,8 @@ function renderGroupbuys() {
       <div class="gb-top"><span class="gb-brand">${esc(g.brand || '공동구매')}</span><span class="gb-state ${gbStateClass(g)}">${gbStateText(g)}</span></div>
       <h3>${esc(g.title)}</h3>
       <p class="gb-desc">${esc(g.description || '')}</p>
+      ${g.details ? `<details class="gb-more"><summary>상세 안내 보기</summary><p>${esc(g.details)}</p></details>` : ''}
+      ${g.link ? `<a class="gb-link" href="${esc(g.link)}" target="_blank" rel="noopener">참고 링크 열기 ↗</a>` : ''}
       <div class="gb-facts">${gbFactsHTML(g)}</div>
       ${g.minQty && g.joined ? `<div class="gb-bar"><span style="width:${Math.min(100, Math.round((g.joined / g.minQty) * 100))}%"></span></div>` : ''}
       <button class="btn ${applied || gbStateText(g) !== '신청 중' ? 'btn-outline' : 'btn-gold'} btn-block" type="button" data-gb="${esc(g.id)}" ${applied || gbStateText(g) !== '신청 중' ? 'disabled' : ''}>${applied ? '신청 완료' : gbStateText(g) === '신청 중' ? '신청하기' : gbStateText(g)}</button>
@@ -667,9 +669,12 @@ async function loadOrders() {
   if (!state.member) { state.orders = []; renderMyOrders(); return; }
   try {
     const fb = await ensureFB();
-    const q = fb.query(fb.collection(fb.db, 'groupbuy_orders'), fb.where('uid', '==', state.user.uid));
-    const snap = await fb.getDocs(q);
-    state.orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+    if (!state.groupbuys.length) await loadGroupbuys();
+    // 신청 문서 ID는 `공동구매ID_회원UID` 로 정해져 있어, 내 신청만 문서 단위로 읽어 온다.
+    const docs = await Promise.all(state.groupbuys.map((g) =>
+      fb.getDoc(fb.doc(fb.db, 'groupbuy_orders', `${g.id}_${state.user.uid}`)),
+    ));
+    state.orders = docs.filter((d) => d.exists()).map((d) => ({ id: d.id, ...d.data() }))
       .sort((a, b) => tsMillis(b.createdAt) - tsMillis(a.createdAt));
   } catch (err) {
     console.warn('orders load failed', err);

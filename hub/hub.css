@@ -340,6 +340,19 @@ input, select, textarea { font: inherit; color: inherit; }
 .gb-bar { height: 5px; border-radius: 99px; background: rgba(8, 20, 38, .07); overflow: hidden; margin-top: 14px; }
 .gb-bar span { display: block; height: 100%; background: linear-gradient(90deg, #D6B36A, #B08A45); }
 .gb-card .btn { margin-top: 14px; }
+.gb-more { margin-top: 11px; border-top: 1px dashed var(--line); padding-top: 9px; }
+.gb-more summary {
+  cursor: pointer; font-size: 12px; font-weight: 600; color: var(--gold);
+  list-style: none; display: inline-flex; align-items: center; gap: 5px;
+}
+.gb-more summary::-webkit-details-marker { display: none; }
+.gb-more summary::after { content: "＋"; font-size: 11px; }
+.gb-more[open] summary::after { content: "－"; }
+.gb-more p { margin-top: 8px; font-size: 12.5px; color: var(--ink-soft); line-height: 1.72; white-space: pre-wrap; }
+.gb-link {
+  display: inline-block; margin-top: 9px; font-size: 12px; font-weight: 600; color: var(--navy);
+  border-bottom: 1px solid rgba(176, 138, 69, .55); padding-bottom: 1px;
+}
 
 /* ---------------- my page ---------------- */
 .member-card {
@@ -482,7 +495,13 @@ input, select, textarea { font: inherit; color: inherit; }
   font-size: 11.5px; color: var(--muted); line-height: 1.7;
 }
 .hub-foot a { text-decoration: underline; text-underline-offset: 2px; }
-.hub-foot .foot-links { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.hub-foot .foot-links { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; align-items: center; }
+.hub-foot .foot-admin {
+  margin-left: auto; font-size: 10.5px; letter-spacing: .04em;
+  color: rgba(110, 118, 132, .62); border: 1px solid var(--line);
+  border-radius: 999px; padding: 2px 8px;
+}
+.hub-foot .foot-admin:hover { color: var(--ink-soft); border-color: var(--line-strong); }
 
 /* ---------------- desktop ---------------- */
 @media (min-width: 760px) {

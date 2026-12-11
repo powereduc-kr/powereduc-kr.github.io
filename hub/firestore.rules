@@ -1,11 +1,17 @@
 rules_version = '2';
 // 파워교육컨설팅 소식·회원 허브 — Cloud Firestore 보안 규칙
 // collections: counters(가입 순번) / members / posts / groupbuys / groupbuy_orders
+// 관리자: /hub/admin.html 전용 계정 admin@powereduc.local (아래 ADMIN_UID)
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function signedIn() {
       return request.auth != null;
+    }
+
+    // 관리자 계정 UID — Firebase Authentication > 사용자 (admin@powereduc.local)
+    function isAdmin() {
+      return signedIn() && request.auth.uid == 'nQPRXe8KseNxKRrjvjgsjQRmBul2';
     }
 
     // 가입 순번 카운터: 로그인(익명 포함) 사용자가 1씩만 올릴 수 있다.
@@ -18,14 +24,17 @@ service cloud.firestore {
     }
 
     // 회원 정보: 본인 문서만 읽고 만들 수 있다. 아이디·연락처는 변경 불가.
+    // 관리자는 회원 목록·상세를 읽을 수 있다.
     match /members/{uid} {
-      allow read: if signedIn() && request.auth.uid == uid;
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
       allow create: if signedIn() && request.auth.uid == uid
         && request.resource.data.id is string
         && request.resource.data.phone is string;
       allow update: if signedIn() && request.auth.uid == uid
         && request.resource.data.id == resource.data.id
         && request.resource.data.phone == resource.data.phone;
+      allow delete: if isAdmin();
     }
 
     // 소통 게시판: 로그인 회원만 읽기, 작성자 본인만 수정·삭제
@@ -41,21 +50,28 @@ service cloud.firestore {
         && resource.data.authorUid == request.auth.uid;
     }
 
-    // 공동구매 목록: 누구나 읽기, 쓰기는 관리자 콘솔에서만(클라이언트 쓰기 금지)
+    // 공동구매 목록: 누구나 읽기 / 쓰기는 관리자만
     match /groupbuys/{gbId} {
       allow read: if true;
-      allow write: if false;
+      allow create, update: if isAdmin()
+        && request.resource.data.title is string
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.status in ['open', 'soon', 'closed'];
+      allow delete: if isAdmin();
     }
 
-    // 공동구매 신청: 본인 신청만 만들고 읽을 수 있다(수정·삭제 불가).
+    // 공동구매 신청: 본인 신청만 만들고 읽을 수 있다(수정·삭제는 관리자만).
+    // 회원 목록 조회는 전체 공개되지 않도록 list 는 관리자만 허용하고,
+    // 회원은 자기 신청 문서를 문서 ID({groupId}_{uid})로 직접 읽는다.
     match /groupbuy_orders/{orderId} {
-      allow read: if signedIn() && (resource == null || resource.data.uid == request.auth.uid);
+      allow get: if signedIn() && (resource == null || resource.data.uid == request.auth.uid || isAdmin());
+      allow list: if isAdmin();
       allow create: if signedIn()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.memberId is string
         && request.resource.data.phone is string
         && request.resource.data.qty is number;
-      allow update, delete: if false;
+      allow update, delete: if isAdmin();
     }
   }
 }

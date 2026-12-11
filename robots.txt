@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /blog-copy/
 Disallow: /challenge/
+Disallow: /hub/admin.html
 
 Sitemap: https://powereduc-kr.github.io/sitemap.xml
