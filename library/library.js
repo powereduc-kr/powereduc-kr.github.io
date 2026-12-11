@@ -115,57 +115,11 @@
   }
 
 
-  /* ── 통신: 정적 JSONP를 same-origin srcdoc iframe 안에서 실행 ──
-     일부 브라우저가 페이지 스크립트의 script.google.com 직접 요청을 막기 때문에,
-     iframe 문서에 <script src>를 정적으로 넣고 부모로 결과를 넘겨받는다. */
-  function frameGet(payload) {
-    return new Promise(function (resolve, reject) {
-      if (!API_URL) { reject(new Error('no_api')); return; }
-      var token = 'f' + Date.now() + Math.floor(Math.random() * 1e6);
-      var cbName = '__pecCb' + token;
-      var holder = '__pecFrame' + token;
-
-      var copy = {};
-      for (var k in payload) {
-        if (Object.prototype.hasOwnProperty.call(payload, k)) copy[k] = payload[k];
-      }
-      copy.callback = cbName;
-
-      var src = query(copy).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-
-      var iframe = document.createElement('iframe');
-      iframe.setAttribute('aria-hidden', 'true');
-      iframe.setAttribute('tabindex', '-1');
-      iframe.style.cssText = 'position:absolute;left:-9999px;top:0;width:1px;height:1px;border:0';
-      var done = false;
-      var timer = setTimeout(function () { stop(null); }, 15000);
-
-      window[holder] = function (data) { stop(data); };
-
-      function stop(data) {
-        if (done) return;
-        done = true;
-        clearTimeout(timer);
-        try {
-          window.__pecFrameInfo = {
-            got: data,
-            docUrl: iframe.contentDocument ? String(iframe.contentDocument.URL) : 'no-doc',
-            docHead: iframe.contentDocument && iframe.contentDocument.documentElement ? String(iframe.contentDocument.documentElement.outerHTML).slice(0, 200) : '',
-            srcdocHead: String(iframe.srcdoc || '').slice(0, 200)
-          };
-        } catch (e4) {}
-        try { delete window[holder]; } catch (e) { window[holder] = undefined; }
-        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
-        if (data && typeof data.ok === 'boolean') resolve(data);
-        else reject(new Error('frame_failed'));
-      }
-
-      iframe.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>'
-        + '<script>window.' + cbName + '=function(d){try{parent.' + holder + '(d);}catch(e){}};<\/script>'
-        + '<script src="' + src + '"><\/script>'
-        + '</body></html>';
-      (document.body || document.head).appendChild(iframe);
-    });
+  function b64Json(text) {
+    var bin = atob(text);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes));
   }
 
   var cbSeq = 0;
@@ -175,7 +129,7 @@
       var name = '__pecLibCb' + (++cbSeq) + '_' + Math.floor(Math.random() * 1e6);
       var script = document.createElement('script');
       var done = false;
-      var timer = setTimeout(function () { finish(null); }, 15000);
+      var timer = setTimeout(function () { finish(null); }, 8000);
 
       function finish(data) {
         if (done) return;
@@ -203,15 +157,57 @@
     return copy;
   }
 
+  /* 창(팝업)으로 요청 → 서버가 opener로 결과를 postMessage 한 뒤 창을 닫는다.
+     일부 브라우저가 페이지 스크립트의 script.google.com 직접 요청을 막는 경우의 최후 수단. */
+  function popupGet(payload) {
+    return new Promise(function (resolve, reject) {
+      if (!API_URL) { reject(new Error('no_api')); return; }
+      var token = 'w' + Date.now() + Math.floor(Math.random() * 1e6);
+      var copy = {};
+      for (var k in payload) {
+        if (Object.prototype.hasOwnProperty.call(payload, k)) copy[k] = payload[k];
+      }
+      copy.transport = 'frame';
+      copy.token = token;
+
+      var win = null;
+      try { win = window.open(query(copy), 'pecapi', 'width=460,height=340,noopener=no'); } catch (e) { win = null; }
+      if (!win) { reject(new Error('popup_blocked')); return; }
+
+      var done = false;
+      var timer = setTimeout(function () { stop(null); }, 20000);
+
+      function onMessage(ev) {
+        var d = ev && ev.data;
+        if (!d || d.__pec !== token) return;
+        var data = null;
+        if (d.b64) { try { data = b64Json(d.b64); } catch (e) { data = null; } }
+        stop(data);
+      }
+
+      function stop(data) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        window.removeEventListener('message', onMessage);
+        try { if (win && !win.closed) win.close(); } catch (e) {}
+        if (data && typeof data.ok === 'boolean') resolve(data);
+        else reject(new Error('popup_failed'));
+      }
+
+      window.addEventListener('message', onMessage);
+    });
+  }
+
   function api(action, params) {
     var payload = {};
     var k;
     if (params) { for (k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k]; } }
     payload.action = action;
-    return frameGet(payload).catch(function () {
-      return getJson(payload);
-    }).catch(function () {
+    return getJson(payload).catch(function () {
       return jsonp(payload);
+    }).catch(function () {
+      return popupGet(payload);
     }).catch(function () {
       return postJson(payload);
     });
