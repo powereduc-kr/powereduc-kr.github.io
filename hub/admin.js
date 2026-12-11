@@ -5,7 +5,6 @@
 
 const FB_VERSION = '10.12.2';
 const ADMIN_EMAIL = 'admin@powereduc.local';
-const PW_PREFIX = 'pec-';
 const APP_NAME = 'admin'; // 허브(기본 앱)와 로그인 세션을 분리
 
 const state = {
@@ -218,8 +217,7 @@ $('#loginForm').addEventListener('submit', async (e) => {
   const btn = $('#loginSubmit');
   const raw = $('#admPw').value.trim();
   if (!raw) { showErr(err, '비밀번호를 입력해 주세요.'); return; }
-  // 4자리처럼 짧게 입력하면 허브와 같은 규칙으로 접두어를 붙여 인증합니다.
-  const pw = raw.length < 6 ? PW_PREFIX + raw : raw;
+  const pw = raw;
   btn.disabled = true;
   const original = btn.textContent;
   btn.textContent = '확인 중…';

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="hub.css?v=20261211f">
-<link rel="stylesheet" href="admin.css?v=20261211a">
+<link rel="stylesheet" href="admin.css?v=20261211b">
 </head>
 <body class="admin-body">
 <div class="adm-shell">
@@ -31,11 +31,11 @@
   <section class="adm-login" id="loginView" hidden>
     <div class="lg-mark" aria-hidden="true">PEC</div>
     <h1>공동구매 관리자</h1>
-    <p class="lg-sub">대표님 전용 화면입니다.<br>관리자 비밀번호를 입력해 주세요.</p>
+    <p class="lg-sub">대표님 전용 화면입니다.<br>관리자 비밀번호 6자리를 입력해 주세요.</p>
     <form id="loginForm" novalidate>
       <div class="field">
         <label for="admPw">관리자 비밀번호</label>
-        <input class="input" id="admPw" type="password" inputmode="text" autocomplete="current-password" placeholder="비밀번호" required>
+        <input class="input" id="admPw" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password" placeholder="숫자 6자리" required>
       </div>
       <p class="adm-err" id="loginErr" hidden></p>
       <button class="adm-btn primary block" type="submit" id="loginSubmit">로그인</button>
@@ -191,6 +191,6 @@
 
 </div>
 <div class="adm-toast-wrap" id="admToast"></div>
-<script type="module" src="admin.js?v=20261211a"></script>
+<script type="module" src="admin.js?v=20261211b"></script>
 </body>
 </html>
