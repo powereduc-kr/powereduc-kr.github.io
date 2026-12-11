@@ -146,6 +146,14 @@
         if (done) return;
         done = true;
         clearTimeout(timer);
+        try {
+          window.__pecFrameInfo = {
+            got: data,
+            docUrl: iframe.contentDocument ? String(iframe.contentDocument.URL) : 'no-doc',
+            docHead: iframe.contentDocument && iframe.contentDocument.documentElement ? String(iframe.contentDocument.documentElement.outerHTML).slice(0, 200) : '',
+            srcdocHead: String(iframe.srcdoc || '').slice(0, 200)
+          };
+        } catch (e4) {}
         try { delete window[holder]; } catch (e) { window[holder] = undefined; }
         if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
         if (data && typeof data.ok === 'boolean') resolve(data);
