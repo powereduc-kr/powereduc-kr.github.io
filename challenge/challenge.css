@@ -220,6 +220,10 @@
   border: 1px solid rgba(214, 179, 106, .26); border-radius: 3px;
 }
 .ch-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.ch-chip-row { display: contents; }
+.ch-chip.is-zero { color: rgba(250, 248, 243, .4); border-color: rgba(214, 179, 106, .16); }
+.ch-chip.is-zero b { opacity: .45; }
+.ch-chip.is-zero:hover { color: var(--gold-light); border-color: rgba(214, 179, 106, .55); }
 .ch-chip {
   display: inline-flex; align-items: center; gap: 3px;
   min-height: 30px; padding: 5px 9px; border-radius: 999px;
@@ -592,6 +596,24 @@
   .ch-filter-reset { padding: 0 9px; font-size: .74rem; }
   .ch-duo-main { font-size: .78rem; }
   .ch-day-count { font-size: .64rem; }
+}
+/* 칩 컴팩트 배치 — 구분(전체·매프·매서) 한 줄, 구 10개는 5×2줄.
+   맨 뒤에 두어 폭 400px 이하 규칙보다 우선하게 한다. */
+@media (max-width: 480px) {
+  .ch-filters { padding: 9px 9px 8px; }
+  .ch-chips { gap: 0; }
+  .ch-chip-row-zones { display: flex; flex-wrap: wrap; gap: 4px; }
+  .ch-chip-row-gus {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px; margin-top: 5px;
+  }
+  .ch-chip-row-zones .ch-chip { flex: 1 1 0; min-width: 0; }
+  .ch-chip-row .ch-chip {
+    justify-content: center; padding: 5px 2px; min-height: 28px;
+    font-size: .7rem; letter-spacing: -.04em; gap: 2px;
+  }
+  .ch-chip-row .ch-chip b { font-size: .62rem; }
+  .ch-chip-sep { display: none; }
 }
 @media (max-width: 350px) {
   .ch-field { flex-direction: column; }

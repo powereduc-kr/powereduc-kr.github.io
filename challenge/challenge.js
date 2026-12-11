@@ -385,14 +385,18 @@
     return '';
   }
 
-  function zoneText(zone, alias) {
-    return (alias ? alias + ' ' : '') + zone + '차';
-  }
-
-  /* '훈1 1차'처럼 숫자가 겹치는 약어는 구분 숫자만 보여 준다. */
+  /* 구분 칩 글자 — 약어가 있으면 약어만(매프·매서),
+     '훈1'처럼 숫자가 들어간 약어는 구분 숫자만 보여 준다. */
   function zoneChipText(zone, alias) {
     if (alias && /[0-9]/.test(alias)) return zone + '차';
-    return zoneText(zone, alias);
+    if (alias) return alias;
+    return zone + '차';
+  }
+
+  /* 그룹의 지역 문구('강남 · 서초 · 송파 · 강동')에서 구 이름만 골라낸다. */
+  function guListOf(region) {
+    return String(region || '').split(/[·,\/]/).map(function (s) { return s.trim(); })
+      .filter(function (s) { return /^[가-힣]{1,5}구$/.test(s); });
   }
 
   function dataYear() {
@@ -438,18 +442,27 @@
   }
 
   /* 그 브랜드에 실제로 나오는 구분·구와 구별 카드 수 */
+  /* 그 브랜드가 다루는 구 전체 — 카드가 있는 구뿐 아니라 1·2차 지역 문구에
+     적힌 구까지 모두 넣어, 오늘 0건인 구(용산·종로·중구 등)도 항상 보이게 한다.
+     지역이 좁은 브랜드(훈련도감 2차 마포만 등)는 그 문구에 적힌 구만 나온다. */
   function brandMeta(brand) {
     var meta = { zones: [], aliases: {}, gus: [], counts: {} };
+    function addGu(gu) {
+      if (!gu) return;
+      if (meta.gus.indexOf(gu) === -1) meta.gus.push(gu);
+      if (!meta.counts[gu]) meta.counts[gu] = 0;
+    }
     ((brand && brand.days) || []).forEach(function (day) {
       (day.groups || []).forEach(function (g) {
         var z = zoneOf(g);
         if (z && meta.zones.indexOf(z) === -1) meta.zones.push(z);
         if (z && g.alias && !meta.aliases[z]) meta.aliases[z] = g.alias;
+        guListOf(g.region).forEach(addGu);
         (g.cards || []).forEach(function (c) {
           var gu = guOf(c.where);
           if (!gu) return;
-          if (meta.gus.indexOf(gu) === -1) meta.gus.push(gu);
-          meta.counts[gu] = (meta.counts[gu] || 0) + 1;
+          addGu(gu);
+          meta.counts[gu] += 1;
         });
       });
     });
@@ -570,8 +583,8 @@
     chipButtons = [];
     if (chipsEl) chipsEl.textContent = '';
 
-    function addChip(value, text, count, isZone) {
-      if (!chipsEl) return;
+    function addChip(parent, value, text, count, isZone) {
+      if (!parent) return;
       var btn = el('button', 'ch-chip' + (isZone ? ' is-zone' : ''));
       btn.type = 'button';
       btn.setAttribute('aria-pressed', 'false');
@@ -579,22 +592,34 @@
       if (count != null) {
         btn.appendChild(el('b', null, String(count)));
         btn.setAttribute('aria-label', text + ' ' + count + '곳');
+        if (!count) btn.classList.add('is-zero');
       }
       btn.addEventListener('click', function () { setChip(value); });
-      chipsEl.appendChild(btn);
+      parent.appendChild(btn);
       chipButtons.push({ btn: btn, value: value });
     }
 
-    addChip('all', '전체', null, false);
+    /* 구분(전체·매프·매서)과 구(10개)를 각각 한 줄씩 묶는다.
+       넓은 화면에서는 display:contents라 예전처럼 한 줄에 이어 붙고,
+       390px 안쪽에서는 구분 3칸 + 구 5×2줄로 가지런히 나뉜다. */
+    var zoneRow = el('div', 'ch-chip-row ch-chip-row-zones');
+    var guRow = el('div', 'ch-chip-row ch-chip-row-gus');
+
+    addChip(zoneRow, 'all', '전체', null, false);
     filterMeta.zones.forEach(function (z) {
-      addChip('zone:' + z, zoneChipText(z, filterMeta.aliases[z]), null, true);
+      addChip(zoneRow, 'zone:' + z, zoneChipText(z, filterMeta.aliases[z]), null, true);
     });
-    if (filterMeta.zones.length && filterMeta.gus.length && chipsEl) {
-      chipsEl.appendChild(el('span', 'ch-chip-sep'));
-    }
     filterMeta.gus.forEach(function (gu) {
-      addChip('gu:' + gu, gu, filterMeta.counts[gu] || 0, false);
+      addChip(guRow, 'gu:' + gu, gu, filterMeta.counts[gu] || 0, false);
     });
+
+    if (chipsEl) {
+      chipsEl.appendChild(zoneRow);
+      if (filterMeta.gus.length) {
+        if (filterMeta.zones.length) chipsEl.appendChild(el('span', 'ch-chip-sep'));
+        chipsEl.appendChild(guRow);
+      }
+    }
     updateChipState();
   }
 
