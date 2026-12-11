@@ -742,6 +742,18 @@
   })();
 
   /* 임시 진단: 페이지 로드 직후 같은 코드 경로로 1회 호출 */
+  window.__pecProbe = {};
+  function probe(name, url) {
+    fetch(url, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      window.__pecProbe[name] = { ok: true, len: t.length, head: t.slice(0, 40) };
+    }).catch(function (e) {
+      window.__pecProbe[name] = { ok: false, m: String(e) };
+    });
+  }
+  probe('jsdelivr', 'https://cdn.jsdelivr.net/npm/htmx.org@1.9.12/package.json');
+  probe('gapis', 'https://www.googleapis.com/discovery/v1/apis');
+  probe('exec', API_URL + '?action=check');
+
   api('check').then(function (d) {
     window.__pecAuto = { ok: true, d: d };
   }).catch(function (e) {
