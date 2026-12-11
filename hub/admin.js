@@ -61,20 +61,33 @@ function nowLocalIso() {
   return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}${sign}${oh}:${om}`;
 }
 function toLocalInput(dtLocal) {
-  // "2027-01-31T23:59" -> 같은 값의 ISO(+09:00 등 로컬 오프셋)
+  // "YYYY-MM-DD" -> 그 날 23:59:59 (KST 오프셋)
   if (!dtLocal) return '';
-  const d = new Date(dtLocal);
+  const d = new Date(`${dtLocal}T23:59:59`);
   if (Number.isNaN(d.getTime())) return '';
   const off = -d.getTimezoneOffset();
   const sign = off >= 0 ? '+' : '-';
   const oh = pad2(Math.floor(Math.abs(off) / 60));
   const om = pad2(Math.abs(off) % 60);
-  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}:00${sign}${oh}:${om}`;
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T23:59:59${sign}${oh}:${om}`;
 }
 function isoToInput(v) {
   const d = tsToDate(v);
   if (!d) return '';
-  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+// 마감일 입력: 숫자만 받아 2027-01-31 형태로 자동 정리
+function formatDateTyping(raw) {
+  const d = digits(raw).slice(0, 8);
+  if (d.length <= 4) return d;
+  if (d.length <= 6) return `${d.slice(0, 4)}-${d.slice(4)}`;
+  return `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`;
+}
+function validDateInput(v) {
+  if (!v) return true;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const d = new Date(`${v}T00:00:00`);
+  return !Number.isNaN(d.getTime()) && isoToInput(d.toISOString()) === v;
 }
 
 function toast(msg) {
@@ -530,6 +543,13 @@ $('#gbCancelBtn').onclick = () => {
   showErr($('#gbFormErr'), '');
 };
 
+$('#fDeadline').addEventListener('input', () => {
+  const el = $('#fDeadline');
+  const atEnd = el.selectionStart === el.value.length;
+  el.value = formatDateTyping(el.value);
+  if (atEnd) { try { el.setSelectionRange(el.value.length, el.value.length); } catch { } }
+});
+
 $('#gbForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const err = $('#gbFormErr');
@@ -544,11 +564,18 @@ $('#gbForm').addEventListener('submit', async (e) => {
   const minQtyRaw = $('#fMinQty').value.trim();
   const minQty = minQtyRaw ? Number(minQtyRaw) : null;
 
+  const deadlineInput = $('#fDeadline').value.trim();
+  if (!validDateInput(deadlineInput)) {
+    showErr(err, '마감일은 예: 2027-01-31 처럼 숫자 8자리로 넣어 주세요.');
+    $('#fDeadline').focus();
+    return;
+  }
+
   const payload = {
     title: title.slice(0, 120),
     brand: $('#fBrand').value.trim().slice(0, 40),
     status: $('#fStatus').value,
-    deadline: toLocalInput($('#fDeadline').value),
+    deadline: toLocalInput(deadlineInput),
     price: $('#fPrice').value.trim().slice(0, 120),
     minQty: Number.isFinite(minQty) ? minQty : null,
     description: $('#fDesc').value.trim().slice(0, 400),

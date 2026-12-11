@@ -98,7 +98,8 @@
             </div>
             <div class="field">
               <label for="fDeadline">마감일</label>
-              <input class="input" id="fDeadline" type="datetime-local">
+              <input class="input" id="fDeadline" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="예: 2027-01-31">
+              <p class="f-note" style="margin:-2px 0 0">숫자 8자리(20270131)만 처도 자동으로 날짜가 됩니다. 비우면 마감일 없이 계속 신청 받습니다.</p>
             </div>
             <div class="field">
               <label for="fMinQty">목표 / 모집인원</label>
@@ -191,6 +192,6 @@
 
 </div>
 <div class="adm-toast-wrap" id="admToast"></div>
-<script type="module" src="admin.js?v=20261211b"></script>
+<script type="module" src="admin.js?v=20261211c"></script>
 </body>
 </html>
