@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="../styles.css?v=20261210d">
-<link rel="stylesheet" href="challenge.css?v=20261211g">
+<link rel="stylesheet" href="challenge.css?v=20261211h">
 </head>
 <body class="ch-page">
 
@@ -90,6 +90,18 @@
 
     <nav class="ch-tabs" id="tabs" role="tablist" aria-label="과목·브랜드 선택"></nav>
 
+    <!-- 구별 칩 · 일자 기간 필터 -->
+    <div class="ch-filters" id="filters" hidden>
+      <div class="ch-chips" id="chips" role="group" aria-label="지역 구분·구 필터"></div>
+      <div class="ch-dates">
+        <input class="ch-date-input" id="dateFrom" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="예: 261210" aria-label="시작일">
+        <span class="ch-tilde" aria-hidden="true">~</span>
+        <input class="ch-date-input" id="dateTo" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="예: 261231" aria-label="종료일">
+        <button class="ch-filter-reset" id="filterReset" type="button">초기화</button>
+      </div>
+      <p class="ch-filter-sum" id="filterSum" role="status" aria-live="polite" hidden></p>
+    </div>
+
     <div class="ch-panels" id="panels"></div>
 
     <div class="ch-progress" id="progress" hidden>
@@ -128,6 +140,6 @@
 
 <div class="ch-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="challenge.js?v=20261211g"></script>
+<script src="challenge.js?v=20261211h"></script>
 </body>
 </html>

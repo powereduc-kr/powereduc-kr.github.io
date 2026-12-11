@@ -33,14 +33,23 @@
   var installBtn = document.getElementById('installBtn');
   var installHint = document.getElementById('installHint');
   var toastEl = document.getElementById('toast');
+  var filtersEl = document.getElementById('filters');
+  var chipsEl = document.getElementById('chips');
+  var dateFromEl = document.getElementById('dateFrom');
+  var dateToEl = document.getElementById('dateTo');
+  var filterResetEl = document.getElementById('filterReset');
+  var filterSumEl = document.getElementById('filterSum');
 
   if (!lockPanel || !app || !form) return;
 
-  var state = { data: null, active: null, done: [] };
+  var state = { data: null, active: null, done: [], shown: 0 };
   var refreshers = [];
   var deferredPrompt = null;
   var toastTimer = 0;
   var tabButtons = {};
+  var filter = { zone: 'all', gu: 'all', from: '', to: '' };
+  var filterMeta = { zones: [], aliases: {}, gus: [], counts: {} };
+  var chipButtons = [];
 
   /* ---------------- 암호 풀기 ---------------- */
   function hex(buffer) {
@@ -355,6 +364,299 @@
     });
   }
 
+  /* ---------------- 구별 칩 · 일자 기간 필터 ----------------
+     - 구(예: 강남구)는 카드의 where(강남구 개포동) 첫머리에서 골라낸다.
+     - 구분(매프·매서 등)은 그룹 라벨의 1차/2차에서 가져온다.
+     - 구·구분·기간은 모두 AND로 걸리고, 조건이 걸린 동안에는 카드가 있는
+       날짜 블록을 자동으로 펼른다. */
+  var GU_ORDER = ['강남구', '서초구', '송파구', '강동구', '마포구', '서대문구', '은평구', '용산구', '종로구', '중구'];
+
+  function pad2(n) { return ('0' + n).slice(-2); }
+
+  function guOf(where) {
+    var m = String(where || '').match(/([가-힣]{1,5}구)(?![가-힣])/);
+    return m ? m[1] : '';
+  }
+
+  function zoneOf(group) {
+    var label = String((group && group.label) || '');
+    if (label.indexOf('2차') > -1) return '2';
+    if (label.indexOf('1차') > -1) return '1';
+    return '';
+  }
+
+  function zoneText(zone, alias) {
+    return (alias ? alias + ' ' : '') + zone + '차';
+  }
+
+  /* '훈1 1차'처럼 숫자가 겹치는 약어는 구분 숫자만 보여 준다. */
+  function zoneChipText(zone, alias) {
+    if (alias && /[0-9]/.test(alias)) return zone + '차';
+    return zoneText(zone, alias);
+  }
+
+  function dataYear() {
+    var d = String((state.data && state.data.date) || '');
+    return Number(d.slice(0, 4)) || new Date().getFullYear();
+  }
+
+  /* 261210 · 2026-12-10 · 2026.12.10 · 12/10 모두 받아 ISO(2026-12-10)로 돌려준다. */
+  function parseDate(text) {
+    var s = String(text || '').trim();
+    if (!s) return '';
+    var digits = s.replace(/[^0-9]/g, '');
+    var y = 0, m = 0, d = 0;
+    if (/[^0-9]/.test(s)) {
+      var parts = s.split(/[^0-9]+/).filter(function (p) { return p !== ''; });
+      if (parts.length === 3) {
+        y = Number(parts[0]);
+        if (y < 100) y += 2000;
+        m = Number(parts[1]); d = Number(parts[2]);
+      } else if (parts.length === 2) {
+        y = dataYear(); m = Number(parts[0]); d = Number(parts[1]);
+      } else {
+        return '';
+      }
+    } else if (digits.length === 8) {
+      y = Number(digits.slice(0, 4)); m = Number(digits.slice(4, 6)); d = Number(digits.slice(6, 8));
+    } else if (digits.length === 6) {
+      y = 2000 + Number(digits.slice(0, 2)); m = Number(digits.slice(2, 4)); d = Number(digits.slice(4, 6));
+    } else if (digits.length === 4) {
+      y = dataYear(); m = Number(digits.slice(0, 2)); d = Number(digits.slice(2, 4));
+    } else {
+      return '';
+    }
+    if (!(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)) return '';
+    var probe = new Date(y, m - 1, d);
+    if (probe.getFullYear() !== y || probe.getMonth() !== m - 1 || probe.getDate() !== d) return '';
+    return y + '-' + pad2(m) + '-' + pad2(d);
+  }
+
+  function shortDate(iso) {
+    var p = String(iso || '').split('-');
+    return p.length === 3 ? Number(p[1]) + '/' + Number(p[2]) : String(iso || '');
+  }
+
+  /* 그 브랜드에 실제로 나오는 구분·구와 구별 카드 수 */
+  function brandMeta(brand) {
+    var meta = { zones: [], aliases: {}, gus: [], counts: {} };
+    ((brand && brand.days) || []).forEach(function (day) {
+      (day.groups || []).forEach(function (g) {
+        var z = zoneOf(g);
+        if (z && meta.zones.indexOf(z) === -1) meta.zones.push(z);
+        if (z && g.alias && !meta.aliases[z]) meta.aliases[z] = g.alias;
+        (g.cards || []).forEach(function (c) {
+          var gu = guOf(c.where);
+          if (!gu) return;
+          if (meta.gus.indexOf(gu) === -1) meta.gus.push(gu);
+          meta.counts[gu] = (meta.counts[gu] || 0) + 1;
+        });
+      });
+    });
+    meta.zones.sort();
+    meta.gus.sort(function (a, b) {
+      var ia = GU_ORDER.indexOf(a), ib = GU_ORDER.indexOf(b);
+      if (ia === -1) ia = 99;
+      if (ib === -1) ib = 99;
+      if (ia !== ib) return ia - ib;
+      return a < b ? -1 : a > b ? 1 : 0;
+    });
+    return meta;
+  }
+
+  function filterMatch(card, group) {
+    if (filter.gu !== 'all' && guOf(card.where) !== filter.gu) return false;
+    if (filter.zone !== 'all' && zoneOf(group) !== filter.zone) return false;
+    return true;
+  }
+
+  function isFiltering() {
+    return filter.gu !== 'all' || filter.zone !== 'all' || !!filter.from || !!filter.to;
+  }
+
+  function inRange(date) {
+    if (!date) return true;
+    if (filter.from && date < filter.from) return false;
+    if (filter.to && date > filter.to) return false;
+    return true;
+  }
+
+  /* 필터를 반영한 날짜 묶음 목록 */
+  function buildPlan(brand) {
+    var filtering = isFiltering();
+    var plan = [], total = 0;
+    var days = (brand && brand.days) || [];
+
+    days.forEach(function (day) {
+      if (!inRange(day.date)) return;
+      var groups = [];
+      (day.groups || []).forEach(function (g) {
+        var cards = (g.cards || []).filter(function (c) { return filterMatch(c, g); });
+        if (!cards.length) return;
+        groups.push({ label: g.label, alias: g.alias, region: g.region, cards: cards });
+      });
+      var n = 0;
+      groups.forEach(function (g) { n += g.cards.length; });
+      if (!n) return;
+      total += n;
+      plan.push({
+        date: day.date, label: day.label, today: day.today,
+        open: filtering ? true : day.open, groups: groups
+      });
+    });
+
+    /* 날짜 없이 그룹만 있는 예전 모양도 같이 받아 준다. */
+    if (!days.length && brand && brand.groups) {
+      var only = [];
+      brand.groups.forEach(function (g) {
+        var cards = (g.cards || []).filter(function (c) { return filterMatch(c, g); });
+        if (cards.length) only.push({ label: g.label, alias: g.alias, region: g.region, cards: cards });
+      });
+      var m = 0;
+      only.forEach(function (g) { m += g.cards.length; });
+      if (m) plan.push({ date: '', label: '', today: false, open: true, groups: only });
+      total = m;
+    }
+
+    return { plan: plan, total: total, filtering: filtering };
+  }
+
+  function renderEmpty() {
+    var box = el('div', 'ch-empty');
+    box.appendChild(el('p', 'ch-empty-title', '해당 조건에 맞는 학원이 없습니다.'));
+    box.appendChild(el('p', 'ch-empty-sub', '기간을 넓히거나 구 필터를 「전체」로 바꿔 보세요.'));
+    return box;
+  }
+
+  function updateChipState() {
+    chipButtons.forEach(function (item) {
+      item.btn.setAttribute('aria-pressed', item.value === chipValue() ? 'true' : 'false');
+    });
+  }
+
+  function chipValue() {
+    if (filter.gu !== 'all') return 'gu:' + filter.gu;
+    if (filter.zone !== 'all') return 'zone:' + filter.zone;
+    return 'all';
+  }
+
+  function updateFilterSum() {
+    if (!filterSumEl) return;
+    if (!isFiltering()) {
+      filterSumEl.hidden = true;
+      filterSumEl.textContent = '';
+      return;
+    }
+    var bits = [];
+    if (filter.gu !== 'all') bits.push(filter.gu);
+    else if (filter.zone !== 'all') bits.push(zoneChipText(filter.zone, (filterMeta.aliases || {})[filter.zone]));
+    if (filter.from || filter.to) {
+      bits.push((filter.from ? shortDate(filter.from) : '처음') + '~' + (filter.to ? shortDate(filter.to) : '끝'));
+    }
+    bits.push((state.shown || 0) + '곳');
+    filterSumEl.hidden = false;
+    filterSumEl.textContent = bits.join(' · ');
+  }
+
+  function renderFilters(brand) {
+    if (!filtersEl) return;
+    if (!brand || brand.status !== 'ready') {
+      filtersEl.hidden = true;
+      chipButtons = [];
+      return;
+    }
+    filtersEl.hidden = false;
+    filterMeta = brandMeta(brand);
+    chipButtons = [];
+    if (chipsEl) chipsEl.textContent = '';
+
+    function addChip(value, text, count, isZone) {
+      if (!chipsEl) return;
+      var btn = el('button', 'ch-chip' + (isZone ? ' is-zone' : ''));
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', 'false');
+      btn.appendChild(document.createTextNode(text));
+      if (count != null) {
+        btn.appendChild(el('b', null, String(count)));
+        btn.setAttribute('aria-label', text + ' ' + count + '곳');
+      }
+      btn.addEventListener('click', function () { setChip(value); });
+      chipsEl.appendChild(btn);
+      chipButtons.push({ btn: btn, value: value });
+    }
+
+    addChip('all', '전체', null, false);
+    filterMeta.zones.forEach(function (z) {
+      addChip('zone:' + z, zoneChipText(z, filterMeta.aliases[z]), null, true);
+    });
+    if (filterMeta.zones.length && filterMeta.gus.length && chipsEl) {
+      chipsEl.appendChild(el('span', 'ch-chip-sep'));
+    }
+    filterMeta.gus.forEach(function (gu) {
+      addChip('gu:' + gu, gu, filterMeta.counts[gu] || 0, false);
+    });
+    updateChipState();
+  }
+
+  function renderActive() {
+    var brand = findBrand(state.active);
+    if (!brand) return;
+    updateChipState();
+    renderPanel(brand);
+  }
+
+  function setChip(value) {
+    if (value === 'all') {
+      filter.zone = 'all';
+      filter.gu = 'all';
+    } else if (value.indexOf('zone:') === 0) {
+      filter.zone = value.slice(5);
+      filter.gu = 'all';
+    } else if (value.indexOf('gu:') === 0) {
+      filter.gu = value.slice(3);
+      filter.zone = 'all';
+    }
+    renderActive();
+  }
+
+  /* 입력한 기간을 읽고, 뒤집혀 있으면 바로잡는다. */
+  function readDates() {
+    var rawFrom = dateFromEl ? dateFromEl.value : '';
+    var rawTo = dateToEl ? dateToEl.value : '';
+    var from = parseDate(rawFrom);
+    var to = parseDate(rawTo);
+    if (dateFromEl) dateFromEl.setAttribute('aria-invalid', rawFrom.trim() && !from ? 'true' : 'false');
+    if (dateToEl) dateToEl.setAttribute('aria-invalid', rawTo.trim() && !to ? 'true' : 'false');
+    if (from && to && from > to) {
+      var swap = from; from = to; to = swap;
+      if (dateFromEl) dateFromEl.value = from;
+      if (dateToEl) dateToEl.value = to;
+    }
+    filter.from = from;
+    filter.to = to;
+  }
+
+  function normalizeDateField(field) {
+    if (!field) return;
+    var iso = parseDate(field.value);
+    if (iso) field.value = iso;
+  }
+
+  function applyDates() {
+    readDates();
+    renderActive();
+  }
+
+  function resetFilters() {
+    filter.zone = 'all';
+    filter.gu = 'all';
+    filter.from = '';
+    filter.to = '';
+    if (dateFromEl) { dateFromEl.value = ''; dateFromEl.removeAttribute('aria-invalid'); }
+    if (dateToEl) { dateToEl.value = ''; dateToEl.removeAttribute('aria-invalid'); }
+    renderActive();
+  }
+
   /* ---------------- 카드 그리기 ---------------- */
   function renderCard(card, day) {
     var dayId = (day && day.date) || '';
@@ -523,16 +825,22 @@
     panel.setAttribute('aria-labelledby', 'tab-' + brand.id);
 
     if (brand.status === 'ready') {
-      var days = brand.days || [];
-      if (days.length) {
-        days.forEach(function (d) { panel.appendChild(renderDay(d)); });
+      var built = buildPlan(brand);
+      state.shown = built.total;
+      if ((brand.days || []).length) {
+        built.plan.forEach(function (d) { panel.appendChild(renderDay(d)); });
       } else {
-        (brand.groups || []).forEach(function (g) { panel.appendChild(renderGroup(g, { date: '' })); });
+        built.plan.forEach(function (d) {
+          (d.groups || []).forEach(function (g) { panel.appendChild(renderGroup(g, { date: d.date || '' })); });
+        });
       }
+      if (!built.total) panel.appendChild(renderEmpty());
     } else {
       panel.appendChild(renderSoon(brand));
     }
     panelsEl.appendChild(panel);
+    updateDayCounts();
+    updateFilterSum();
   }
 
   function setTabState() {
@@ -547,9 +855,16 @@
   function selectBrand(id) {
     var brand = findBrand(id);
     if (!brand) return;
+    /* 구·구분 목록은 브랜드마다 달라, 없는 값이 걸려 있으면 전체로 되돌린다 */
+    if (brand.status === 'ready') {
+      var meta = brandMeta(brand);
+      if (filter.gu !== 'all' && meta.gus.indexOf(filter.gu) === -1) filter.gu = 'all';
+      if (filter.zone !== 'all' && meta.zones.indexOf(filter.zone) === -1) filter.zone = 'all';
+    }
     state.active = id;
     state.done = loadDone(id);
     setTabState();
+    renderFilters(brand);
     renderPanel(brand);
     updateProgress();
     updateDayCounts();
@@ -678,6 +993,25 @@
   });
 
   relockBtn.addEventListener('click', closeApp);
+
+  /* 구별 칩 · 기간 입력 */
+  if (dateFromEl) {
+    dateFromEl.addEventListener('input', applyDates);
+    dateFromEl.addEventListener('change', function () { normalizeDateField(dateFromEl); applyDates(); });
+    dateFromEl.addEventListener('blur', function () { normalizeDateField(dateFromEl); applyDates(); });
+    dateFromEl.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') { event.preventDefault(); dateFromEl.blur(); }
+    });
+  }
+  if (dateToEl) {
+    dateToEl.addEventListener('input', applyDates);
+    dateToEl.addEventListener('change', function () { normalizeDateField(dateToEl); applyDates(); });
+    dateToEl.addEventListener('blur', function () { normalizeDateField(dateToEl); applyDates(); });
+    dateToEl.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') { event.preventDefault(); dateToEl.blur(); }
+    });
+  }
+  if (filterResetEl) filterResetEl.addEventListener('click', resetFilters);
 
   resetBtn.addEventListener('click', function () {
     var has = false;
