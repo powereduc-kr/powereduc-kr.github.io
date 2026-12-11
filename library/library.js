@@ -112,6 +112,55 @@
     });
   }
 
+  function b64Json(text) {
+    var bin = atob(text);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+
+  function frameGet(payload) {
+    return new Promise(function (resolve, reject) {
+      if (!API_URL) { reject(new Error('no_api')); return; }
+      var token = 'f' + Date.now() + Math.floor(Math.random() * 1e6);
+      var copy = {};
+      for (var k in payload) {
+        if (Object.prototype.hasOwnProperty.call(payload, k)) copy[k] = payload[k];
+      }
+      copy.transport = 'frame';
+      copy.token = token;
+
+      var iframe = document.createElement('iframe');
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.style.cssText = 'position:absolute;left:-9999px;top:0;width:1px;height:1px;border:0';
+      var done = false;
+      var timer = setTimeout(function () { stop(null); }, 15000);
+
+      function onMessage(ev) {
+        var d = ev && ev.data;
+        if (!d || d.__pec !== token) return;
+        var data = null;
+        if (d.b64) { try { data = b64Json(d.b64); } catch (e) { data = null; } }
+        else if (d.result) data = d.result;
+        stop(data);
+      }
+
+      function stop(data) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        window.removeEventListener('message', onMessage);
+        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+        if (data && typeof data.ok === 'boolean') resolve(data);
+        else reject(new Error('frame_failed'));
+      }
+
+      window.addEventListener('message', onMessage);
+      iframe.src = query(copy);
+      (document.body || document.head).appendChild(iframe);
+    });
+  }
+
   var cbSeq = 0;
   function jsonp(payload) {
     return new Promise(function (resolve, reject) {
@@ -166,12 +215,14 @@
     var k;
     if (params) { for (k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k]; } }
     payload.action = action;
-    return getJson(payload).catch(function (e0) {
-      return jsonpRetry(payload, 2).catch(function (e1) {
-        return postJson(payload).catch(function (e2) {
-          var err = new Error('network');
-          err.detail = (e0 && (e0.name + ':' + e0.message) || 'x') + ' / ' + (e1 && (e1.name + ':' + e1.message) || 'y') + ' / ' + (e2 && (e2.name + ':' + e2.message) || 'z');
-          throw err;
+    return frameGet(payload).catch(function (eF) {
+      return getJson(payload).catch(function (e0) {
+        return jsonpRetry(payload, 2).catch(function (e1) {
+          return postJson(payload).catch(function (e2) {
+            var err = new Error('network');
+            err.detail = (eF && (eF.name + ':' + eF.message) || 'f') + ' / ' + (e0 && (e0.name + ':' + e0.message) || 'x') + ' / ' + (e1 && (e1.name + ':' + e1.message) || 'y') + ' / ' + (e2 && (e2.name + ':' + e2.message) || 'z');
+            throw err;
+          });
         });
       });
     });
