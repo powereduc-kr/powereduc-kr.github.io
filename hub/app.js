@@ -633,7 +633,7 @@ function renderGroupbuys() {
       <p class="gb-desc">${esc(g.description || '')}</p>
       <div class="gb-facts">${gbFactsHTML(g)}</div>
       ${g.minQty && g.joined ? `<div class="gb-bar"><span style="width:${Math.min(100, Math.round((g.joined / g.minQty) * 100))}%"></span></div>` : ''}
-      <button class="btn ${applied ? 'btn-outline' : 'btn-gold'} btn-block" type="button" data-gb="${esc(g.id)}" ${applied ? 'disabled' : ''}>${applied ? '신청 완료' : '신청하기'}</button>
+      <button class="btn ${applied || gbStateText(g) !== '신청 중' ? 'btn-outline' : 'btn-gold'} btn-block" type="button" data-gb="${esc(g.id)}" ${applied || gbStateText(g) !== '신청 중' ? 'disabled' : ''}>${applied ? '신청 완료' : gbStateText(g) === '신청 중' ? '신청하기' : gbStateText(g)}</button>
     </div>`;
   }).join('');
   $$('#gbList [data-gb]').forEach((b) => { b.onclick = () => startGbApply(b.dataset.gb); });
