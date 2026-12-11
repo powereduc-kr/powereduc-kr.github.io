@@ -97,7 +97,7 @@
         try { delete window[name]; } catch (e) { window[name] = undefined; }
         if (script.parentNode) script.parentNode.removeChild(script);
         if (data && typeof data.ok === 'boolean') resolve(data);
-        else reject(new Error('jsonp_failed'));
+        else reject(new Error('jsonp_failed:' + (data && data.code ? data.code : 'null') + '@' + (script.src || '').slice(-70)));
       }
 
       window[name] = function (data) { finish(data); };
@@ -111,7 +111,7 @@
       pairs.push('callback=' + encodeURIComponent(name));
       pairs.push('_t=' + Date.now());
       script.src = API_URL + (API_URL.indexOf('?') < 0 ? '?' : '&') + pairs.join('&');
-      script.onerror = function () { finish(null); };
+      script.onerror = function () { finish({ ok: false, code: 'script_error' }); };
       document.head.appendChild(script);
     });
   }
