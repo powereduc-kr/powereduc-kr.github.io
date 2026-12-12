@@ -349,11 +349,11 @@
     var cy = bodyY + 54;
     var rowH = 106;
     var nameLabelY = cy + rowH;
-    var nameY = nameLabelY + 60;
-    var seasonLabelY = nameY + 78;
+    var nameY = nameLabelY + 66;
+    var seasonLabelY = nameY + 84;
     var seasonValY = seasonLabelY + 42;
     var schoolY = seasonValY + 40;
-    var seasonBlockH = st.school ? 108 : 82;
+    var seasonBlockH = st.school ? 128 : 88;
     var journeyLabelY = seasonLabelY + seasonBlockH;
     var journeyValY = journeyLabelY + 42;
     var orgLabelY = journeyValY + 82;
