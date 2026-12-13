@@ -690,3 +690,227 @@
 @media (prefers-reduced-motion: reduce) {
   .bp-ticket.is-issued::after { animation: none; }
 }
+
+/* =========================================================
+   /mcvc/ — 원클릭 가상 보딩패스 모달
+   ========================================================= */
+html.bp-modal-open,
+html.bp-modal-open body { overflow: hidden; }
+
+.bp-modal {
+  --bp-outside: #F3EEE4;
+  --bp-paper: #FBF7EE;
+  --bp-line: rgba(8, 20, 38, .10);
+  --bp-ink-soft: #6C6555;
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px, 2.4vw, 28px);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .26s var(--ease), visibility .26s var(--ease);
+}
+.bp-modal[hidden] { display: none; }
+.bp-modal.is-open { opacity: 1; visibility: visible; }
+
+.bp-modal-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 12, 24, .74);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.bp-modal-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(660px, 100%);
+  max-height: min(94vh, 1000px);
+  max-height: min(94dvh, 1000px);
+  border: 1px solid rgba(214, 179, 106, .35);
+  border-radius: 20px;
+  background: var(--bp-outside);
+  box-shadow: 0 60px 130px -48px rgba(0, 0, 0, .8);
+  overflow: hidden;
+  outline: none;
+  transform: translateY(16px) scale(.988);
+  transition: transform .3s var(--ease);
+}
+.bp-modal.is-open .bp-modal-panel { transform: none; }
+
+/* 머리 */
+.bp-modal-head {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 24px 66px 20px clamp(18px, 4vw, 28px);
+  color: var(--ivory);
+  background:
+    radial-gradient(120% 120% at 88% -20%, rgba(214, 179, 106, .26), transparent 60%),
+    linear-gradient(160deg, #0E2444 0%, #081426 70%, #061223 100%);
+  border-bottom: 1px solid rgba(214, 179, 106, .28);
+}
+.bp-modal-kicker {
+  font-family: var(--font-en);
+  font-size: .66rem;
+  font-weight: 500;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.bp-modal-title {
+  margin-top: 7px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.16rem, 3.4vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -.02em;
+  color: var(--ivory);
+}
+.bp-modal-title em { font-style: normal; color: var(--gold-light); }
+.bp-modal-lead {
+  margin-top: 7px;
+  font-size: .8rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(250, 248, 243, .72);
+}
+.bp-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(214, 179, 106, .45);
+  border-radius: 50%;
+  background: rgba(4, 16, 31, .5);
+  color: var(--gold-light);
+  cursor: pointer;
+  transition: background .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
+}
+.bp-modal-close svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.bp-modal-close:hover { background: rgba(214, 179, 106, .2); border-color: var(--gold); transform: rotate(90deg); }
+
+/* 본문(스크롤) */
+.bp-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px clamp(14px, 3.4vw, 24px) 22px;
+  overscroll-behavior: contain;
+}
+
+.bp-modal-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 16px;
+  align-items: end;
+}
+.bp-modal-field { min-width: 0; border: 0; padding: 0; margin: 0; }
+.bp-modal-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: #26313F;
+}
+.bp-modal .bp-input { height: 48px; background: #FFFFFF; font-size: .98rem; }
+.bp-modal .bp-chip span { height: 44px; padding: 0 15px; font-size: .86rem; background: #FFFFFF; }
+.bp-modal-hint { margin-top: 8px; font-size: .73rem; line-height: 1.6; color: #8C8574; }
+.bp-modal-hint b { font-weight: 600; color: #6C6555; }
+
+/* 더 넣기 */
+.bp-modal-more {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(8, 20, 38, .18);
+}
+.bp-modal-more summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .78rem;
+  font-weight: 600;
+  color: #5F5949;
+  cursor: pointer;
+  list-style: none;
+}
+.bp-modal-more summary::-webkit-details-marker { display: none; }
+.bp-modal-more summary::before {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(150, 113, 47, .5);
+  border-radius: 50%;
+  font-size: .76rem;
+  line-height: 1;
+  color: var(--gold-ink);
+}
+.bp-modal-more[open] summary::before { content: "−"; }
+.bp-modal-more summary span { font-weight: 400; color: #948D7C; }
+.bp-modal-more-fields { display: grid; gap: 12px; margin-top: 12px; }
+.bp-modal-more-fields .bp-textarea { min-height: 76px; background: #FFFFFF; }
+
+/* 티켓 */
+.bp-modal-stage { margin-top: 16px; }
+.bp-modal-stage .bp-preview-label { margin-bottom: 9px; }
+.bp-modal-stage .bp-ticket { box-shadow: 0 26px 54px -34px rgba(8, 20, 38, .6); }
+.bp-modal-stage .bp-msg { margin-top: 12px; }
+
+.bp-modal-actions { margin-top: 16px; }
+.bp-modal-actions .btn-gold { box-shadow: 0 16px 32px -22px rgba(8, 20, 38, .55); }
+.bp-modal-full {
+  display: block;
+  margin: 14px auto 0;
+  font-size: .76rem;
+  letter-spacing: .01em;
+  color: #6C6555;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bp-modal-full:hover { color: var(--navy-ink); }
+.bp-modal .bp-toast { z-index: 30; }
+
+@media (max-width: 640px) {
+  .bp-modal { align-items: flex-end; padding: 0; }
+  .bp-modal-panel {
+    width: 100%;
+    max-height: 95dvh;
+    border-radius: 18px 18px 0 0;
+    border-bottom: 0;
+    transform: translateY(28px);
+  }
+  .bp-modal-head { padding: 20px 60px 16px 18px; }
+  .bp-modal-lead { display: none; }
+  .bp-modal-body { padding: 14px 16px calc(20px + env(safe-area-inset-bottom)); }
+  .bp-modal-fields { grid-template-columns: 1fr; gap: 10px; }
+  .bp-modal .bp-chip { flex: 1 1 0; }
+  .bp-modal .bp-chip span { width: 100%; padding: 0 10px; font-size: .82rem; }
+  .bp-modal-title { font-size: 1.16rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-modal, .bp-modal-panel { transition: none; }
+}
+

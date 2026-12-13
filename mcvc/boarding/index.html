@@ -33,7 +33,7 @@
 
 <link rel="stylesheet" href="../../styles.css?v=20261210d">
 <link rel="stylesheet" href="../mcvc.css?v=20261213a">
-<link rel="stylesheet" href="boarding.css?v=20261213b">
+<link rel="stylesheet" href="boarding.css?v=20261213c">
 <script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
@@ -161,9 +161,10 @@
             <span class="bp-req">필수</span>
           </label>
           <input class="bp-input" id="bpNameInput" name="passenger" type="text" maxlength="16"
+                 value="FUTURE MD"
                  placeholder="예: 김민준  (한글 또는 영문)" autocomplete="off" enterkeyhint="done"
                  aria-describedby="bpNameHint">
-          <p class="bp-hint" id="bpNameHint">영문은 여권 표기처럼 적어도 좋습니다. 예: KIM MINJUN</p>
+          <p class="bp-hint" id="bpNameHint">예시 이름으로 티켓이 먼저 완성되어 있습니다. 이름을 바꾸면 바로 바뀝니다. (영문은 여권 표기처럼)</p>
         </div>
 
         <fieldset class="bp-fieldset">
@@ -245,7 +246,7 @@
 
             <div>
               <span class="bp-k">탑승객</span>
-              <b class="bp-name is-empty" id="bpNameOut">이름을 입력하세요</b>
+              <b class="bp-name" id="bpNameOut">FUTURE MD</b>
             </div>
 
             <div>
@@ -274,7 +275,7 @@
           <div class="bp-stub">
             <div class="bp-stub-no">
               <span class="bp-k">보딩패스 번호</span>
-              <b id="bpNoOut">085</b>
+              <b id="bpNoOut">001</b>
             </div>
             <div class="bp-barcode" id="bpBarcode" aria-hidden="true"></div>
           </div>
@@ -384,7 +385,8 @@
 <div class="bp-toast" id="bpToast" role="status" aria-live="polite"></div>
 
 <script src="../../script.js"></script>
-<script src="boarding.js?v=20261213b"></script>
+<script src="bp-core.js?v=20261213c"></script>
+<script src="boarding.js?v=20261213c"></script>
 <script>
 window.setTimeout(function () {
   if (!window.__pecReveal) {
