@@ -30,7 +30,7 @@
 
 <link rel="stylesheet" href="../styles.css?v=20261210d">
 <link rel="stylesheet" href="mcvc.css?v=20261213a">
-<link rel="stylesheet" href="boarding/boarding.css?v=20261213c">
+<link rel="stylesheet" href="boarding/boarding.css?v=20261213d">
 <script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
@@ -755,11 +755,11 @@
           <div class="bp-chips">
             <label class="bp-chip">
               <input type="radio" name="season" value="2027 여름방학" checked>
-              <span>2027 여름방학</span>
+              <span><i>2027 </i>여름방학</span>
             </label>
             <label class="bp-chip">
               <input type="radio" name="season" value="2027 겨울방학">
-              <span>2027 겨울방학</span>
+              <span><i>2027 </i>겨울방학</span>
             </label>
           </div>
         </fieldset>
@@ -862,20 +862,21 @@
         </div>
       </div>
 
-      <div class="bp-actions bp-modal-actions">
-        <button class="btn btn-gold" id="bpSave" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
-          <span>PNG 저장</span>
-        </button>
-        <a class="btn bp-btn-navy" id="bpTalk" href="https://talk.naver.com/ct/w5urqp?frm=mnmb#nafullscreen" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 11.4a8.2 8.2 0 0 1-12 7.3l-4.3 1.4 1.4-4.2A8.2 8.2 0 1 1 20.5 11.4Z"/><path d="M8.6 10.2h.01M12 10.2h.01M15.4 10.2h.01"/></svg>
-          <span>네이버 톡톡 신청</span>
-        </a>
-      </div>
       <p class="bp-actions-note">PNG는 이 기기에만 저장됩니다. 톡톡 신청을 누르면 티켓 정보가 복사되고 상담창이 열립니다.</p>
       <a class="bp-modal-full" href="boarding/">보딩패스 전용 페이지에서 크게 만들기</a>
 
       <p class="sr-only" id="bpStatus" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="bp-modal-foot">
+      <button class="btn btn-gold" id="bpSave" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+        <span>PNG 저장</span>
+      </button>
+      <a class="btn bp-btn-navy" id="bpTalk" href="https://talk.naver.com/ct/w5urqp?frm=mnmb#nafullscreen" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 11.4a8.2 8.2 0 0 1-12 7.3l-4.3 1.4 1.4-4.2A8.2 8.2 0 1 1 20.5 11.4Z"/><path d="M8.6 10.2h.01M12 10.2h.01M15.4 10.2h.01"/></svg>
+        <span>톡톡 신청</span>
+      </a>
     </div>
   </div>
 
@@ -883,8 +884,8 @@
 </div>
 
 <script src="../script.js"></script>
-<script src="boarding/bp-core.js?v=20261213c"></script>
-<script src="boarding/boarding-modal.js?v=20261213c"></script>
+<script src="boarding/bp-core.js?v=20261213d"></script>
+<script src="boarding/boarding-modal.js?v=20261213d"></script>
 <script>
 /* 안전장치: 스크립트가 실행되지 않는 환경에서도 내용이 보이도록 */
 window.setTimeout(function () {
