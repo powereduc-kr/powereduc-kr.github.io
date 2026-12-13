@@ -1307,12 +1307,12 @@ body.is-modal-open { overflow: hidden; }
   .ev-modal-head { padding: 2px 30px 0 0; }
   .ev-step .event-card { margin-top: 10px; padding: 12px 11px; border-radius: 8px; }
   .ev-step .scratch { margin-top: 0; aspect-ratio: 16 / 10.2; min-height: 0; border-radius: 6px; }
-  .scratch-prize { gap: 4px; padding: 10px; }
-  .scratch-prize-k { font-size: .6rem; letter-spacing: .18em; }
-  .scratch-prize-k::after { margin: 5px auto 0; }
-  .scratch-prize-v { font-size: 1.02rem; }
-  .scratch-prize-h { font-size: .69rem; }
-  .scratch-hint { margin-top: 8px; font-size: .72rem; line-height: 1.55; }
+  .ev-modal .scratch-prize { gap: 4px; padding: 10px; }
+  .ev-modal .scratch-prize-k { font-size: .6rem; letter-spacing: .18em; }
+  .ev-modal .scratch-prize-k::after { margin: 5px auto 0; }
+  .ev-modal .scratch-prize-v { font-size: 1.02rem; }
+  .ev-modal .scratch-prize-h { font-size: .69rem; }
+  .ev-modal .scratch-hint { margin-top: 8px; font-size: .72rem; line-height: 1.55; }
   .ev-step .event-actions { padding-top: 10px; gap: 8px; }
   .ev-step .event-actions .event-btn { min-height: 42px; padding: 0 14px; font-size: .84rem; }
   .ev-modal-head .eyebrow { font-size: .6rem; letter-spacing: .2em; }
