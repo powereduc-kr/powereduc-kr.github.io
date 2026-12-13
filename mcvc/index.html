@@ -30,7 +30,7 @@
 
 <link rel="stylesheet" href="../styles.css?v=20261210d">
 <link rel="stylesheet" href="mcvc.css?v=20261213a">
-<link rel="stylesheet" href="boarding/boarding.css?v=20261213d">
+<link rel="stylesheet" href="boarding/boarding.css?v=20261213e">
 <script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
@@ -744,6 +744,7 @@
     </header>
 
     <div class="bp-modal-body" id="bpModalBody">
+      <div class="bp-modal-side">
       <div class="bp-modal-fields">
         <div class="bp-modal-field is-name">
           <label class="bp-modal-label" for="bpNameInput">탑승객 이름 <span class="bp-req">필수</span></label>
@@ -782,6 +783,10 @@
           </div>
         </div>
       </details>
+
+      <p class="bp-actions-note">PNG는 이 기기에만 저장됩니다. 톡톡 신청을 누르면 티켓 정보가 복사되고 상담창이 열립니다.</p>
+      <a class="bp-modal-full" href="boarding/">보딩패스 전용 페이지에서 크게 만들기</a>
+      </div>
 
       <div class="bp-modal-stage">
         <p class="bp-preview-label">나의 보딩패스</p>
@@ -862,9 +867,6 @@
         </div>
       </div>
 
-      <p class="bp-actions-note">PNG는 이 기기에만 저장됩니다. 톡톡 신청을 누르면 티켓 정보가 복사되고 상담창이 열립니다.</p>
-      <a class="bp-modal-full" href="boarding/">보딩패스 전용 페이지에서 크게 만들기</a>
-
       <p class="sr-only" id="bpStatus" role="status" aria-live="polite"></p>
     </div>
 
@@ -884,8 +886,8 @@
 </div>
 
 <script src="../script.js"></script>
-<script src="boarding/bp-core.js?v=20261213d"></script>
-<script src="boarding/boarding-modal.js?v=20261213d"></script>
+<script src="boarding/bp-core.js?v=20261213e"></script>
+<script src="boarding/boarding-modal.js?v=20261213e"></script>
 <script>
 /* 안전장치: 스크립트가 실행되지 않는 환경에서도 내용이 보이도록 */
 window.setTimeout(function () {
