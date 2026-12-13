@@ -1206,26 +1206,27 @@ body.is-modal-open { overflow: hidden; }
 .ev-modal {
   position: fixed; inset: 0; z-index: 300;
   display: flex; align-items: center; justify-content: center;
-  padding: clamp(12px, 3vh, 32px) clamp(12px, 4vw, 32px);
+  padding: clamp(14px, 4vh, 44px) clamp(16px, 4vw, 40px);
 }
 .ev-modal[hidden] { display: none; }
 
+/* 뒷배경 홈페이지가 비쳐 보이도록 가볍게 딤드 */
 .ev-modal-backdrop {
   position: absolute; inset: 0;
-  background: radial-gradient(90% 70% at 50% 28%, rgba(12, 29, 51, .84), rgba(5, 15, 30, .93));
-  -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+  background: radial-gradient(92% 74% at 50% 26%, rgba(10, 24, 44, .22), rgba(5, 15, 30, .42));
+  -webkit-backdrop-filter: blur(1.2px) saturate(1); backdrop-filter: blur(1.2px) saturate(1);
 }
 
 .ev-modal-dialog {
   position: relative; z-index: 1;
-  width: min(680px, 100%);
-  max-height: min(92vh, 940px);
+  width: min(640px, 100%);
+  max-height: min(86vh, 860px);
   overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
-  padding: clamp(22px, 3.2vw, 34px) clamp(18px, 3vw, 34px) 18px;
+  padding: clamp(20px, 2.6vw, 30px) clamp(18px, 2.6vw, 30px) 14px;
   background: linear-gradient(180deg, #FFFCF6 0%, #FAF8F3 55%, #F5EFE3 100%);
-  border: 1px solid rgba(214, 179, 106, .5);
-  border-radius: 3px;
-  box-shadow: 0 48px 90px -46px rgba(0, 0, 0, .9);
+  border: 1px solid rgba(214, 179, 106, .55);
+  border-radius: 14px;
+  box-shadow: 0 44px 80px -34px rgba(0, 0, 0, .62), 0 8px 22px -12px rgba(0, 0, 0, .38);
   color: var(--ink);
   animation: ev-modal-in .42s var(--ease) both;
 }
@@ -1249,19 +1250,20 @@ body.is-modal-open { overflow: hidden; }
 .ev-modal-head h2 {
   margin-top: 6px;
   font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 3.4vw, 1.6rem); font-weight: 500; letter-spacing: -0.01em;
+  font-size: clamp(1.26rem, 3.2vw, 1.52rem); font-weight: 500; letter-spacing: -0.01em;
   color: var(--ink);
 }
 .ev-modal-head h2:focus { outline: none; }
-.ev-modal-desc { margin-top: 6px; font-size: .85rem; line-height: 1.8; color: var(--ink-soft); }
+.ev-modal-desc { margin-top: 6px; font-size: .84rem; line-height: 1.7; color: var(--ink-soft); }
 .ev-modal-desc b { color: var(--ink); font-weight: 600; }
 
-.ev-step .event-card { margin-top: 12px; padding: clamp(16px, 2.2vw, 22px); }
-.ev-step .scratch { margin-top: 14px; aspect-ratio: 5 / 2.45; }
+.ev-step .event-card { margin-top: 10px; padding: clamp(16px, 2.2vw, 18px) clamp(16px, 2.2vw, 20px); }
+.ev-step .scratch { margin-top: 12px; aspect-ratio: 5 / 2.2; }
+.ev-step .event-actions { padding-top: 14px; }
 .ev-step .event-card-head { display: none; }
 
 .ev-bridge {
-  margin-top: 12px; padding: 15px 18px;
+  margin-top: 10px; padding: 13px 16px;
   border: 1px dashed rgba(214, 179, 106, .65); border-radius: 2px;
   background: rgba(214, 179, 106, .08);
   text-align: center;
@@ -1281,7 +1283,7 @@ body.is-modal-open { overflow: hidden; }
 .ev-modal-foot {
   position: sticky; bottom: -2px; z-index: 2;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  margin-top: 12px; padding: 10px 2px 12px;
+  margin-top: 10px; padding: 8px 2px 10px;
   border-top: 1px solid rgba(8, 20, 38, .09);
   background: linear-gradient(180deg, #FAF7F0 0%, #F6F0E4 100%);
 }
@@ -1292,17 +1294,54 @@ body.is-modal-open { overflow: hidden; }
 .ev-modal-foot button:hover { color: var(--ink); }
 
 @media (max-width: 560px) {
-  .ev-modal { padding: 8px; }
-  .ev-modal-dialog { max-height: 94vh; padding: 20px 16px 14px; }
-  .ev-step .event-card { padding: 18px 15px; }
-  .ev-modal-head { padding-right: 34px; }
-  .ev-modal-head h2 { font-size: 1.24rem; }
-  .ev-modal-desc { font-size: .82rem; line-height: 1.8; }
-  .ev-bridge { padding: 15px 16px; }
-  .ev-bridge p { font-size: .79rem; }
-  .ev-bridge .event-btn { font-size: .84rem; min-height: 50px; }
-  .ev-back .event-btn { font-size: .77rem; padding: 0 14px; }
+  /* 모바일: 전체화면이 아닌 '떠 있는 팝업 카드' — 상하좌우로 홈페이지가 또렷이 보이게 */
+  .ev-modal { padding: 16px 18px; }
+  .ev-modal-dialog {
+    width: min(336px, calc(100vw - 44px));
+    max-height: 78vh;
+    padding: 16px 14px 10px;
+    border-radius: 12px;
+    box-shadow: 0 26px 54px -22px rgba(0, 0, 0, .58), 0 4px 14px -8px rgba(0, 0, 0, .34);
+  }
+  .ev-modal-x { top: 4px; right: 4px; width: 34px; height: 34px; font-size: 1.35rem; }
+  .ev-modal-head { padding: 2px 30px 0 0; }
+  .ev-step .event-card { margin-top: 10px; padding: 12px 11px; border-radius: 8px; }
+  .ev-step .scratch { margin-top: 0; aspect-ratio: 16 / 10.2; min-height: 0; border-radius: 6px; }
+  .scratch-prize { gap: 4px; padding: 10px; }
+  .scratch-prize-k { font-size: .6rem; letter-spacing: .18em; }
+  .scratch-prize-k::after { margin: 5px auto 0; }
+  .scratch-prize-v { font-size: 1.02rem; }
+  .scratch-prize-h { font-size: .69rem; }
+  .scratch-hint { margin-top: 8px; font-size: .72rem; line-height: 1.55; }
+  .ev-step .event-actions { padding-top: 10px; gap: 8px; }
+  .ev-step .event-actions .event-btn { min-height: 42px; padding: 0 14px; font-size: .84rem; }
+  .ev-modal-head .eyebrow { font-size: .6rem; letter-spacing: .2em; }
+  .ev-modal-head h2 { margin-top: 4px; font-size: 1.12rem; }
+  .ev-modal-desc { margin-top: 4px; font-size: .78rem; line-height: 1.62; }
+  .ev-bridge { margin-top: 10px; padding: 10px 11px; }
+  .ev-bridge p { font-size: .72rem; line-height: 1.58; }
+  .ev-bridge .event-btn { margin-top: 8px; font-size: .78rem; line-height: 1.35; min-height: 42px; padding: 8px 12px; }
+  .ev-back-top { margin-bottom: 10px; }
+  .ev-back-bottom { margin-top: 10px; }
+  .ev-back .event-btn { font-size: .76rem; min-height: 36px; padding: 0 12px; }
+  .ev-modal-foot { margin-top: 8px; padding: 8px 2px 6px; gap: 8px; }
   .ev-modal-foot button { font-size: .74rem; }
+  .ev-modal .reward { margin-top: 12px; padding: 12px; }
+  .ev-modal .reward-title { margin-top: 4px; font-size: .9rem; }
+  .ev-modal .reward-code-row { margin-top: 10px; padding: 9px 12px; }
+  .ev-modal .reward-code-row code { font-size: .9rem; letter-spacing: .06em; }
+  .ev-modal .reward-actions { margin-top: 10px; gap: 6px; }
+  .ev-modal .reward-actions .event-btn,
+  .ev-modal .event-actions .event-btn { flex: 1 1 100%; min-height: 40px; font-size: .78rem; }
+  .ev-modal .reward-hint { margin-top: 8px; font-size: .68rem; line-height: 1.55; }
+  .ev-modal .quiz-tab { padding: 8px 10px; font-size: .78rem; }
+  .ev-modal .quiz-body { padding: 12px 0 0; }
+  .ev-modal .quiz-question { font-size: .92rem; }
+  .ev-modal .quiz-option { padding: 10px 12px; font-size: .84rem; }
+  .ev-modal .blank-sentence { padding: 12px; font-size: .88rem; }
+  .ev-modal .blank-row { gap: 8px; }
+  .ev-modal .blank-input { min-height: 42px; }
+  .ev-modal .blank-submit { min-height: 42px; }
 }
 
 
