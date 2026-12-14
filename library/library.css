@@ -157,6 +157,7 @@
 }
 
 .lb-stack { display: grid; gap: 14px; }
+.lb-stack > * { min-width: 0; }
 
 /* folder card */
 .lb-folder {
