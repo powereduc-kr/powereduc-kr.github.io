@@ -1605,7 +1605,7 @@ body.is-modal-open { overflow: hidden; }
   width: 272px;
   padding: 13px 14px 12px;
   background:
-    linear-gradient(158deg, rgba(16, 34, 58, .93) 0%, rgba(8, 20, 38, .95) 58%, rgba(11, 25, 45, .94) 100%);
+    linear-gradient(158deg, rgba(16, 34, 58, .96) 0%, rgba(8, 20, 38, .975) 58%, rgba(11, 25, 45, .965) 100%);
   border: 1px solid rgba(214, 179, 106, .34);
   border-radius: 14px;
   box-shadow: 0 26px 54px -28px rgba(0, 0, 0, .82), inset 0 1px 0 rgba(255, 255, 255, .07);
@@ -1655,6 +1655,10 @@ body.is-modal-open { overflow: hidden; }
 .bgm-mini-note { width: 22px; height: 22px; stroke-width: 1.7; }
 .bgm.is-playing .bgm-mini-note { display: none; }
 .bgm.is-playing .bgm-mini-eq { display: inline-flex; }
+.bgm-eq i:nth-child(1) { transform: scaleY(.34); }
+.bgm-eq i:nth-child(2) { transform: scaleY(.62); }
+.bgm-eq i:nth-child(3) { transform: scaleY(.44); }
+.bgm-eq i:nth-child(4) { transform: scaleY(.78); }
 .bgm.is-playing .bgm-eq i,
 .bgm.is-playing .bgm-mini-eq i { opacity: 1; animation: bgmEq 1.05s ease-in-out infinite; }
 .bgm.is-playing .bgm-eq i:nth-child(2), .bgm.is-playing .bgm-mini-eq i:nth-child(2) { animation-delay: .18s; }
@@ -1751,7 +1755,7 @@ body.is-modal-open { overflow: hidden; }
 .bgm-vol { flex: 1 1 auto; }
 .bgm-vol-val {
   min-width: 18px; text-align: right;
-  font-size: .6rem; color: rgba(250, 248, 243, .48); font-variant-numeric: tabular-nums;
+  font-size: .6rem; color: rgba(250, 248, 243, .62); font-variant-numeric: tabular-nums;
 }
 .bgm-status {
   margin-top: 8px; padding-top: 8px;
