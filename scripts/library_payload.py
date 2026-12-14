@@ -10,6 +10,7 @@ library.js 의 DATA 문자열은 다음 방식으로 감싸여 있다.
 사용법
     python3 scripts/library_payload.py list
     python3 scripts/library_payload.py add items.json     # JSON 배열(항목 목록) 또는 {"items":[...]}
+    python3 scripts/library_payload.py set items.json     # DATA 전체를 파일 내용으로 교체(정렬·분류 변경용)
     python3 scripts/library_payload.py dump out.json      # 현재 DATA 를 파일로 내보내기
 
 주의
@@ -80,6 +81,16 @@ def main() -> None:
         src = src.replace("var DATA = '%s';" % blob, "var DATA = '%s';" % new_blob, 1)
         LIB_JS.write_text(src, encoding="utf-8")
         print("added:", added, "total:", len(data.get("items", [])))
+        return
+
+    if mode == "set":
+        data = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or "items" not in data:
+            raise SystemExit("set 모드에는 {\"items\": [...]} 형태의 JSON 객체가 필요합니다.")
+        new_blob = wrap(data, key)
+        src = src.replace("var DATA = '%s';" % blob, "var DATA = '%s';" % new_blob, 1)
+        LIB_JS.write_text(src, encoding="utf-8")
+        print("replaced — items:", len(data.get("items", [])))
         return
 
     raise SystemExit("알 수 없는 모드: " + mode)

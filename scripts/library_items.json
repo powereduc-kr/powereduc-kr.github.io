@@ -1,0 +1,263 @@
+{
+ "folder": "https://drive.google.com/drive/folders/1chHh0bCWDkDMXPKkiw8ykRYKV6mWeokV",
+ "ecount": "https://c-portal.ecount.com/",
+ "webhard": "https://only.webhard.co.kr/login",
+ "items": [
+  {
+   "category": "common",
+   "role": "admin",
+   "type": "ZIP",
+   "title": "PEC 로고 패키지 (전체)",
+   "desc": "벡터 SVG(2색·단색) · 투명 PNG(심볼·풀로고·가로형) · 한눈에 보기 — 한 번에 내려받기",
+   "href": "files/common/PEC_로고패키지.zip"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "type": "SVG",
+   "title": "PEC 심볼 벡터 (2색)",
+   "desc": "인쇄·현수막용 원본 벡터 — 확대해도 깨지지 않음",
+   "href": "files/common/PEC_심볼_벡터.svg"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "type": "SVG",
+   "title": "PEC 심볼 벡터 (단색)",
+   "desc": "각인·스탬프·1도 인쇄용 단색 벡터",
+   "href": "files/common/PEC_심볼_벡터_단색.svg"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "type": "PNG",
+   "title": "PEC 풀로고 (네이비 텍스트)",
+   "desc": "심볼+영문 로고타입, 배경 투명 — 밝은 바탕용",
+   "href": "files/common/PEC_풀로고_투명_네이비텍스트.png"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "type": "PNG",
+   "title": "PEC 풀로고 (화이트 텍스트)",
+   "desc": "심볼+영문 로고타입, 배경 투명 — 어두운 바탕용",
+   "href": "files/common/PEC_풀로고_투명_화이트텍스트.png"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "type": "PNG",
+   "title": "PEC 가로형 로고 (투명)",
+   "desc": "가로 배치형 로고, 배경 투명 — 문서 머리글·서명용",
+   "href": "files/common/PEC_가로형_투명_네이비텍스트.png"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "type": "PNG",
+   "title": "로고 패키지 한눈에 보기",
+   "desc": "로고 구성·색상·사용 규칙을 한 장으로 정리한 안내 이미지",
+   "href": "files/common/로고패키지_한눈에보기.png"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "type": "PDF",
+   "title": "인쇄용 명함 (94×54mm)",
+   "desc": "재단선 포함 인쇄소 전달용 PDF — 네이버 블로그 QR 수록",
+   "href": "files/common/파워교육컨설팅_명함_인쇄용.pdf"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "type": "PDF",
+   "title": "원형 스티커 100mm 인쇄용 (도련 2mm)",
+   "desc": "퍼플 원형 스티커, 우측하단 홈페이지 QR — 인쇄소 전달용 PDF",
+   "href": "files/common/파워교육컨설팅_스티커_원형100mm_인쇄용.pdf"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "type": "PNG",
+   "title": "원형 스티커 100mm 미리보기",
+   "desc": "인쇄 전 확인용 화면 이미지",
+   "href": "files/common/파워교육컨설팅_스티커_원형100mm_미리보기.png"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "type": "MP3",
+   "title": "파워교육컨설팅 보컬 로고송",
+   "desc": "5P·5E·5C 브랜드 철학 공식 모던 팝 로고송 (1:14)",
+   "href": "files/common/파워교육컨설팅_로고송_보컬.mp3"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "type": "MP3",
+   "title": "파워교육컨설팅 교육철학 BGM (연주)",
+   "desc": "5P·5E·5C 브랜드 철학 피아노 & 스트링 인스트루멘탈 (1:14)",
+   "href": "files/common/파워교육컨설팅_교육철학_BGM.mp3"
+  },
+  {
+   "category": "tosel",
+   "role": "guest",
+   "type": "JPG",
+   "title": "TOSEL 제95회 정기시험 포스터 (메인)",
+   "desc": "강남·서초·송파·강동 순 & 홈피 QR 포함 수정본",
+   "href": "files/tosel/tosel_01_main.jpg"
+  },
+  {
+   "category": "tosel",
+   "role": "guest",
+   "type": "JPG",
+   "title": "TOSEL 제95회 세부일정·MPR 안내",
+   "desc": "일정표·올림피아드·MPR 및 강남·서초·송파·강동 문의처",
+   "href": "files/tosel/tosel_02_detail.jpg"
+  },
+  {
+   "category": "tosel",
+   "role": "guest",
+   "type": "JPG",
+   "title": "2027 TOSEL 연간 정기시험·올림피아드 일정표",
+   "desc": "2027 연간 시험·올림피아드 일정 및 지사 문의처",
+   "href": "files/tosel/tosel_03_annual.jpg"
+  },
+  {
+   "category": "tosel",
+   "role": "guest",
+   "type": "JPG",
+   "title": "2027 TOSEL 시상식 · 365 교육생태계",
+   "desc": "고려대 본교 시상식 및 TOSEL Lab 365 안내",
+   "href": "files/tosel/tosel_04_ceremony.jpg"
+  },
+  {
+   "category": "tosel",
+   "role": "guest",
+   "type": "PDF",
+   "title": "2027 TOSEL 브로셔 (2p)",
+   "desc": "TOSEL iBT·Lab 2.0·시험 구성 및 2027 정기시험 안내 리플릿",
+   "href": "files/tosel/2027_TOSEL_브로셔.pdf"
+  },
+  {
+   "category": "tosel",
+   "role": "guest",
+   "type": "PDF",
+   "title": "2027 TOSEL 교재 카탈로그 (36p)",
+   "desc": "영역별 영어학습 교재 및 시험대비 교재 전체 카탈로그",
+   "href": "files/tosel/2027_TOSEL_교재_카탈로그.pdf"
+  },
+  {
+   "category": "tosel",
+   "role": "guest",
+   "type": "XLSX",
+   "title": "TOSEL 정기시험 단체 접수 양식",
+   "desc": "정기시험 단체 접수용 엑셀 양식 — 지사·학원 제출용",
+   "href": "files/tosel/TOSEL_정기시험_단체접수양식.xlsx"
+  },
+  {
+   "category": "tosel",
+   "role": "guest",
+   "type": "XLSX",
+   "title": "2026 전국 SPEAKING 올림피아드 접수 양식",
+   "desc": "전국 SPEAKING 올림피아드 단체 접수용 엑셀 양식",
+   "href": "files/tosel/TOSEL_2026_전국_SPEAKING_올림피아드_접수양식.xlsx"
+  },
+  {
+   "category": "tosel",
+   "role": "guest",
+   "type": "XLSX",
+   "title": "전국 VOCA 올림피아드 접수 양식",
+   "desc": "전국 VOCA 올림피아드 단체 접수용 엑셀 양식",
+   "href": "files/tosel/TOSEL_전국_VOCA_올림피아드_접수양식.xlsx"
+  },
+  {
+   "category": "tosel",
+   "role": "guest",
+   "type": "DOCX",
+   "title": "제95회 학부모 안내문·응시지원서 (DOCX)",
+   "desc": "2027년 제95회 TOSEL 정기시험 학부모 안내문 및 응시지원서 — 수정용",
+   "href": "files/tosel/TOSEL_95회_학부모안내문_응시지원서.docx"
+  },
+  {
+   "category": "tosel",
+   "role": "guest",
+   "type": "PDF",
+   "title": "제95회 학부모 안내문·응시지원서 (PDF)",
+   "desc": "2027년 제95회 TOSEL 정기시험 학부모 안내문 및 응시지원서 — 배포·인쇄용",
+   "href": "files/tosel/TOSEL_95회_학부모안내문_응시지원서.pdf"
+  },
+  {
+   "category": "tosel",
+   "role": "guest",
+   "type": "DOCX",
+   "title": "제96회 학부모 안내문·응시지원서 (DOCX)",
+   "desc": "2027년 제96회 TOSEL 정기시험 학부모 안내문 및 응시지원서 — 수정용",
+   "href": "files/tosel/TOSEL_96회_학부모안내문_응시지원서.docx"
+  },
+  {
+   "category": "tosel",
+   "role": "guest",
+   "type": "PDF",
+   "title": "제96회 학부모 안내문·응시지원서 (PDF)",
+   "desc": "2027년 제96회 TOSEL 정기시험 학부모 안내문 및 응시지원서 — 배포·인쇄용",
+   "href": "files/tosel/TOSEL_96회_학부모안내문_응시지원서.pdf"
+  },
+  {
+   "category": "tosel",
+   "role": "guest",
+   "type": "DOCX",
+   "title": "제97회 학부모 안내문·응시지원서 (DOCX)",
+   "desc": "2027년 제97회 TOSEL 정기시험 학부모 안내문 및 응시지원서 — 수정용",
+   "href": "files/tosel/TOSEL_97회_학부모안내문_응시지원서.docx"
+  },
+  {
+   "category": "tosel",
+   "role": "guest",
+   "type": "PDF",
+   "title": "제97회 학부모 안내문·응시지원서 (PDF)",
+   "desc": "2027년 제97회 TOSEL 정기시험 학부모 안내문 및 응시지원서 — 배포·인쇄용",
+   "href": "files/tosel/TOSEL_97회_학부모안내문_응시지원서.pdf"
+  },
+  {
+   "category": "tosel",
+   "role": "guest",
+   "type": "DOCX",
+   "title": "제98회 학부모 안내문·응시지원서 (DOCX)",
+   "desc": "2027년 제98회 TOSEL 정기시험 학부모 안내문 및 응시지원서 — 수정용",
+   "href": "files/tosel/TOSEL_98회_학부모안내문_응시지원서.docx"
+  },
+  {
+   "category": "tosel",
+   "role": "guest",
+   "type": "PDF",
+   "title": "제98회 학부모 안내문·응시지원서 (PDF)",
+   "desc": "2027년 제98회 TOSEL 정기시험 학부모 안내문 및 응시지원서 — 배포·인쇄용",
+   "href": "files/tosel/TOSEL_98회_학부모안내문_응시지원서.pdf"
+  },
+  {
+   "category": "mcvc",
+   "role": "guest",
+   "type": "MP3",
+   "title": "MCVC 학생 합창 로고송 (반주 MR)",
+   "desc": "초·중·고 기수제 행사·합창용 반주 음원 (1:14)",
+   "href": "files/audio/MCVC_로고송_학생합창_MR.mp3"
+  },
+  {
+   "category": "mcvc",
+   "role": "guest",
+   "type": "MP3",
+   "title": "MCVC 학생 합창 로고송 (완곡 보컬)",
+   "desc": "미래 의료인 비전 투어 공식 응원 주제가 (1:14)",
+   "href": "files/audio/MCVC_로고송_학생합창.mp3"
+  },
+  {
+   "category": "mcvc",
+   "role": "guest",
+   "type": "MP3",
+   "title": "MCVC 의료계 비전 BGM (연주)",
+   "desc": "워싱턴 D.C. 13개 의료기관 탐방 시네마틱 오케스트라 BGM (1:16)",
+   "href": "files/audio/MCVC_의료계비전_BGM.mp3"
+  }
+ ]
+}

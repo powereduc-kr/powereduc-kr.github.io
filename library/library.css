@@ -546,3 +546,81 @@
   .lb-brand img { height: 22px; }
   .lb-back span { display: none; }
 }
+
+/* =========================================================
+   자료 분류: 탭 + 폴더 그룹 (공통 자산 / 브랜드 · TOSEL · 1st MCVC)
+   ========================================================= */
+.lb-mat { margin-top: clamp(24px, 3.4vw, 30px); }
+.lb-mat-count {
+  font-family: var(--font-en); font-size: .66rem; letter-spacing: .14em;
+  color: rgba(214, 179, 106, .7);
+}
+
+.lb-tabs {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin: 2px 0 clamp(18px, 2.6vw, 24px);
+  padding-bottom: clamp(14px, 2vw, 18px);
+  border-bottom: 1px solid rgba(214, 179, 106, .18);
+}
+.lb-tab {
+  padding: 8px 16px;
+  border: 1px solid rgba(214, 179, 106, .3); border-radius: 999px;
+  background: rgba(250, 248, 243, .03);
+  font-size: .78rem; font-weight: 500; letter-spacing: .06em;
+  color: rgba(250, 248, 243, .62);
+  transition: color .22s var(--ease), border-color .22s var(--ease), background .22s var(--ease);
+  cursor: pointer; white-space: nowrap;
+}
+.lb-tab:hover { color: var(--gold-light); border-color: rgba(214, 179, 106, .6); }
+.lb-tab.is-on {
+  color: #0B1B30;
+  background: linear-gradient(135deg, #E2C486 0%, #D6B36A 52%, #C7A455 100%);
+  border-color: rgba(214, 179, 106, .9);
+  font-weight: 600;
+}
+
+.lb-groups { display: grid; gap: clamp(26px, 3.6vw, 34px); }
+.lb-group { display: block; }
+.lb-group[hidden] { display: none; }
+.lb-group-head { margin-bottom: 14px; }
+.lb-group-title {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
+  font-family: var(--font-serif); font-weight: 500;
+  font-size: 1.02rem; letter-spacing: .06em; color: var(--ivory);
+}
+.lb-group-title em {
+  font-family: var(--font-en); font-style: normal;
+  font-size: .62rem; letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(214, 179, 106, .82);
+}
+.lb-folder-ico { font-size: .92rem; line-height: 1; }
+.lb-group-desc {
+  margin-top: 6px;
+  font-size: .78rem; line-height: 1.65; color: rgba(250, 248, 243, .5);
+  word-break: keep-all;
+}
+.lb-group-sub {
+  margin: 18px 0 10px;
+  font-size: .7rem; letter-spacing: .16em; color: rgba(214, 179, 106, .78);
+}
+.lb-group-sub:first-of-type { margin-top: 4px; }
+.lb-shortcuts { display: grid; gap: 12px; }
+.lb-mat-empty {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px dashed rgba(214, 179, 106, .28);
+  border-radius: 3px;
+  text-align: center;
+  font-size: .8rem; color: rgba(250, 248, 243, .5);
+}
+
+@media (max-width: 620px) {
+  .lb-tabs {
+    flex-wrap: nowrap; overflow-x: auto; gap: 6px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    padding-bottom: 12px;
+  }
+  .lb-tabs::-webkit-scrollbar { display: none; }
+  .lb-tab { padding: 7px 13px; font-size: .74rem; }
+  .lb-group-title { font-size: .96rem; }
+}
