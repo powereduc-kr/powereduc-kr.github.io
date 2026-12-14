@@ -846,6 +846,36 @@
 
     var dialog = qs('.ev-modal-dialog', modal);
     var steps = qsa('.ev-step', modal);
+    var stage = qs('[data-ev-stage]', modal);
+    var titleEl = qs('#evSlideTitle', modal);
+    var curEl = qs('#evCur', modal);
+    var totalEl = qs('#evTotal', modal);
+    var prevBtn = qs('[data-ev-prev]', modal);
+    var nextBtn = qs('[data-ev-next]', modal);
+    var firstStep = 'tosel1';
+
+    var order = [];
+    steps.forEach(function (step) {
+      var name = step.getAttribute('data-step');
+      if (name) order.push(name);
+    });
+    var totalSlides = order.filter(function (n) { return n !== 'quiz'; }).length;
+    if (totalEl) totalEl.textContent = totalSlides;
+
+    /* 'quiz' 는 5번 슬라이드(행운 복권)의 하위 단계라 같은 번호를 쓴다 */
+    function slideNo(name) {
+      var key = name === 'quiz' ? 'lucky' : name;
+      var n = 0;
+      for (var i = 0; i < order.length; i++) {
+        if (order[i] === 'quiz') continue;
+        n += 1;
+        if (order[i] === key) return n;
+      }
+      return 1;
+    }
+
+    var current = firstStep;
+
     function revealInDialog(el) {
       if (!el || !dialog) return;
       var box = el.getBoundingClientRect();
@@ -881,20 +911,40 @@
       try { window.localStorage.setItem(HIDE_KEY, todayKey()); } catch (err) {}
     }
 
-    function showStep(name) {
+    function showStep(name, focusHead) {
+      current = name;
       steps.forEach(function (step) {
         var on = step.getAttribute('data-step') === name;
         step.hidden = !on;
         step.classList.toggle('is-active', on);
       });
+      var active = qs('.ev-step.is-active', modal);
+      var label = (active && active.getAttribute('data-title')) || '';
+      if (titleEl) {
+        titleEl.textContent = label;
+        titleEl.hidden = !label;
+      }
+      if (curEl) curEl.textContent = slideNo(name);
+      if (dialog) dialog.classList.toggle('is-poster', !!(active && active.classList.contains('ev-tosel')));
+      var idx = order.indexOf(name);
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= order.length - 1;
       if (dialog) dialog.scrollTop = 0;
       if (name === 'lucky' && scratch) {
         window.requestAnimationFrame(function () { scratch.relayout(); });
       }
-      var head = qs('.ev-step.is-active h2', modal);
-      if (head && head.focus) {
-        try { head.focus({ preventScroll: true }); } catch (err) { head.focus(); }
+      if (focusHead) {
+        var head = qs('.ev-step.is-active h2', modal);
+        if (head && head.focus) {
+          try { head.focus({ preventScroll: true }); } catch (err) { head.focus(); }
+        }
       }
+    }
+
+    function moveSlide(delta) {
+      var idx = order.indexOf(current) + delta;
+      if (idx < 0 || idx >= order.length) return;
+      showStep(order[idx]);
     }
 
     function openModal() {
@@ -904,12 +954,11 @@
       modal.hidden = false;
       modal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('is-modal-open');
-      showStep('lucky');
+      showStep(firstStep);
       window.requestAnimationFrame(function () {
         if (scratch) scratch.relayout();
-        var x = qs('.ev-modal-x', modal);
-        if (x && x.focus) {
-          try { x.focus({ preventScroll: true }); } catch (err) { x.focus(); }
+        if (dialog && dialog.focus) {
+          try { dialog.focus({ preventScroll: true }); } catch (err) { dialog.focus(); }
         }
       });
     }
@@ -926,6 +975,11 @@
     }
 
     modal.addEventListener('click', function (e) {
+      var nav = e.target && e.target.closest ? e.target.closest('[data-ev-prev],[data-ev-next]') : null;
+      if (nav) {
+        moveSlide(nav.hasAttribute('data-ev-next') ? 1 : -1);
+        return;
+      }
       var target = e.target && e.target.closest ? e.target.closest('[data-modal-close],[data-modal-snooze],[data-goto]') : null;
       if (!target) return;
       if (target.hasAttribute('data-goto')) {
@@ -964,15 +1018,53 @@
         return;
       }
       if (e.key === 'Tab') trapFocus(e);
+      var tgt = e.target;
+      var typing = tgt && tgt.tagName && /^(INPUT|TEXTAREA|SELECT)$/.test(tgt.tagName);
+      if (!typing && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        e.preventDefault();
+        moveSlide(e.key === 'ArrowRight' ? 1 : -1);
+      }
     });
+
+    /* 모바일 좌우 스와이프로 포스터 넘기기 */
+    if (stage) {
+      var startX = 0, startY = 0, tracking = false;
+      stage.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) { tracking = false; return; }
+        var t = e.target;
+        if (t && t.closest && t.closest('[data-scratch-canvas], input, textarea')) { tracking = false; return; }
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+      stage.addEventListener('touchend', function (e) {
+        if (!tracking) return;
+        tracking = false;
+        var t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        var dx = t.clientX - startX;
+        var dy = t.clientY - startY;
+        if (Math.abs(dx) < 46 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+        moveSlide(dx > 0 ? -1 : 1);
+      }, { passive: true });
+    }
 
     window.__pecEventModal = { open: openModal, close: closeModal, quiz: quiz };
 
-    var forced = /[?&]event=1(&|$)/.test(window.location.search);
+    var forced = /[?&](event|tosel)=1(&|$)/.test(window.location.search);
     if (forced || !isSnoozed()) {
       window.setTimeout(openModal, 450);
     } else {
       modal.setAttribute('aria-hidden', 'true');
     }
+
+    /* 처음 팝업이 뜬 뒤 나머지 포스터를 미리 받아 둔다 */
+    function preloadPosters() {
+      ['tosel_02_detail.jpg', 'tosel_03_annual.jpg', 'tosel_04_ceremony.jpg'].forEach(function (file) {
+        var im = new Image();
+        im.src = 'assets/tosel/' + file;
+      });
+    }
+    window.setTimeout(preloadPosters, 1600);
   })();
 })();

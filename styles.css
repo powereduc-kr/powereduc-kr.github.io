@@ -1229,6 +1229,12 @@ body.is-modal-open { overflow: hidden; }
   box-shadow: 0 44px 80px -34px rgba(0, 0, 0, .62), 0 8px 22px -12px rgba(0, 0, 0, .38);
   color: var(--ink);
   animation: ev-modal-in .42s var(--ease) both;
+  transition: width .28s var(--ease);
+}
+.ev-modal-dialog:focus { outline: none; }
+@media (min-width: 561px) {
+  /* 포스터 슬라이드는 포스터가 커 보이도록 카드를 좁힌다 */
+  .ev-modal-dialog.is-poster { width: min(472px, 100%); }
 }
 @keyframes ev-modal-in {
   from { opacity: 0; transform: translateY(16px) scale(.985); }
@@ -1245,6 +1251,52 @@ body.is-modal-open { overflow: hidden; }
 .ev-modal-x:hover { background: rgba(8, 20, 38, .06); color: var(--ink); }
 
 .ev-modal [hidden] { display: none !important; }
+
+/* ---------- 슬라이드형 팝업: 제목 · 카운터 · 좌우 화살표 ---------- */
+.ev-topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 32px; padding: 2px 44px 0 0;
+}
+.ev-slide-title {
+  font-size: .92rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3;
+  color: var(--ink);
+}
+.ev-nav { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; margin-left: auto; }
+.ev-nav-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 50%; padding-bottom: 2px;
+  border: 1px solid rgba(8, 20, 38, .16); background: #FFFFFF;
+  color: var(--ink); font-size: 1.15rem; line-height: 1;
+  transition: background .25s var(--ease), border-color .25s var(--ease), opacity .25s var(--ease);
+}
+.ev-nav-btn:hover { border-color: var(--gold-ink); background: #FBF6EC; }
+.ev-nav-btn:disabled { opacity: .28; cursor: default; border-color: rgba(8, 20, 38, .1); }
+.ev-count {
+  min-width: 38px; text-align: center;
+  font-size: .78rem; letter-spacing: .02em; color: var(--muted);
+}
+.ev-count b { color: var(--ink); font-weight: 700; }
+.ev-count-sep { margin: 0 3px; color: rgba(8, 20, 38, .28); }
+
+.ev-stage { display: block; touch-action: pan-y; }
+.ev-step.ev-tosel { display: flex; flex-direction: column; }
+.ev-slide-desc {
+  margin-top: 8px; text-align: center;
+  font-size: .8rem; line-height: 1.6; color: var(--ink-soft);
+}
+.ev-poster {
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 10px; padding: 6px;
+  background: #F7F2FA;
+  border: 1px solid rgba(140, 40, 170, .16); border-radius: 10px;
+}
+.ev-poster img {
+  display: block; width: auto; height: auto;
+  max-width: 100%; max-height: min(58vh, 620px);
+  border-radius: 6px;
+}
+.ev-cta-row { display: flex; gap: 8px; padding-top: 10px; }
+.ev-cta-row .event-btn { flex: 1 1 0; min-height: 46px; font-size: .86rem; }
 .ev-modal-head { padding: 4px 40px 0 0; }
 .ev-modal-head .eyebrow { color: var(--gold-ink); font-size: .68rem; letter-spacing: .26em; }
 .ev-modal-head h2 {
@@ -1304,6 +1356,16 @@ body.is-modal-open { overflow: hidden; }
     box-shadow: 0 26px 54px -22px rgba(0, 0, 0, .58), 0 4px 14px -8px rgba(0, 0, 0, .34);
   }
   .ev-modal-x { top: 4px; right: 4px; width: 34px; height: 34px; font-size: 1.35rem; }
+  .ev-topbar { min-height: 28px; padding: 0 40px 0 0; gap: 6px; }
+  .ev-slide-title { font-size: .8rem; }
+  .ev-nav { gap: 2px; }
+  .ev-nav-btn { width: 27px; height: 27px; font-size: 1rem; }
+  .ev-count { min-width: 32px; font-size: .72rem; }
+  .ev-slide-desc { margin-top: 6px; font-size: .72rem; line-height: 1.5; }
+  .ev-poster { margin-top: 8px; padding: 4px; border-radius: 8px; }
+  .ev-poster img { max-height: 52vh; border-radius: 6px; }
+  .ev-cta-row { padding-top: 8px; gap: 6px; }
+  .ev-cta-row .event-btn { min-height: 42px; font-size: .78rem; }
   .ev-modal-head { padding: 2px 30px 0 0; }
   .ev-step .event-card { margin-top: 10px; padding: 12px 11px; border-radius: 8px; }
   .ev-step .scratch { margin-top: 0; aspect-ratio: 16 / 10.2; min-height: 0; border-radius: 6px; }
