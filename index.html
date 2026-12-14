@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=20261214b">
+<link rel="stylesheet" href="styles.css?v=20261214e">
 <script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
@@ -150,6 +150,46 @@
       </blockquote>
       <figcaption>파워교육컨설팅 대표 김미경</figcaption>
     </figure>
+
+    <!-- ===== 브랜드 사운드 (보컬 로고송 · 교육철학 BGM) ===== -->
+    <article class="brand-sound reveal" id="brandSound" aria-labelledby="brandSoundTitle">
+      <header class="bs-head">
+        <p class="bs-eyebrow">Brand Sound</p>
+        <h3 class="bs-title" id="brandSoundTitle">🎵 파워교육컨설팅 5P·5E·5C 브랜드 사운드</h3>
+        <p class="bs-lead">보컬 로고송과 교육철학 BGM을 들어 보세요. 화면 오른쪽 아래 미니 플레이어와 같은 음원이 함께 움직입니다.</p>
+      </header>
+
+      <ul class="bs-list">
+        <li class="bs-row is-active" data-bs-track="vocal">
+          <button class="bs-play" type="button" data-bs-toggle aria-label="보컬 로고송 재생">
+            <svg class="bs-i bs-i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6.6 18 12l-8.5 5.4Z"/></svg>
+            <svg class="bs-i bs-i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.6 7v10M14.4 7v10"/></svg>
+          </button>
+          <div class="bs-text">
+            <p class="bs-name">🎙️ 보컬 로고송 <span class="bs-len">(1:14)</span></p>
+            <p class="bs-desc">5P·5E·5C 교육철학 가사</p>
+          </div>
+          <span class="bs-time" data-bs-time>0:00 / 1:14</span>
+          <div class="bs-bar">
+            <input class="bs-range" type="range" min="0" max="74" step="0.1" value="0" data-bs-seek aria-label="보컬 로고송 재생 위치">
+          </div>
+        </li>
+        <li class="bs-row" data-bs-track="bgm">
+          <button class="bs-play" type="button" data-bs-toggle aria-label="교육철학 BGM 재생">
+            <svg class="bs-i bs-i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6.6 18 12l-8.5 5.4Z"/></svg>
+            <svg class="bs-i bs-i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.6 7v10M14.4 7v10"/></svg>
+          </button>
+          <div class="bs-text">
+            <p class="bs-name">🎹 교육철학 BGM <span class="bs-len">(1:14)</span></p>
+            <p class="bs-desc">피아노 &amp; 스트링 인스트루멘탈</p>
+          </div>
+          <span class="bs-time" data-bs-time>0:00 / 1:14</span>
+          <div class="bs-bar">
+            <input class="bs-range" type="range" min="0" max="74" step="0.1" value="0" data-bs-seek aria-label="교육철학 BGM 재생 위치">
+          </div>
+        </li>
+      </ul>
+    </article>
 
     <div class="pec-grid">
       <article class="pec-card reveal">
@@ -569,6 +609,52 @@
   </div>
 </footer>
 
+<!-- ===================== BGM PLAYER (floating) ===================== -->
+<div class="bgm" id="bgmPlayer" data-collapsed="false">
+  <audio id="bgmAudio" preload="none" loop aria-hidden="true"></audio>
+
+  <div class="bgm-panel" id="bgmPanel" role="group" aria-label="브랜드 사운드 플레이어">
+    <div class="bgm-head">
+      <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <p class="bgm-eyebrow">Brand Sound</p>
+      <button class="bgm-icon-btn" type="button" data-bgm-collapse aria-expanded="true" aria-controls="bgmPanel" aria-label="플레이어 접기">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12h12"/></svg>
+      </button>
+    </div>
+
+    <div class="bgm-tabs" role="group" aria-label="트랙 선택">
+      <button class="bgm-tab" type="button" data-bgm-track="vocal" aria-pressed="true">🎙️ 보컬</button>
+      <button class="bgm-tab" type="button" data-bgm-track="bgm" aria-pressed="false">🎹 BGM</button>
+    </div>
+
+    <div class="bgm-main">
+      <button class="bgm-play" type="button" data-bgm-play aria-label="재생" aria-pressed="false">
+        <svg class="bgm-i bgm-i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6.6 18 12l-8.5 5.4Z"/></svg>
+        <svg class="bgm-i bgm-i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.6 7v10M14.4 7v10"/></svg>
+      </button>
+      <div class="bgm-track-meta">
+        <p class="bgm-now" data-bgm-now>보컬 로고송</p>
+        <div class="bgm-bar">
+          <input class="bgm-range" type="range" min="0" max="74" step="0.1" value="0" data-bgm-seek aria-label="재생 위치">
+        </div>
+        <p class="bgm-time"><span data-bgm-elapsed>0:00</span><span class="bgm-time-sep">/</span><span data-bgm-total>1:14</span></p>
+      </div>
+    </div>
+
+    <div class="bgm-vol-row">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3l4-3.5v12l-4-3.5H4Z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/></svg>
+      <input class="bgm-range bgm-vol" type="range" min="0" max="100" step="1" value="35" data-bgm-vol aria-label="볼륨">
+      <span class="bgm-vol-val" data-bgm-vol-val>35</span>
+    </div>
+
+    <p class="bgm-status" data-bgm-status role="status" aria-live="polite" hidden></p>
+  </div>
+
+  <button class="bgm-mini" type="button" data-bgm-expand aria-expanded="false" aria-controls="bgmPanel" aria-label="브랜드 사운드 플레이어 열기">
+    <span class="bgm-mini-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+</div>
+
 <!-- mobile sticky CTA -->
 <div class="mobile-bar" id="mobileBar">
   <a class="mobile-bar-call" href="tel:010-6325-2769">
@@ -786,7 +872,7 @@
   </div>
 </div>
 
-<script src="script.js?v=20261214d"></script>
+<script src="script.js?v=20261214e"></script>
 <script>
 /* 안전장치: 스크립트가 실행되지 않는 환경에서도 내용이 보이도록 */
 window.setTimeout(function () {

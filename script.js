@@ -1068,3 +1068,261 @@
     }
   })();
 })();
+
+/* =========================================================
+   BRAND SOUND — 보컬 로고송 · 5P·5E·5C 교육철학 BGM
+   플로팅 미니 플레이어(#bgmPlayer)와 철학 섹션 인라인 카드가 같은 음원 상태를 공유한다.
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var root = document.getElementById('bgmPlayer');
+  var audio = document.getElementById('bgmAudio');
+  if (!root || !audio) return;
+
+  var TRACKS = {
+    vocal: { src: 'assets/audio/pec_vocal.mp3', label: '보컬 로고송', dur: 74.14 },
+    bgm: { src: 'assets/audio/pec_bgm.mp3', label: '교육철학 BGM', dur: 74.0 }
+  };
+  var VOLUME_KEY = 'pecBgmVolume';
+  var COLLAPSE_KEY = 'pecBgmCollapsed';
+  var BASE_VOLUME = 35; /* 0.35 */
+
+  var current = 'vocal';
+  var loadedKey = null;
+  var pendingSeek = 0;
+  var positions = { vocal: 0, bgm: 0 };
+
+  var playBtn = root.querySelector('[data-bgm-play]');
+  var seekEl = root.querySelector('[data-bgm-seek]');
+  var elapsedEl = root.querySelector('[data-bgm-elapsed]');
+  var totalEl = root.querySelector('[data-bgm-total]');
+  var nowEl = root.querySelector('[data-bgm-now]');
+  var volEl = root.querySelector('[data-bgm-vol]');
+  var volValEl = root.querySelector('[data-bgm-vol-val]');
+  var statusEl = root.querySelector('[data-bgm-status]');
+  var collapseBtn = root.querySelector('[data-bgm-collapse]');
+  var expandBtn = root.querySelector('[data-bgm-expand]');
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-bgm-track]'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('[data-bs-track]'));
+
+  function fmt(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    var m = Math.floor(sec / 60);
+    var s = Math.floor(sec % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function trackDur(key) {
+    if (key === current && isFinite(audio.duration) && audio.duration > 0) return audio.duration;
+    return TRACKS[key].dur;
+  }
+
+  function fillRange(el, value, max) {
+    if (!el) return;
+    if (max > 0) el.max = String(max);
+    if (!el.matches(':active') && Math.abs((parseFloat(el.value) || 0) - value) > 0.25) {
+      el.value = String(value);
+    }
+    var pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
+    el.style.setProperty('--p', pct.toFixed(2) + '%');
+  }
+
+  function render() {
+    var playing = !audio.paused && !audio.ended;
+    var dur = trackDur(current);
+    var pos = loadedKey === current ? (audio.currentTime || 0) : (positions[current] || 0);
+    if (pos > dur) pos = dur;
+
+    root.classList.toggle('is-playing', playing);
+
+    if (playBtn) {
+      playBtn.setAttribute('aria-label', playing ? '일시정지' : '재생');
+      playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    }
+    if (nowEl) nowEl.textContent = TRACKS[current].label;
+    tabs.forEach(function (tab) {
+      tab.setAttribute('aria-pressed', tab.getAttribute('data-bgm-track') === current ? 'true' : 'false');
+    });
+    fillRange(seekEl, pos, dur);
+    if (elapsedEl) elapsedEl.textContent = fmt(pos);
+    if (totalEl) totalEl.textContent = fmt(dur);
+
+    rows.forEach(function (row) {
+      var key = row.getAttribute('data-bs-track');
+      var isCur = key === current;
+      var rDur = trackDur(key);
+      var rPos = isCur ? pos : Math.min(positions[key] || 0, rDur);
+      row.classList.toggle('is-active', isCur);
+      row.classList.toggle('is-playing', isCur && playing);
+      fillRange(row.querySelector('[data-bs-seek]'), rPos, rDur);
+      var timeEl = row.querySelector('[data-bs-time]');
+      if (timeEl) timeEl.textContent = fmt(rPos) + ' / ' + fmt(rDur);
+      var rowBtn = row.querySelector('[data-bs-toggle]');
+      if (rowBtn) rowBtn.setAttribute('aria-label', (isCur && playing ? '일시정지' : '재생') + ' — ' + TRACKS[key].label);
+    });
+  }
+
+  function showStatus(msg) {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.hidden = !msg;
+  }
+
+  function loadTrack(key) {
+    if (loadedKey === key) return;
+    loadedKey = key;
+    pendingSeek = positions[key] || 0;
+    audio.src = TRACKS[key].src;
+  }
+
+  function start() {
+    loadTrack(current);
+    var p = audio.play();
+    if (p && typeof p.then === 'function') {
+      p.then(function () {
+        showStatus('');
+      }).catch(function () {
+        showStatus('재생을 시작하지 못했습니다. 재생 버튼을 한 번 더 눌러 주세요.');
+        render();
+      });
+    }
+  }
+
+  function select(key, autoplay) {
+    if (!TRACKS[key] || key === current) return;
+    positions[current] = loadedKey === current ? (audio.currentTime || 0) : (positions[current] || 0);
+    var wasPlaying = !audio.paused && loadedKey === current;
+    current = key;
+    audio.pause();
+    loadedKey = null;
+    loadTrack(key);
+    if (autoplay || wasPlaying) start();
+    else render();
+  }
+
+  function toggle(key) {
+    if (key && key !== current) {
+      select(key, true);
+      return;
+    }
+    if (audio.paused || audio.ended) start();
+    else audio.pause();
+  }
+
+  function seekTo(key, value) {
+    var t = parseFloat(value);
+    if (!isFinite(t) || t < 0) t = 0;
+    positions[key] = t;
+    if (key !== current) {
+      var wasPlaying = !audio.paused && loadedKey === current;
+      select(key, wasPlaying);
+      return;
+    }
+    if (audio.readyState >= 1 && isFinite(audio.duration) && audio.duration > 0) {
+      try { audio.currentTime = Math.min(t, Math.max(0, audio.duration - 0.15)); } catch (err) {}
+      pendingSeek = 0;
+    } else {
+      pendingSeek = t;
+      loadTrack(current);
+    }
+    render();
+  }
+
+  function setVolume(pct, persist) {
+    var v = Number(pct);
+    if (!isFinite(v)) v = BASE_VOLUME;
+    v = Math.max(0, Math.min(100, v));
+    audio.volume = v / 100;
+    if (volEl && String(parseFloat(volEl.value)) !== String(v)) volEl.value = String(v);
+    if (volEl) volEl.style.setProperty('--p', v + '%');
+    if (volValEl) volValEl.textContent = String(Math.round(v));
+    if (persist) {
+      try { window.localStorage.setItem(VOLUME_KEY, String(v)); } catch (err) {}
+    }
+  }
+
+  function setCollapsed(state, persist) {
+    root.setAttribute('data-collapsed', state ? 'true' : 'false');
+    if (collapseBtn) collapseBtn.setAttribute('aria-expanded', state ? 'false' : 'true');
+    if (expandBtn) expandBtn.setAttribute('aria-expanded', state ? 'true' : 'false');
+    if (persist) {
+      try { window.localStorage.setItem(COLLAPSE_KEY, state ? '1' : '0'); } catch (err) {}
+    }
+  }
+
+  /* ---------- audio events ---------- */
+  audio.addEventListener('loadedmetadata', function () {
+    if (pendingSeek > 0.2 && isFinite(audio.duration) && audio.duration > 0) {
+      try { audio.currentTime = Math.min(pendingSeek, Math.max(0, audio.duration - 0.15)); } catch (err) {}
+    }
+    pendingSeek = 0;
+    render();
+  });
+  audio.addEventListener('timeupdate', render);
+  audio.addEventListener('play', render);
+  audio.addEventListener('pause', render);
+  audio.addEventListener('ended', render);
+  audio.addEventListener('error', function () {
+    showStatus('음원을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    root.classList.remove('is-playing');
+    render();
+  });
+
+  /* ---------- controls ---------- */
+  if (playBtn) playBtn.addEventListener('click', function () { toggle(); });
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var key = tab.getAttribute('data-bgm-track');
+      if (key === current) toggle();
+      else select(key, true);
+    });
+  });
+
+  if (seekEl) seekEl.addEventListener('input', function () { seekTo(current, seekEl.value); });
+
+  rows.forEach(function (row) {
+    var key = row.getAttribute('data-bs-track');
+    if (!TRACKS[key]) return;
+    var btn = row.querySelector('[data-bs-toggle]');
+    var range = row.querySelector('[data-bs-seek]');
+    if (btn) btn.addEventListener('click', function () { toggle(key); });
+    if (range) range.addEventListener('input', function () { seekTo(key, range.value); });
+  });
+
+  if (volEl) {
+    volEl.addEventListener('input', function () { setVolume(volEl.value, false); });
+    volEl.addEventListener('change', function () { setVolume(volEl.value, true); });
+  }
+
+  if (collapseBtn) collapseBtn.addEventListener('click', function () { setCollapsed(true, true); });
+  if (expandBtn) expandBtn.addEventListener('click', function () { setCollapsed(false, true); });
+
+  /* ---------- init ---------- */
+  audio.volume = BASE_VOLUME / 100;
+  var savedVol = null;
+  var savedCollapse = null;
+  try {
+    savedVol = window.localStorage.getItem(VOLUME_KEY);
+    savedCollapse = window.localStorage.getItem(COLLAPSE_KEY);
+  } catch (err) {}
+  setVolume(savedVol === null ? BASE_VOLUME : savedVol, false);
+  /* 모바일은 화면을 가리지 않도록 접힌 아이콘으로 시작한다 (사용자가 펼친 상태는 기억) */
+  var startCollapsed = savedCollapse === '1';
+  if (savedCollapse === null) {
+    try { startCollapsed = window.matchMedia('(max-width: 900px)').matches; } catch (err) {}
+  }
+  setCollapsed(startCollapsed, false);
+  showStatus('');
+  render();
+
+  window.__pecBgm = {
+    play: function (key) { toggle(key || current); },
+    select: select,
+    audio: audio,
+    state: function () {
+      return { track: current, playing: !audio.paused, time: audio.currentTime, volume: audio.volume };
+    }
+  };
+})();
