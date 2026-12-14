@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T15:52:38+09:00",
+ "updated": "2026-12-15T07:12:52+09:00",
  "counts": {
   "blog": 50,
   "youtube": 15,
@@ -75,6 +75,28 @@
   }
  },
  "items": [
+  {
+   "id": "blog-224515909298",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "지방국립대 등록금 전액 지원｜우리 아이가 받으려면 확인할 3가지",
+   "url": "https://blog.naver.com/neatwibest/224515909298",
+   "date": "2026-12-14T17:54:30+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjEyMTRfMTM2/MDAxNzk3MjM4MjU1MzY5.DIqxe10kdkFnvc6U8vq-EILd9aYe9aiG0gz5nUK91fcg.IfQ489dISaQXtqEriUmlENMHti2RxUgE2aasE86UODwg.PNG/900_2%C6%ED_%C0%CC%B9%CC%C1%F6.png?type=s3",
+   "summary": "2027학년도 대입을 준비하는 가정이라면 새로 생긴 제도 하나를 반드시 확인하셔야 합니다. 지방국립대 신입생의 등록금을 전액 지원하는 장학금이 2027년부터 시작됩니다. 2027년도 교육부 예산이 2026년 12월 2일 국회 본회의를 통과하면서, 지역균형발전장학금 4,885억 원이 신설됐습니다. 이 가운데 2,130억 원으로 지방국립대 신입생 약 6만 명의",
+   "tag": "입시뉴스.컨설팅"
+  },
+  {
+   "id": "blog-224515893464",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "국가장학금 5구간 개편｜내 구간과 받을 수 있는 금액 정리",
+   "url": "https://blog.naver.com/neatwibest/224515893464",
+   "date": "2026-12-14T17:42:39+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjEyMTRfMTUy/MDAxNzk3MjM3MzQ0NDU3.r97PoIf-KYgIClrjt08mGJJ81K68nCLh6jhJ-1PgEuog.oO0cNuCV5S8X17HAaECN9wFiSJiU5kA3in6cY8CySoog.PNG/900_4%C6%ED_%C0%CC%B9%CC%C1%F6.png?type=s3",
+   "summary": "2027년 1학기부터 국가장학금의 학자금 지원구간이 10구간에서 5구간으로 바뀝니다. 1구간부터 10구간까지 익숙했던 표가 가, 나, 다, 라, 마 다섯 칸으로 줄어듭니다. 구간이 줄면 지원금도 줄어드는 것 아니냐는 걱정이 많습니다. 결론부터 말씀드리면, 같은 구간 안에서는 지원 단가가 그대로 유지됩니다. 한국장학재단도 지급 금액이 감소하지 않는다고 안내했",
+   "tag": "문해력 독서지도 문의"
+  },
   {
    "id": "blog-224511030875",
    "type": "blog",
@@ -657,28 +679,6 @@
    "thumb": "https://phinf.pstatic.net/image.nmv/blog_2026_05_13_3965/Oruylo5zTk_03.jpg?type=f480x480",
    "summary": "로켓진단 체험 신청 희망하시는 분은 요청하시기 바랍니다.",
    "tag": "문해력 독서지도 문의"
-  },
-  {
-   "id": "blog-224280743134",
-   "type": "blog",
-   "source": "네이버 블로그",
-   "title": "코칭으로 키우는 아이 출판기념회",
-   "url": "https://blog.naver.com/neatwibest/224280743134",
-   "date": "2026-05-10T15:14:03+09:00",
-   "thumb": "https://blogthumb.pstatic.net/MjAyNjA1MTBfMjE4/MDAxNzc4MzkzNjM5ODI0.PyfEbiX3m8FI4thLY8LF1htr94rnk-I8zXY319TLQFQg.m65pdm7kUWOloY57rkjGYfv9vF4x2rPvhWUInuP5Gc0g.JPEG/900_1778393412941.jpg?type=s3",
-   "summary": "",
-   "tag": "일상이야기"
-  },
-  {
-   "id": "blog-224279214852",
-   "type": "blog",
-   "source": "네이버 블로그",
-   "title": "[공유] 국민성장펀드 알아보기",
-   "url": "https://blog.naver.com/neatwibest/224279214852",
-   "date": "2026-05-08T18:54:29+09:00",
-   "thumb": "",
-   "summary": "국민성장펀드는 AI·반도체 등 첨단 산업 육성을 위해 5년간 총 150조 원 규모로 조성되는 정부 주도 정책 펀드입니다. 2026년 5월 말 출시 예정이며, 3년 이상 투자 시 최대 40% 소득공제 및 배당소득 9% 분리과세 혜택을 제공하여 직장인 및 개인 투자자에게 유망한 절세 상품입니다. 국민성장펀드 핵심 상세정보 (2026년 기준) 투자 대상 및 목표",
-   "tag": "일상이야기"
   },
   {
    "id": "yt-D7AzeqjAhEQ",
