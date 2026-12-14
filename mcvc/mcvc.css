@@ -216,6 +216,10 @@
   .mv-sound { padding: 34px 0 30px; }
   .bs-lyr-panel { padding: 12px 13px 12px; }
   .bs-lyr-verse { font-size: .86rem; line-height: 1.95; }
+  /* 좁은 화면에서는 시간이 오른쪽에 이미 나오므로 이름 안의 길이 표기는 감춰 줄바꿈을 살린다 */
+  .mv-brand-sound .bs-len { display: none; }
+  .mv-brand-sound .bs-name { font-size: .92rem; overflow-wrap: anywhere; }
+  .mv-brand-sound .bs-time { font-size: .6rem; }
 }
 
 /* =========================================================
