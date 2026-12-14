@@ -39,6 +39,7 @@
   var matTabs = document.getElementById('matTabs');
   var matCount = document.getElementById('matCount');
   var matEmpty = document.getElementById('matEmpty');
+  var memoSection = document.getElementById('memoSection');
   var relock = document.getElementById('relock');
 
   var roleBadge = document.getElementById('roleBadge');
@@ -477,7 +478,7 @@
     vault.hidden = false;
     vault.classList.add('is-in');
     renderRole();
-    loadTodos(true);
+    if (role === 'admin') loadTodos(true);
     var heading = document.getElementById('vaultTitle');
     if (heading) {
       heading.setAttribute('tabindex', '-1');
@@ -525,6 +526,7 @@
         : '원장님·선생님용 게스트 권한 — 수업·상담에 필요한 브랜드 자료를 열람·다운로드하실 수 있습니다.';
     }
     if (pwSection) pwSection.hidden = !isAdmin;
+    if (memoSection) memoSection.hidden = !isAdmin;
 
     /* 공통 자산 탭은 관리자에게만 */
     var commonTab = matTabs ? matTabs.querySelector('.lb-tab[data-admin-only]') : null;
