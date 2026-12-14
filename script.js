@@ -960,7 +960,7 @@
         if (dialog && dialog.focus) {
           try { dialog.focus({ preventScroll: true }); } catch (err) { dialog.focus(); }
         }
-        window.setTimeout(preloadPosters, 1200);
+        window.setTimeout(loadPosters, 300);
       });
     }
 
@@ -1059,11 +1059,11 @@
       modal.setAttribute('aria-hidden', 'true');
     }
 
-    /* 팝업이 실제로 열렸을 때만 나머지 포스터를 미리 받아 둔다 */
-    function preloadPosters() {
-      ['tosel_02_detail.jpg', 'tosel_03_annual.jpg', 'tosel_04_ceremony.jpg'].forEach(function (file) {
-        var im = new Image();
-        im.src = 'assets/tosel/' + file;
+    /* 팝업이 열릴 때 나머지 포스터를 받아 둔다 (그전에는 내려받지 않도록 data-src) */
+    function loadPosters() {
+      qsa('.ev-step.ev-tosel img[data-src]', modal).forEach(function (img) {
+        img.src = img.getAttribute('data-src');
+        img.removeAttribute('data-src');
       });
     }
   })();
