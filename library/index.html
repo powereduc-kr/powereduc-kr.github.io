@@ -165,9 +165,9 @@
 
         <!--
           ▸ 개별 자료 카드
-            자료가 늘면 scripts/library_payload.py 의 PAYLOAD.items 에
-            {"type":"PPT","title":"제목","desc":"설명","href":"드라이브 파일 주소"} 형식으로 추가하고,
-            실행해서 나온 DATA 값을 library.js 의 DATA 변수에 붙여 넣으면 이 자리에 카드로 표시됩니다.
+            자료가 늘면 scripts/library_audio_items.json 같은 파일에
+            {"type":"PPT","title":"제목","desc":"설명","href":"files/... 경로 또는 드라이브 주소"}
+            형식으로 적고 `python3 scripts/library_payload.py add <파일>` 을 실행하면 library.js 의 DATA 가 다시 쓰입니다.
             (주소를 HTML 소스에 그대로 두지 않기 위해 카드 정보도 같은 방식으로 감싸서 보관합니다.)
         -->
         <section class="lb-sec" id="matSection" hidden>
@@ -237,6 +237,6 @@
   </div>
 </footer>
 
-<script src="library.js?v=20261212f"></script>
+<script src="library.js?v=20261214a"></script>
 </body>
 </html>

@@ -1080,15 +1080,38 @@
   var audio = document.getElementById('bgmAudio');
   if (!root || !audio) return;
 
+  /* 페이지마다 다른 음원을 쓰도록 #bgmPlayer 의 data 속성을 먼저 본다.
+     (메인 홈 = 파워교육컨설팅 로고송 · /mcvc/ = MCVC 학생 합창송·비전 BGM)
+     data-vocal-src / data-bgm-src : 음원 경로(페이지 기준 상대 경로)
+     data-vocal-label / data-bgm-label : 플레이어에 표시할 곡 이름
+     data-vocal-dur / data-bgm-dur : 메타데이터 로딩 전에 보여 줄 길이(초) */
+  function numAttr(name, fallback) {
+    var v = parseFloat(root.getAttribute(name));
+    return isFinite(v) && v > 0 ? v : fallback;
+  }
+
   var TRACKS = {
-    vocal: { src: 'assets/audio/pec_vocal.mp3', label: '보컬 로고송', dur: 74.14 },
-    bgm: { src: 'assets/audio/pec_bgm.mp3', label: '교육철학 BGM', dur: 74.0 }
+    vocal: {
+      src: root.getAttribute('data-vocal-src') || 'assets/audio/pec_vocal.mp3',
+      label: root.getAttribute('data-vocal-label') || '보컬 로고송',
+      dur: numAttr('data-vocal-dur', 74.14)
+    },
+    bgm: {
+      src: root.getAttribute('data-bgm-src') || 'assets/audio/pec_bgm.mp3',
+      label: root.getAttribute('data-bgm-label') || '교육철학 BGM',
+      dur: numAttr('data-bgm-dur', 74.0)
+    }
   };
   var VOLUME_KEY = 'pecBgmVolume';
   var COLLAPSE_KEY = 'pecBgmCollapsed';
+  var PAUSE_KEY = 'pecBgmPausedByUser';   /* 방문자가 직접 일시정지한 적이 있는지 */
   var BASE_VOLUME = 35; /* 0.35 */
+  var AUTOPLAY_VOLUME = 33; /* 첫 제스처 자동재생은 은은하게 0.33 */
 
-  var current = 'vocal';
+  /* 기본 재생 트랙 — 페이지가 data-default-track 으로 정한다.
+     (메인 홈 = bgm(교육철학 BGM) · /mcvc/ = vocal(학생 합창송), 지정이 없으면 vocal) */
+  var defaultKey = root.getAttribute('data-default-track');
+  var current = (defaultKey === 'bgm' || defaultKey === 'vocal') ? defaultKey : 'vocal';
   var loadedKey = null;
   var pendingSeek = 0;
   var positions = { vocal: 0, bgm: 0 };
@@ -1105,11 +1128,21 @@
   var expandBtn = root.querySelector('[data-bgm-expand]');
   var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-bgm-track]'));
   var rows = Array.prototype.slice.call(document.querySelectorAll('[data-bs-track]'));
+  var lyricBtns = Array.prototype.slice.call(document.querySelectorAll('[data-bs-lyrics]'));
 
   function fmt(sec) {
     if (!isFinite(sec) || sec < 0) sec = 0;
     var m = Math.floor(sec / 60);
     var s = Math.floor(sec % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  /* 전체 길이는 반올림해서 보여 준다 (73.66초 → 1:14, 카드에 적힌 길이와 같게) */
+  function fmtTotal(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    sec = Math.round(sec);
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
 
@@ -1146,7 +1179,7 @@
     });
     fillRange(seekEl, pos, dur);
     if (elapsedEl) elapsedEl.textContent = fmt(pos);
-    if (totalEl) totalEl.textContent = fmt(dur);
+    if (totalEl) totalEl.textContent = fmtTotal(dur);
 
     rows.forEach(function (row) {
       var key = row.getAttribute('data-bs-track');
@@ -1157,7 +1190,7 @@
       row.classList.toggle('is-playing', isCur && playing);
       fillRange(row.querySelector('[data-bs-seek]'), rPos, rDur);
       var timeEl = row.querySelector('[data-bs-time]');
-      if (timeEl) timeEl.textContent = fmt(rPos) + ' / ' + fmt(rDur);
+      if (timeEl) timeEl.textContent = fmt(rPos) + ' / ' + fmtTotal(rDur);
       var rowBtn = row.querySelector('[data-bs-toggle]');
       if (rowBtn) rowBtn.setAttribute('aria-label', (isCur && playing ? '일시정지' : '재생') + ' — ' + TRACKS[key].label);
     });
@@ -1176,13 +1209,18 @@
     audio.src = TRACKS[key].src;
   }
 
-  function start() {
+  function start(silent) {
     loadTrack(current);
     var p = audio.play();
     if (p && typeof p.then === 'function') {
       p.then(function () {
         showStatus('');
       }).catch(function () {
+        if (silent) {
+          /* 자동재생이 막힌 경우에는 조용히 넘어간다 (오류 문구로 방문자를 놀라게 하지 않는다) */
+          render();
+          return;
+        }
         showStatus('재생을 시작하지 못했습니다. 재생 버튼을 한 번 더 눌러 주세요.');
         render();
       });
@@ -1204,10 +1242,16 @@
   function toggle(key) {
     if (key && key !== current) {
       select(key, true);
+      markUserPause(false);
       return;
     }
-    if (audio.paused || audio.ended) start();
-    else audio.pause();
+    if (audio.paused || audio.ended) {
+      start();
+      markUserPause(false);
+    } else {
+      audio.pause();
+      markUserPause(true);
+    }
   }
 
   function seekTo(key, value) {
@@ -1251,6 +1295,48 @@
     }
   }
 
+  /* 방문자가 직접 누른 일시정지/재생을 기록한다.
+     직접 멈춘 적이 있으면 첫 제스처 자동재생을 하지 않는다. */
+  var pausedByUser = false;
+  function markUserPause(state) {
+    pausedByUser = !!state;
+    try { window.localStorage.setItem(PAUSE_KEY, state ? '1' : '0'); } catch (err) {}
+  }
+
+  /* ---------- 첫 사용자 제스처 자동재생 ----------
+     브라우저 자동재생 정책상 소리 있는 재생은 사용자 조작 직후에만 허용된다.
+     그래서 페이지 어딘가를 처음 누른 그 순간(클릭/터치)에 첫 트랙을 은은한 볼륨으로 켠다.
+     재생 버튼·트랙 탭·볼륨·진행바·오디오 컨트롤을 직접 누른 경우는 그 조작에 맡기고 건너뛴다. */
+  var GESTURE_SKIP = '[data-bgm-play],[data-bgm-track],[data-bgm-collapse],[data-bgm-expand],' +
+                     '[data-bgm-seek],[data-bgm-vol],[data-bs-toggle],[data-bs-seek],[data-bs-lyrics],audio';
+  var gestureArmed = !pausedByUser;
+
+  function onFirstGesture(ev) {
+    if (!gestureArmed) return;
+    var t = ev.target;
+    if (t && t.closest && t.closest(GESTURE_SKIP)) return;   /* 플레이어 자신을 누른 경우 */
+    gestureArmed = false;
+    disarmGesture();
+    if (pausedByUser || !audio.paused) return;
+    if (savedVol === null) setVolume(AUTOPLAY_VOLUME, false);
+    start(true);
+  }
+
+  function disarmGesture() {
+    document.removeEventListener('pointerdown', onFirstGesture, true);
+    document.removeEventListener('click', onFirstGesture, true);
+    document.removeEventListener('keydown', onFirstKey, true);
+  }
+
+  function onFirstKey(ev) {
+    /* 키보드로 조작하는 방문자도 같은 규칙을 따른다 (Tab/Enter 등은 조작으로 본다) */
+    if (!gestureArmed) return;
+    gestureArmed = false;
+    disarmGesture();
+    if (pausedByUser || !audio.paused) return;
+    if (savedVol === null) setVolume(AUTOPLAY_VOLUME, false);
+    start(true);
+  }
   /* ---------- audio events ---------- */
   audio.addEventListener('loadedmetadata', function () {
     if (pendingSeek > 0.2 && isFinite(audio.duration) && audio.duration > 0) {
@@ -1275,6 +1361,7 @@
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
       var key = tab.getAttribute('data-bgm-track');
+      markUserPause(false);
       if (key === current) toggle();
       else select(key, true);
     });
@@ -1291,6 +1378,19 @@
     if (range) range.addEventListener('input', function () { seekTo(key, range.value); });
   });
 
+  /* 가사 보기 토글 — 인라인 카드의 [가사 보기] 버튼과 패널을 연결한다. */
+  lyricBtns.forEach(function (btn) {
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!panel) return;
+    var labelEl = btn.querySelector('[data-bs-lyrics-label]');
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      panel.hidden = open;
+      if (labelEl) labelEl.textContent = open ? '가사 보기' : '가사 접기';
+    });
+  });
+
   if (volEl) {
     volEl.addEventListener('input', function () { setVolume(volEl.value, false); });
     volEl.addEventListener('change', function () { setVolume(volEl.value, true); });
@@ -1303,19 +1403,27 @@
   audio.volume = BASE_VOLUME / 100;
   var savedVol = null;
   var savedCollapse = null;
+  var savedPaused = null;
   try {
     savedVol = window.localStorage.getItem(VOLUME_KEY);
     savedCollapse = window.localStorage.getItem(COLLAPSE_KEY);
+    savedPaused = window.localStorage.getItem(PAUSE_KEY);
   } catch (err) {}
+  pausedByUser = savedPaused === '1';
   setVolume(savedVol === null ? BASE_VOLUME : savedVol, false);
-  /* 모바일은 화면을 가리지 않도록 접힌 아이콘으로 시작한다 (사용자가 펼친 상태는 기억) */
-  var startCollapsed = savedCollapse === '1';
-  if (savedCollapse === null) {
-    try { startCollapsed = window.matchMedia('(max-width: 900px)').matches; } catch (err) {}
-  }
-  setCollapsed(startCollapsed, false);
+  /* 첫 방문에는 모바일에서도 플레이어를 펼친 상태로 바로 보여 준다.
+     방문자가 직접 '-' 로 접은 경우에만 그 상태를 기억한다. */
+  setCollapsed(savedCollapse === '1', false);
   showStatus('');
   render();
+
+  /* 첫 제스처 자동재생 무장 (직접 멈춘 적이 없을 때만) */
+  gestureArmed = !pausedByUser;
+  if (gestureArmed) {
+    document.addEventListener('pointerdown', onFirstGesture, true);
+    document.addEventListener('click', onFirstGesture, true);
+    document.addEventListener('keydown', onFirstKey, true);
+  }
 
   window.__pecBgm = {
     play: function (key) { toggle(key || current); },

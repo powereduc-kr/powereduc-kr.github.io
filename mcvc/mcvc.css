@@ -149,6 +149,76 @@
 .mv-fact-s { font-size: .77rem; line-height: 1.6; color: var(--muted); font-weight: 300; }
 
 /* =========================================================
+   MCVC OFFICIAL SOUND — 공식 주제가 · 비전 BGM 인라인 카드 + 가사 토글
+   ========================================================= */
+.mv-sound {
+  position: relative;
+  padding: clamp(48px, 5.6vw, 76px) 0;
+  background:
+    radial-gradient(72% 130% at 50% 0%, rgba(214, 179, 106, .1), transparent 72%),
+    linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%);
+}
+.mv-sound::before,
+.mv-sound::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(214, 179, 106, .55), transparent);
+}
+.mv-sound::before { top: 0; }
+.mv-sound::after { bottom: 0; opacity: .6; }
+
+.mv-brand-sound { max-width: 880px; margin: 0 auto; }
+
+/* 가사 토글 */
+.mv-brand-sound .bs-row {
+  grid-template-areas:
+    "play text time"
+    "play bar  bar"
+    "lyr  lyr  lyr";
+}
+.bs-lyr { grid-area: lyr; margin-top: 11px; }
+.bs-lyr-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 29px; padding: 0 13px 0 11px; border-radius: 999px;
+  font-size: .72rem; letter-spacing: .02em; font-weight: 500;
+  color: rgba(231, 207, 156, .9);
+  border: 1px solid rgba(214, 179, 106, .34);
+  background: rgba(214, 179, 106, .06);
+  transition: color .22s var(--ease), background .22s var(--ease), border-color .22s var(--ease);
+}
+.bs-lyr-btn:hover { color: #FFF8E9; border-color: rgba(231, 207, 156, .6); background: rgba(214, 179, 106, .14); }
+.bs-lyr-btn[aria-expanded="true"] {
+  color: #FFF8E9;
+  border-color: rgba(231, 207, 156, .62);
+  background: linear-gradient(135deg, rgba(214, 179, 106, .26), rgba(214, 179, 106, .1));
+}
+.bs-lyr-icon { width: 13px; height: 13px; stroke-width: 1.7; }
+.bs-lyr-panel {
+  margin-top: 11px;
+  padding: 15px 17px 14px;
+  background: rgba(8, 20, 38, .5);
+  border-left: 2px solid rgba(214, 179, 106, .5);
+  border-radius: 0 4px 4px 0;
+}
+.bs-lyr-panel[hidden] { display: none; }
+.bs-lyr-verse {
+  font-family: var(--font-serif);
+  font-size: .92rem; line-height: 2; letter-spacing: .005em;
+  color: rgba(250, 248, 243, .84);
+}
+.bs-lyr-verse + .bs-lyr-verse { margin-top: 13px; }
+.bs-lyr-note {
+  margin-top: 13px; padding-top: 11px;
+  border-top: 1px solid rgba(214, 179, 106, .16);
+  font-size: .7rem; letter-spacing: .04em; color: rgba(250, 248, 243, .45);
+}
+
+@media (max-width: 560px) {
+  .mv-sound { padding: 34px 0 30px; }
+  .bs-lyr-panel { padding: 12px 13px 12px; }
+  .bs-lyr-verse { font-size: .86rem; line-height: 1.95; }
+}
+
+/* =========================================================
    ABOUT (ivory)
    ========================================================= */
 .mv-about { background: var(--ivory); color: var(--ink); }
