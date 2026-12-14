@@ -258,6 +258,78 @@
    "title": "MCVC 의료계 비전 BGM (연주)",
    "desc": "워싱턴 D.C. 13개 의료기관 탐방 시네마틱 오케스트라 BGM (1:16)",
    "href": "files/audio/MCVC_의료계비전_BGM.mp3"
+  },
+  {
+   "category": "mcvc",
+   "role": "guest",
+   "type": "PNG",
+   "title": "MCVC 단체 티셔츠 — 딥네이비 시안",
+   "desc": "기능성 드라이 크루넥 · 왼쪽 가슴 골드 MCVC 자수 · 대표 시안",
+   "href": "files/mcvc/goods/MCVC_단체티셔츠_딥네이비_시안.png"
+  },
+  {
+   "category": "mcvc",
+   "role": "guest",
+   "type": "PNG",
+   "title": "MCVC 단체 티셔츠 — 화이트 시안",
+   "desc": "여름 탐방·사진 촬영용 · 흰 가운과 겹쳐도 부담이 적은 색",
+   "href": "files/mcvc/goods/MCVC_단체티셔츠_화이트_시안.png"
+  },
+  {
+   "category": "mcvc",
+   "role": "guest",
+   "type": "PNG",
+   "title": "MCVC 단체 티셔츠 — 아이보리 시안",
+   "desc": "골드 로고와 가장 잘 어울리는 톤 · 딥네이비와 2색 운영용",
+   "href": "files/mcvc/goods/MCVC_단체티셔츠_아이보리_시안.png"
+  },
+  {
+   "category": "mcvc",
+   "role": "guest",
+   "type": "PNG",
+   "title": "MCVC 방수 접이식 짐색 (시안 & 발주처 비교)",
+   "desc": "양어깨·한쪽 어깨 겸용 스트링, 손바닥 크기 파우치로 접힘 — 마플 1개~ 5,200원부터",
+   "href": "files/mcvc/goods/MCVC_방수접이식짐색_시안.png"
+  },
+  {
+   "category": "mcvc",
+   "role": "guest",
+   "type": "PNG",
+   "title": "MCVC 학생용 의사가운 (고화질 시안)",
+   "desc": "의료 체험·탐방용 · 좌측 포켓 MCVC 자수 — 흰 원단이라 이염 주의",
+   "href": "files/mcvc/goods/MCVC_학생용의사가운_시안.png"
+  },
+  {
+   "category": "mcvc",
+   "role": "guest",
+   "type": "PNG",
+   "title": "MCVC 학용품 세트 (저널·볼펜 시안)",
+   "desc": "딥네이비·골드 필통, 하드커버 노트, 볼펜, 포스트잇, L화일 구성",
+   "href": "files/mcvc/goods/MCVC_학용품세트_저널볼펜_시안.png"
+  },
+  {
+   "category": "mcvc",
+   "role": "guest",
+   "type": "PNG",
+   "title": "MCVC 휴대용 방수 폴딩백 (고화질 시안)",
+   "desc": "접었다 펴는 방수 백 — 탐방 중 소지품·기념품 담기용",
+   "href": "files/mcvc/goods/MCVC_휴대용방수폴딩백_시안.png"
+  },
+  {
+   "category": "mcvc",
+   "role": "guest",
+   "type": "PNG",
+   "title": "MCVC 레이어드 수행이력 보드 (고화질 시안)",
+   "desc": "빈 진료실 → 가운·책상 → 청진기·전공서적 → 의사 완성 4단계 레이어드 보드",
+   "href": "files/mcvc/goods/MCVC_레이어드수행이력보드_시안.png"
+  },
+  {
+   "category": "mcvc",
+   "role": "guest",
+   "type": "HTML",
+   "title": "MCVC 스마트스토어 굿즈몰 발주처·단가·규격 가이드",
+   "desc": "짐색 발주처 4곳 비교 · 티셔츠 베이스(글리머 300-ACT·프린트스타 085-CVT)·직자수 · 이염 방지 4대 체크포인트",
+   "href": "files/mcvc/goods/MCVC_홍보용품_스마트스토어_발주처_단가_가이드.html"
   }
  ]
 }

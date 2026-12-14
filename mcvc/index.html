@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="../styles.css?v=20261214h">
+<link rel="stylesheet" href="../styles.css?v=20261214q">
 <link rel="stylesheet" href="mcvc.css?v=20261214j">
 <link rel="stylesheet" href="boarding/boarding.css?v=20261213e">
 <script>document.documentElement.classList.add('js');</script>
@@ -795,56 +795,33 @@
 </footer>
 
 <!-- ===================== BGM PLAYER (floating) ===================== -->
-<div class="bgm" id="bgmPlayer" data-collapsed="false" data-default-track="vocal"
+<div class="bgm" id="bgmPlayer" data-default-track="vocal"
      data-vocal-src="../assets/audio/mcvc_vocal.mp3"
      data-bgm-src="../assets/audio/mcvc_bgm.mp3"
      data-vocal-label="학생 합창송"
      data-bgm-label="의료계 BGM"
+     data-vocal-short="합창송" data-bgm-short="BGM"
+     data-vocal-icon="🎙️" data-bgm-icon="🩺"
      data-vocal-dur="73.67"
      data-bgm-dur="75.6">
-  <audio id="bgmAudio" preload="none" loop aria-hidden="true"></audio>
+  <audio id="bgmAudio" preload="auto" loop aria-hidden="true"></audio>
 
-  <div class="bgm-panel" id="bgmPanel" role="group" aria-label="MCVC 브랜드 사운드 플레이어">
-    <div class="bgm-head">
-      <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <p class="bgm-eyebrow">MCVC Sound</p>
-      <button class="bgm-icon-btn" type="button" data-bgm-collapse aria-expanded="true" aria-controls="bgmPanel" aria-label="플레이어 접기">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12h12"/></svg>
-      </button>
-    </div>
+  <div class="bgm-bar" id="bgmPanel" role="group" aria-label="MCVC 브랜드 사운드 플레이어">
+    <button class="bgm-play" type="button" data-bgm-play aria-label="재생" aria-pressed="false">
+      <svg class="bgm-i bgm-i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6.6 18 12l-8.5 5.4Z"/></svg>
+      <svg class="bgm-i bgm-i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.6 7v10M14.4 7v10"/></svg>
+    </button>
 
-    <div class="bgm-tabs" role="group" aria-label="트랙 선택">
-      <button class="bgm-tab" type="button" data-bgm-track="vocal" aria-pressed="true">🎙️ 합창송</button>
-      <button class="bgm-tab" type="button" data-bgm-track="bgm" aria-pressed="false">🩺 BGM</button>
-    </div>
+    <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 
-    <div class="bgm-main">
-      <button class="bgm-play" type="button" data-bgm-play aria-label="재생" aria-pressed="false">
-        <svg class="bgm-i bgm-i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6.6 18 12l-8.5 5.4Z"/></svg>
-        <svg class="bgm-i bgm-i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.6 7v10M14.4 7v10"/></svg>
-      </button>
-      <div class="bgm-track-meta">
-        <p class="bgm-now" data-bgm-now>학생 합창송</p>
-        <div class="bgm-bar">
-          <input class="bgm-range" type="range" min="0" max="74" step="0.1" value="0" data-bgm-seek aria-label="재생 위치">
-        </div>
-        <p class="bgm-time"><span data-bgm-elapsed>0:00</span><span class="bgm-time-sep">/</span><span data-bgm-total>1:14</span></p>
-      </div>
-    </div>
+    <p class="bgm-now" data-bgm-now>🎙️ 학생 합창송</p>
 
-    <div class="bgm-vol-row">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3l4-3.5v12l-4-3.5H4Z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/></svg>
-      <input class="bgm-range bgm-vol" type="range" min="0" max="100" step="1" value="35" data-bgm-vol aria-label="볼륨">
-      <span class="bgm-vol-val" data-bgm-vol-val>35</span>
-    </div>
+    <p class="bgm-time"><span data-bgm-elapsed>0:00</span><span class="bgm-time-sep">/</span><span data-bgm-total>1:14</span></p>
 
-    <p class="bgm-status" data-bgm-status role="status" aria-live="polite" hidden></p>
+    <button class="bgm-switch" type="button" data-bgm-switch aria-label="다른 곡 듣기 — 의료계 BGM"><span data-bgm-switch-label>⇄ BGM</span></button>
+
+    <input class="bgm-seek" type="range" min="0" max="74" step="0.1" value="0" data-bgm-seek aria-label="재생 위치">
   </div>
-
-  <button class="bgm-mini" type="button" data-bgm-expand aria-expanded="false" aria-controls="bgmPanel" aria-label="MCVC 브랜드 사운드 플레이어 열기">
-    <svg class="bgm-mini-note" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.4 18V6.6l9-2v9.6"/><circle cx="6.9" cy="18" r="2.5"/><circle cx="15.9" cy="16.2" r="2.5"/></svg>
-    <span class="bgm-mini-eq" aria-hidden="true"><i></i><i></i><i></i></span>
-  </button>
 </div>
 
 <!-- mobile sticky CTA -->
@@ -1012,7 +989,7 @@
   <div class="bp-toast" id="bpToast" role="status" aria-live="polite"></div>
 </div>
 
-<script src="../script.js?v=20261214k"></script>
+<script src="../script.js?v=20261214q"></script>
 <script src="boarding/bp-core.js?v=20261213e"></script>
 <script src="boarding/boarding-modal.js?v=20261213e"></script>
 <script>

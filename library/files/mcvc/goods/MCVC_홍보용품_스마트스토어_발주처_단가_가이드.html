@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCVC 홍보용품 · 스마트스토어 굿즈몰 발주 가이드 | 파워교육컨설팅</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --navy:#0B1B31; --navy2:#14294A; --gold:#C6A15B; --gold-lt:#E4CE9C;
+    --ivory:#FBF8F1; --ink:#16202E; --muted:#5C6878; --line:rgba(11,27,49,.12);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--ivory); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+    font-size:15px; line-height:1.75; letter-spacing:-.01em;
+  }
+  .wrap{max-width:940px; margin:0 auto; padding:0 20px 72px}
+  header.hero{
+    margin:0 -20px 34px; padding:46px 40px 40px;
+    background:linear-gradient(158deg,#0B1B31 0%,#12253F 58%,#17304F 100%);
+    color:#FBF8F1; position:relative; overflow:hidden;
+  }
+  header.hero::after{
+    content:""; position:absolute; left:40px; right:40px; bottom:0; height:1px;
+    background:linear-gradient(90deg,transparent,rgba(228,206,156,.85),transparent);
+  }
+  .kicker{
+    font-size:.68rem; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--gold-lt); font-weight:600;
+  }
+  h1{
+    margin:10px 0 8px; font-size:1.62rem; line-height:1.4; font-weight:700; letter-spacing:-.02em;
+  }
+  h1 em{color:var(--gold-lt); font-style:normal}
+  .hero p{margin:0; color:rgba(251,248,241,.7); font-size:.86rem}
+  .hero .meta{margin-top:16px; font-size:.76rem; color:rgba(251,248,241,.5); letter-spacing:.02em}
+
+  h2{
+    margin:44px 0 14px; font-size:1.14rem; font-weight:700; letter-spacing:-.02em; color:var(--navy);
+    padding-bottom:9px; border-bottom:1px solid var(--line);
+  }
+  h2 .num{
+    display:inline-grid; place-items:center; width:22px; height:22px; margin-right:8px;
+    border-radius:50%; background:var(--navy); color:var(--gold-lt);
+    font-size:.72rem; font-weight:700; vertical-align:2px;
+  }
+  h3{margin:26px 0 8px; font-size:.98rem; font-weight:700; color:var(--navy)}
+  p{margin:0 0 10px}
+  a{color:#1C4C86}
+  .lead{color:var(--muted); font-size:.9rem}
+
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin:18px 0 4px}
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+    box-shadow:0 18px 34px -30px rgba(11,27,49,.5);
+  }
+  .card h4{margin:0 0 6px; font-size:.9rem; color:var(--navy)}
+  .card p{margin:0; font-size:.84rem; color:var(--muted)}
+  .card .price{margin-top:8px; font-size:.84rem; color:var(--navy); font-weight:700; font-variant-numeric:tabular-nums}
+  .card .price small{font-weight:500; color:var(--muted); font-size:.76rem}
+
+  table{width:100%; border-collapse:collapse; margin:12px 0 6px; background:#fff;
+    border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:.84rem}
+  th,td{padding:11px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+  th{background:#F4EFE4; color:var(--navy); font-weight:700; font-size:.79rem; white-space:nowrap}
+  td.num{font-variant-numeric:tabular-nums; white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  .tag{display:inline-block; padding:1px 7px; border-radius:999px; font-size:.7rem; font-weight:600;
+    background:rgba(198,161,91,.16); color:#7A5C22; border:1px solid rgba(198,161,91,.34)}
+  .tag.navy{background:rgba(11,27,49,.07); color:#22374F; border-color:rgba(11,27,49,.16)}
+
+  .goods{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; margin-top:16px}
+  figure{margin:0; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden;
+    box-shadow:0 22px 40px -34px rgba(11,27,49,.55)}
+  figure img{display:block; width:100%; height:auto; background:#EDE7DA}
+  figcaption{padding:13px 16px 15px}
+  figcaption b{display:block; font-size:.9rem; color:var(--navy); margin-bottom:4px}
+  figcaption span{display:block; font-size:.8rem; color:var(--muted); line-height:1.65}
+  figcaption a{font-size:.76rem; display:inline-block; margin-top:7px}
+
+  ol.checks{counter-reset:c; list-style:none; padding:0; margin:14px 0 0;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px}
+  ol.checks li{
+    counter-increment:c; position:relative; padding:14px 16px 14px 48px;
+    background:#fff; border:1px solid var(--line); border-radius:12px; font-size:.84rem; color:var(--muted);
+  }
+  ol.checks li::before{
+    content:counter(c); position:absolute; left:15px; top:13px;
+    width:22px; height:22px; border-radius:50%; display:grid; place-items:center;
+    background:linear-gradient(135deg,#EFDCB2,#C6A15B); color:#0B1B31; font-size:.72rem; font-weight:700;
+  }
+  ol.checks b{color:var(--navy)}
+
+  .note{
+    margin:18px 0 0; padding:15px 17px; background:rgba(198,161,91,.1);
+    border:1px solid rgba(198,161,91,.3); border-left:3px solid var(--gold);
+    border-radius:0 10px 10px 0; font-size:.83rem; color:#4B3B1C;
+  }
+  .note b{color:#3A2C10}
+  footer{margin-top:46px; padding-top:18px; border-top:1px solid var(--line);
+    font-size:.76rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between}
+  @media print{
+    body{background:#fff; font-size:11.5pt}
+    header.hero{margin:0 0 18px; padding:22px 0; background:#fff; color:var(--navy)}
+    header.hero::after{display:none}
+    .kicker,.hero p,.hero .meta{color:#555}
+    h1{font-size:18pt}
+    h2{margin-top:22px; page-break-after:avoid}
+    figure,.card,ol.checks li,table{box-shadow:none; page-break-inside:avoid}
+    a{color:#0B1B31; text-decoration:none}
+  }
+  @media (max-width:560px){
+    header.hero{padding:34px 22px 28px; margin:0 -20px 26px}
+    h1{font-size:1.32rem}
+    .wrap{padding:0 16px 56px}
+    table{font-size:.78rem}
+    th,td{padding:9px 9px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">1st MCVC · Goods Guide</p>
+  <h1>MCVC 홍보용품 <em>6종</em> 시안 &amp; 발주 가이드</h1>
+  <p>스마트스토어 굿즈몰에 올릴 시안 이미지와 발주처·단가·규격을 한 자리에 모았습니다.</p>
+  <p class="meta">파워교육컨설팅 · 2026-12-14 정리 · 단가는 2026-12-13 조회 기준</p>
+</header>
+
+<h2><span class="num">1</span>한눈에 보기</h2>
+<p class="lead">굿즈 6종(단체 티셔츠는 3색)의 고화질 시안이 이 폴더에 함께 들어 있습니다. 시안은 스마트스토어 썸네일·상세페이지용으로 바로 쓸 수 있습니다.</p>
+<div class="cards">
+  <div class="card"><h4>단체 티셔츠 3색</h4><p>딥네이비 · 화이트 · 아이보리 / 왼쪽 가슴 골드 MCVC 자수</p></div>
+  <div class="card"><h4>방수 접이식 짐색</h4><p>양어깨·한쪽 어깨 겸용, 손바닥 크기 파우치로 접힘</p></div>
+  <div class="card"><h4>학생용 의사가운</h4><p>의료 체험용, 좌측 포켓 MCVC 자수</p></div>
+  <div class="card"><h4>학용품 세트</h4><p>필통 · 하드커버 노트 · 볼펜 · 포스트잇 · L화일</p></div>
+  <div class="card"><h4>휴대용 방수 폴딩백</h4><p>접었다 펴는 방수 백, 여행·탐방용</p></div>
+  <div class="card"><h4>레이어드 수행이력 보드</h4><p>4단계로 채워 완성되는 진료실 이미지 보드</p></div>
+</div>
+
+<h2><span class="num">2</span>방수 접이식 짐색 — 발주처 비교</h2>
+<p class="lead">최소 주문 수량과 개당 단가가 업체마다 크게 다릅니다. <b>샘플은 마플</b>, <b>본물량(20~30명 단위)은 기프트코 또는 제주사랑판촉</b>이 현실적입니다.</p>
+<table>
+  <thead>
+    <tr><th>업체</th><th>최소 수량</th><th>개당 단가</th><th>특징</th><th>주문</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>마플</b></td><td class="num">1개부터</td><td class="num">5,200원~</td>
+      <td>샘플·소량 확인용. <span class="tag">네이비 없음</span></td>
+      <td><a href="https://www.marpple.com/kr/product/detail?bp_id=7995" target="_blank" rel="noopener noreferrer">marpple.com</a></td>
+    </tr>
+    <tr>
+      <td><b>기프트코</b></td><td class="num">30개부터</td><td class="num">11,135원</td>
+      <td>스트링 접이식 초경량 백팩, 네이비 가능 · VAT 별도</td>
+      <td><a href="https://gift.co.kr/products/goods-45644" target="_blank" rel="noopener noreferrer">gift.co.kr</a></td>
+    </tr>
+    <tr>
+      <td><b>제주사랑판촉</b></td><td class="num">100개부터</td><td class="num">5,337원</td>
+      <td>Z473, 네이비 가능 · 전사인쇄 +1,200원 · VAT 별도</td>
+      <td><a href="https://hyunnishop.com/shop/view.php?index_no=923086" target="_blank" rel="noopener noreferrer">hyunnishop.com</a></td>
+    </tr>
+    <tr>
+      <td><b>더망고기프트</b></td><td class="num">100개부터</td><td class="num">4,320원</td>
+      <td>가장 저렴하나 <span class="tag navy">블랙 단일</span> · VAT 별도</td>
+      <td><a href="https://koreagift.net/m/shop/view.php?gs_id=28019" target="_blank" rel="noopener noreferrer">koreagift.net</a></td>
+    </tr>
+  </tbody>
+</table>
+<div class="note"><b>확인:</b> 위 단가는 2026-12-13 조회 기준이며 VAT 별도 여부가 업체마다 다릅니다. 실제 발주 전 최소 수량·인쇄비·배송비를 다시 확인해 주세요. 1개 단가가 가장 낮아 보이는 업체도 수량이 모이면 총액이 역전될 수 있습니다.</div>
+
+<h2><span class="num">3</span>단체 티셔츠 — 베이스와 인쇄</h2>
+<p class="lead">학생들이 땀을 흘리고 그 위에 흰 의사가운을 덧입는 현장이라 <b>물빠짐·이염이 적은 원단</b>이 우선입니다.</p>
+<table>
+  <thead><tr><th>구분</th><th>권장 모델</th><th>이유</th></tr></thead>
+  <tbody>
+    <tr><td>기능성(1순위)</td><td><b>글리머 300-ACT</b> (4.4oz 드라이 티셔츠)</td><td>폴리 드라이 원단 — 염료 이염이 거의 없고 땀에 강함</td></tr>
+    <tr><td>면 소재</td><td><b>프린트스타 085-CVT</b> (17수 면)</td><td>면을 원할 때. 화이트·아이보리 컬러 권장</td></tr>
+    <tr><td>로고 인쇄</td><td><b>컴퓨터 직자수</b> (왼쪽 가슴 소형)</td><td>세탁에도 가장 오래감. 얇은 DTF·실리콘 인쇄도 가능</td></tr>
+  </tbody>
+</table>
+<div class="note"><b>발주 멘트:</b> “마찰·땀 이염 견뢰도 4급 이상 확인 부탁드립니다. 학생이 흰 가운 위에 입을 예정이라 이염이 없어야 합니다.”</div>
+
+<h2><span class="num">4</span>굿즈별 시안</h2>
+<div class="goods">
+  <figure>
+    <img src="MCVC_단체티셔츠_딥네이비_시안.png" alt="MCVC 딥네이비 단체 티셔츠 시안" loading="lazy">
+    <figcaption><b>단체 티셔츠 — 딥네이비</b><span>기능성 드라이 크루넥, 왼쪽 가슴 골드 MCVC 자수. 대표 시안으로 먼저 확정한 색.</span></figcaption>
+  </figure>
+  <figure>
+    <img src="MCVC_단체티셔츠_화이트_시안.png" alt="MCVC 화이트 단체 티셔츠 시안" loading="lazy">
+    <figcaption><b>단체 티셔츠 — 화이트</b><span>여름 탐방·사진 촬영용. 흰 가운과 겹쳐도 부담이 적습니다.</span></figcaption>
+  </figure>
+  <figure>
+    <img src="MCVC_단체티셔츠_아이보리_시안.png" alt="MCVC 아이보리 단체 티셔츠 시안" loading="lazy">
+    <figcaption><b>단체 티셔츠 — 아이보리</b><span>골드 로고와 가장 잘 어울리는 톤. 딥네이비와 2색 운영도 좋습니다.</span></figcaption>
+  </figure>
+  <figure>
+    <img src="MCVC_방수접이식짐색_시안.png" alt="MCVC 방수 접이식 짐색 시안" loading="lazy">
+    <figcaption><b>방수 접이식 짐색</b><span>딥네이비 립스탑 방수 원단, 양어깨·한쪽 어깨 겸용 스트링. 손바닥 크기 지퍼 파우치로 접힙니다.</span><a href="https://www.marpple.com/kr/product/detail?bp_id=7995" target="_blank" rel="noopener noreferrer">샘플 주문(마플) →</a></figcaption>
+  </figure>
+  <figure>
+    <img src="MCVC_학생용의사가운_시안.png" alt="MCVC 학생용 의사가운 시안" loading="lazy">
+    <figcaption><b>학생용 의사가운</b><span>의료 체험·탐방용. 좌측 포켓 MCVC 자수. 흰 원단이라 다른 굿즈의 이염에 특히 주의합니다.</span></figcaption>
+  </figure>
+  <figure>
+    <img src="MCVC_학용품세트_저널볼펜_시안.png" alt="MCVC 학용품 세트 시안" loading="lazy">
+    <figcaption><b>학용품 세트 (저널·볼펜)</b><span>딥네이비·골드 필통, 하드커버 노트, 볼펜, 포스트잇, L화일 구성. 입학·수료 기념으로 묶기 좋습니다.</span></figcaption>
+  </figure>
+  <figure>
+    <img src="MCVC_휴대용방수폴딩백_시안.png" alt="MCVC 휴대용 방수 폴딩백 시안" loading="lazy">
+    <figcaption><b>휴대용 방수 폴딩백</b><span>접었다 펴는 방수 백. 탐방 중 소지품·기념품을 담는 용도로 가볍습니다.</span></figcaption>
+  </figure>
+  <figure>
+    <img src="MCVC_레이어드수행이력보드_시안.png" alt="MCVC 레이어드 수행이력 보드 시안" loading="lazy">
+    <figcaption><b>레이어드 수행이력 보드</b><span>빈 진료실 → 가운·책상 → 청진기·전공서적·MCVC 현판 → 의사 완성, 4단계로 채워 완성되는 보드.</span></figcaption>
+  </figure>
+</div>
+
+<h2><span class="num">5</span>이염 방지 4대 체크포인트</h2>
+<ol class="checks">
+  <li><b>끈 색</b> — 면 끈 대신 PP 원착사 끈, 또는 아이보리·골드 등 밝은 끈을 고릅니다.</li>
+  <li><b>견뢰도</b> — 습윤 마찰 견뢰도 4급 이상을 확인하거나, 처음부터 밝은 색 원단으로 갑니다.</li>
+  <li><b>인쇄 방식</b> — 열전사 필름 대신 나일론 전용 실크 1도 인쇄나 직조 라벨 봉제를 씁니다.</li>
+  <li><b>샘플 테스트</b> — 본발주 전에 샘플을 물티슈로 문질러 흰 천에 묻어나는지 직접 확인합니다.</li>
+</ol>
+
+<h2><span class="num">6</span>스마트스토어에 올릴 때</h2>
+<table>
+  <thead><tr><th>항목</th><th>권장</th></tr></thead>
+  <tbody>
+    <tr><td>대표 이미지</td><td>1:1 정사각(1000×1000 이상)으로 크롭 — 시안 가운데를 기준으로 잘라 사용</td></tr>
+    <tr><td>상세페이지 순서</td><td>① 시안(색·형태) → ② 규격·소재 → ③ 인쇄·자수 위치 → ④ 발주·배송 안내</td></tr>
+    <tr><td>로고 원본</td><td>홈페이지 자산의 MCVC 로고(<code>assets/mcvc/logo.png</code>)를 사용 — 시안과 같은 로고</td></tr>
+    <tr><td>가격 표기</td><td>VAT 포함 여부를 상품명 또는 상세에 명확히. 수량별 단가 차등을 안내</td></tr>
+  </tbody>
+</table>
+<div class="note"><b>참고:</b> 이 페이지는 인쇄(Ctrl+P → PDF 저장)해도 모양이 유지됩니다. 발주처에 그대로 보내는 견적 요청 자료로 쓸 수 있습니다.</div>
+
+<footer>
+  <span>파워교육컨설팅 · 1st MCVC 홍보용품 가이드</span>
+  <span>powereduc@daum.net · 010-6325-2769</span>
+</footer>
+</div>
+</body>
+</html>
