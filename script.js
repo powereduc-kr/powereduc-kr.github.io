@@ -1245,7 +1245,7 @@
   function setCollapsed(state, persist) {
     root.setAttribute('data-collapsed', state ? 'true' : 'false');
     if (collapseBtn) collapseBtn.setAttribute('aria-expanded', state ? 'false' : 'true');
-    if (expandBtn) expandBtn.setAttribute('aria-expanded', state ? 'true' : 'false');
+    if (expandBtn) expandBtn.setAttribute('aria-expanded', state ? 'false' : 'true');
     if (persist) {
       try { window.localStorage.setItem(COLLAPSE_KEY, state ? '1' : '0'); } catch (err) {}
     }
