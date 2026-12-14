@@ -1379,6 +1379,7 @@
   });
 
   /* 가사 보기 토글 — 인라인 카드의 [가사 보기] 버튼과 패널을 연결한다. */
+  var restoredCollapse = false;
   lyricBtns.forEach(function (btn) {
     var panel = document.getElementById(btn.getAttribute('aria-controls'));
     if (!panel) return;
@@ -1388,6 +1389,24 @@
       btn.setAttribute('aria-expanded', open ? 'false' : 'true');
       panel.hidden = open;
       if (labelEl) labelEl.textContent = open ? '가사 보기' : '가사 접기';
+      if (!open) {
+        /* 가사를 펼칠 때는 좁은 화면에서 플레이어가 글자를 가리지 않도록 잠시 접어 둔다
+           (접힘 상태는 저장하지 않고, 가사를 닫으면 원래대로 되돌린다) */
+        try {
+          if (window.matchMedia('(max-width: 900px)').matches && root.getAttribute('data-collapsed') === 'false') {
+            restoredCollapse = true;
+            setCollapsed(true, false);
+          }
+        } catch (err) {}
+        var r = panel.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        if (r.bottom > vh - 16) {
+          try { window.scrollBy({ top: r.bottom - vh + 26, behavior: 'smooth' }); } catch (err) {}
+        }
+      } else if (restoredCollapse) {
+        restoredCollapse = false;
+        setCollapsed(false, false);
+      }
     });
   });
 
