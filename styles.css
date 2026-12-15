@@ -1253,7 +1253,7 @@ body.is-modal-open { overflow: hidden; }
 
 .ev-modal-dialog {
   position: relative; z-index: 1;
-  width: min(640px, 100%);
+  width: 100%;
   max-height: min(86vh, 860px);
   overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
   padding: clamp(20px, 2.6vw, 30px) clamp(18px, 2.6vw, 30px) 14px;
@@ -1266,10 +1266,7 @@ body.is-modal-open { overflow: hidden; }
   transition: width .28s var(--ease);
 }
 .ev-modal-dialog:focus { outline: none; }
-@media (min-width: 561px) {
-  /* 포스터 슬라이드는 포스터가 커 보이도록 카드를 좁힌다 */
-  .ev-modal-dialog.is-poster { width: min(472px, 100%); }
-}
+/* 포스터 슬라이드는 포스터가 커 보이도록 카드를 좁힌다(폭은 shell 이 담당) */
 @keyframes ev-modal-in {
   from { opacity: 0; transform: translateY(16px) scale(.985); }
   to { opacity: 1; transform: none; }
@@ -1313,6 +1310,23 @@ body.is-modal-open { overflow: hidden; }
 .ev-arrow[disabled] { opacity: 0; pointer-events: none; }
 .ev-arrow-prev { left: -70px; }
 .ev-arrow-next { right: -70px; }
+
+/* PC에서만: 상단 바를 잡고 옮기기, 우하단 손잡이로 크기 조절 */
+.ev-resize { display: none; }
+@media (min-width: 769px) {
+  .ev-topbar { cursor: grab; touch-action: none; user-select: none; }
+  .ev-topbar.is-grabbing { cursor: grabbing; }
+  .ev-resize {
+    display: block; position: absolute; right: -7px; bottom: -7px; z-index: 7;
+    width: 24px; height: 24px; border-radius: 0 0 13px 0;
+    cursor: nwse-resize; touch-action: none;
+    background-image: repeating-linear-gradient(135deg, rgba(126, 92, 34, .62) 0 2px, transparent 2px 6px);
+    background-clip: padding-box;
+    opacity: .85;
+    transition: opacity .25s var(--ease);
+  }
+  .ev-resize:hover { opacity: 1; }
+}
 
 @media (max-width: 900px) {
   .ev-arrow { width: 46px; height: 46px; }
@@ -1479,7 +1493,7 @@ body.is-modal-open { overflow: hidden; }
   .ev-arrow-prev { left: -8px; }
   .ev-arrow-next { right: -8px; }
   .ev-modal-dialog {
-    width: min(336px, calc(100vw - 44px));
+    width: 100%;
     max-height: 78vh;
     padding: 16px 14px 10px;
     border-radius: 12px;

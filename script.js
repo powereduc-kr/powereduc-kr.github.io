@@ -939,9 +939,6 @@
       var isPoster = !!(active && active.classList.contains('ev-tosel'));
       if (dialog) dialog.classList.toggle('is-poster', isPoster);
       if (shell) shell.classList.toggle('is-poster', isPoster);
-      var idx = order.indexOf(name);
-      if (prevBtn) prevBtn.disabled = idx <= 0;
-      if (nextBtn) nextBtn.disabled = idx >= order.length - 1;
       if (dialog) dialog.scrollTop = 0;
       if (name === 'lucky' && scratch) {
         window.requestAnimationFrame(function () { scratch.relayout(); });
@@ -955,15 +952,110 @@
     }
 
     function moveSlide(delta) {
-      /* 'quiz' 는 1번 슬라이드(복권)의 하위 단계라 화살표 이동에서는 건너뛴다.
+      /* 마지막 장에서 다음을 누르면 1장으로, 1장에서 이전을 누르면 마지막 장으로 돌아간다.
+         'quiz' 는 1번 슬라이드(복권)의 하위 단계라 화살표 이동에서는 건너뛴다.
          (퀴즈로는 슬라이드 안의 '퀴즈 도전하기' 버튼으로만 들어간다) */
+      var n = order.length;
+      if (!n) return;
       if (current === 'quiz' && delta < 0) { showStep('lucky'); return; }
       var from = current === 'quiz' ? 'lucky' : current;
-      var idx = order.indexOf(from) + delta;
-      while (idx >= 0 && idx < order.length && order[idx] === 'quiz') idx += delta;
-      if (idx < 0 || idx >= order.length) return;
-      showStep(order[idx]);
+      var idx = order.indexOf(from);
+      if (idx < 0) idx = 0;
+      for (var hop = 0; hop < n; hop++) {
+        idx = (idx + delta + n) % n;
+        if (order[idx] !== 'quiz') { showStep(order[idx]); return; }
+      }
     }
+
+    /* ---------- PC: 상단 바를 잡고 옮기기 · 우하단 손잡이로 크기 조절 ---------- */
+    var topbar = qs('.ev-topbar', modal);
+    var grip = qs('.ev-resize', modal);
+    var offset = { x: 0, y: 0 };
+    var drag = null;
+
+    function isWide() { return window.innerWidth > 768; }
+
+    function clampOffset(x, y) {
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var maxX = Math.max(0, (vw - shell.offsetWidth) / 2 - 8);
+      var maxY = Math.max(0, (vh - shell.offsetHeight) / 2 - 8);
+      return {
+        x: Math.max(-maxX, Math.min(maxX, x)),
+        y: Math.max(-maxY, Math.min(maxY, y))
+      };
+    }
+
+    function applyOffset() {
+      if (!shell) return;
+      if (!offset.x && !offset.y) shell.style.transform = '';
+      else shell.style.transform = 'translate3d(' + offset.x + 'px,' + offset.y + 'px,0)';
+    }
+
+    function resetBox() {
+      offset = { x: 0, y: 0 };
+      drag = null;
+      if (topbar) topbar.classList.remove('is-grabbing');
+      if (shell) {
+        shell.style.transform = '';
+        shell.style.width = '';
+        shell.style.height = '';
+      }
+    }
+
+    if (topbar) {
+      topbar.addEventListener('pointerdown', function (e) {
+        if (!isOpen || !isWide() || e.button !== 0) return;
+        if (e.target && e.target.closest && e.target.closest('button, a, input, select, textarea')) return;
+        drag = { type: 'move', sx: e.clientX, sy: e.clientY, ox: offset.x, oy: offset.y };
+        topbar.classList.add('is-grabbing');
+        try { topbar.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    }
+
+    if (grip) {
+      grip.addEventListener('pointerdown', function (e) {
+        if (!isOpen || !isWide() || e.button !== 0) return;
+        drag = { type: 'size', sx: e.clientX, sy: e.clientY, w: shell.offsetWidth, h: shell.offsetHeight };
+        try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    }
+
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.sx;
+      var dy = e.clientY - drag.sy;
+      if (drag.type === 'move') {
+        offset = clampOffset(drag.ox + dx, drag.oy + dy);
+        applyOffset();
+      } else {
+        var vw = window.innerWidth, vh = window.innerHeight;
+        var maxH = Math.min(860, Math.round(vh * 0.86), vh - 36);
+        var w = Math.max(340, Math.min(Math.min(vw - 40, 900), drag.w + dx));
+        var h = Math.max(320, Math.min(maxH, drag.h + dy));
+        shell.style.width = Math.round(w) + 'px';
+        shell.style.height = Math.round(h) + 'px';
+        offset = clampOffset(offset.x, offset.y);
+        applyOffset();
+      }
+      e.preventDefault();
+    });
+
+    ['pointerup', 'pointercancel'].forEach(function (type) {
+      document.addEventListener(type, function () {
+        if (!drag) return;
+        drag = null;
+        if (topbar) topbar.classList.remove('is-grabbing');
+      });
+    });
+
+    window.addEventListener('resize', function () {
+      if (!isOpen) return;
+      if (!isWide()) { resetBox(); return; }
+      offset = clampOffset(offset.x, offset.y);
+      applyOffset();
+    });
 
     function openModal() {
       if (isOpen) return;
@@ -985,6 +1077,7 @@
     function closeModal() {
       if (!isOpen) return;
       isOpen = false;
+      resetBox();
       modal.hidden = true;
       modal.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('is-modal-open');
