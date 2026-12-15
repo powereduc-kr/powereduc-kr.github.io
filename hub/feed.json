@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T07:12:52+09:00",
+ "updated": "2026-12-16T07:13:32+09:00",
  "counts": {
   "blog": 50,
   "youtube": 15,
@@ -76,6 +76,17 @@
  },
  "items": [
   {
+   "id": "blog-224517360448",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "2028 대입 권장과목 총정리｜공대 가려면 물리 꼭 들어야 하나",
+   "url": "https://blog.naver.com/neatwibest/224517360448",
+   "date": "2026-12-15T18:10:00+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjEyMTVfMyAg/MDAxNzk3MzI2OTI5NDM2.SRqlFmhSov8k06nia3uhYoIlmL9sGNs9ZuRtlGEYm2Mg.Egvwwy_K6oVjhiELOeZWIXY_A35K_Vb309S4OovQyuMg.PNG/900_1.png?type=s3",
+   "summary": "https://blog.naver.com/neatwibest/224515893464 https://blog.naver.com/neatwibest/224511030875 https://blog.naver.com/neatwibest/224494922078 https://blog.naver.com/neatwibest/224466166931 https://blog",
+   "tag": "입시뉴스.컨설팅"
+  },
+  {
    "id": "blog-224515909298",
    "type": "blog",
    "source": "네이버 블로그",
@@ -95,7 +106,7 @@
    "date": "2026-12-14T17:42:39+09:00",
    "thumb": "https://blogthumb.pstatic.net/MjAyNjEyMTRfMTUy/MDAxNzk3MjM3MzQ0NDU3.r97PoIf-KYgIClrjt08mGJJ81K68nCLh6jhJ-1PgEuog.oO0cNuCV5S8X17HAaECN9wFiSJiU5kA3in6cY8CySoog.PNG/900_4%C6%ED_%C0%CC%B9%CC%C1%F6.png?type=s3",
    "summary": "2027년 1학기부터 국가장학금의 학자금 지원구간이 10구간에서 5구간으로 바뀝니다. 1구간부터 10구간까지 익숙했던 표가 가, 나, 다, 라, 마 다섯 칸으로 줄어듭니다. 구간이 줄면 지원금도 줄어드는 것 아니냐는 걱정이 많습니다. 결론부터 말씀드리면, 같은 구간 안에서는 지원 단가가 그대로 유지됩니다. 한국장학재단도 지급 금액이 감소하지 않는다고 안내했",
-   "tag": "문해력 독서지도 문의"
+   "tag": "입시뉴스.컨설팅"
   },
   {
    "id": "blog-224511030875",
@@ -668,17 +679,6 @@
    "thumb": "https://blogthumb.pstatic.net/MjAyNjA1MTNfMTQ3/MDAxNzc4Njc1MjM2OTE3.WCbooN21LFmvb0dL86vjEJDmD-vtJX6v_mhrrXUhW1sg.q-IA2Gdv2AS8qWO8LYWKhCx-AWeEaaRDkUMx_OWVSUkg.PNG/1778675012927.png?type=s3",
    "summary": "[언제 어디서나 꺼내보는 나의 커리어 리스트] 그동안 열심히 쌓은 커리어를 인증 배지로 바로 공유합니다. 자세한 활용방법은 문의주시기 바랍니다.",
    "tag": "진로상담"
-  },
-  {
-   "id": "blog-224284537284",
-   "type": "blog",
-   "source": "네이버 블로그",
-   "title": "문해력 솔루션은 리드 AI",
-   "url": "https://blog.naver.com/neatwibest/224284537284",
-   "date": "2026-05-13T20:39:35+09:00",
-   "thumb": "https://phinf.pstatic.net/image.nmv/blog_2026_05_13_3965/Oruylo5zTk_03.jpg?type=f480x480",
-   "summary": "로켓진단 체험 신청 희망하시는 분은 요청하시기 바랍니다.",
-   "tag": "문해력 독서지도 문의"
   },
   {
    "id": "yt-D7AzeqjAhEQ",
