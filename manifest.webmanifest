@@ -1,0 +1,66 @@
+{
+  "id": "/",
+  "name": "파워교육컨설팅",
+  "short_name": "파워교육",
+  "description": "토셀·토셀랩 지정교육기관, 매쓰프로 강남송파지사·서부지사, 삼육잉글랩, 훈련도감, 리드AI, 올타실험과학, 쌤페이지, 학쫑프로. 학원 프로그램 도입을 1:1로 설계하는 교육 컨설팅 파트너.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#081426",
+  "background_color": "#faf7f1",
+  "categories": ["education", "business"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "프로그램 보기",
+      "short_name": "프로그램",
+      "url": "./?program=mathpro#programs",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "설명회·평가 신청",
+      "short_name": "신청",
+      "url": "./#apply",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "전화 상담",
+      "short_name": "전화",
+      "url": "tel:010-6325-2769",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

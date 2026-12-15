@@ -1804,3 +1804,177 @@
     }
   }
 })();
+
+/* =========================================================
+   홈 화면에 바로가기 추가 (PWA 설치)
+   · 크롬·엣지·안드로이드: beforeinstallprompt 로 잡아 둔 기본 설치 창을 바로 띄운다.
+   · 아이폰 사파리·카카오톡/네이버 인앱처럼 설치 창이 없는 환경에서는
+     기기별 2단계 안내 시트(+ 주소 복사)를 띄운다.
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var btn = document.getElementById('pwaInstall');
+  var sheet = document.getElementById('pwaSheet');
+  if (!btn || !sheet) return;
+
+  var dialog = sheet.querySelector('.pwa-sheet-dialog');
+  var hint = sheet.querySelector('[data-pwa-hint]');
+  var deferred = null;
+  var isOpen = false;
+  var lastFocus = null;
+  var installed = false;
+
+  /* 서비스 워커 등록 — 캐시 없이 그대로 통과시키는 최소 워커(설치 안내 조건 충족용) */
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () {
+      try {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      } catch (err) {}
+    });
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    btn.classList.remove('is-done');
+    btn.textContent = '홈 화면에 바로가기 추가';
+  });
+
+  window.addEventListener('appinstalled', function () {
+    installed = true;
+    deferred = null;
+    btn.classList.add('is-done');
+    btn.textContent = '홈 화면에 추가되었습니다';
+    closeSheet();
+  });
+
+  function guessOS() {
+    var ua = navigator.userAgent || '';
+    var iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (iOS) return 'ios';
+    if (/Android/i.test(ua)) return 'android';
+    return 'pc';
+  }
+
+  function openSheet() {
+    if (isOpen) return;
+    isOpen = true;
+    lastFocus = document.activeElement;
+    sheet.setAttribute('data-os', guessOS());
+    if (hint) {
+      hint.classList.remove('is-done');
+      hint.textContent = '주소를 복사해 두면 나중에 브라우저 주소창에 붙여 넣어 바로 열 수 있습니다.';
+    }
+    sheet.hidden = false;
+    sheet.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-pwa-open');
+    window.requestAnimationFrame(function () {
+      if (dialog && dialog.focus) {
+        try { dialog.focus({ preventScroll: true }); } catch (err) { dialog.focus(); }
+      }
+    });
+  }
+
+  function closeSheet() {
+    if (!isOpen) return;
+    isOpen = false;
+    sheet.hidden = true;
+    sheet.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('is-pwa-open');
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (err) {}
+    }
+    lastFocus = null;
+  }
+
+  btn.addEventListener('click', function () {
+    if (installed) { openSheet(); return; }
+    if (deferred && typeof deferred.prompt === 'function') {
+      var ev = deferred;
+      deferred = null;
+      try {
+        ev.prompt();
+        if (ev.userChoice && ev.userChoice.then) {
+          ev.userChoice.then(function (choice) {
+            if (choice && choice.outcome === 'accepted') {
+              installed = true;
+              btn.classList.add('is-done');
+              btn.textContent = '홈 화면에 추가되었습니다';
+            } else {
+              btn.textContent = '홈 화면에 바로가기 추가';
+            }
+          });
+        }
+      } catch (err) {
+        openSheet();
+      }
+      return;
+    }
+    openSheet();
+  });
+
+  sheet.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-pwa-close]')) { closeSheet(); return; }
+    if (t.closest('[data-pwa-copy]')) copyAddress(t.closest('[data-pwa-copy]'));
+  });
+
+  function copyAddress(btnEl) {
+    var url = location.origin + location.pathname;
+    function done() {
+      var original = btnEl.textContent;
+      btnEl.textContent = '복사되었습니다';
+      if (hint) {
+        hint.classList.add('is-done');
+        hint.textContent = '주소가 복사되었습니다. 브라우저 주소창에 붙여 넣어 열어 보세요.';
+      }
+      window.setTimeout(function () {
+        btnEl.textContent = original;
+        hint && hint.classList.remove('is-done');
+      }, 2600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+    function fallbackCopy() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      } catch (err) {
+        if (hint) {
+          hint.classList.remove('is-done');
+          hint.textContent = '주소: ' + url;
+        }
+      }
+    }
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
+    if (e.key === 'Tab' && dialog) {
+      var items = Array.prototype.slice
+        .call(dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        .filter(function (el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); });
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1], active = document.activeElement;
+      if (!dialog.contains(active)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
+      if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  window.__pecPwa = { open: openSheet, close: closeSheet, hasPrompt: function () { return !!deferred; } };
+})();
