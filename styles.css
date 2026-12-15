@@ -1704,12 +1704,11 @@ body.is-modal-open { overflow: hidden; }
   .nav-tools { gap: 5px; }
   .nav-quick { padding: 0 7px 0 6px; font-size: .69rem; }
   .brand-name { font-size: 1rem; }
-  .brand-en { display: none; }   /* 좁은 데스크톱: 로고 옆 영문 부제를 숨겨 메뉴 한 줄 유지 */
   .brand-symbol { height: 34px; }
 }
 
-/* 1181~1279px: 영문 부제를 숨겨 '전화 상담'까지 한 줄 유지 */
-@media (max-width: 1279px) and (min-width: 1181px) {
+/* 901~1279px: 로고 영문 부제를 숨겨 '자료실·🔑·전화 상담'까지 한 줄 유지 */
+@media (max-width: 1279px) and (min-width: 901px) {
   .brand-en { display: none; }
 }
 
