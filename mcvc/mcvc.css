@@ -705,8 +705,16 @@
    ========================================================= */
 @media (max-width: 1180px) {
   .mv-page .nav-list { gap: 20px; }
-  .mv-page .nav-link { font-size: .86rem; }
+  .mv-page .nav-link { font-size: .86rem; white-space: nowrap; }
   .mv-page .nav { gap: 22px; }
+}
+
+/* 좁은 데스크톱(901~1020px)에서 메뉴 7개가 두 줄로 접히지 않도록 여백·글자 크기 압축 */
+@media (max-width: 1020px) and (min-width: 901px) {
+  .mv-page .nav { gap: 14px; }
+  .mv-page .nav-list { gap: 14px; }
+  .mv-page .nav-link { font-size: .82rem; letter-spacing: 0; }
+  .mv-page .nav-cta { padding: 0 14px; font-size: .8rem; letter-spacing: .02em; }
 }
 
 @media (max-width: 1080px) {
