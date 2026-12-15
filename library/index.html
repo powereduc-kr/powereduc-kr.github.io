@@ -23,6 +23,43 @@
 
 <link rel="stylesheet" href="../styles.css?v=20261210d">
 <link rel="stylesheet" href="library.css?v=20261214p">
+
+<style>
+  /* 관리자 전용 공통 자산 하위 분류 탭 (블로그 글·도전코너·검토 사이트·기타) */
+  .lb-subtabs {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin: 2px 0 2px;
+  }
+  .lb-subtab {
+    padding: 6px 14px;
+    border: 1px solid rgba(214, 179, 106, .28); border-radius: 999px;
+    background: rgba(250, 248, 243, .03);
+    font-size: .74rem; font-weight: 500; letter-spacing: .05em;
+    color: rgba(250, 248, 243, .62);
+    cursor: pointer; white-space: nowrap;
+    transition: color .22s var(--ease), border-color .22s var(--ease), background .22s var(--ease);
+  }
+  .lb-subtab:hover { color: var(--gold-light); border-color: rgba(214, 179, 106, .6); }
+  .lb-subtab.is-on {
+    color: #0B1B30; font-weight: 600;
+    background: linear-gradient(135deg, #E2C486 0%, #D6B36A 52%, #C7A455 100%);
+    border-color: rgba(214, 179, 106, .9);
+  }
+  .lb-subsec[hidden] { display: none; }
+  .lb-subsec > .lb-group-sub { margin-top: 16px; }
+  .lb-group-sub2 {
+    margin: 18px 0 10px;
+    font-size: .66rem; letter-spacing: .14em; color: rgba(214, 179, 106, .66);
+  }
+  @media (max-width: 700px) {
+    .lb-subtabs {
+      flex-wrap: nowrap; overflow-x: auto; gap: 6px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px;
+    }
+    .lb-subtabs::-webkit-scrollbar { display: none; }
+    .lb-subtab { padding: 6px 12px; font-size: .72rem; }
+  }
+</style>
 </head>
 <body class="lb-page">
 
@@ -125,37 +162,95 @@
             <section class="lb-group" data-cat="common" aria-labelledby="grpCommonTitle" hidden>
               <header class="lb-group-head">
                 <h3 class="lb-group-title" id="grpCommonTitle"><span class="lb-folder-ico" aria-hidden="true">📁</span> 공통 자산 <em>파워교육컨설팅</em></h3>
-                <p class="lb-group-desc">로고·명함·스티커 인쇄 원본과 회사 음원, 내부 업무 바로가기·검토 사이트 — 관리자 전용</p>
+                <p class="lb-group-desc">블로그 글 · 도전코너 · 검토 사이트 · 기타(드라이브·ERP·웹하드, 로고·명함·스티커 인쇄 원본과 회사 음원) — 관리자 전용</p>
               </header>
 
-              <h4 class="lb-group-sub">내부 업무 바로가기</h4>
-              <div class="lb-shortcuts">
+              <!-- 관리자 전용 하위 분류: 블로그 글 / 도전코너 / 검토 사이트 / 기타 -->
+              <div class="lb-subtabs" id="commonTabs" role="tablist" aria-label="공통 자산 분류 선택">
+                <button class="lb-subtab is-on" type="button" role="tab" aria-selected="true" data-sub="all">전체</button>
+                <button class="lb-subtab" type="button" role="tab" aria-selected="false" data-sub="blog">블로그 글</button>
+                <button class="lb-subtab" type="button" role="tab" aria-selected="false" data-sub="challenge">도전코너</button>
+                <button class="lb-subtab" type="button" role="tab" aria-selected="false" data-sub="review">검토 사이트</button>
+                <button class="lb-subtab" type="button" role="tab" aria-selected="false" data-sub="etc">기타</button>
+              </div>
 
-                <!-- 대표님 전용 도전코너 -->
-                <a class="lb-challenge" href="../challenge/">
-                  <span class="lb-challenge-text">
-                    <span class="lb-challenge-tag">Daily Challenge</span>
-                    <span class="lb-challenge-title">🎯 오늘의 도전코너 바로가기</span>
-                    <span class="lb-challenge-desc">오늘의 연락 순위 · 원장님 안내 문자 · 연락 완료 체크</span>
-                  </span>
-                  <span class="lb-challenge-cta">
-                    열기
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-                  </span>
-                </a>
+              <!-- ── 블로그 글 ── -->
+              <section class="lb-subsec" data-sub="blog" aria-labelledby="subBlogTitle">
+                <h4 class="lb-group-sub" id="subBlogTitle">블로그 글</h4>
+                <div class="lb-shortcuts">
 
-                <!-- 대표님 전용 블로그 원고·원클릭 복사 모음 -->
-                <a class="lb-challenge" href="../blog-copy/">
-                  <span class="lb-challenge-text">
-                    <span class="lb-challenge-tag">Blog Copy · 원고 모음</span>
-                    <span class="lb-challenge-title">📝 블로그 원고·원클릭 복사 모음</span>
-                    <span class="lb-challenge-desc">정보글 6편 제목·본문·서식 원클릭 복사 · 이미지 — 네이버 블로그 붙여넣기용</span>
-                  </span>
-                  <span class="lb-challenge-cta">
-                    열기
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-                  </span>
-                </a>
+                  <!-- 대표님 전용 블로그 원고·원클릭 복사 모음 -->
+                  <a class="lb-challenge" href="../blog-copy/">
+                    <span class="lb-challenge-text">
+                      <span class="lb-challenge-tag">Blog Copy · 원고 모음</span>
+                      <span class="lb-challenge-title">📝 블로그 원고·원클릭 복사 모음</span>
+                      <span class="lb-challenge-desc">정보글 6편 제목·본문·서식 원클릭 복사 · 이미지 — 네이버 블로그 붙여넣기용</span>
+                    </span>
+                    <span class="lb-challenge-cta">
+                      열기
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                    </span>
+                  </a>
+                </div>
+              </section>
+
+              <!-- ── 도전코너 ── -->
+              <section class="lb-subsec" data-sub="challenge" aria-labelledby="subChallengeTitle">
+                <h4 class="lb-group-sub" id="subChallengeTitle">도전코너</h4>
+                <div class="lb-shortcuts">
+
+                  <!-- 대표님 전용 도전코너 -->
+                  <a class="lb-challenge" href="../challenge/">
+                    <span class="lb-challenge-text">
+                      <span class="lb-challenge-tag">Daily Challenge</span>
+                      <span class="lb-challenge-title">🎯 오늘의 도전코너 바로가기</span>
+                      <span class="lb-challenge-desc">오늘의 연락 순위 · 원장님 안내 문자 · 연락 완료 체크</span>
+                    </span>
+                    <span class="lb-challenge-cta">
+                      열기
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                    </span>
+                  </a>
+                </div>
+              </section>
+
+              <!-- ── 검토 사이트 ── -->
+              <section class="lb-subsec" data-sub="review" aria-labelledby="subReviewTitle">
+                <h4 class="lb-group-sub" id="subReviewTitle">검토 사이트</h4>
+                <div class="lb-shortcuts">
+
+                  <!-- 도입 검토 · 딥매쓰 -->
+                  <a class="lb-challenge" href="http://www.deepmath.co.kr/" target="_blank" rel="noopener noreferrer">
+                    <span class="lb-challenge-text">
+                      <span class="lb-challenge-tag">Review · DeepMath</span>
+                      <span class="lb-challenge-title">📘 딥매쓰 바로가기</span>
+                      <span class="lb-challenge-desc">1:1 주문제작 맞춤 교재 · 생각노트·오답클리닉 — 도입 검토용 공식 사이트</span>
+                    </span>
+                    <span class="lb-challenge-cta">
+                      사이트 열기
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                    </span>
+                  </a>
+
+                  <!-- 도입 검토 · 하와이매쓰 -->
+                  <a class="lb-challenge" href="https://www.howhymath.com/" target="_blank" rel="noopener noreferrer">
+                    <span class="lb-challenge-text">
+                      <span class="lb-challenge-tag">Review · HOWHY Math</span>
+                      <span class="lb-challenge-title">🤖 하와이매쓰 바로가기</span>
+                      <span class="lb-challenge-desc">AI 결손 추론 수학(특허) · 현행 단원 풀이로 지나온 단원의 빈 곳을 채우는 교사용 AI — 도입 검토용 공식 사이트</span>
+                    </span>
+                    <span class="lb-challenge-cta">
+                      사이트 열기
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                    </span>
+                  </a>
+                </div>
+              </section>
+
+              <!-- ── 기타 ── -->
+              <section class="lb-subsec" data-sub="etc" aria-labelledby="subEtcTitle">
+                <h4 class="lb-group-sub" id="subEtcTitle">기타</h4>
+                <div class="lb-shortcuts">
 
                 <!-- 비공개 드라이브 폴더 -->
                 <a class="lb-folder" id="folderCard" href="#" target="_blank" rel="noopener noreferrer">
@@ -198,40 +293,11 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
                   </span>
                 </a>
-              </div>
+                </div>
 
-              <h4 class="lb-group-sub">검토 사이트</h4>
-              <div class="lb-shortcuts">
-
-                <!-- 도입 검토 · 딥매쓰 -->
-                <a class="lb-challenge" href="http://www.deepmath.co.kr/" target="_blank" rel="noopener noreferrer">
-                  <span class="lb-challenge-text">
-                    <span class="lb-challenge-tag">Review · DeepMath</span>
-                    <span class="lb-challenge-title">📘 딥매쓰 바로가기</span>
-                    <span class="lb-challenge-desc">1:1 주문제작 맞춤 교재 · 생각노트·오답클리닉 — 도입 검토용 공식 사이트</span>
-                  </span>
-                  <span class="lb-challenge-cta">
-                    사이트 열기
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-                  </span>
-                </a>
-
-                <!-- 도입 검토 · 하와이매쓰 -->
-                <a class="lb-challenge" href="https://www.howhymath.com/" target="_blank" rel="noopener noreferrer">
-                  <span class="lb-challenge-text">
-                    <span class="lb-challenge-tag">Review · HOWHY Math</span>
-                    <span class="lb-challenge-title">🤖 하와이매쓰 바로가기</span>
-                    <span class="lb-challenge-desc">AI 결손 추론 수학(특허) · 현행 단원 풀이로 지나온 단원의 빈 곳을 채우는 교사용 AI — 도입 검토용 공식 사이트</span>
-                  </span>
-                  <span class="lb-challenge-cta">
-                    사이트 열기
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-                  </span>
-                </a>
-              </div>
-
-              <h4 class="lb-group-sub">로고 · 명함 · 스티커 · 음원</h4>
-              <div class="lb-grid" data-grid="common"></div>
+                <p class="lb-group-sub2">로고 · 명함 · 스티커 · 음원</p>
+                <div class="lb-grid" data-grid="common"></div>
+              </section>
             </section>
 
             <!-- 📁 브랜드 · TOSEL -->
@@ -270,7 +336,7 @@
           <ol class="lb-steps">
             <li><span class="lb-num">1</span><span>위의 <b>폴더 탭</b>(전체 · TOSEL · 1st MCVC)에서 찾는 분류를 고르면 해당 자료만 모여 보입니다.</span></li>
             <li><span class="lb-num">2</span><span><b>자료 카드</b>를 누르면 새 창에서 바로 열리거나 내려받아집니다. 폰에서는 PDF·이미지가 바로 열리고, 엑셀·한글 파일은 내려받아 열어 주세요.</span></li>
-            <li class="lb-step-admin" hidden><span class="lb-num">3</span><span><b>공통 자산</b>(로고 원본·명함·스티커 인쇄용·블로그 원고 복사·ERP·비공개 드라이브)은 관리자 비밀번호로 입장했을 때만 보입니다. 인쇄소에 넘길 때는 <b>PDF 인쇄용</b> 파일을 그대로 전달해 주세요.</span></li>
+            <li class="lb-step-admin" hidden><span class="lb-num">3</span><span><b>공통 자산</b>은 관리자 비밀번호로 입장했을 때만 보입니다. 그 안에서 <b>블로그 글 · 도전코너 · 검토 사이트 · 기타</b>(로고 원본·명함·스티커 인쇄용·드라이브·ERP·웹하드) 탭으로 바로 나눠 보고, 인쇄소에 넘길 때는 <b>PDF 인쇄용</b> 파일을 그대로 전달해 주세요.</span></li>
             <li class="lb-step-guest"><span class="lb-num">3</span><span>원장님·선생님용 <b>게스트</b> 입장에서는 수업·상담에 필요한 브랜드 자료만 보입니다. 필요한 자료가 없으면 대표님께 요청해 주세요.</span></li>
           </ol>
         </section>
@@ -327,6 +393,6 @@
   </div>
 </footer>
 
-<script src="library.js?v=20261214q"></script>
+<script src="library.js?v=20261215a"></script>
 </body>
 </html>

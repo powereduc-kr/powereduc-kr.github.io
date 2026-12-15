@@ -39,6 +39,7 @@
   var matTabs = document.getElementById('matTabs');
   var matCount = document.getElementById('matCount');
   var matEmpty = document.getElementById('matEmpty');
+  var commonTabs = document.getElementById('commonTabs');
   var memoSection = document.getElementById('memoSection');
   var relock = document.getElementById('relock');
 
@@ -79,6 +80,7 @@
   var CAT_LABEL = { common: '공통 자산', tosel: 'TOSEL', mcvc: '1st MCVC' };
   var matData = null;          // 복원한 DATA
   var matFilter = 'all';       // 현재 선택한 탭
+  var subFilter = 'all';       // 공통 자산 하위 분류 탭(블로그 글·도전코너·검토 사이트·기타)
 
   /* ================= Firebase 연결 ================= */
 
@@ -410,6 +412,7 @@
       if (show) shown++;
     });
     if (matEmpty) matEmpty.hidden = shown > 0;
+    applySubVisibility();
   }
 
   function setFilter(next) {
@@ -430,6 +433,33 @@
       var btn = event.target.closest ? event.target.closest('.lb-tab') : null;
       if (!btn || !matTabs.contains(btn)) return;
       setFilter(btn.getAttribute('data-filter'));
+    });
+  }
+
+  /* 공통 자산(관리자 전용) 하위 분류 — 블로그 글 / 도전코너 / 검토 사이트 / 기타.
+     탭 하나를 누르면 해당 묶음만, '전체'는 네 묶음을 모두 보여 준다. */
+  var SUBS = ['all', 'blog', 'challenge', 'review', 'etc'];
+
+  function applySubVisibility() {
+    if (!commonTabs) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.lb-subsec'), function (sec) {
+      var key = sec.getAttribute('data-sub');
+      sec.hidden = !(subFilter === 'all' || subFilter === key);
+    });
+    Array.prototype.forEach.call(commonTabs.querySelectorAll('.lb-subtab'), function (btn) {
+      var on = btn.getAttribute('data-sub') === subFilter;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  if (commonTabs) {
+    commonTabs.addEventListener('click', function (event) {
+      var btn = event.target.closest ? event.target.closest('.lb-subtab') : null;
+      if (!btn || !commonTabs.contains(btn)) return;
+      var next = btn.getAttribute('data-sub');
+      subFilter = SUBS.indexOf(next) >= 0 ? next : 'all';
+      applySubVisibility();
     });
   }
 
