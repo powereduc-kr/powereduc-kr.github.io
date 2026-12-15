@@ -1696,13 +1696,14 @@ body.is-modal-open { overflow: hidden; }
   .brand-symbol { height: 37px; }
 }
 @media (max-width: 1023px) and (min-width: 901px) {
-  .nav { gap: 12px; }
+  .nav { gap: 10px; }
   .nav-list { gap: 10px; }
   .nav-link { font-size: .78rem; }
   .nav-cta { padding: 0 10px; font-size: .78rem; }
   .nav-tools { gap: 6px; }
   .nav-quick { padding: 0 8px 0 7px; font-size: .71rem; }
   .brand-name { font-size: 1rem; }
+  .brand-en { display: none; }   /* 좁은 데스크톱: 로고 옆 영문 부제를 숨겨 메뉴 한 줄 유지 */
   .brand-symbol { height: 34px; }
 }
 
