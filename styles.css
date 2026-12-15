@@ -1338,8 +1338,10 @@ body.is-modal-open { overflow: hidden; }
 }
 /* 포스터 슬라이드는 포스터가 화면 높이를 다 쓰도록 폭을 포스터에 맞춘다 */
 @media (min-width: 561px) {
-  .ev-modal-shell.is-poster { width: min(600px, 100%); }
+  .ev-modal-shell.is-poster { width: min(520px, 100%); }
 }
+/* 포스터 슬라이드에서는 팝업 바깥 여백을 줄여 세로 공간을 포스터에 내준다 */
+.ev-modal:has(.ev-modal-dialog.is-poster) { padding: clamp(10px, 3vh, 30px) clamp(10px, 2vw, 24px); }
 
 .ev-arrow {
   position: absolute; top: 50%; z-index: 6;
@@ -1489,7 +1491,7 @@ body.is-modal-open { overflow: hidden; }
    (포스터 4종이 모두 세로형이라 높이가 곧 가독성 — 옆 여백을 줄이고 세로를 끝까지 사용) */
 .ev-modal-dialog.is-poster {
   display: flex; flex-direction: column;
-  height: min(90vh, 900px);
+  height: min(92vh, 900px);
   padding: clamp(14px, 1.8vw, 20px) clamp(12px, 1.8vw, 18px) 12px;
 }
 .ev-modal-dialog.is-poster .ev-stage { flex: 1 1 auto; min-height: 0; display: flex; }
@@ -1574,10 +1576,10 @@ body.is-modal-open { overflow: hidden; }
   .ev-cta-row .event-btn { min-height: 42px; font-size: .78rem; }
   .ev-modal-head { padding: 2px 30px 0 0; }
   /* 모바일: 포스터는 화면 폭을 꽉 채우고, 팝업 자체도 높이를 더 쓴다 */
-  .ev-modal-shell.is-poster { width: min(430px, calc(100vw - 20px)); }
-  .ev-modal-dialog.is-poster { height: auto; max-height: 88vh; padding: 12px 10px 10px; }
-  .ev-modal-dialog.is-poster .ev-poster { padding: 4px; }
-  .ev-modal-dialog.is-poster .ev-poster img { max-height: 62vh; border-radius: 6px; }
+  .ev-modal-shell.is-poster { width: min(430px, calc(100vw - 16px)); }
+  .ev-modal-dialog.is-poster { height: auto; max-height: 88vh; padding: 10px 8px 8px; }
+  .ev-modal-dialog.is-poster .ev-poster { padding: 3px; }
+  .ev-modal-dialog.is-poster .ev-poster img { max-height: 64vh; border-radius: 6px; }
   .ev-step .event-card { margin-top: 10px; padding: 12px 11px; border-radius: 8px; }
   .ev-step .scratch { margin-top: 0; aspect-ratio: 16 / 10.2; min-height: 0; border-radius: 6px; }
   .ev-modal .scratch-prize { gap: 4px; padding: 10px; }
