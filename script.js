@@ -852,12 +852,23 @@
     var totalEl = qs('#evTotal', modal);
     var prevBtn = qs('[data-ev-prev]', modal);
     var nextBtn = qs('[data-ev-next]', modal);
-    var firstStep = 'tosel1';
+    var shell = qs('.ev-modal-shell', modal);
 
+    /* 팝업 첫 장(firstStep)은 시즌과 상관없이 늘 고정 —
+       '행운 복권 & 오늘의 교육 퀴즈'가 1번, 그 뒤로 시즌·이슈 포스터(현재 TOSEL 5종)가 이어진다.
+       ?tosel=1 로 들어오면 곧바로 TOSEL 첫 포스터가 열린다. */
+    var isToselLink = /[?&]tosel=1(&|$)/.test(window.location.search);
+    var firstStep = isToselLink ? 'tosel1' : 'lucky';
+
+    /* 화면(슬라이드) 순서 — 고정 1번(복권·퀴즈) → 시즌 포스터 */
+    var PREFERRED = ['lucky', 'quiz', 'tosel1', 'tosel2', 'tosel3', 'tosel4'];
     var order = [];
+    PREFERRED.forEach(function (name) {
+      if (qs('.ev-step[data-step="' + name + '"]', modal)) order.push(name);
+    });
     steps.forEach(function (step) {
       var name = step.getAttribute('data-step');
-      if (name) order.push(name);
+      if (name && order.indexOf(name) === -1) order.push(name);
     });
     var totalSlides = order.filter(function (n) { return n !== 'quiz'; }).length;
     if (totalEl) totalEl.textContent = totalSlides;
@@ -925,7 +936,9 @@
         titleEl.hidden = !label;
       }
       if (curEl) curEl.textContent = slideNo(name);
-      if (dialog) dialog.classList.toggle('is-poster', !!(active && active.classList.contains('ev-tosel')));
+      var isPoster = !!(active && active.classList.contains('ev-tosel'));
+      if (dialog) dialog.classList.toggle('is-poster', isPoster);
+      if (shell) shell.classList.toggle('is-poster', isPoster);
       var idx = order.indexOf(name);
       if (prevBtn) prevBtn.disabled = idx <= 0;
       if (nextBtn) nextBtn.disabled = idx >= order.length - 1;

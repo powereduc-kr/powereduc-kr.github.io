@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=20261215e">
+<link rel="stylesheet" href="styles.css?v=20261215f">
 <script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
@@ -994,16 +994,19 @@
 <!-- ===================== FIRST-VISIT EVENT MODAL ===================== -->
 <div class="ev-modal" id="eventModal" hidden>
   <div class="ev-modal-backdrop" data-modal-close aria-hidden="true"></div>
-  <div class="ev-modal-dialog" role="dialog" aria-modal="true" tabindex="-1" aria-label="파워교육컨설팅 — TOSEL 제95회 정기시험 안내와 방문자 이벤트">
+  <div class="ev-modal-shell" id="evShell">
+    <button class="ev-arrow ev-arrow-prev" type="button" data-ev-prev aria-label="이전 슬라이드">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5 7.5 12l7.5 7.5"/></svg>
+    </button>
+    <button class="ev-arrow ev-arrow-next" type="button" data-ev-next aria-label="다음 슬라이드">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
+    </button>
+  <div class="ev-modal-dialog" role="dialog" aria-modal="true" tabindex="-1" aria-label="파워교육컨설팅 — 행운 복권·오늘의 교육 퀴즈와 시즌 안내">
     <button class="ev-modal-x" type="button" data-modal-close aria-label="팝업 닫기">&times;</button>
 
     <div class="ev-topbar">
-      <p class="ev-slide-title" id="evSlideTitle">TOSEL 제95회 정기시험</p>
-      <div class="ev-nav" role="group" aria-label="포스터 넘겨보기">
-        <button class="ev-nav-btn" type="button" data-ev-prev aria-label="이전 포스터">&lsaquo;</button>
-        <span class="ev-count"><b id="evCur">1</b><span class="ev-count-sep">/</span><span id="evTotal">5</span></span>
-        <button class="ev-nav-btn" type="button" data-ev-next aria-label="다음 포스터">&rsaquo;</button>
-      </div>
+      <p class="ev-slide-title" id="evSlideTitle">행운 복권 &amp; 오늘의 교육 퀴즈</p>
+      <span class="ev-count"><b id="evCur">1</b><span class="ev-count-sep">/</span><span id="evTotal">5</span></span>
     </div>
 
     <!-- 팝업 안에서도 로고송·BGM을 바로 재생/전환 (하단 #bgmPlayer 와 같은 음원을 공유) -->
@@ -1069,7 +1072,7 @@
       </section>
 
       <!-- ---------- STEP 1 : 행운 복권 ---------- -->
-      <section class="ev-step" data-step="lucky" data-title="" hidden>
+      <section class="ev-step" data-step="lucky" data-title="행운 복권 &amp; 오늘의 교육 퀴즈" hidden>
         <header class="ev-modal-head">
           <p class="eyebrow">Visitor Event · Step 1</p>
           <h2 tabindex="-1">행운 복권 긁기</h2>
@@ -1126,7 +1129,7 @@
       </section>
 
       <!-- ---------- STEP 2 : 오늘의 교육 퀴즈 ---------- -->
-      <section class="ev-step" data-step="quiz" data-title="" hidden>
+      <section class="ev-step" data-step="quiz" data-title="오늘의 교육 퀴즈" hidden>
         <div class="ev-back ev-back-top">
           <button class="event-btn event-btn-ghost" type="button" data-goto="lucky">&larr; 행운 복권으로 돌아가기</button>
         </div>
@@ -1210,9 +1213,10 @@
       <button type="button" data-modal-close>닫기</button>
     </div>
   </div>
+  </div>
 </div>
 
-<script src="script.js?v=20261215e"></script>
+<script src="script.js?v=20261215f"></script>
 <script>
 /* 안전장치: 스크립트가 실행되지 않는 환경에서도 내용이 보이도록 */
 window.setTimeout(function () {

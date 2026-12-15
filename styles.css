@@ -1284,6 +1284,43 @@ body.is-modal-open { overflow: hidden; }
 }
 .ev-modal-x:hover { background: rgba(8, 20, 38, .06); color: var(--ink); }
 
+/* ---------- 팝업 카드 묶음 + 좌우 화살표(모달 세로 중앙) ---------- */
+.ev-modal-shell {
+  position: relative; display: flex;
+  width: min(640px, 100%); max-height: 100%;
+  transition: width .28s var(--ease);
+}
+@media (min-width: 561px) {
+  .ev-modal-shell.is-poster { width: min(472px, 100%); }
+}
+
+.ev-arrow {
+  position: absolute; top: 50%; z-index: 6;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 54px; height: 54px; border-radius: 50%;
+  color: #FFF4DC;
+  background: rgba(8, 20, 38, .58);
+  border: 1px solid rgba(214, 179, 106, .6);
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .12);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transform: translateY(-50%);
+  transition: background .3s var(--ease), border-color .3s var(--ease), transform .25s var(--ease), opacity .25s var(--ease);
+}
+.ev-arrow svg { width: 24px; height: 24px; stroke-width: 1.9; }
+.ev-arrow:hover { background: rgba(8, 20, 38, .84); border-color: rgba(231, 207, 156, .95); }
+.ev-arrow:active { transform: translateY(-50%) scale(.95); }
+.ev-arrow:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.ev-arrow[disabled] { opacity: 0; pointer-events: none; }
+.ev-arrow-prev { left: -70px; }
+.ev-arrow-next { right: -70px; }
+
+@media (max-width: 900px) {
+  .ev-arrow { width: 46px; height: 46px; }
+  .ev-arrow svg { width: 20px; height: 20px; }
+  .ev-arrow-prev { left: -18px; }
+  .ev-arrow-next { right: -18px; }
+}
+
 .ev-modal [hidden] { display: none !important; }
 
 /* ---------- 슬라이드형 팝업: 제목 · 카운터 · 좌우 화살표 ---------- */
@@ -1436,6 +1473,11 @@ body.is-modal-open { overflow: hidden; }
 @media (max-width: 560px) {
   /* 모바일: 전체화면이 아닌 '떠 있는 팝업 카드' — 상하좌우로 홈페이지가 또렷이 보이게 */
   .ev-modal { padding: 16px 18px; }
+  .ev-modal-shell { width: min(336px, calc(100vw - 44px)); }
+  .ev-arrow { width: 36px; height: 36px; background: rgba(8, 20, 38, .52); }
+  .ev-arrow svg { width: 17px; height: 17px; }
+  .ev-arrow-prev { left: -8px; }
+  .ev-arrow-next { right: -8px; }
   .ev-modal-dialog {
     width: min(336px, calc(100vw - 44px));
     max-height: 78vh;
