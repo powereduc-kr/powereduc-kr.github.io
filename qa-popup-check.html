@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>팝업 QA</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; padding: 0; background: #0b1b32; }
+  #host { position: absolute; left: 0; top: 0; border: 0; background: #fff; display: block; }
+</style>
+</head>
+<body>
+<iframe id="host" title="qa"></iframe>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get('w') || '390', 10);
+  var h = parseInt(q.get('h') || '844', 10);
+  var step = q.get('step') || '1';
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  var f = document.getElementById('host');
+  f.width = w; f.height = h;
+  f.style.width = w + 'px'; f.style.height = h + 'px';
+  f.src = '/?event=1';
+  f.addEventListener('load', async function () {
+    try {
+      var d = f.contentDocument;
+      for (var i = 0; i < 100; i++) {
+        if (d.getElementById('eventModal') && !d.getElementById('eventModal').hidden) break;
+        await sleep(100);
+      }
+      await sleep(800);
+      function click(sel) { var el = d.querySelector(sel); if (el) el.click(); }
+      function scrollReward() {
+        var rw = d.querySelector('[data-step="lucky"] [data-reward]');
+        var dlg = d.querySelector('.ev-modal-dialog');
+        if (!rw || !dlg) return;
+        dlg.scrollTop = rw.getBoundingClientRect().top - dlg.getBoundingClientRect().top + dlg.scrollTop - 12;
+      }
+      if (step === 'congrats') {
+        click('[data-step="lucky"] [data-scratch-reveal]');
+        await sleep(900);
+        scrollReward();
+      } else if (step === '2') {
+        click('[data-step="lucky"] [data-scratch-reveal]');
+        await sleep(600);
+        click('[data-step="lucky"] .reward-next [data-goto="quiz"]');
+        await sleep(400);
+      } else if (/^[3-6]$/.test(step)) {
+        var n = parseInt(step, 10) - 1;
+        for (var k = 0; k < n; k++) { click('[data-ev-next]'); await sleep(320); }
+        await sleep(900);
+      }
+      document.title = 'ready-' + step;
+    } catch (e) {
+      document.title = 'err-' + e.message;
+    }
+  }, { once: true });
+})();
+</script>
+</body>
+</html>
