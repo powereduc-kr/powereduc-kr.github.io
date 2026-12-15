@@ -1031,7 +1031,7 @@
         applyOffset();
       } else {
         var vw = window.innerWidth, vh = window.innerHeight;
-        var maxH = Math.min(860, Math.round(vh * 0.86), vh - 36);
+        var maxH = Math.min(900, Math.round(vh * 0.90), vh - 36);
         var w = Math.max(340, Math.min(Math.min(vw - 40, 900), drag.w + dx));
         var h = Math.max(320, Math.min(maxH, drag.h + dy));
         shell.style.width = Math.round(w) + 'px';

@@ -1254,7 +1254,7 @@ body.is-modal-open { overflow: hidden; }
 .ev-modal-dialog {
   position: relative; z-index: 1;
   width: 100%;
-  max-height: min(86vh, 860px);
+  max-height: min(90vh, 900px);
   overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
   padding: clamp(20px, 2.6vw, 30px) clamp(18px, 2.6vw, 30px) 14px;
   background: linear-gradient(180deg, #FFFCF6 0%, #FAF8F3 55%, #F5EFE3 100%);
