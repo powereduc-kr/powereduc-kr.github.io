@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>바로가기 안내 시트 확인용 (임시)</title>
+<style>
+  body { margin: 0; padding: 14px; background: #1b2430; display: flex; gap: 14px; align-items: flex-start;
+         font-family: -apple-system, "Noto Sans KR", sans-serif; color: #cfd6df; }
+  figure { margin: 0; }
+  figcaption { font-size: 12px; padding: 0 2px 6px; }
+  iframe { display: block; border: 0; background: #fff; }
+</style>
+</head>
+<body>
+  <figure><figcaption>모바일 (390px) · 홈 화면 바로가기 안내</figcaption>
+    <iframe id="fm" src="index.html" width="390" height="844" title="모바일 안내"></iframe></figure>
+  <figure><figcaption>데스크톱 (900px) · 홈 화면 바로가기 안내</figcaption>
+    <iframe id="fd" src="index.html" width="900" height="820" title="데스크톱 안내"></iframe></figure>
+<script>
+  function open(w) {
+    try {
+      if (w.__pecEventModal) w.__pecEventModal.close();
+      var band = w.document.querySelector('.pwa-band');
+      if (band) band.scrollIntoView({ block: 'center' });
+      setTimeout(function () {
+        try { w.document.getElementById('pwaInstall').click(); } catch (e) {}
+      }, 600);
+    } catch (e) {}
+  }
+  ['fm', 'fd'].forEach(function (id) {
+    var f = document.getElementById(id);
+    f.addEventListener('load', function () { setTimeout(function () { open(f.contentWindow); }, 1500); });
+  });
+</script>
+</body>
+</html>

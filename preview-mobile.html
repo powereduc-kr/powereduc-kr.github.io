@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>모바일 화면 확인용 (임시)</title>
+<style>
+  body { margin: 0; padding: 14px; background: #1b2430; display: flex; gap: 14px; align-items: flex-start;
+         font-family: -apple-system, "Noto Sans KR", sans-serif; color: #cfd6df; }
+  figure { margin: 0; }
+  figcaption { font-size: 12px; padding: 0 2px 6px; }
+  iframe { display: block; border: 0; background: #fff; }
+</style>
+</head>
+<body>
+  <figure><figcaption>A · 프로그램 목록 (390px)</figcaption>
+    <iframe id="fa" src="index.html" width="390" height="844" title="모바일 프로그램 목록"></iframe></figure>
+  <figure><figcaption>B · 신청 카드 4종 (390px)</figcaption>
+    <iframe id="fb" src="index.html" width="390" height="844" title="모바일 신청 카드"></iframe></figure>
+  <figure><figcaption>C · 프로그램 상세 모달 (390px)</figcaption>
+    <iframe id="fc" src="index.html?program=tosel" width="390" height="844" title="모바일 프로그램 모달"></iframe></figure>
+  <figure><figcaption>D · 홈 화면 바로가기 안내 (390px)</figcaption>
+    <iframe id="fd" src="index.html" width="390" height="844" title="모바일 바로가기 안내"></iframe></figure>
+<script>
+  function closePopup(w) { try { if (w.__pecEventModal) w.__pecEventModal.close(); } catch (e) {} }
+  function prep(id, fn) {
+    var f = document.getElementById(id);
+    f.addEventListener('load', function () {
+      setTimeout(function () { try { fn(f.contentWindow, f.contentDocument); } catch (e) {} }, 1600);
+    });
+  }
+  function scrollTo(w, sel) {
+    var el = w.document.querySelector(sel);
+    if (el) el.scrollIntoView({ block: 'start' });
+  }
+  prep('fa', function (w) { closePopup(w); scrollTo(w, '#programs'); });
+  prep('fb', function (w) { closePopup(w); scrollTo(w, '#apply'); });
+  prep('fd', function (w) {
+    closePopup(w);
+    scrollTo(w, '.pwa-band');
+    setTimeout(function () { try { w.document.getElementById('pwaInstall').click(); } catch (e) {} }, 700);
+  });
+</script>
+</body>
+</html>
