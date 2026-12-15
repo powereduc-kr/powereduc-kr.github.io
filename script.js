@@ -1636,17 +1636,27 @@
     }
   });
 
-  function trapFocus(e) {
-    var items = Array.prototype.slice
+  function focusables() {
+    return Array.prototype.slice
       .call(dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'))
       .filter(function (el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); });
+  }
+
+  function trapFocus(e) {
+    var items = focusables();
     if (!items.length) return;
     var first = items[0];
     var last = items[items.length - 1];
-    if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+    var active = document.activeElement;
+    if (!active || !dialog.contains(active)) {   /* 포커스가 모달 밖으로 나갔으면 되돌린다 */
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+      return;
+    }
+    if (e.shiftKey && active === first) {
       e.preventDefault();
       last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
+    } else if (!e.shiftKey && active === last) {
       e.preventDefault();
       first.focus();
     }
