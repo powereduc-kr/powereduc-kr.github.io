@@ -934,6 +934,8 @@
       var isPoster = !!(active && active.classList.contains('ev-tosel'));
       if (dialog) dialog.classList.toggle('is-poster', isPoster);
       if (shell) shell.classList.toggle('is-poster', isPoster);
+      /* 포스터 슬라이드에서는 팝업 바깥 여백을 줄여 세로 공간을 포스터에 내준다 */
+      modal.classList.toggle('is-poster', isPoster);
       if (dialog) dialog.scrollTop = 0;
       if (name === 'lucky' && scratch) {
         window.requestAnimationFrame(function () { scratch.relayout(); });

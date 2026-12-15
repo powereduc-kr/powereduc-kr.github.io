@@ -1341,7 +1341,7 @@ body.is-modal-open { overflow: hidden; }
   .ev-modal-shell.is-poster { width: min(520px, 100%); }
 }
 /* 포스터 슬라이드에서는 팝업 바깥 여백을 줄여 세로 공간을 포스터에 내준다 */
-.ev-modal:has(.ev-modal-dialog.is-poster) { padding: 10px clamp(10px, 2vw, 24px); }
+.ev-modal.is-poster { padding: 10px clamp(10px, 2vw, 24px); }
 
 .ev-arrow {
   position: absolute; top: 50%; z-index: 6;
