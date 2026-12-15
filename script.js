@@ -1146,7 +1146,7 @@
      하단 플레이어와 상태·소리가 겹치지 않는다. */
   var modalBgm = document.querySelector('[data-ev-bgm]');
   var modalPlayBtn = modalBgm ? modalBgm.querySelector('[data-ev-bgm-play]') : null;
-  var modalNowEl = modalBgm ? modalBgm.querySelector('[data-ev-bgm-now]') : null;
+  var modalPlayLabel = modalBgm ? modalBgm.querySelector('[data-ev-bgm-play-label]') : null;
   var modalTrackBtns = Array.prototype.slice.call(document.querySelectorAll('[data-ev-bgm-track]'));
 
   function fmt(sec) {
@@ -1212,7 +1212,7 @@
         modalPlayBtn.setAttribute('aria-label', vocalOn ? '보컬 로고송 일시정지' : '보컬 로고송 재생');
         modalPlayBtn.setAttribute('aria-pressed', vocalOn ? 'true' : 'false');
       }
-      if (modalNowEl) modalNowEl.textContent = TRACKS[current].icon + ' ' + TRACKS[current].label;
+      if (modalPlayLabel) modalPlayLabel.textContent = vocalOn ? '로고송 일시정지' : '로고송 재생';
       modalTrackBtns.forEach(function (btn) {
         var key = btn.getAttribute('data-ev-bgm-track');
         var on = key === current;
