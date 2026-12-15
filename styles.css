@@ -1244,7 +1244,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   border-color: rgba(214, 179, 106, .6);
 }
 .lucky-card .reward-eyebrow { color: var(--gold-ink); }
-.lucky-card .reward-title { color: var(--navy-ink); }
+.lucky-card .reward-title { color: var(--navy-ink); text-align: center; }
 .lucky-card .reward-title b { color: var(--gold-ink); }
 .lucky-card .reward-code-row { background: #FFFFFF; border-color: rgba(214, 179, 106, .7); }
 .lucky-card .reward-code-label { color: var(--muted); }
@@ -1517,23 +1517,7 @@ body.is-modal-open { overflow: hidden; }
 .ev-step .event-actions { padding-top: 14px; }
 .ev-step .event-card-head { display: none; }
 
-.ev-bridge {
-  margin-top: 10px; padding: 13px 16px;
-  border: 1px dashed rgba(214, 179, 106, .65); border-radius: 2px;
-  background: rgba(214, 179, 106, .08);
-  text-align: center;
-}
-.ev-bridge p { font-size: .82rem; line-height: 1.85; color: var(--ink-soft); }
-.ev-bridge p b { color: var(--ink); font-weight: 600; }
-.ev-bridge .event-btn {
-  width: 100%; margin-top: 10px;
-  min-height: 52px; padding: 10px 16px; line-height: 1.45;
-}
 
-.ev-back { display: flex; }
-.ev-back .event-btn { min-height: 40px; padding: 0 16px; font-size: .8rem; }
-.ev-back-top { margin-bottom: 14px; }
-.ev-back-bottom { margin-top: 14px; }
 
 .ev-modal-foot {
   position: sticky; bottom: -2px; z-index: 2;
@@ -1593,12 +1577,6 @@ body.is-modal-open { overflow: hidden; }
   .ev-modal-head .eyebrow { font-size: .6rem; letter-spacing: .2em; }
   .ev-modal-head h2 { margin-top: 4px; font-size: 1.12rem; }
   .ev-modal-desc { margin-top: 4px; font-size: .78rem; line-height: 1.62; }
-  .ev-bridge { margin-top: 10px; padding: 10px 11px; }
-  .ev-bridge p { font-size: .72rem; line-height: 1.58; }
-  .ev-bridge .event-btn { margin-top: 8px; font-size: .78rem; line-height: 1.35; min-height: 42px; padding: 8px 12px; }
-  .ev-back-top { margin-bottom: 10px; }
-  .ev-back-bottom { margin-top: 10px; }
-  .ev-back .event-btn { font-size: .76rem; min-height: 36px; padding: 0 12px; }
   .ev-modal-foot { margin-top: 8px; padding: 8px 2px 6px; gap: 8px; }
   .ev-modal-foot button { font-size: .74rem; }
   .ev-modal .reward { margin-top: 12px; padding: 12px; }
