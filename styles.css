@@ -1670,6 +1670,16 @@ body.is-modal-open { overflow: hidden; }
 }
 .nav-quick:active { transform: scale(.97); }
 
+/* ---------- 도전코너 바로가기 (🔑 아이콘 버튼, 자료실 옆) ---------- */
+.nav-quick.nav-key {
+  width: 30px; height: 30px; padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  gap: 0;
+}
+.nav-quick.nav-key svg { width: 15px; height: 15px; }
+.nav-quick.nav-key:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+
 
 /* 자료실 버튼이 들어갈 자리를 만들면서 내비가 두 줄로 깨지지 않게 맞춘 폭 */
 @media (max-width: 1180px) and (min-width: 1024px) {
@@ -1697,6 +1707,8 @@ body.is-modal-open { overflow: hidden; }
   .nav-tools { align-self: flex-start; margin-top: 26px; }
   .nav-quick { height: 40px; padding: 0 15px; font-size: .86rem; }
   .nav-quick svg { width: 15px; height: 15px; }
+  .nav-quick.nav-key { width: 40px; height: 40px; padding: 0; }
+  .nav-quick.nav-key svg { width: 18px; height: 18px; }
 }
 
 /* =========================================================
