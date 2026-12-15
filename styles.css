@@ -122,6 +122,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .nav-cta {
   display: inline-flex; align-items: center; gap: 9px;
   height: 44px; padding: 0 22px;
+  white-space: nowrap; flex: 0 0 auto;
   border: 1px solid rgba(214, 179, 106, .55); border-radius: 2px;
   background: rgba(250, 248, 243, .04);
   font-size: .88rem; letter-spacing: .04em; color: var(--gold-light);
@@ -1646,8 +1647,8 @@ body.is-modal-open { overflow: hidden; }
 
 /* 데스크톱 헤더 여백 미세 조정 (언어 전환 자리 확보) */
 @media (min-width: 901px) {
-  .nav { gap: 24px; }
-  .nav-list { gap: 26px; }
+  .nav { gap: 20px; }
+  .nav-list { gap: 24px; }
 }
 
 /* ---------- 자료실 바로가기 (KR | EN 옆) ---------- */
@@ -1686,7 +1687,7 @@ body.is-modal-open { overflow: hidden; }
 
 /* 자료실 버튼이 들어갈 자리를 만들면서 내비가 두 줄로 깨지지 않게 맞춘 폭 */
 @media (max-width: 1180px) and (min-width: 1024px) {
-  .nav { gap: 16px; }
+  .nav { gap: 14px; }
   .nav-list { gap: 14px; }
   .nav-link { font-size: .85rem; }
   .nav-cta { padding: 0 14px; font-size: .85rem; }
@@ -1696,15 +1697,20 @@ body.is-modal-open { overflow: hidden; }
   .brand-symbol { height: 37px; }
 }
 @media (max-width: 1023px) and (min-width: 901px) {
-  .nav { gap: 10px; }
-  .nav-list { gap: 10px; }
-  .nav-link { font-size: .78rem; }
-  .nav-cta { padding: 0 10px; font-size: .78rem; }
-  .nav-tools { gap: 6px; }
-  .nav-quick { padding: 0 8px 0 7px; font-size: .71rem; }
+  .nav { gap: 8px; }
+  .nav-list { gap: 8px; }
+  .nav-link { font-size: .76rem; }
+  .nav-cta { padding: 0 8px; font-size: .78rem; }
+  .nav-tools { gap: 5px; }
+  .nav-quick { padding: 0 7px 0 6px; font-size: .69rem; }
   .brand-name { font-size: 1rem; }
   .brand-en { display: none; }   /* 좁은 데스크톱: 로고 옆 영문 부제를 숨겨 메뉴 한 줄 유지 */
   .brand-symbol { height: 34px; }
+}
+
+/* 1181~1279px: 영문 부제를 숨겨 '전화 상담'까지 한 줄 유지 */
+@media (max-width: 1279px) and (min-width: 1181px) {
+  .brand-en { display: none; }
 }
 
 @media (max-width: 900px) {
