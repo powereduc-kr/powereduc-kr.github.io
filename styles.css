@@ -1748,11 +1748,19 @@ body.is-modal-open { overflow: hidden; }
   .header-inner { gap: 8px; }
   .brand { gap: 8px; }
   .brand-symbol { height: 30px; }
-  .brand-name { font-size: .88rem; letter-spacing: .02em; }
+  .brand-text { flex: 0 0 auto; }
+  .brand-name { font-size: .85rem; letter-spacing: .02em; white-space: nowrap; }
   .hq-btn { height: 30px; padding: 0 8px; font-size: .68rem; gap: 2px; }
   .hq-btn svg { width: 12px; height: 12px; }
   .hq-key { width: 30px; padding: 0; }
   .nav-toggle { width: 40px; margin-right: -6px; }
+}
+/* 아주 좀은 폰(320px): 로고 심볼만 남겨 버튼·햄버거와 겹치지 않게 */
+@media (max-width: 340px) {
+  .brand-text { display: none; }
+  .brand-symbol { height: 32px; }
+  .hq-btn { padding: 0 7px; }
+  .hq-key { width: 30px; padding: 0; }
 }
 
 /* =========================================================
