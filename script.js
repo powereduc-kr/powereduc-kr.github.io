@@ -1053,7 +1053,10 @@
     window.__pecEventModal = { open: openModal, close: closeModal, quiz: quiz };
 
     var forced = /[?&](event|tosel)=1(&|$)/.test(window.location.search);
-    if (forced || !isSnoozed()) {
+    /* ?program=tosel 같은 프로그램 상세 링크로 들어온 방문자에게는
+       프로그램 모달만 보여 주고 첫 방문 이벤트 팝업은 겹쳐 띄우지 않는다 */
+    var programLink = /[?&]program=/.test(window.location.search);
+    if (!programLink && (forced || !isSnoozed())) {
       window.setTimeout(openModal, 450);
     } else {
       modal.setAttribute('aria-hidden', 'true');
@@ -1492,4 +1495,191 @@
       };
     }
   };
+})();
+
+/* =========================================================
+   PROGRAM DETAIL MODAL — 프로그램 상세 안내
+   · .program-link[data-program] 를 누르면 본사 사이트로 바로 나가지 않고
+     우리 홈페이지 안의 모달(#programModal)에서 도입 특장점·추천 학원·
+     지사 혜택을 보여 준 뒤 상담(전화·톡톡)으로 잇는다.
+   · ?program=tosel · ?program=mathpro · ?program=hd · ?program=englab
+     · ?program=readai 등으로 접속하면 해당 프로그램 상세가 바로 열린다.
+     (블로그·인스타·문자 마케팅 링크에 그대로 쓸 수 있다)
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var modal = document.getElementById('programModal');
+  if (!modal) return;
+
+  var dialog = modal.querySelector('.pm-dialog');
+  var panels = Array.prototype.slice.call(modal.querySelectorAll('[data-pm-panel]'));
+  var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-program]'));
+  if (!dialog || !panels.length) return;
+
+  /* URL·링크에서 쓰는 짧은 이름들 (오타·축약형도 받아 준다) */
+  var ALIAS = {
+    mathpro: 'mathpro', math: 'mathpro', 'math-pro': 'mathpro', mathpro2: 'mathpro',
+    olta: 'olta', oltaedu: 'olta', 'olta-edu': 'olta',
+    englab: 'englab', 'eng-lab': 'englab', samyuk: 'englab', englab3: 'englab',
+    hd: 'hd', hdogam: 'hd', 'hd-gam': 'hd', houndogam: 'hd',
+    tosel: 'tosel', tosellab: 'tosel', 'tosel-lab': 'tosel', 'tosel_lab': 'tosel',
+    readai: 'readai', 'read-ai': 'readai', readAI: 'readai',
+    hakzzong: 'hakzzong', hakzzongpro: 'hakzzong', 'hakzzong-pro': 'hakzzong',
+    ssampage: 'ssampage', ssam: 'ssampage', 'ssam-page': 'ssampage'
+  };
+
+  function resolveKey(raw) {
+    var k = String(raw || '').trim().toLowerCase();
+    if (!k) return '';
+    if (ALIAS[k]) return ALIAS[k];
+    for (var i = 0; i < panels.length; i++) {
+      if (panels[i].getAttribute('data-pm-panel') === k) return k;
+    }
+    return '';
+  }
+
+  function panelOf(key) {
+    for (var i = 0; i < panels.length; i++) {
+      if (panels[i].getAttribute('data-pm-panel') === key) return panels[i];
+    }
+    return null;
+  }
+
+  var isOpen = false;
+  var currentKey = '';
+  var lastFocus = null;
+
+  function syncUrl(key) {
+    if (!window.history || !window.history.replaceState) return;
+    try {
+      var url = new URL(window.location.href);
+      if (key) url.searchParams.set('program', key);
+      else url.searchParams.delete('program');
+      window.history.replaceState(window.history.state, '', url.toString());
+    } catch (err) {}
+  }
+
+  function showPanel(key) {
+    var target = panelOf(key);
+    if (!target) return false;
+    currentKey = key;
+    panels.forEach(function (panel) {
+      var on = panel === target;
+      panel.hidden = !on;
+      panel.classList.toggle('is-active', on);
+    });
+    var nameEl = target.querySelector('.pm-title');
+    var name = nameEl ? nameEl.textContent.replace(/\s+/g, ' ').trim() : '프로그램 상세';
+    dialog.setAttribute('aria-label', name.replace(/\s+[A-Za-z][A-Za-z\s]*$/, '') + ' 상세 안내');
+    dialog.scrollTop = 0;
+    if (nameEl && nameEl.focus) {
+      try { nameEl.focus({ preventScroll: true }); } catch (err) { nameEl.focus(); }
+    }
+    return true;
+  }
+
+  function openModal(key, opts) {
+    var resolved = resolveKey(key);
+    if (!resolved) return false;
+    opts = opts || {};
+
+    if (!isOpen) {
+      lastFocus = document.activeElement;
+      /* 첫 방문 이벤트 팝업이 떠 있으면 겹치지 않게 먼저 닫는다 */
+      if (window.__pecEventModal && window.__pecEventModal.close) {
+        try { window.__pecEventModal.close(); } catch (err) {}
+      }
+      modal.hidden = false;
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('is-pm-open');
+      isOpen = true;
+    }
+
+    if (!showPanel(resolved)) return false;
+    if (opts.updateUrl !== false) syncUrl(resolved);
+    return true;
+  }
+
+  function closeModal(opts) {
+    opts = opts || {};
+    if (!isOpen) return;
+    isOpen = false;
+    currentKey = '';
+    modal.hidden = true;
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('is-pm-open');
+    if (opts.updateUrl !== false) syncUrl('');
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (err) {}
+    }
+    lastFocus = null;
+  }
+
+  /* ---------- 프로그램 이름 클릭 → 모달 ---------- */
+  triggers.forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      var key = resolveKey(el.getAttribute('data-program'));
+      if (!key) return;                                   /* 키가 없으면 링크 기본 동작 */
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      openModal(key);
+    });
+  });
+
+  /* ---------- 닫기: X · 바깥 클릭 · ESC ---------- */
+  modal.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('[data-pm-close]')) {
+      e.preventDefault();
+      closeModal();
+    }
+  });
+
+  function trapFocus(e) {
+    var items = Array.prototype.slice
+      .call(dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+      .filter(function (el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); });
+    if (!items.length) return;
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+    if (e.key === 'Tab') trapFocus(e);
+  });
+
+  window.__pecProgramModal = {
+    open: openModal,
+    close: closeModal,
+    current: function () { return currentKey; }
+  };
+
+  /* ---------- 접속 URL의 ?program= 값으로 바로 열기 ---------- */
+  var param = '';
+  try {
+    param = new URL(window.location.href).searchParams.get('program') || '';
+  } catch (err) {
+    var m = /[?&]program=([^&#]*)/.exec(window.location.search);
+    param = m ? decodeURIComponent(m[1]) : '';
+  }
+  if (param) {
+    var initial = resolveKey(param);
+    if (initial) {
+      window.setTimeout(function () { openModal(initial, { updateUrl: false }); }, 80);
+    }
+  }
 })();
