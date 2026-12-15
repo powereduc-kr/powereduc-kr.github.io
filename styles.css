@@ -1707,9 +1707,9 @@ body.is-modal-open { overflow: hidden; }
   .brand-symbol { height: 34px; }
 }
 
-/* 901~1279px: 로고 영문 부제를 숨겨 '자료실·🔑·전화 상담'까지 한 줄 유지 */
+/* 901~1279px: 로고 영문 부제를 숨겨 '자료실·🔑·전화 상담'까지 한 줄 유지 (자료실·🔑가 있는 홈에서만) */
 @media (max-width: 1279px) and (min-width: 901px) {
-  .brand-en { display: none; }
+  body.home .brand-en { display: none; }
 }
 
 @media (max-width: 900px) {
