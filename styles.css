@@ -105,9 +105,9 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 
 .nav { display: flex; align-items: center; gap: 40px; }
 .nav-brand { display: none; }
-.nav-list { display: flex; align-items: center; gap: 34px; }
+.nav-list { display: flex; align-items: center; gap: 34px; flex: 0 0 auto; }
 .nav-link {
-  position: relative; display: block; padding: 6px 0;
+  position: relative; display: block; padding: 6px 0; flex: 0 0 auto; white-space: nowrap;
   font-size: .93rem; font-weight: 400; letter-spacing: .01em;
   color: rgba(250, 248, 243, .76);
   transition: color .3s var(--ease);
@@ -1646,8 +1646,57 @@ body.is-modal-open { overflow: hidden; }
 
 /* 데스크톱 헤더 여백 미세 조정 (언어 전환 자리 확보) */
 @media (min-width: 901px) {
-  .nav { gap: 28px; }
-  .nav-list { gap: 30px; }
+  .nav { gap: 24px; }
+  .nav-list { gap: 26px; }
+}
+
+/* ---------- 자료실 바로가기 (KR | EN 옆) ---------- */
+.nav-tools { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; }
+.nav-quick {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 30px; padding: 0 11px 0 9px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: .76rem; font-weight: 600; letter-spacing: .01em; line-height: 1;
+  color: var(--gold-light);
+  background: rgba(214, 179, 106, .1);
+  border: 1px solid rgba(214, 179, 106, .34);
+  transition: color .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
+}
+.nav-quick svg { width: 13px; height: 13px; flex: none; }
+.nav-quick:hover, .nav-quick:focus-visible {
+  color: #081426; background: var(--gold); border-color: var(--gold);
+}
+.nav-quick:active { transform: scale(.97); }
+
+
+/* 자료실 버튼이 들어갈 자리를 만들면서 내비가 두 줄로 깨지지 않게 맞춘 폭 */
+@media (max-width: 1180px) and (min-width: 1024px) {
+  .nav { gap: 16px; }
+  .nav-list { gap: 14px; }
+  .nav-link { font-size: .85rem; }
+  .nav-cta { padding: 0 14px; font-size: .85rem; }
+  .nav-tools { gap: 8px; }
+  .nav-quick { padding: 0 9px 0 8px; font-size: .73rem; }
+  .brand-name { font-size: 1.04rem; }
+  .brand-symbol { height: 37px; }
+}
+@media (max-width: 1023px) and (min-width: 901px) {
+  .nav { gap: 12px; }
+  .nav-list { gap: 10px; }
+  .nav-link { font-size: .78rem; }
+  .nav-cta { padding: 0 10px; font-size: .78rem; }
+  .nav-tools { gap: 6px; }
+  .nav-quick { padding: 0 8px 0 7px; font-size: .71rem; }
+  .brand-name { font-size: 1rem; }
+  .brand-symbol { height: 34px; }
+}
+
+@media (max-width: 900px) {
+  .nav-tools { align-self: flex-start; margin-top: 26px; }
+  .nav-quick { height: 40px; padding: 0 15px; font-size: .86rem; }
+  .nav-quick svg { width: 15px; height: 15px; }
 }
 
 /* =========================================================
@@ -1688,10 +1737,6 @@ body.is-modal-open { overflow: hidden; }
    RESPONSIVE — 언어 전환 · 글로벌 안내
    ========================================================= */
 @media (max-width: 1080px) and (min-width: 901px) {
-  .nav { gap: 18px; }
-  .nav-list { gap: 20px; }
-  .nav-link { font-size: .86rem; }
-  .nav-cta { padding: 0 16px; font-size: .84rem; }
   .lang-switch { font-size: .86rem; }
   .brand-en { font-size: .64rem; letter-spacing: .1em; }
 }
@@ -1821,9 +1866,38 @@ body.is-modal-open { overflow: hidden; }
   transition: transform .34s var(--ease), opacity .34s var(--ease);
 }
 .bgm.is-tucked { transform: translateY(170%); opacity: 0; pointer-events: none; }
+/* 옮겨 둔 플레이어는 상단 헤더(100)보다 위에 둔다 — 화면 맨 위로 옮겨도 버튼이 눌린다 */
+.bgm.is-moved { z-index: 105; }
 /* 첫 방문 팝업이 떠 있는 동안은 팝업 안 로고송 컨트롤로 조작하므로
    모달 뒤에 깔려 눌리지 않는 하단 플레이어는 잠시 내린다 (닫으면 원래대로 돌아온다) */
 body.is-modal-open .bgm:not(.is-tucked) { transform: translateY(170%); opacity: 0; pointer-events: none; }
+
+/* ---------- 1-b) 플레이어를 끌어 옮기기 ----------
+   바의 손잡이(⋮⋮)·이퀄라이저·곡 이름·시간·여백을 잡고 PC 마우스와
+   모바일 터치로 모두 옮긴다. 재생·곡 전환·진행 바는 그대로 눌러 쓴다. */
+.bgm-grip {
+  flex: none; width: 9px; height: 15px; margin-left: -1px;
+  display: block; border-radius: 4px;
+  color: rgba(231, 207, 156, .62);
+  background-image: radial-gradient(currentColor 1px, transparent 1.15px);
+  background-size: 4.5px 5.5px;
+  background-position: .5px .5px;
+  cursor: grab; touch-action: none;
+  -webkit-user-select: none; user-select: none;
+  transition: color .2s var(--ease), background-color .2s var(--ease);
+}
+.bgm-grip:hover { color: rgba(255, 248, 233, .95); background-color: rgba(214, 179, 106, .14); }
+.bgm-grip:focus-visible { outline: 2px solid rgba(231, 207, 156, .8); outline-offset: 1px; }
+.bgm-eq, .bgm-now, .bgm-time { touch-action: none; }
+.bgm.is-dragging { transition: none; }
+.bgm.is-dragging .bgm-grip { cursor: grabbing; }
+.bgm.is-dragging .bgm-bar {
+  border-color: rgba(231, 207, 156, .6);
+  box-shadow: 0 26px 54px -24px rgba(0, 0, 0, .92), 0 0 0 1px rgba(214, 179, 106, .2), inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+body.is-bgm-dragging, body.is-bgm-dragging * {
+  -webkit-user-select: none !important; user-select: none !important; cursor: grabbing !important;
+}
 
 .bgm-bar {
   position: relative;

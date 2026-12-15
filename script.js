@@ -1601,6 +1601,248 @@
 })();
 
 /* =========================================================
+   BGM PLAYER DRAG — 하단 음원 플레이어(#bgmPlayer) 끌어 옮기기
+   · 바의 손잡이(⋮⋮)·이퀄라이저·곡 이름·시간·여백을 잡고 옮긴다.
+     PC 마우스와 모바일 터치를 함께 다루려고 Pointer Events 를 쓴다.
+   · 재생/곡 전환/진행 바는 건드리지 않는다. 5px 안쪽의 짧은 누름은 클릭으로 본다.
+   · 화면 밖으로 나가지 않게 잡아 두고, 창 크기가 바뀌면 다시 안으로 넣는다.
+   · 옮긴 자리는 localStorage('pecBgmPosition')에 남겨 홈 ↔ /mcvc/ 를 오가도 유지한다.
+     (저장된 자리가 화면 밖이면 지우고 기본 자리로 되돌린다)
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var root = document.getElementById('bgmPlayer');
+  if (!root) return;
+
+  var KEY = 'pecBgmPosition';
+  var MARGIN = 8;      /* 화면 가장자리에서 최소로 남길 여백(px) */
+  var THRESHOLD = 5;   /* 이보다 적게 움직이면 '누른 것'으로 보고 클릭을 살린다 */
+  var NO_DRAG = 'button, a, input, select, textarea, audio, [contenteditable="true"]';
+
+  var grip = root.querySelector('.bgm-grip');
+  var moved = false;   /* 기본 자리에서 옮겨 둔 상태인지 */
+  var pos = null;      /* { left, top } — 옮긴 자리(px) */
+  var drag = null;     /* 지금 끌고 있는 상태 */
+  var tap = null;      /* 손잡이 두 번 탭 판별용 */
+  var resizeTimer = null;
+
+  function vw() { return window.innerWidth || document.documentElement.clientWidth || 0; }
+  function vh() { return window.innerHeight || document.documentElement.clientHeight || 0; }
+
+  /* 좁은 화면에서는 플레이어 폭을 left/right 로 잡고 있다.
+     옮길 때는 그 폭을 픽셀로 고정해 두어야 모양이 줄거나 늘지 않는다. */
+  function pinWidth() {
+    if (root.style.width) return;
+    var w = root.offsetWidth || 0;
+    if (w > 0) root.style.width = w + 'px';
+  }
+
+  /* 화면 안으로 좌표를 잡아 둔다 (플레이어 전체가 늘 보이게) */
+  function clamp(left, top) {
+    var w = root.offsetWidth || 0;
+    var h = root.offsetHeight || 0;
+    var maxW = Math.max(120, vw() - MARGIN * 2);
+    if (w > maxW) {
+      root.style.width = maxW + 'px';
+      w = maxW;
+    }
+    var maxLeft = Math.max(MARGIN, vw() - w - MARGIN);
+    var maxTop = Math.max(MARGIN, vh() - h - MARGIN);
+    return {
+      left: Math.min(Math.max(left, MARGIN), maxLeft),
+      top: Math.min(Math.max(top, MARGIN), maxTop)
+    };
+  }
+
+  function apply(left, top) {
+    pinWidth();
+    pos = clamp(left, top);
+    moved = true;
+    root.classList.add('is-moved');
+    root.style.left = pos.left + 'px';
+    root.style.top = pos.top + 'px';
+    root.style.right = 'auto';
+    root.style.bottom = 'auto';
+    return pos;
+  }
+
+  function savePos() {
+    if (!pos) return;
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify({
+        left: Math.round(pos.left), top: Math.round(pos.top), vw: vw(), vh: vh()
+      }));
+    } catch (err) {}
+  }
+
+  function clearSaved() {
+    try { window.localStorage.removeItem(KEY); } catch (err) {}
+  }
+
+  /* 기본 자리(오른쪽 아래)로 되돌린다 */
+  function reset() {
+    pos = null;
+    moved = false;
+    root.classList.remove('is-dragging', 'is-moved');
+    root.style.left = '';
+    root.style.top = '';
+    root.style.right = '';
+    root.style.bottom = '';
+    root.style.width = '';
+  }
+
+  function restore() {
+    var raw = null;
+    try { raw = window.localStorage.getItem(KEY); } catch (err) { return; }
+    if (!raw) return;
+    var saved = null;
+    try { saved = JSON.parse(raw); } catch (err) { saved = null; }
+    if (!saved || typeof saved.left !== 'number' || typeof saved.top !== 'number' ||
+        !isFinite(saved.left) || !isFinite(saved.top)) {
+      clearSaved();
+      return;
+    }
+    /* 저장해 둔 자리가 지금 화면 밖이면 지우고 기본 자리로 돌린다 */
+    if (saved.left + (root.offsetWidth || 0) <= 0 || saved.top + (root.offsetHeight || 0) <= 0 ||
+        saved.left >= vw() || saved.top >= vh()) {
+      clearSaved();
+      return;
+    }
+    apply(saved.left, saved.top);
+  }
+
+  /* 버튼·진행 바 위에서 시작한 누름은 드래그가 아니라 그 요소가 처리한다 */
+  function draggableFrom(target) {
+    if (!target || !target.closest) return false;
+    return !target.closest(NO_DRAG);
+  }
+
+  function onMove(ev) {
+    if (!drag || ev.pointerId !== drag.id) return;
+    var dx = ev.clientX - drag.startX;
+    var dy = ev.clientY - drag.startY;
+    if (!drag.active) {
+      if (Math.abs(dx) < THRESHOLD && Math.abs(dy) < THRESHOLD) return;
+      drag.active = true;
+      root.classList.add('is-dragging');
+      document.body.classList.add('is-bgm-dragging');
+      try { window.getSelection().removeAllRanges(); } catch (err) {}
+    }
+    if (ev.cancelable) ev.preventDefault();
+    apply(drag.baseX + dx, drag.baseY + dy);
+  }
+
+  function detach() {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    var id = drag ? drag.id : null;
+    drag = null;
+    if (id !== null && root.releasePointerCapture) {
+      try { root.releasePointerCapture(id); } catch (err) {}
+    }
+    root.classList.remove('is-dragging');
+    document.body.classList.remove('is-bgm-dragging');
+  }
+
+  function onUp(ev) {
+    if (!drag || (ev && ev.pointerId !== drag.id)) return;
+    var wasDragged = drag.active;
+    var fromGrip = drag.fromGrip;
+    detach();
+    if (wasDragged) {
+      savePos();
+      tap = null;
+      return;
+    }
+    /* 손잡이를 두 번 톡톡 누르면 기본 자리로 되돌린다 (마우스 더블클릭·모바일 두 번 탭) */
+    if (fromGrip && ev) {
+      var now = Date.now();
+      if (tap && now - tap.t < 420 &&
+          Math.abs(ev.clientX - tap.x) < 26 && Math.abs(ev.clientY - tap.y) < 26) {
+        tap = null;
+        reset();
+        clearSaved();
+        return;
+      }
+      tap = { t: now, x: ev.clientX, y: ev.clientY };
+    }
+  }
+
+  root.addEventListener('pointerdown', function (ev) {
+    if (ev.button && ev.button !== 0) return;      /* 마우스 왼쪽 버튼·터치만 */
+    if (!draggableFrom(ev.target)) return;
+    var r = root.getBoundingClientRect();
+    drag = {
+      id: ev.pointerId, startX: ev.clientX, startY: ev.clientY,
+      baseX: r.left, baseY: r.top, active: false,
+      fromGrip: !!(grip && grip.contains(ev.target))
+    };
+    try { root.setPointerCapture(ev.pointerId); } catch (err) {}
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+  }, { passive: true });
+
+  /* 터치로 잡았을 때 화면이 스크롤되지 않게 한다 (진행 바·버튼 위는 제외) */
+  root.addEventListener('touchstart', function (ev) {
+    if (ev.touches && ev.touches.length > 1) return;
+    if (!draggableFrom(ev.target)) return;
+    if (ev.cancelable) ev.preventDefault();
+  }, { passive: false });
+
+  /* 손잡이는 방향키로도 옮길 수 있고, Enter·Space 로 기본 자리로 돌아간다 */
+  if (grip) {
+    grip.addEventListener('keydown', function (ev) {
+      var step = ev.shiftKey ? 24 : 8;
+      var r = root.getBoundingClientRect();
+      var x = r.left;
+      var y = r.top;
+      var backHome = (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar');
+      if (ev.key === 'ArrowLeft') x -= step;
+      else if (ev.key === 'ArrowRight') x += step;
+      else if (ev.key === 'ArrowUp') y -= step;
+      else if (ev.key === 'ArrowDown') y += step;
+      else if (!backHome) return;
+      ev.preventDefault();
+      if (backHome) {
+        reset();
+        clearSaved();
+        return;
+      }
+      apply(x, y);
+      savePos();
+    });
+  }
+
+  /* 창 크기가 바뀌어도 화면 안으로 다시 넣는다 */
+  function onResize() {
+    if (resizeTimer) window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(function () {
+      resizeTimer = null;
+      if (!moved || !pos) return;
+      apply(pos.left, pos.top);
+      savePos();
+    }, 140);
+  }
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', onResize);
+  /* 창 포커스를 잃어 pointerup 을 놓친 경우에도 끌기 상태가 남지 않게 */
+  window.addEventListener('blur', function () { if (drag) detach(); });
+
+  restore();
+
+  /* 확인·점검용 (다른 기능에 영향 없음) */
+  if (window.__pecBgm) {
+    window.__pecBgm.position = function () {
+      return pos ? { left: pos.left, top: pos.top, moved: moved } : { left: null, top: null, moved: false };
+    };
+    window.__pecBgm.resetPosition = function () { reset(); clearSaved(); };
+  }
+})();
+
+/* =========================================================
    PROGRAM DETAIL MODAL — 프로그램 상세 안내
    · .program-link[data-program] 를 누르면 본사 사이트로 바로 나가지 않고
      우리 홈페이지 안의 모달(#programModal)에서 도입 특장점·추천 학원·
