@@ -854,13 +854,14 @@
     var nextBtn = qs('[data-ev-next]', modal);
     var shell = qs('.ev-modal-shell', modal);
 
-    /* 팝업 첫 장(firstStep)은 시즌과 상관없이 늘 고정 —
-       '행운 복권 & 오늘의 교육 퀴즈'가 1번, 그 뒤로 시즌·이슈 포스터(현재 TOSEL 5종)가 이어진다.
-       ?tosel=1 로 들어오면 곧바로 TOSEL 첫 포스터가 열린다. */
+    /* 팝업 1·2번은 시즌과 상관없이 늘 고정 —
+       1번 '행운 복권 긁기', 2번 '오늘의 교육 퀴즈', 그 뒤로 시즌·이슈 포스터(현재 TOSEL 4종)가 이어져
+       모두 6장을 무한 순환한다(6→1, 1→6).
+       ?tosel=1 로 들어오면 곧바로 TOSEL 첫 포스터(3번)가 열린다. */
     var isToselLink = /[?&]tosel=1(&|$)/.test(window.location.search);
     var firstStep = isToselLink ? 'tosel1' : 'lucky';
 
-    /* 화면(슬라이드) 순서 — 고정 1번(복권·퀴즈) → 시즌 포스터 */
+    /* 화면(슬라이드) 순서 — 고정 1번(복권) → 고정 2번(퀴즈) → 시즌 포스터 */
     var PREFERRED = ['lucky', 'quiz', 'tosel1', 'tosel2', 'tosel3', 'tosel4'];
     var order = [];
     PREFERRED.forEach(function (name) {
@@ -870,19 +871,13 @@
       var name = step.getAttribute('data-step');
       if (name && order.indexOf(name) === -1) order.push(name);
     });
-    var totalSlides = order.filter(function (n) { return n !== 'quiz'; }).length;
+    var totalSlides = order.length;
     if (totalEl) totalEl.textContent = totalSlides;
 
-    /* 'quiz' 는 5번 슬라이드(행운 복권)의 하위 단계라 같은 번호를 쓴다 */
+    /* 복권·퀴즈 모두 독립 슬라이드 — 화면 번호는 순서 그대로 1부터 */
     function slideNo(name) {
-      var key = name === 'quiz' ? 'lucky' : name;
-      var n = 0;
-      for (var i = 0; i < order.length; i++) {
-        if (order[i] === 'quiz') continue;
-        n += 1;
-        if (order[i] === key) return n;
-      }
-      return 1;
+      var i = order.indexOf(name);
+      return i < 0 ? 1 : i + 1;
     }
 
     var current = firstStep;
@@ -953,18 +948,13 @@
 
     function moveSlide(delta) {
       /* 마지막 장에서 다음을 누르면 1장으로, 1장에서 이전을 누르면 마지막 장으로 돌아간다.
-         'quiz' 는 1번 슬라이드(복권)의 하위 단계라 화살표 이동에서는 건너뛴다.
-         (퀴즈로는 슬라이드 안의 '퀴즈 도전하기' 버튼으로만 들어간다) */
+         복권(1) · 퀴즈(2) · 포스터(3~6) 모두 같은 무게의 독립 슬라이드다. */
       var n = order.length;
       if (!n) return;
-      if (current === 'quiz' && delta < 0) { showStep('lucky'); return; }
-      var from = current === 'quiz' ? 'lucky' : current;
-      var idx = order.indexOf(from);
+      var idx = order.indexOf(current);
       if (idx < 0) idx = 0;
-      for (var hop = 0; hop < n; hop++) {
-        idx = (idx + delta + n) % n;
-        if (order[idx] !== 'quiz') { showStep(order[idx]); return; }
-      }
+      idx = (idx + delta + n) % n;
+      showStep(order[idx]);
     }
 
     /* ---------- PC: 상단 바를 잡고 옮기기 · 우하단 손잡이로 크기 조절 ---------- */

@@ -1159,6 +1159,29 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .reward-sub { margin-top: 4px; font-size: .8rem; line-height: 1.6; color: var(--muted); }
 .reward-hint { margin-top: 12px; font-size: .77rem; line-height: 1.7; color: var(--muted); }
 
+/* 복권 당첨 — '🎉 축하합니다!' 를 결과 박스 맨 위에 뚜렷하게 */
+.reward-congrats {
+  display: block; text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(1.14rem, 2.6vw, 1.4rem); font-weight: 700; line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #8A5A12;
+}
+
+/* 당첨 결과 아래 '다음 페이지 퀴즈' 안내 + 바로 가기 */
+.reward-next {
+  margin-top: 14px; padding: 13px 14px;
+  border: 1px dashed rgba(214, 179, 106, .7); border-radius: 8px;
+  background: rgba(214, 179, 106, .1);
+  text-align: center;
+}
+.reward-next p { font-size: .81rem; line-height: 1.8; color: var(--ink-soft); }
+.reward-next p b { color: var(--ink); font-weight: 600; }
+.reward-next .event-btn {
+  width: 100%; margin-top: 10px;
+  min-height: 50px; padding: 10px 14px; line-height: 1.4;
+}
+
 /* ---------- 복권 카드 ---------- */
 .lucky-card {
   background: linear-gradient(160deg, #FFFDF7 0%, #FBF3E1 56%, #F6E9CD 100%);
@@ -1310,11 +1333,12 @@ body.is-modal-open { overflow: hidden; }
 /* ---------- 팝업 카드 묶음 + 좌우 화살표(모달 세로 중앙) ---------- */
 .ev-modal-shell {
   position: relative; display: flex;
-  width: min(640px, 100%); max-height: 100%;
+  width: min(720px, 100%); max-height: 100%;
   transition: width .28s var(--ease);
 }
+/* 포스터 슬라이드는 포스터가 화면 높이를 다 쓰도록 폭을 포스터에 맞춘다 */
 @media (min-width: 561px) {
-  .ev-modal-shell.is-poster { width: min(472px, 100%); }
+  .ev-modal-shell.is-poster { width: min(600px, 100%); }
 }
 
 .ev-arrow {
@@ -1457,9 +1481,21 @@ body.is-modal-open { overflow: hidden; }
 }
 .ev-poster img {
   display: block; width: auto; height: auto;
-  max-width: 100%; max-height: min(54vh, 600px);
+  max-width: 100%; max-height: min(70vh, 820px);
   border-radius: 6px;
 }
+
+/* ---------- 시즌 포스터 슬라이드: 팝업 높이를 다 쓰고, 남는 공간을 포스터가 차지한다 ----------
+   (포스터 4종이 모두 세로형이라 높이가 곧 가독성 — 옆 여백을 줄이고 세로를 끝까지 사용) */
+.ev-modal-dialog.is-poster {
+  display: flex; flex-direction: column;
+  height: min(90vh, 900px);
+  padding: clamp(14px, 1.8vw, 20px) clamp(12px, 1.8vw, 18px) 12px;
+}
+.ev-modal-dialog.is-poster .ev-stage { flex: 1 1 auto; min-height: 0; display: flex; }
+.ev-modal-dialog.is-poster .ev-step.ev-tosel { flex: 1 1 auto; min-height: 0; }
+.ev-modal-dialog.is-poster .ev-poster { flex: 1 1 auto; min-height: 0; }
+.ev-modal-dialog.is-poster .ev-poster img { max-height: 100%; }
 .ev-cta-row { display: flex; gap: 8px; padding-top: 10px; }
 .ev-cta-row .event-btn { flex: 1 1 0; min-height: 46px; font-size: .86rem; }
 .ev-modal-head { padding: 4px 40px 0 0; }
@@ -1537,6 +1573,11 @@ body.is-modal-open { overflow: hidden; }
   .ev-cta-row { padding-top: 8px; gap: 6px; }
   .ev-cta-row .event-btn { min-height: 42px; font-size: .78rem; }
   .ev-modal-head { padding: 2px 30px 0 0; }
+  /* 모바일: 포스터는 화면 폭을 꽉 채우고, 팝업 자체도 높이를 더 쓴다 */
+  .ev-modal-shell.is-poster { width: min(430px, calc(100vw - 20px)); }
+  .ev-modal-dialog.is-poster { height: auto; max-height: 88vh; padding: 12px 10px 10px; }
+  .ev-modal-dialog.is-poster .ev-poster { padding: 4px; }
+  .ev-modal-dialog.is-poster .ev-poster img { max-height: 62vh; border-radius: 6px; }
   .ev-step .event-card { margin-top: 10px; padding: 12px 11px; border-radius: 8px; }
   .ev-step .scratch { margin-top: 0; aspect-ratio: 16 / 10.2; min-height: 0; border-radius: 6px; }
   .ev-modal .scratch-prize { gap: 4px; padding: 10px; }
@@ -1566,6 +1607,10 @@ body.is-modal-open { overflow: hidden; }
   .ev-modal .reward-actions .event-btn,
   .ev-modal .event-actions .event-btn { flex: 1 1 100%; min-height: 40px; font-size: .78rem; }
   .ev-modal .reward-hint { margin-top: 8px; font-size: .68rem; line-height: 1.55; }
+  .ev-modal .reward-congrats { font-size: 1.1rem; }
+  .ev-modal .reward-next { margin-top: 10px; padding: 10px 11px; }
+  .ev-modal .reward-next p { font-size: .73rem; line-height: 1.62; }
+  .ev-modal .reward-next .event-btn { margin-top: 8px; min-height: 44px; padding: 8px 12px; font-size: .8rem; line-height: 1.35; }
   .ev-modal .quiz-tab { padding: 8px 10px; font-size: .78rem; }
   .ev-modal .quiz-body { padding: 12px 0 0; }
   .ev-modal .quiz-question { font-size: .92rem; }
