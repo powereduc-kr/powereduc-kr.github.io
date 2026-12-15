@@ -1315,7 +1315,7 @@ body.is-modal-open { overflow: hidden; }
   transition: width .28s var(--ease);
 }
 .ev-modal-dialog:focus { outline: none; }
-/* 포스터 슬라이드는 포스터가 커 보이도록 카드를 좁힌다(폭은 shell 이 담당) */
+/* 카드 폭은 모든 슬라이드가 같은 shell 값(720px)을 그대로 쓴다 */
 @keyframes ev-modal-in {
   from { opacity: 0; transform: translateY(16px) scale(.985); }
   to { opacity: 1; transform: none; }
@@ -1336,10 +1336,8 @@ body.is-modal-open { overflow: hidden; }
   width: min(720px, 100%); max-height: 100%;
   transition: width .28s var(--ease);
 }
-/* 포스터 슬라이드는 포스터가 화면 높이를 다 쓰도록 폭을 포스터에 맞춘다 */
-@media (min-width: 561px) {
-  .ev-modal-shell.is-poster { width: min(520px, 100%); }
-}
+/* 1~6번 모든 슬라이드가 같은 가로 폭(720px)을 유지한다.
+   (포스터 슬라이드만 520px로 좁히던 규칙은 삭제 — 3~6번에서 팝업이 줄고 포스터 글씨가 작아지던 원인) */
 /* 포스터 슬라이드에서는 팝업 바깥 여백을 줄여 세로 공간을 포스터에 내준다 */
 .ev-modal.is-poster { padding: 10px clamp(10px, 2vw, 24px); }
 
@@ -1500,6 +1498,25 @@ body.is-modal-open { overflow: hidden; }
 .ev-modal-dialog.is-poster .ev-step.ev-tosel { flex: 1 1 auto; min-height: 0; }
 .ev-modal-dialog.is-poster .ev-poster { flex: 1 1 auto; min-height: 0; }
 .ev-modal-dialog.is-poster .ev-poster img { max-height: 100%; }
+
+/* ---------- PC(561px~): 포스터도 1~6번 같은 720px 폭을 그대로 쓰고, 폭을 꽉 채운다 ----------
+   좁은 폭에 포스터를 맞추면 글씨가 읽히지 않으므로 폭은 그대로 두고,
+   세로로 긴 포스터는 포스터 액자 안에서 부드럽게 스크롤한다(제목·이동·문의 버튼은 화면에 남는다). */
+@media (min-width: 561px) {
+  .ev-modal-dialog.is-poster .ev-poster {
+    display: block;
+    overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: rgba(140, 40, 170, .32) transparent;
+  }
+  .ev-modal-dialog.is-poster .ev-poster::-webkit-scrollbar { width: 8px; }
+  .ev-modal-dialog.is-poster .ev-poster::-webkit-scrollbar-track { background: transparent; }
+  .ev-modal-dialog.is-poster .ev-poster::-webkit-scrollbar-thumb {
+    background: rgba(140, 40, 170, .3); border-radius: 999px;
+  }
+  .ev-modal-dialog.is-poster .ev-poster img {
+    width: 100%; height: auto; max-height: none;
+  }
+}
 .ev-cta-row { display: flex; gap: 8px; padding-top: 10px; }
 .ev-cta-row .event-btn { flex: 1 1 0; min-height: 46px; font-size: .86rem; }
 .ev-modal-head { padding: 4px 40px 0 0; }
