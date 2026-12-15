@@ -1739,8 +1739,7 @@ body.is-modal-open { overflow: hidden; }
   .hq-key { width: 32px; padding: 0; gap: 0; }
   .hq-btn:hover, .hq-btn:focus-visible { color: #081426; background: var(--gold); border-color: var(--gold); }
   .hq-btn:active { transform: scale(.96); }
-  /* 메뉴 안에서는 상단 바와 중복되지 않도록 빠른 버튼을 숨기고 KR|EN만 남깁니다 */
-  .nav-tools .nav-quick { display: none; }
+  /* 메뉴 안에서도 자료실·도전코너를 그대로 쓸 수 있게 둔다(서랍이 상단 바를 덮으므로) */
 }
 
 /* 좁은 폰(아이폰SE 320~)에서 로고·버튼·햄버거가 겹치지 않게 */
