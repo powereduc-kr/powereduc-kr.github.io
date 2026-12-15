@@ -601,6 +601,32 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   background: rgba(255, 255, 255, .72);
 }
 .apply-btn-talk:hover { border-color: rgba(8, 20, 38, .34); background: #fff; transform: translateY(-2px); }
+/* 토셀랩 지사코드 신청 — 남색 바탕 + 샴페인 글자(브랜드 기본 조합) */
+.apply-btn-lab {
+  color: #E7CF9C;
+  border: 1px solid rgba(214, 179, 106, .45);
+  background: linear-gradient(160deg, #0C1C33 0%, #081426 100%);
+  box-shadow: 0 16px 30px -26px rgba(8, 20, 38, .9);
+  line-height: 1.5;
+}
+.apply-btn-lab b { color: #F0DFB6; }
+.apply-btn-lab:hover {
+  transform: translateY(-2px);
+  border-color: rgba(214, 179, 106, .85);
+  color: #F0DFB6;
+  box-shadow: 0 22px 40px -24px rgba(8, 20, 38, .85);
+}
+.apply-lab-note {
+  margin: -1px 0 1px;
+  text-align: center;
+  font-size: .77rem; letter-spacing: .01em; color: var(--muted);
+}
+.apply-lab-note a {
+  color: var(--navy-ink);
+  border-bottom: 1px solid rgba(8, 20, 38, .16); padding-bottom: 1px;
+  transition: color .3s, border-color .3s;
+}
+.apply-lab-note a:hover { color: var(--gold-ink); border-color: var(--gold-ink); }
 
 .apply-link {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -2162,6 +2188,19 @@ body.is-pm-open { overflow: hidden; }
   background: rgba(255, 255, 255, .8);
 }
 .pm-btn-talk:hover { border-color: rgba(8, 20, 38, .34); background: #fff; transform: translateY(-2px); }
+.pm-btn-lab {
+  grid-column: 1 / -1;
+  color: #E7CF9C;
+  border: 1px solid rgba(214, 179, 106, .45);
+  background: linear-gradient(160deg, #0C1C33 0%, #081426 100%);
+  box-shadow: 0 18px 34px -26px rgba(8, 20, 38, .9);
+}
+.pm-btn-lab:hover {
+  transform: translateY(-2px);
+  border-color: rgba(214, 179, 106, .85);
+  color: #F0DFB6;
+  box-shadow: 0 24px 44px -24px rgba(8, 20, 38, .85);
+}
 
 .pm-official { margin-top: 14px; text-align: center; }
 .pm-official a {
