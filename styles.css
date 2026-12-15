@@ -1749,27 +1749,15 @@ body.is-modal-open { overflow: hidden; }
   .brand { gap: 10px; }
 }
 @media (max-width: 380px) {
-  .header-inner { gap: 8px; }
-  .brand { gap: 8px; }
-  .brand-symbol { height: 30px; }
-  .brand-text { flex: 0 0 auto; }
-  .brand-name { font-size: .85rem; letter-spacing: .02em; white-space: nowrap; }
   .hq-btn { height: 30px; padding: 0 8px; font-size: .68rem; gap: 2px; }
   .hq-btn svg { width: 12px; height: 12px; }
   .hq-key { width: 30px; padding: 0; }
-  .nav-toggle { width: 40px; margin-right: -6px; }
 }
-/* 아주 좀은 폰(320px): 자료실 라벨·간격만 줄여 로고 이름까지 한 줄 유지 */
+/* 아주 좀은 폰(320px): 로고 이름은 살리고 자료실 라벨·간격만 줄임 */
 @media (max-width: 340px) {
-  .header-inner { gap: 8px; }
-  .brand { gap: 6px; }
-  .brand-symbol { height: 26px; }
-  .brand-text { flex: 0 0 auto; }
-  .brand-name { font-size: .8rem; letter-spacing: 0; }
-  .hq-btn { height: 28px; padding: 0 7px; font-size: .62rem; gap: 2px; }
+  .hq-btn { height: 28px; padding: 0 6px; font-size: .62rem; gap: 2px; }
   .hq-btn svg { width: 11px; height: 11px; }
   .hq-key { width: 28px; padding: 0; }
-  .nav-toggle { width: 36px; margin-right: -4px; }
 }
 
 /* =========================================================
@@ -1891,6 +1879,21 @@ body.is-modal-open { overflow: hidden; }
 }
 @media (max-width: 360px) {
   .brand-en { display: none; }
+}
+
+/* ---------- 초소형 폰: 로고 글자 크기를 줄여 상단 자료실·🔑 버튼과 겹치지 않게 ---------- */
+@media (max-width: 380px) {
+  .brand-symbol, .brand-logo { height: 30px; }
+  .brand { gap: 7px; }
+  .brand-name { font-size: .86rem; letter-spacing: .02em; }
+  .nav-toggle { width: 40px; margin-right: -6px; }
+}
+@media (max-width: 340px) {
+  .header-inner { gap: 8px; }
+  .brand { gap: 6px; }
+  .brand-symbol, .brand-logo { height: 26px; }
+  .brand-name { font-size: .78rem; letter-spacing: 0; }
+  .nav-toggle { width: 36px; margin-right: -4px; }
 }
 
 /* =========================================================
