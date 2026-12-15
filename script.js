@@ -1138,6 +1138,17 @@
   var rows = Array.prototype.slice.call(document.querySelectorAll('[data-bs-track]'));
   var lyricBtns = Array.prototype.slice.call(document.querySelectorAll('[data-bs-lyrics]'));
 
+  /* ---------- 첫 방문 팝업(#eventModal) 안의 로고송 컨트롤 ----------
+     팝업이 화면 전체를 덮고 있어(z-index 300) 하단 #bgmPlayer(z-index 90)는
+     누를 수 없다. 그래서 팝업 안에도 같은 음원 상태에 묶인 컨트롤을 둔다.
+     팝업 버튼은 "로고송"을 바로 재생/일시정지하고, 두 칩으로 보컬 로고송과
+     교육철학 BGM을 전환한다. 음원 엘리먼트는 #bgmAudio 하나뿐이라
+     하단 플레이어와 상태·소리가 겹치지 않는다. */
+  var modalBgm = document.querySelector('[data-ev-bgm]');
+  var modalPlayBtn = modalBgm ? modalBgm.querySelector('[data-ev-bgm-play]') : null;
+  var modalNowEl = modalBgm ? modalBgm.querySelector('[data-ev-bgm-now]') : null;
+  var modalTrackBtns = Array.prototype.slice.call(document.querySelectorAll('[data-ev-bgm-track]'));
+
   function fmt(sec) {
     if (!isFinite(sec) || sec < 0) sec = 0;
     var m = Math.floor(sec / 60);
@@ -1192,6 +1203,24 @@
     if (elapsedEl) elapsedEl.textContent = fmt(pos);
     if (totalEl) totalEl.textContent = fmtTotal(dur);
 
+    /* 팝업 안 로고송 컨트롤도 같은 상태로 맞춘다 */
+    if (modalBgm) {
+      var vocalOn = playing && current === 'vocal';
+      modalBgm.classList.toggle('is-vocal-playing', vocalOn);
+      modalBgm.classList.toggle('is-awaiting', awaiting && !userPaused && !playing);
+      if (modalPlayBtn) {
+        modalPlayBtn.setAttribute('aria-label', vocalOn ? '보컬 로고송 일시정지' : '보컬 로고송 재생');
+        modalPlayBtn.setAttribute('aria-pressed', vocalOn ? 'true' : 'false');
+      }
+      if (modalNowEl) modalNowEl.textContent = TRACKS[current].icon + ' ' + TRACKS[current].label;
+      modalTrackBtns.forEach(function (btn) {
+        var key = btn.getAttribute('data-ev-bgm-track');
+        var on = key === current;
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.classList.toggle('is-playing', on && playing);
+      });
+    }
+
     rows.forEach(function (row) {
       var key = row.getAttribute('data-bs-track');
       var isCur = key === current;
@@ -1225,7 +1254,8 @@
      손을 대거나 누르거나 스크롤하는 그 순간을 캡처 단계에서 잡아 바로 재생한다.
      capture: true 라서 모달 닫기나 하위 요소의 stopPropagation() 과 무관하게 감지된다. */
   var GESTURE_SKIP = '[data-bgm-play],[data-bgm-switch],[data-bgm-seek],' +
-                     '[data-bs-toggle],[data-bs-seek],[data-bs-lyrics],audio';
+                     '[data-bs-toggle],[data-bs-seek],[data-bs-lyrics],' +
+                     '[data-ev-bgm-play],[data-ev-bgm-track],audio';
   var GESTURE_EVENTS = ['touchstart', 'touchend', 'click', 'pointerdown', 'scroll'];
   var GESTURE_OPTS = { capture: true, passive: true };
   var gestureArmed = false;
@@ -1374,6 +1404,23 @@
   });
 
   if (seekEl) seekEl.addEventListener('input', function () { seekTo(current, seekEl.value); });
+
+  /* 팝업 안 재생 버튼 — 누르면 보컬 로고송이 바로 재생되고, 다시 누르면 일시정지된다.
+     (교육철학 BGM 이 재생 중이어도 로고송으로 바꿔 튼다) */
+  if (modalPlayBtn) modalPlayBtn.addEventListener('click', function () {
+    userPaused = false;
+    toggle('vocal');
+  });
+
+  /* 팝업 안 곡 선택 칩 — 보컬 로고송 / 교육철학 BGM */
+  modalTrackBtns.forEach(function (btn) {
+    var key = btn.getAttribute('data-ev-bgm-track');
+    if (!TRACKS[key]) return;
+    btn.addEventListener('click', function () {
+      userPaused = false;
+      toggle(key);
+    });
+  });
 
   rows.forEach(function (row) {
     var key = row.getAttribute('data-bs-track');
