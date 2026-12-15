@@ -2169,6 +2169,19 @@ body.is-pm-open { overflow: hidden; }
   font-size: .78em; letter-spacing: .1em; color: var(--gold-ink); margin-left: 4px;
 }
 .pm-slogan { margin-top: 8px; font-size: .96rem; font-weight: 300; line-height: 1.72; color: var(--ink-soft); }
+.pm-agency {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: .84rem;
+  font-weight: 400;
+  letter-spacing: .01em;
+  color: #A63A5B;
+  background: rgba(166, 58, 91, .08);
+  border: 1px solid rgba(166, 58, 91, .24);
+}
+.pm-agency b { font-weight: 700; letter-spacing: .03em; }
 
 /* ---------- 본문 ---------- */
 .pm-body { margin-top: 22px; display: flex; flex-direction: column; gap: 20px; }
