@@ -955,7 +955,12 @@
     }
 
     function moveSlide(delta) {
-      var idx = order.indexOf(current) + delta;
+      /* 'quiz' 는 1번 슬라이드(복권)의 하위 단계라 화살표 이동에서는 건너뛴다.
+         (퀴즈로는 슬라이드 안의 '퀴즈 도전하기' 버튼으로만 들어간다) */
+      if (current === 'quiz' && delta < 0) { showStep('lucky'); return; }
+      var from = current === 'quiz' ? 'lucky' : current;
+      var idx = order.indexOf(from) + delta;
+      while (idx >= 0 && idx < order.length && order[idx] === 'quiz') idx += delta;
       if (idx < 0 || idx >= order.length) return;
       showStep(order[idx]);
     }
