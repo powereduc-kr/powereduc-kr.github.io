@@ -931,7 +931,7 @@
 
 /* =========================================================
    히어로 버튼 — 가상 보딩패스 바로 띄우기 (2026-12-16)
-   네이버 톡톡 바로 아래 · OT 상세보기 바로 위 배치 + 골드 깜빵입
+   네이버 톡톡 바로 아래 · OT 상세보기 바로 위 배치 + 골드 깜빡임
    ========================================================= */
 .mv-page .btn-bp-blink {
   position: relative;
@@ -977,8 +977,16 @@
   50% { text-shadow: 0 0 14px rgba(214, 179, 106, .55); }
 }
 
-@media (max-width: 560px) {
-  .mv-page .btn-bp-blink span { animation: none; }
+/* PC·태블릿: 버튼을 2열로 정렬해 보딩패스 버튼이 톡톡 바로 아래 ·
+   OT 바로 위에 오게 한다(2026-12-16). 모바일은 기존 세로 나열 유지. */
+@media (min-width: 561px) {
+  .mv-hero-actions {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    gap: 13px;
+    align-items: stretch;
+  }
+  .mv-hero-actions > .btn-bp-blink { grid-column: 1 / -1; }
 }
 
 .mv-link-card.is-boarding {
