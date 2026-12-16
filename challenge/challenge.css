@@ -240,15 +240,16 @@
 .ch-sms-chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .ch-sms-chip { min-height: 28px; padding: 4px 9px; font-size: .72rem; }
 
-.ch-sms-tail {
+.ch-sms-opts { display: grid; gap: 5px; }
+.ch-sms-opt {
   display: flex; align-items: flex-start; gap: 7px;
-  padding: 8px 9px;
+  padding: 7px 9px;
   background: rgba(214, 179, 106, .07);
   border: 1px dashed rgba(214, 179, 106, .3); border-radius: 3px;
   font-size: .71rem; line-height: 1.55; color: rgba(250, 248, 243, .66);
   cursor: pointer; word-break: keep-all;
 }
-.ch-sms-tail input { flex: 0 0 auto; margin: 3px 0 0; accent-color: #C7A455; }
+.ch-sms-opt input { flex: 0 0 auto; margin: 3px 0 0; accent-color: #C7A455; }
 
 .ch-sms-final { display: grid; gap: 7px; }
 .ch-sms-text {

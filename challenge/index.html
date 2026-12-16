@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="../styles.css?v=20261210d">
-<link rel="stylesheet" href="challenge.css?v=20261216e">
+<link rel="stylesheet" href="challenge.css?v=20261216f">
 </head>
 <body class="ch-page">
 
@@ -121,10 +121,20 @@
             <div class="ch-sms-chips" id="smsChipsLink" role="group" aria-label="공식 링크 첨부"></div>
           </div>
 
-          <label class="ch-sms-tail">
-            <input type="checkbox" id="smsTail" checked>
-            <span>마무리 멘트 붙이기 — “전화로도 설명가능하니 편히 문의주셔요.” + 대표 연락처</span>
-          </label>
+          <div class="ch-sms-opts">
+            <label class="ch-sms-opt">
+              <input type="checkbox" id="smsTail" checked>
+              <span>마무리 멘트 — “전화로도 설명가능하니 편히 문의주셔요.” + 대표 연락처</span>
+            </label>
+            <label class="ch-sms-opt">
+              <input type="checkbox" id="smsAd">
+              <span>(광고) 머리말 — 광고성 문자는 문구 맨 앞에 표기</span>
+            </label>
+            <label class="ch-sms-opt">
+              <input type="checkbox" id="smsOptOut">
+              <span>무료수신거부 안내 — 광고성 문자는 수신거부 번호를 함께 표기</span>
+            </label>
+          </div>
 
           <div class="ch-sms-final">
             <label class="ch-sr" for="smsText">최종 문자 문구 (직접 고칠 수 있습니다)</label>
@@ -192,6 +202,6 @@
 
 <div class="ch-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="challenge.js?v=20261216e"></script>
+<script src="challenge.js?v=20261216f"></script>
 </body>
 </html>

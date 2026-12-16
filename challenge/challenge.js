@@ -51,6 +51,8 @@
   var smsPlanEl = document.getElementById('smsChipsPlan');
   var smsLinkEl = document.getElementById('smsChipsLink');
   var smsTailEl = document.getElementById('smsTail');
+  var smsAdEl = document.getElementById('smsAd');
+  var smsOptOutEl = document.getElementById('smsOptOut');
   var smsTextEl = document.getElementById('smsText');
   var smsCopyEl = document.getElementById('smsCopy');
   var smsResetEl = document.getElementById('smsReset');
@@ -384,6 +386,10 @@
      ========================================================= */
   var SMS_HEAD = '안녕하세요 원장님, 파워교육컨설팅 김미경 대표입니다.';
   var SMS_TAIL = '전화로도 설명가능하니 편히 문의주셔요.\n파워교육컨설팅 김미경 대표 (010-6325-2769)';
+  /* 광고성 문자 표기 — 문자나라 광고규정: 맨 앞 '(광고)', 발신자 명칭·연락처, 무료수신거부 번호. */
+  var SMS_AD = '(광고) ';
+  var SMS_OPTOUT = '무료수신거부: 080-000-0000';
+  var SMS_OPTOUT_HOLD = '080-000-0000';
   var SMS_BANNED = ['10분', '바쁘시겠지만', '잡아드리면', '무료체험', 'AI가 자동으로', '성공사례'];
 
   var SMS_BLOCKS = {
@@ -420,11 +426,10 @@
       { id: 'l_map2', chip: '지도·용산점', text: '용산점 위치: https://map.naver.com/p/entry/place/1189766154' },
       { id: 'l_tosel', chip: '토셀 지정기관(ALX238)', text: '토셀 지정기관 신청: https://tosel.org/lab?code=ALX238' },
       { id: 'l_mcvc', chip: '1st MCVC', text: '1st MCVC 의료계 비전투어: https://powereduc-kr.github.io/mcvc/' },
-      { id: 'l_readai', chip: '리드AI 역량평가', text: '리드AI 문해력 역량평가 신청: https://tinyurl.com/2xjlkrkg' },
       { id: 'l_post_math', chip: '블로그·매쓰프로', text: '매쓰프로 이야기: https://blog.naver.com/neatwibest/224486876768' },
       { id: 'l_post_hdogam', chip: '블로그·훈련도감', text: '훈련도감 이야기: https://blog.naver.com/neatwibest/224487225371' },
       { id: 'l_post_eng', chip: '블로그·삼육잉글랩', text: '삼육잉글랩 이야기: https://blog.naver.com/neatwibest/224494901817' },
-      { id: 'l_post_readai', chip: '블로그·리드AI', text: '리드AI 이야기: https://blog.naver.com/neatwibest/224505397745' },
+      { id: 'l_post_readai', chip: '블로그·리드AI 역량평가', text: '리드AI 문해력 역량평가 안내: https://blog.naver.com/neatwibest/224505397745' },
       { id: 'l_post_olta', chip: '블로그·올타과학', text: '올타실험과학 이야기: https://blog.naver.com/neatwibest/224392049293' },
       { id: 'l_post_hak', chip: '블로그·학쫑프로', text: '학쫑프로 이야기: https://blog.naver.com/neatwibest/224286625227' }
     ]
@@ -433,6 +438,8 @@
   var smsSel = { greet: {}, subject: {}, plan: {}, link: {} };
   var SMS_GROUPS = ['greet', 'subject', 'plan', 'link'];
   var smsTailOn = true;
+  var smsAdOn = false;
+  var smsOptOutOn = false;
   var smsEdited = false;
   var smsLast = '';
 
@@ -445,13 +452,14 @@
   }
 
   function smsCompose() {
-    var lines = [SMS_HEAD];
+    var lines = [(smsAdOn ? SMS_AD : '') + SMS_HEAD];
     SMS_GROUPS.forEach(function (g) {
       SMS_BLOCKS[g].forEach(function (b) {
         if (smsSel[g][b.id]) lines.push(b.text);
       });
     });
     if (smsTailOn) lines.push(SMS_TAIL);
+    if (smsOptOutOn) lines.push(SMS_OPTOUT);
     smsLast = lines.join('\n');
     smsEdited = false;
     if (smsTextEl) smsTextEl.value = smsLast;
@@ -475,9 +483,12 @@
     var bits = [value.replace(/\s/g, '').length + '자'];
     bits.push(smsSelectedCount() ? '블록 ' + smsSelectedCount() + '개 선택' : '블록 선택 없음');
     if (value.length > 90) bits.push('90자 초과 · 장문 문자(MMS)로 발송됩니다');
-    smsCountEl.classList.toggle('is-warn', bad.length > 0);
+    var hold = value.indexOf(SMS_OPTOUT_HOLD) > -1;
+    smsCountEl.classList.toggle('is-warn', bad.length > 0 || hold);
     if (bad.length) {
       smsCountEl.textContent = '⚠ ' + bits.join(' · ') + ' — ‘' + bad[0] + '’ 표현은 빼 주세요.';
+    } else if (hold) {
+      smsCountEl.textContent = '⚠ ' + bits.join(' · ') + ' — 무료수신거부 번호(' + SMS_OPTOUT_HOLD + ')를 실제 080 번호로 바꿔 주세요.';
     } else {
       smsCountEl.textContent = bits.join(' · ');
     }
@@ -514,7 +525,11 @@
   function resetSms() {
     smsSel = { greet: {}, subject: {}, plan: {}, link: {} };
     smsTailOn = true;
+    smsAdOn = false;
+    smsOptOutOn = false;
     if (smsTailEl) smsTailEl.checked = true;
+    if (smsAdEl) smsAdEl.checked = false;
+    if (smsOptOutEl) smsOptOutEl.checked = false;
     var nodes = document.querySelectorAll('.ch-sms-chip');
     for (var i = 0; i < nodes.length; i++) nodes[i].setAttribute('aria-pressed', 'false');
     smsCompose();
@@ -529,6 +544,22 @@
       smsTailEl.addEventListener('change', function () {
         smsTailOn = !!smsTailEl.checked;
         if (!guardEdit()) { smsTailEl.checked = smsTailOn; return; }
+        smsCompose();
+      });
+    }
+
+    if (smsAdEl) {
+      smsAdEl.addEventListener('change', function () {
+        smsAdOn = !!smsAdEl.checked;
+        if (!guardEdit()) { smsAdEl.checked = smsAdOn; return; }
+        smsCompose();
+      });
+    }
+
+    if (smsOptOutEl) {
+      smsOptOutEl.addEventListener('change', function () {
+        smsOptOutOn = !!smsOptOutEl.checked;
+        if (!guardEdit()) { smsOptOutEl.checked = smsOptOutOn; return; }
         smsCompose();
       });
     }
