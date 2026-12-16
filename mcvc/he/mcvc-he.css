@@ -1,0 +1,294 @@
+/* =========================================================
+   MCVC — Hebrew edition (/mcvc/he/, RTL)
+   Typographic + RTL adjustments on top of ../mcvc.css
+   (same deep-navy · gold · ivory system, read right-to-left)
+   ========================================================= */
+
+html[lang="he"] body.mv-page {
+  font-family: "Heebo", "Noto Sans Hebrew", "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: 0;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+/* ---------- Hebrew serif for display headings ---------- */
+html[lang="he"] body.mv-page .mv-head h2,
+html[lang="he"] body.mv-page .mv-hero-ko,
+html[lang="he"] body.mv-page .mv-effect h3,
+html[lang="he"] body.mv-page .mv-benefit h3,
+html[lang="he"] body.mv-page .mv-place-body h3,
+html[lang="he"] body.mv-page .mv-stay-body h3,
+html[lang="he"] body.mv-page .mv-leader h3,
+html[lang="he"] body.mv-page .mv-about-note,
+html[lang="he"] body.mv-page .mv-link-card h2,
+html[lang="he"] body.mv-page .mv-recruit h3,
+html[lang="he"] body.mv-page .bs-title,
+html[lang="he"] body.mv-page .bp-modal-title,
+html[lang="he"] body.mv-page .bp-name,
+html[lang="he"] body.mv-page .bp-msg-text,
+html[lang="he"] body.mv-page .footer-name {
+  font-family: "Frank Ruhl Libre", "Noto Serif Hebrew", "Heebo", serif;
+  font-weight: 500;
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+
+/* Hebrew text never takes wide Latin letter-spacing */
+html[lang="he"] body.mv-page .mv-eyebrow,
+html[lang="he"] body.mv-page .mv-fact-k,
+html[lang="he"] body.mv-page .mv-leader-role,
+html[lang="he"] body.mv-page .mv-link-k,
+html[lang="he"] body.mv-page .mv-recruit-badge,
+html[lang="he"] body.mv-page .mv-contact-k,
+html[lang="he"] body.mv-page .mv-contact-title,
+html[lang="he"] body.mv-page .mv-stay-label,
+html[lang="he"] body.mv-page .mv-dining-label,
+html[lang="he"] body.mv-page .bs-eyebrow,
+html[lang="he"] body.mv-page .bp-modal-kicker,
+html[lang="he"] body.mv-page .bp-k,
+html[lang="he"] body.mv-page .bp-preview-label,
+html[lang="he"] body.mv-page .bp-msg-k {
+  letter-spacing: .06em;
+  text-transform: none;
+}
+
+/* ---------- LTR isolation for phone numbers, e-mails, codes ---------- */
+.num { display: inline-block; direction: ltr; unicode-bidi: isolate; font-variant-numeric: lining-nums tabular-nums; }
+html[dir="rtl"] .mv-page .mv-contact-v[dir="ltr"],
+html[dir="rtl"] .mv-page .mv-contact-v .num,
+html[dir="rtl"] .mv-page .mv-recruit-list dd em[dir="ltr"],
+html[dir="rtl"] .mv-page .footer-info a[dir="ltr"] { text-align: right; }
+
+/* LTR words (acronyms, names) stay left-to-right but align to the RTL start (right) */
+html[dir="rtl"] .mv-page h3[dir="ltr"],
+html[dir="rtl"] .mv-page .mv-dining-list b[dir="ltr"],
+html[dir="rtl"] .mv-page .mv-place-ko[dir="ltr"],
+html[dir="rtl"] .mv-page .mv-stay-body h3[dir="ltr"],
+html[dir="rtl"] .mv-page .bp-v[dir="ltr"],
+html[dir="rtl"] .mv-page .bp-name[dir="ltr"],
+html[dir="rtl"] .mv-page .mv-bp-mini-name[dir="ltr"],
+html[dir="rtl"] .mv-page .bp-code { text-align: right; }
+html[dir="rtl"] .mv-page .bp-code { text-align: right; }
+html[dir="rtl"] .mv-page .bp-port.is-arr .bp-code,
+html[dir="rtl"] .mv-page .bp-port.is-arr .bp-port-ko { text-align: left; }
+
+/* arrows written LTR must be mirrored */
+html[dir="rtl"] .mv-page .arw { transform: scaleX(-1); }
+html[dir="rtl"] .mv-page .mv-link-card:hover .mv-link-go svg.arw { transform: scaleX(-1) translateX(-4px); }
+html[dir="rtl"] .mv-page .mv-leader-link:hover svg.arw { transform: scaleX(-1) translateX(-4px); }
+html[dir="rtl"] .mv-page .mv-link-go svg { transition: transform .3s var(--ease); }
+html[dir="rtl"] .mv-page .mv-leader-link svg { transition: transform .35s var(--ease); }
+
+/* skip link */
+html[dir="rtl"] .skip-link { left: auto; right: 16px; }
+html[dir="rtl"] .skip-link:focus { left: auto; right: 14px; }
+
+/* =========================================================
+   HERO
+   ========================================================= */
+html[lang="he"] body.mv-page .mv-hero-ko {
+  font-size: clamp(1.95rem, 3.9vw, 3.05rem);
+  line-height: 1.22;
+  letter-spacing: 0;
+}
+html[dir="rtl"] .mv-page .mv-hero-veil {
+  background:
+    linear-gradient(264deg, #04101F 0%, rgba(4, 16, 31, .965) 30%, rgba(6, 19, 36, .72) 56%, rgba(6, 19, 36, .2) 82%, rgba(4, 16, 31, .5) 100%),
+    radial-gradient(70% 56% at 90% 26%, rgba(214, 179, 106, .14), transparent 68%);
+}
+html[dir="rtl"] .mv-page .mv-hero-bg img { object-position: 38% 44%; }
+html[dir="rtl"] .mv-page .mv-hero-lead { line-height: 1.85; }
+html[lang="he"] body.mv-page .mv-hero-sub { letter-spacing: .14em; }
+html[lang="he"] body.mv-page .mv-hero-actions .btn { font-size: .9rem; }
+html[lang="he"] body.mv-page .mv-hero-foot { line-height: 1.8; }
+html[lang="he"] body.mv-page .bp-req { font-size: .68rem; }
+
+/* mirrored plane icons (the plane points left in RTL) */
+html[dir="rtl"] .mv-page .btn-bp-blink svg.bp-plane {
+  transform: rotate(-90deg);
+  animation: bpBlinkIconRtl 1.5s ease-in-out infinite;
+}
+@keyframes bpBlinkIconRtl {
+  0%, 100% { transform: rotate(-90deg) scale(1); opacity: .82; }
+  50% { transform: rotate(-90deg) scale(1.16); opacity: 1; }
+}
+html[dir="rtl"] .mv-page .mv-bp-mini-route svg { transform: rotate(-90deg); }
+html[dir="rtl"] .mv-page .mv-bp-mini { transform: rotate(1.5deg); }
+
+/* =========================================================
+   FACTS
+   ========================================================= */
+html[dir="rtl"] .mv-page .mv-fact {
+  border-left: 0;
+  border-right: 1px solid var(--line-on-light);
+}
+html[dir="rtl"] .mv-page .mv-fact:first-child { border-right: 0; padding-right: 0; }
+html[lang="he"] body.mv-page .mv-fact b { font-family: "Frank Ruhl Libre", "Heebo", serif; font-weight: 500; line-height: 1.45; }
+
+@media (max-width: 900px) {
+  html[dir="rtl"] .mv-page .mv-hero-bg img { object-position: 40% 38%; }
+  html[dir="rtl"] .mv-page .mv-hero-veil {
+    background:
+      linear-gradient(180deg, rgba(4, 16, 31, .9) 0%, rgba(4, 16, 31, .84) 42%, rgba(4, 16, 31, .95) 100%),
+      radial-gradient(60% 40% at 24% 14%, rgba(214, 179, 106, .14), transparent 70%);
+  }
+  html[dir="rtl"] .mv-page .mv-fact { padding: 18px 0; border-right: 0; border-bottom: 1px solid var(--line-on-light); }
+  html[dir="rtl"] .mv-page .mv-fact:nth-child(even) { padding-left: 0; padding-right: 18px; border-left: 0; border-right: 1px solid var(--line-on-light); }
+  html[dir="rtl"] .mv-page .mv-fact:last-child { padding-right: 18px; }
+}
+
+/* =========================================================
+   HEADINGS / TYPE SCALE (Hebrew)
+   ========================================================= */
+html[lang="he"] body.mv-page .mv-head h2 {
+  font-size: clamp(1.72rem, 3.1vw, 2.48rem);
+  line-height: 1.32;
+}
+html[lang="he"] body.mv-page .mv-head-lead { font-size: 1rem; line-height: 1.85; }
+html[lang="he"] body.mv-page .mv-about-lead { font-size: 1rem; line-height: 1.95; }
+html[lang="he"] body.mv-page .mv-about-note { font-size: 1.08rem; line-height: 1.75; }
+html[lang="he"] body.mv-page .mv-info > div { grid-template-columns: 104px 1fr; }
+html[lang="he"] body.mv-page .mv-info dt { letter-spacing: 0; line-height: 1.55; }
+html[lang="he"] body.mv-page .mv-info dd { line-height: 1.75; }
+
+html[lang="he"] body.mv-page .mv-effect h3,
+html[lang="he"] body.mv-page .mv-benefit h3 {
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+html[lang="he"] body.mv-page .mv-effect p,
+html[lang="he"] body.mv-page .mv-benefit p { font-size: .92rem; line-height: 1.85; }
+
+html[lang="he"] body.mv-page .mv-place-body h3 { font-size: 1.12rem; line-height: 1.35; }
+html[lang="he"] body.mv-page .mv-place-ko { letter-spacing: 0; line-height: 1.55; }
+html[lang="he"] body.mv-page .mv-place-desc { font-size: .88rem; line-height: 1.8; }
+
+html[lang="he"] body.mv-page .mv-stay-body h3 { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.4; }
+html[lang="he"] body.mv-page .mv-stay-body p { line-height: 1.85; }
+html[lang="he"] body.mv-page .mv-dining-list b { font-family: "Heebo", "Segoe UI", system-ui, sans-serif; font-weight: 600; font-size: .98rem; letter-spacing: 0; }
+html[lang="he"] body.mv-page .mv-dining-list span { font-size: .86rem; line-height: 1.75; }
+
+html[lang="he"] body.mv-page .mv-leader h3 { font-size: 1.22rem; line-height: 1.42; }
+html[lang="he"] body.mv-page .mv-leader h3 span { letter-spacing: 0; line-height: 1.6; }
+html[lang="he"] body.mv-page .mv-leader-list li { font-size: .87rem; line-height: 1.8; }
+html[lang="he"] body.mv-page .mv-leader-desc { font-size: .9rem; line-height: 1.85; }
+
+html[lang="he"] body.mv-page .mv-ot-step { letter-spacing: .08em; }
+html[lang="he"] body.mv-page .mv-ot-card h3 { font-size: 1.2rem; line-height: 1.42; }
+html[lang="he"] body.mv-page .mv-ot-list li { font-size: .88rem; line-height: 1.8; }
+
+html[lang="he"] body.mv-page .mv-link-card h2 { font-size: clamp(1.22rem, 1.9vw, 1.48rem); line-height: 1.42; }
+html[lang="he"] body.mv-page .mv-link-desc { font-size: .92rem; line-height: 1.8; }
+
+html[lang="he"] body.mv-page .mv-recruit h3 { font-size: clamp(1.28rem, 2vw, 1.6rem); line-height: 1.4; }
+html[lang="he"] body.mv-page .mv-recruit-list > div { grid-template-columns: 112px 1fr; }
+html[lang="he"] body.mv-page .mv-recruit-list dt { letter-spacing: 0; line-height: 1.5; }
+html[lang="he"] body.mv-page .mv-recruit-list dd { line-height: 1.75; }
+html[lang="he"] body.mv-page .mv-contact-v { font-family: "Heebo", "Segoe UI", system-ui, sans-serif; font-weight: 600; }
+
+/* =========================================================
+   RTL — panels, borders, bullets
+   ========================================================= */
+html[dir="rtl"] .mv-page .bs-lyr-panel {
+  border-left: 0;
+  border-right: 2px solid rgba(214, 179, 106, .5);
+  border-radius: 4px 0 0 4px;
+}
+html[dir="rtl"] .mv-page .mv-benefit::before {
+  background: linear-gradient(270deg, var(--gold), transparent);
+}
+html[dir="rtl"] .mv-page .mv-place-num { left: auto; right: 12px; }
+html[dir="rtl"] .mv-page .mv-leader-list li { padding-left: 0; padding-right: 13px; }
+html[dir="rtl"] .mv-page .mv-leader-list li::before { left: auto; right: 0; }
+html[dir="rtl"] .mv-page .mv-ot-list li { padding-left: 0; padding-right: 13px; }
+html[dir="rtl"] .mv-page .mv-ot-list li::before { left: auto; right: 0; }
+html[dir="rtl"] .mv-page .mv-recruit::before { left: auto; right: 0; }
+html[dir="rtl"] .mv-page .mv-link-card,
+html[dir="rtl"] .mv-page .mv-link-card.is-quiz,
+html[dir="rtl"] .mv-page .mv-link-card.is-boarding {
+  border-left: 1px solid var(--line-on-light);
+  border-right: 3px solid var(--gold);
+}
+html[dir="rtl"] .mv-page .mv-link-card.is-quiz { border-left-color: rgba(214, 179, 106, .32); }
+html[dir="rtl"] .mv-page .mv-link-card.is-boarding { border-left-color: rgba(214, 179, 106, .34); }
+html[dir="rtl"] .mv-page .mv-link-card.is-boarding h2 span { margin-left: 0; margin-right: 8px; }
+html[dir="rtl"] .mv-page .mv-benefit-tag { letter-spacing: 0; }
+
+@media (max-width: 900px) {
+  html[dir="rtl"] .mv-page .mv-link-card.is-boarding h2 span { margin-right: 0; margin-top: 6px; }
+}
+
+/* =========================================================
+   FOOTER / BGM / MOBILE BAR (Hebrew)
+   ========================================================= */
+html[lang="he"] body.mv-page .footer-name { font-size: 1.04rem; font-weight: 600; }
+html[lang="he"] body.mv-page .footer-en { font-family: "Heebo", system-ui, sans-serif; letter-spacing: .04em; text-transform: none; }
+html[lang="he"] body.mv-page .footer-copy { letter-spacing: 0; margin-left: 0; }
+html[lang="he"] body.mv-page .footer-info { letter-spacing: 0; direction: rtl; }
+html[lang="he"] body.mv-page .nav-brand b { font-size: .96rem; }
+html[lang="he"] body.mv-page .nav-brand i { font-size: .64rem; letter-spacing: .04em; }
+
+html[dir="rtl"] .mv-page .bgm { right: auto; left: 24px; }
+html[dir="rtl"] .mv-page .bgm-bar { padding: 0 7px 6px 12px; }
+html[dir="rtl"] .mv-page .bgm-grip { margin-left: 0; margin-right: -1px; }
+html[lang="he"] body.mv-page .bgm-now { font-family: "Heebo", system-ui, sans-serif; }
+html[lang="he"] body.mv-page .bgm-switch { letter-spacing: 0; }
+
+html[lang="he"] body.mv-page .mobile-bar a { letter-spacing: 0; }
+
+/* =========================================================
+   BOARDING PASS MODAL (RTL)
+   ========================================================= */
+html[dir="rtl"] .mv-page .bp-modal-head { padding: 24px clamp(18px, 4vw, 28px) 20px 66px; }
+html[dir="rtl"] .mv-page .bp-modal-close { right: auto; left: 14px; }
+html[dir="rtl"] .mv-page .bp-count { text-align: left; }
+html[dir="rtl"] .mv-page .bp-opt { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .mv-page .bp-modal-side .bp-actions-note,
+html[dir="rtl"] .mv-page .bp-modal-side .bp-modal-full { text-align: right; }
+html[dir="rtl"] .mv-page .bp-port.is-arr { align-items: flex-end; text-align: left; }
+html[dir="rtl"] .mv-page .bp-msg { border-left: 0; border-right: 3px solid var(--gold); }
+html[lang="he"] body.mv-page .bp-modal-label { letter-spacing: 0; }
+html[lang="he"] body.mv-page .bp-modal-title { letter-spacing: 0; line-height: 1.4; }
+html[lang="he"] body.mv-page .bp-modal-lead { line-height: 1.75; }
+html[lang="he"] body.mv-page .bp-ticket { direction: rtl; }
+html[lang="he"] body.mv-page .bp-modal-foot .btn { font-size: .88rem; }
+html[lang="he"] body.mv-page .bp-actions-note,
+html[lang="he"] body.mv-page .bp-modal-hint { line-height: 1.7; }
+
+@media (max-width: 900px) {
+  html[dir="rtl"] .mv-page .bp-modal-body { direction: rtl; }
+  html[dir="rtl"] .mv-page .bp-modal-side .bp-actions-note,
+  html[dir="rtl"] .mv-page .bp-modal-side .bp-modal-full { text-align: right; }
+}
+
+@media (max-width: 640px) {
+  html[dir="rtl"] .mv-page .bp-modal-head { padding: 20px 18px 16px 60px; }
+}
+
+@media (max-width: 560px) {
+  html[lang="he"] body.mv-page .mv-hero-ko { font-size: 1.78rem; }
+  html[lang="he"] body.mv-page .mv-head h2 { font-size: 1.56rem; line-height: 1.36; }
+  html[lang="he"] body.mv-page .mv-info > div { grid-template-columns: 88px 1fr; }
+  html[lang="he"] body.mv-page .mv-recruit-list > div { grid-template-columns: 92px 1fr; }
+  html[lang="he"] body.mv-page .mv-hero-actions .btn { font-size: .86rem; }
+}
+
+/* ---------- header: keep the longer Hebrew menu on one line ---------- */
+@media (min-width: 901px) {
+  html[lang="he"] body.mv-page .nav { gap: 12px; }
+  html[lang="he"] body.mv-page .nav-list { gap: 16px; }
+  html[lang="he"] body.mv-page .nav-link { font-size: .85rem; white-space: nowrap; }
+  html[lang="he"] body.mv-page .nav-cta { padding: 0 14px; font-size: .84rem; }
+}
+@media (max-width: 1180px) and (min-width: 901px) {
+  html[lang="he"] body.mv-page .nav-list { gap: 12px; }
+  html[lang="he"] body.mv-page .nav-link { font-size: .8rem; }
+}
+
+/* plane icon on the Hebrew ticket points left (ICN → IAD reads right to left) */
+html[dir="rtl"] .mv-page .bp-plane svg { transform: scaleX(-1); }
+@media (max-width: 1180px) and (min-width: 901px) {
+  html[lang="he"] body.mv-page .nav-cta { padding: 0 11px; font-size: .82rem; }
+}

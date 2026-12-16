@@ -18,6 +18,68 @@
   var FONT_SANS = '"Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", sans-serif';
   var FONT_EN = '"Cormorant Garamond", "Noto Serif KR", Georgia, serif';
 
+  /* ---------------------------------------------------------
+     표시 문구 — 페이지가 opts.strings 로 다른 언어를 넘길 수 있다.
+     (기본값은 한국어 /mcvc/)
+     --------------------------------------------------------- */
+  var BASE_STR = {
+    airline: 'MCVC 의료계 비전 투어',
+    pass: '보딩패스',
+    fromCity: '인천국제공항',
+    toCity: '워싱턴 D.C.',
+    flight: '편명',
+    dest: '목적지',
+    destNote: '(13개 기관)',
+    passenger: '탑승객',
+    season: '희망 시즌',
+    journey: '여정',
+    journeyText: '워싱턴 D.C.에서 시작되는 10일간의 변화',
+    org: '주관 · 상담',
+    orgName: '파워교육컨설팅',
+    orgNote: '20명 이상 확정 출발',
+    passNo: '보딩패스 번호',
+    msg: '나의 의료계 비전 한마디',
+    footer: 'MCVC 2027 · ICN → IAD   |   powereduc-kr.github.io/mcvc/boarding',
+    nameHint: '이름을 입력하세요',
+    defaultMsg: '미래의 의료 리더를 꿈꾸며, 워싱턴 D.C.로 떠납니다.',
+    defaultSeason: '2027 여름방학',
+    fontSerif: FONT_SERIF,
+    fontSans: FONT_SANS,
+    fontEn: FONT_EN,
+    rtl: false,
+    filePrefix: 'MCVC_보딩패스_',
+    summaryTitle: '[MCVC 가상 보딩패스]',
+    summaryPassenger: '탑승객',
+    summarySeason: '희망 시즌',
+    summaryNo: '보딩패스 번호',
+    summaryMsg: '한마디',
+    summaryUrl: '발급 페이지',
+    summaryNoName: '이름 미입력',
+    tNeedName: '탑승객 이름을 먼저 입력해 주세요.',
+    tImgFail: '이미지를 만들지 못했어요. 화면을 캡처해 주세요.',
+    tSaved: '보딩패스 이미지를 저장했어요. 가족·친구에게 보내 보세요!',
+    aSaved: '보딩패스 이미지를 저장했습니다.',
+    tSavedShort: '보딩패스 이미지를 저장했어요.',
+    tCantSave: '이미지를 저장할 수 없어요. 화면을 캡처해 주세요.',
+    tEnterName: '탑승객 이름을 입력하면 보딩패스가 완성됩니다.',
+    tIssuedPre: '',
+    tIssuedPost: ' 님의 보딩패스가 발급되었습니다 ✈',
+    aIssuedPre: '',
+    aIssuedPost: ' 님의 보딩패스가 발급되었습니다.',
+    tNameForCopy: '이름을 입력하면 발급 정보가 함께 복사됩니다.',
+    tCopied: '발급 정보를 복사했어요. 톡톡 상담창에 붙여넣어 주세요.',
+    tCopyBlocked: '복사는 막혔지만 상담창은 열립니다. 이름만 알려 주세요.',
+    tReset: '입력한 내용을 지웠습니다. 처음부터 다시 만들어 보세요.'
+  };
+  var STR = BASE_STR;
+  function mergeStr(over) {
+    if (!over) return BASE_STR;
+    var out = {};
+    for (var k in BASE_STR) if (Object.prototype.hasOwnProperty.call(BASE_STR, k)) out[k] = BASE_STR[k];
+    for (var k2 in over) if (Object.prototype.hasOwnProperty.call(over, k2) && over[k2] != null) out[k2] = over[k2];
+    return out;
+  }
+
   var COL = {
     gold: '#D6B36A',
     goldLight: '#E7CF9C',
@@ -184,15 +246,38 @@
   /* ---------------------------------------------------------
      PNG 렌더링
      --------------------------------------------------------- */
+  function wrapWords(ctx, text, maxW, maxLines) {
+    var words = String(text || '').split(/\s+/).filter(Boolean);
+    var lines = [];
+    var line = '';
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + ' ' + words[i] : words[i];
+      if (ctx.measureText(test).width > maxW && line) {
+        lines.push(line);
+        line = words[i];
+        if (lines.length === maxLines) break;
+      } else {
+        line = test;
+      }
+    }
+    if (lines.length < maxLines && line) lines.push(line);
+    return lines.slice(0, maxLines);
+  }
+
   function drawTicket(st, no) {
     var cv = document.createElement('canvas');
     var W = 1120;
     var PAD = 20;
     var TW = W - PAD * 2;
+    var SERIF = STR.fontSerif || FONT_SERIF;
+    var SANS = STR.fontSans || FONT_SANS;
+    var ENF = STR.fontEn || FONT_EN;
+    var RTL = !!STR.rtl;
 
     var topH = 336;
     var padX = 56;
-    var bx = PAD + padX;
+    var bx = PAD + padX;            /* left content edge (LTR) */
+    var rx = PAD + TW - padX;       /* right content edge */
     var bw = TW - padX * 2;
 
     var bodyY = PAD + topH;
@@ -221,9 +306,12 @@
     var msgY = ticketBottom + 26;
 
     var msgCtx = cv.getContext('2d');
-    msgCtx.font = font(500, 34, FONT_SERIF);
-    var msgLines = wrapLines(msgCtx, st.message, msgW - msgPadX * 2 - 12, 4);
-    var msgH = 30 + 26 + 16 + msgLines.length * 52 + 26;
+    msgCtx.font = font(500, 34, SERIF);
+    var msgLines = RTL
+      ? wrapWords(msgCtx, st.message, msgW - msgPadX * 2 - 12, 3)
+      : wrapLines(msgCtx, st.message, msgW - msgPadX * 2 - 12, 4);
+    var lineH = RTL ? 56 : 52;
+    var msgH = 30 + 26 + 16 + msgLines.length * lineH + 26;
     var footY = msgY + msgH + 44;
     var H = footY + 30;
 
@@ -263,132 +351,283 @@
     ctx.fillStyle = rg;
     ctx.fillRect(PAD, PAD, TW, topH);
 
-    ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = 'rgba(250,248,243,.78)';
-    ctx.font = font(500, 26, FONT_SANS);
-    drawSpaced(ctx, 'MCVC 의료계 비전 투어', bx, PAD + 62, 2.2, 'left');
-
-    ctx.fillStyle = COL.gold;
-    ctx.font = font(700, 26, FONT_SANS);
-    drawSpaced(ctx, '보딩패스', PAD + TW - padX, PAD + 62, 5, 'right');
-
-    var codeY = PAD + 236;
-    ctx.fillStyle = COL.ivory;
-    ctx.font = font(500, 108, FONT_EN);
-    ctx.fillText('ICN', bx, codeY);
-    ctx.font = font(400, 26, FONT_SANS);
-    ctx.fillStyle = 'rgba(250,248,243,.66)';
-    ctx.fillText('인천국제공항', bx + 4, codeY + 44);
-
-    ctx.textAlign = 'right';
-    ctx.fillStyle = COL.gold;
-    ctx.font = font(500, 108, FONT_EN);
-    ctx.fillText('IAD', PAD + TW - padX, codeY);
-    ctx.font = font(400, 26, FONT_SANS);
-    ctx.fillStyle = 'rgba(250,248,243,.66)';
-    ctx.fillText('워싱턴 D.C.', PAD + TW - padX - 2, codeY + 44);
     ctx.textAlign = 'left';
+    var codeY = PAD + 236;
 
-    drawPlane(ctx, PAD + TW / 2, PAD + 202, 62);
+    if (!RTL) {
+      ctx.fillStyle = 'rgba(250,248,243,.78)';
+      ctx.font = font(500, 26, SANS);
+      drawSpaced(ctx, STR.airline, bx, PAD + 62, 2.2, 'left');
 
-    ctx.fillStyle = COL.muted;
-    ctx.font = font(500, 25, FONT_SANS);
-    ctx.fillText('편명', bx, cy);
-    ctx.fillStyle = COL.ink;
-    ctx.font = font(600, 36, FONT_SANS);
-    ctx.fillText('MCVC 2027', bx, cy + 46);
+      ctx.fillStyle = COL.gold;
+      ctx.font = font(700, 26, SANS);
+      drawSpaced(ctx, STR.pass, rx, PAD + 62, 5, 'right');
 
-    ctx.fillStyle = COL.muted;
-    ctx.font = font(500, 25, FONT_SANS);
-    ctx.fillText('목적지', bx + bw / 2 + 12, cy);
-    ctx.fillStyle = COL.ink;
-    ctx.font = font(600, 36, FONT_SANS);
-    var destW = ctx.measureText('워싱턴 D.C.').width;
-    ctx.fillText('워싱턴 D.C.', bx + bw / 2 + 12, cy + 46);
-    ctx.fillStyle = COL.em;
-    ctx.font = font(400, 28, FONT_SANS);
-    ctx.fillText('(13개 기관)', bx + bw / 2 + 12 + destW + 10, cy + 46);
+      ctx.fillStyle = COL.ivory;
+      ctx.font = font(500, 108, ENF);
+      ctx.fillText('ICN', bx, codeY);
+      ctx.font = font(400, 26, SANS);
+      ctx.fillStyle = 'rgba(250,248,243,.66)';
+      ctx.fillText(STR.fromCity, bx + 4, codeY + 44);
 
-    ctx.fillStyle = COL.muted;
-    ctx.font = font(500, 25, FONT_SANS);
-    ctx.fillText('탑승객', bx, nameLabelY);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = COL.gold;
+      ctx.font = font(500, 108, ENF);
+      ctx.fillText('IAD', rx, codeY);
+      ctx.font = font(400, 26, SANS);
+      ctx.fillStyle = 'rgba(250,248,243,.66)';
+      ctx.fillText(STR.toCity, rx - 2, codeY + 44);
+      ctx.textAlign = 'left';
 
-    var nameText = st.name || NAME_HINT;
-    var nameSize = fitFont(ctx, nameText, bw, 66, 34, 600, FONT_SERIF);
-    ctx.font = font(600, nameSize, FONT_SERIF);
-    ctx.fillStyle = st.name ? COL.navy : '#B9B19E';
-    ctx.fillText(nameText, bx, nameY);
+      drawPlane(ctx, PAD + TW / 2, PAD + 202, 62);
 
-    ctx.fillStyle = COL.muted;
-    ctx.font = font(500, 25, FONT_SANS);
-    ctx.fillText('희망 시즌', bx, seasonLabelY);
-    ctx.fillStyle = COL.ink;
-    ctx.font = font(600, 36, FONT_SANS);
-    ctx.fillText(st.season, bx, seasonValY);
-    if (st.school) {
+      ctx.fillStyle = COL.muted;
+      ctx.font = font(500, 25, SANS);
+      ctx.fillText(STR.flight, bx, cy);
+      ctx.fillStyle = COL.ink;
+      ctx.font = font(600, 36, SANS);
+      ctx.fillText('MCVC 2027', bx, cy + 46);
+
+      ctx.fillStyle = COL.muted;
+      ctx.font = font(500, 25, SANS);
+      ctx.fillText(STR.dest, bx + bw / 2 + 12, cy);
+      ctx.fillStyle = COL.ink;
+      ctx.font = font(600, 36, SANS);
+      var destW = ctx.measureText(STR.toCity).width;
+      ctx.fillText(STR.toCity, bx + bw / 2 + 12, cy + 46);
       ctx.fillStyle = COL.em;
-      ctx.font = font(400, 28, FONT_SANS);
-      ctx.fillText(st.school, bx, schoolY);
-    }
+      ctx.font = font(400, 28, SANS);
+      ctx.fillText(STR.destNote, bx + bw / 2 + 12 + destW + 10, cy + 46);
 
-    ctx.fillStyle = COL.muted;
-    ctx.font = font(500, 25, FONT_SANS);
-    ctx.fillText('여정', bx, journeyLabelY);
-    ctx.fillStyle = COL.ink;
-    ctx.font = font(500, 31, FONT_SANS);
-    ctx.fillText('워싱턴 D.C.에서 시작되는 10일간의 변화', bx, journeyValY);
+      ctx.fillStyle = COL.muted;
+      ctx.font = font(500, 25, SANS);
+      ctx.fillText(STR.passenger, bx, nameLabelY);
 
-    ctx.fillStyle = COL.muted;
-    ctx.font = font(500, 25, FONT_SANS);
-    ctx.fillText('주관 · 상담', bx, orgLabelY);
-    ctx.fillStyle = COL.ink;
-    ctx.font = font(500, 31, FONT_SANS);
-    var orgW = ctx.measureText('파워교육컨설팅').width;
-    ctx.fillText('파워교육컨설팅', bx, orgValY);
-    ctx.fillStyle = COL.em;
-    ctx.font = font(400, 27, FONT_SANS);
-    ctx.fillText('20명 이상 확정 출발', bx + orgW + 14, orgValY);
+      var nameText = st.name || STR.nameHint;
+      var nameSize = fitFont(ctx, nameText, bw, 66, 34, 600, SERIF);
+      ctx.font = font(600, nameSize, SERIF);
+      ctx.fillStyle = st.name ? COL.navy : '#B9B19E';
+      ctx.fillText(nameText, bx, nameY);
 
-    ctx.strokeStyle = 'rgba(186,156,96,.8)';
-    ctx.lineWidth = 3;
-    ctx.setLineDash([16, 16]);
-    ctx.beginPath();
-    ctx.moveTo(bx, tearY);
-    ctx.lineTo(PAD + TW - padX, tearY);
-    ctx.stroke();
-    ctx.setLineDash([]);
+      ctx.fillStyle = COL.muted;
+      ctx.font = font(500, 25, SANS);
+      ctx.fillText(STR.season, bx, seasonLabelY);
+      ctx.fillStyle = COL.ink;
+      ctx.font = font(600, 36, SANS);
+      ctx.fillText(st.season, bx, seasonValY);
+      if (st.school) {
+        ctx.fillStyle = COL.em;
+        ctx.font = font(400, 28, SANS);
+        ctx.fillText(st.school, bx, schoolY);
+      }
 
-    ctx.fillStyle = COL.outside;
-    ctx.beginPath();
-    ctx.arc(PAD, tearY, 28, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(PAD + TW, tearY, 28, 0, Math.PI * 2);
-    ctx.fill();
+      ctx.fillStyle = COL.muted;
+      ctx.font = font(500, 25, SANS);
+      ctx.fillText(STR.journey, bx, journeyLabelY);
+      ctx.fillStyle = COL.ink;
+      ctx.font = font(500, 31, SANS);
+      fitFont(ctx, STR.journeyText, bw, 31, 22, 500, SANS);
+      ctx.fillText(STR.journeyText, bx, journeyValY);
 
-    ctx.fillStyle = COL.muted;
-    ctx.font = font(500, 25, FONT_SANS);
-    ctx.fillText('보딩패스 번호', bx, stubY + 52);
-    ctx.fillStyle = COL.navy;
-    ctx.font = font(500, 116, FONT_SERIF);
-    ctx.fillText(no, bx, stubY + 168);
+      ctx.fillStyle = COL.muted;
+      ctx.font = font(500, 25, SANS);
+      ctx.fillText(STR.org, bx, orgLabelY);
+      ctx.fillStyle = COL.ink;
+      ctx.font = font(500, 31, SANS);
+      var orgW = ctx.measureText(STR.orgName).width;
+      ctx.fillText(STR.orgName, bx, orgValY);
+      ctx.fillStyle = COL.em;
+      ctx.font = font(400, 27, SANS);
+      ctx.fillText(STR.orgNote, bx + orgW + 14, orgValY);
 
-    var bars = barPattern(st);
-    var totalU = 0;
-    for (var i = 0; i < bars.length; i++) totalU += bars[i].w + bars[i].g;
-    totalU -= bars[bars.length - 1].g;
-    var barW = 420;
-    var unit = barW / totalU;
-    var barH = 130;
-    var barX = PAD + TW - padX - barW;
-    var barY = stubY + 40;
-    ctx.fillStyle = COL.bar;
-    var cx2 = barX;
-    for (var j = 0; j < bars.length; j++) {
-      var wpx = bars[j].w * unit;
-      ctx.fillRect(cx2, barY, Math.max(wpx, 1.2), barH);
-      cx2 += wpx + bars[j].g * unit;
+      ctx.strokeStyle = 'rgba(186,156,96,.8)';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([16, 16]);
+      ctx.beginPath();
+      ctx.moveTo(bx, tearY);
+      ctx.lineTo(rx, tearY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = COL.outside;
+      ctx.beginPath();
+      ctx.arc(PAD, tearY, 28, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(PAD + TW, tearY, 28, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = COL.muted;
+      ctx.font = font(500, 25, SANS);
+      ctx.fillText(STR.passNo, bx, stubY + 52);
+      ctx.fillStyle = COL.navy;
+      ctx.font = font(500, 116, SERIF);
+      ctx.fillText(no, bx, stubY + 168);
+
+      var bars = barPattern(st);
+      var totalU = 0;
+      for (var i = 0; i < bars.length; i++) totalU += bars[i].w + bars[i].g;
+      totalU -= bars[bars.length - 1].g;
+      var barW = 420;
+      var unit = barW / totalU;
+      var barH = 130;
+      var barX = rx - barW;
+      var barY = stubY + 40;
+      ctx.fillStyle = COL.bar;
+      var cx2 = barX;
+      for (var j = 0; j < bars.length; j++) {
+        var wpx = bars[j].w * unit;
+        ctx.fillRect(cx2, barY, Math.max(wpx, 1.2), barH);
+        cx2 += wpx + bars[j].g * unit;
+      }
+    } else {
+      /* ---------- RTL (히브리어) — 오른쪽에서 왼쪽으로 읽는 순서로 거울 배치 ---------- */
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = 'rgba(250,248,243,.78)';
+      ctx.font = font(500, 26, SANS);
+      ctx.fillText(STR.airline, rx, PAD + 62);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = COL.gold;
+      ctx.font = font(700, 26, SANS);
+      ctx.fillText(STR.pass, bx, PAD + 62);
+
+      ctx.textAlign = 'right';
+      ctx.direction = 'ltr';
+      ctx.fillStyle = COL.ivory;
+      ctx.font = font(500, 108, ENF);
+      ctx.fillText('ICN', rx, codeY);
+      ctx.direction = 'rtl';
+      ctx.font = font(400, 26, SANS);
+      ctx.fillStyle = 'rgba(250,248,243,.66)';
+      ctx.fillText(STR.fromCity, rx - 4, codeY + 44);
+
+      ctx.direction = 'ltr';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = COL.gold;
+      ctx.font = font(500, 108, ENF);
+      ctx.fillText('IAD', bx, codeY);
+      ctx.direction = 'rtl';
+      ctx.font = font(400, 26, SANS);
+      ctx.fillStyle = 'rgba(250,248,243,.66)';
+      ctx.fillText(STR.toCity, bx + 2, codeY + 44);
+
+      drawPlane(ctx, PAD + TW / 2, PAD + 202, 62);
+
+      /* flight — right column */
+      ctx.fillStyle = COL.muted;
+      ctx.font = font(500, 25, SANS);
+      ctx.textAlign = 'right';
+      ctx.fillText(STR.flight, rx, cy);
+      ctx.direction = 'ltr';
+      ctx.fillStyle = COL.ink;
+      ctx.font = font(600, 36, SANS);
+      ctx.fillText('MCVC 2027', rx, cy + 46);
+      ctx.direction = 'rtl';
+
+      /* destination — left column */
+      var destX = bx + 12;
+      ctx.fillStyle = COL.muted;
+      ctx.font = font(500, 25, SANS);
+      ctx.textAlign = 'left';
+      ctx.fillText(STR.dest, destX, cy);
+      ctx.fillStyle = COL.ink;
+      ctx.font = font(600, 36, SANS);
+      ctx.fillText(STR.toCity, destX, cy + 46);
+      ctx.fillStyle = COL.em;
+      ctx.font = font(400, 26, SANS);
+      ctx.fillText(STR.destNote, destX, cy + 82);
+
+      /* passenger */
+      ctx.textAlign = 'right';
+      ctx.fillStyle = COL.muted;
+      ctx.font = font(500, 25, SANS);
+      ctx.fillText(STR.passenger, rx, nameLabelY);
+
+      var nameTextR = st.name || STR.nameHint;
+      var nameSizeR = fitFont(ctx, nameTextR, bw, 66, 34, 600, SERIF);
+      ctx.font = font(600, nameSizeR, SERIF);
+      ctx.fillStyle = st.name ? COL.navy : '#B9B19E';
+      ctx.fillText(nameTextR, rx, nameY);
+
+      ctx.fillStyle = COL.muted;
+      ctx.font = font(500, 25, SANS);
+      ctx.fillText(STR.season, rx, seasonLabelY);
+      ctx.fillStyle = COL.ink;
+      ctx.font = font(600, 36, SANS);
+      ctx.fillText(st.season, rx, seasonValY);
+      if (st.school) {
+        ctx.fillStyle = COL.em;
+        ctx.font = font(400, 28, SANS);
+        ctx.fillText(st.school, rx, schoolY);
+      }
+
+      ctx.fillStyle = COL.muted;
+      ctx.font = font(500, 25, SANS);
+      ctx.fillText(STR.journey, rx, journeyLabelY);
+      ctx.fillStyle = COL.ink;
+      var jSize = fitFont(ctx, STR.journeyText, bw, 31, 20, 500, SANS);
+      ctx.font = font(500, jSize, SANS);
+      ctx.fillText(STR.journeyText, rx, journeyValY);
+
+      ctx.fillStyle = COL.muted;
+      ctx.font = font(500, 25, SANS);
+      ctx.fillText(STR.org, rx, orgLabelY);
+      ctx.fillStyle = COL.ink;
+      ctx.font = font(500, 31, SANS);
+      var orgWR = ctx.measureText(STR.orgName).width;
+      ctx.fillText(STR.orgName, rx, orgValY);
+      ctx.fillStyle = COL.em;
+      ctx.font = font(400, 27, SANS);
+      ctx.fillText(STR.orgNote, rx - orgWR - 14, orgValY);
+
+      ctx.strokeStyle = 'rgba(186,156,96,.8)';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([16, 16]);
+      ctx.beginPath();
+      ctx.moveTo(bx, tearY);
+      ctx.lineTo(rx, tearY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = COL.outside;
+      ctx.beginPath();
+      ctx.arc(PAD, tearY, 28, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(PAD + TW, tearY, 28, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = COL.muted;
+      ctx.font = font(500, 25, SANS);
+      ctx.fillText(STR.passNo, rx, stubY + 52);
+      ctx.direction = 'ltr';
+      ctx.fillStyle = COL.navy;
+      ctx.font = font(500, 116, SERIF);
+      ctx.fillText(no, rx, stubY + 168);
+      ctx.direction = 'rtl';
+
+      var barsR = barPattern(st);
+      var totalUR = 0;
+      for (var i2 = 0; i2 < barsR.length; i2++) totalUR += barsR[i2].w + barsR[i2].g;
+      totalUR -= barsR[barsR.length - 1].g;
+      var barWR = 420;
+      var unitR = barWR / totalUR;
+      var barHR = 130;
+      var barXR = bx;
+      var barYR = stubY + 40;
+      ctx.fillStyle = COL.bar;
+      var cx3 = barXR;
+      for (var j2 = 0; j2 < barsR.length; j2++) {
+        var wpxR = barsR[j2].w * unitR;
+        ctx.fillRect(cx3, barYR, Math.max(wpxR, 1.2), barHR);
+        cx3 += wpxR + barsR[j2].g * unitR;
+      }
+      ctx.direction = 'ltr';
+      ctx.textAlign = 'left';
     }
 
     ctx.restore();
@@ -402,26 +641,43 @@
     ctx.restore();
 
     ctx.fillStyle = COL.gold;
-    ctx.fillRect(PAD, msgY, 8, msgH);
+    ctx.fillRect(PAD + (RTL ? msgW - 8 : 0), msgY, 8, msgH);
 
     ctx.strokeStyle = 'rgba(8,20,38,.10)';
     ctx.lineWidth = 1;
     ctx.strokeRect(PAD + 0.5, msgY + 0.5, msgW - 1, msgH - 1);
 
-    ctx.fillStyle = '#A9803A';
-    ctx.font = font(600, 25, FONT_SANS);
-    drawSpaced(ctx, '나의 의료계 비전 한마디', PAD + msgPadX + 6, msgY + 44, 1.4, 'left');
+    if (!RTL) {
+      ctx.fillStyle = '#A9803A';
+      ctx.font = font(600, 25, SANS);
+      drawSpaced(ctx, STR.msg, PAD + msgPadX + 6, msgY + 44, 1.4, 'left');
 
-    ctx.fillStyle = '#16243A';
-    ctx.font = font(500, 34, FONT_SERIF);
-    for (var k = 0; k < msgLines.length; k++) {
-      ctx.fillText(msgLines[k], PAD + msgPadX + 6, msgY + 96 + k * 52);
+      ctx.fillStyle = '#16243A';
+      ctx.font = font(500, 34, SERIF);
+      for (var k = 0; k < msgLines.length; k++) {
+        ctx.fillText(msgLines[k], PAD + msgPadX + 6, msgY + 96 + k * lineH);
+      }
+    } else {
+      var mrx = PAD + msgW - msgPadX - 6;
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#A9803A';
+      ctx.font = font(600, 25, SANS);
+      ctx.fillText(STR.msg, mrx, msgY + 44);
+
+      ctx.fillStyle = '#16243A';
+      ctx.font = font(500, 34, SERIF);
+      for (var k2 = 0; k2 < msgLines.length; k2++) {
+        ctx.fillText(msgLines[k2], mrx, msgY + 96 + k2 * lineH);
+      }
+      ctx.direction = 'ltr';
+      ctx.textAlign = 'left';
     }
 
     ctx.fillStyle = 'rgba(146,141,124,.95)';
-    ctx.font = font(400, 24, FONT_SANS);
+    ctx.font = font(400, 24, SANS);
     ctx.textAlign = 'center';
-    ctx.fillText('MCVC 2027 · ICN → IAD   |   powereduc-kr.github.io/mcvc/boarding', W / 2, footY);
+    ctx.fillText(STR.footer, W / 2, footY);
     ctx.textAlign = 'left';
 
     return cv;
@@ -432,12 +688,12 @@
   }
 
   function summaryText(st, no) {
-    return '[MCVC 가상 보딩패스]\n'
-      + '탑승객: ' + (st.name || '이름 미입력') + '\n'
-      + '희망 시즌: ' + st.season + (st.school ? ' / ' + st.school : '') + '\n'
-      + '보딩패스 번호: ' + no + '\n'
-      + '한마디: ' + st.message + '\n\n'
-      + '발급 페이지: ' + PASS_URL;
+    return STR.summaryTitle + '\n'
+      + STR.summaryPassenger + ': ' + (st.name || STR.summaryNoName) + '\n'
+      + STR.summarySeason + ': ' + st.season + (st.school ? ' / ' + st.school : '') + '\n'
+      + STR.summaryNo + ': ' + no + '\n'
+      + STR.summaryMsg + ': ' + st.message + '\n\n'
+      + STR.summaryUrl + ': ' + PASS_URL;
   }
 
   function copyText(text, done) {
@@ -470,6 +726,7 @@
   function init(root, opts) {
     opts = opts || {};
     root = root || document;
+    STR = mergeStr(opts.strings);
 
     function q(id) { return root.querySelector('#' + id); }
 
@@ -507,7 +764,7 @@
       for (var i = 0; i < el.seasons.length; i++) {
         if (el.seasons[i].checked) return el.seasons[i].value;
       }
-      return DEFAULT_SEASON;
+      return STR.defaultSeason;
     }
 
     function readState() {
@@ -518,7 +775,7 @@
         name: name,
         season: seasonValue(),
         school: school,
-        message: msg || DEFAULT_MSG,
+        message: msg || STR.defaultMsg,
         hasMessage: !!msg
       };
     }
@@ -545,7 +802,7 @@
       var st = readState();
 
       if (el.nameOut) {
-        el.nameOut.textContent = st.name || NAME_HINT;
+        el.nameOut.textContent = st.name || STR.nameHint;
         el.nameOut.classList.toggle('is-empty', !st.name);
       }
       if (el.seasonOut) el.seasonOut.textContent = st.season;
@@ -598,8 +855,8 @@
           el.nameIn.classList.add('is-error');
           el.nameIn.focus();
         }
-        toast('탑승객 이름을 먼저 입력해 주세요.');
-        announce('탑승객 이름을 먼저 입력해 주세요.');
+        toast(STR.tNeedName);
+        announce(STR.tNeedName);
         return;
       }
       if (el.nameIn) el.nameIn.classList.remove('is-error');
@@ -609,27 +866,27 @@
       try {
         cv = drawTicket(st, no);
       } catch (e) {
-        toast('이미지를 만들지 못했어요. 화면을 캡처해 주세요.');
+        toast(STR.tImgFail);
         return;
       }
 
       function finish(blob) {
         if (!blob) {
-          toast('이미지를 만들지 못했어요. 화면을 캡처해 주세요.');
+          toast(STR.tImgFail);
           return;
         }
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
         a.href = url;
-        a.download = 'MCVC_보딩패스_' + safeFileName(st.name) + '.png';
+        a.download = STR.filePrefix + safeFileName(st.name) + '.png';
         document.body.appendChild(a);
         a.click();
         setTimeout(function () {
           URL.revokeObjectURL(url);
           a.remove();
         }, 2000);
-        toast('보딩패스 이미지를 저장했어요. 가족·친구에게 보내 보세요!');
-        announce('보딩패스 이미지를 저장했습니다.');
+        toast(STR.tSaved);
+        announce(STR.aSaved);
       }
 
       try {
@@ -639,13 +896,13 @@
           var data = cv.toDataURL('image/png');
           var link = document.createElement('a');
           link.href = data;
-          link.download = 'MCVC_보딩패스_' + safeFileName(st.name) + '.png';
+          link.download = STR.filePrefix + safeFileName(st.name) + '.png';
           document.body.appendChild(link);
           link.click();
           link.remove();
-          toast('보딩패스 이미지를 저장했어요.');
+          toast(STR.tSavedShort);
         } catch (e2) {
-          toast('이미지를 저장할 수 없어요. 화면을 캡처해 주세요.');
+          toast(STR.tCantSave);
         }
       }
     }
@@ -660,14 +917,14 @@
             el.nameIn.classList.add('is-error');
             el.nameIn.focus();
           }
-          toast('탑승객 이름을 입력하면 보딩패스가 완성됩니다.');
+          toast(STR.tEnterName);
           return;
         }
         if (el.nameIn) el.nameIn.classList.remove('is-error');
         markIssued();
         scrollToTicket();
-        toast(st.name + ' 님의 보딩패스가 발급되었습니다 ✈');
-        announce(st.name + ' 님의 보딩패스가 발급되었습니다.');
+        toast(STR.tIssuedPre + st.name + STR.tIssuedPost);
+        announce(STR.aIssuedPre + st.name + STR.aIssuedPost);
       });
     }
 
@@ -701,13 +958,13 @@
       el.talk.addEventListener('click', function () {
         var st = update();
         if (!st.name) {
-          toast('이름을 입력하면 발급 정보가 함께 복사됩니다.');
+          toast(STR.tNameForCopy);
         }
         copyText(summaryText(st, passNumber(st)), function (ok) {
           if (ok) {
-            toast('발급 정보를 복사했어요. 톡톡 상담창에 붙여넣어 주세요.');
+            toast(STR.tCopied);
           } else if (st.name) {
-            toast('복사는 막혔지만 상담창은 열립니다. 이름만 알려 주세요.');
+            toast(STR.tCopyBlocked);
           }
         });
       });
@@ -724,13 +981,13 @@
         update();
         el.form.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
         setTimeout(function () { if (el.nameIn) el.nameIn.focus({ preventScroll: true }); }, reduceMotion ? 0 : 400);
-        toast('입력한 내용을 지웠습니다. 처음부터 다시 만들어 보세요.');
+        toast(STR.tReset);
       });
     }
 
     if (document.fonts && document.fonts.load) {
-      document.fonts.load('600 66px "Noto Serif KR"');
-      document.fonts.load('500 36px "Noto Sans KR"');
+      document.fonts.load('600 66px ' + (STR.fontSerif || FONT_SERIF));
+      document.fonts.load('500 36px ' + (STR.fontSans || FONT_SANS));
     }
 
     // 기본 데모 티켓: 이름이 비어 있으면 FUTURE MD로 완성된 상태에서 시작

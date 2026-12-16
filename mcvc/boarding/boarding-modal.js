@@ -12,7 +12,7 @@
   var panel = modal.querySelector('.bp-modal-panel');
   var modalBody = document.getElementById('bpModalBody');
   // 모달 전체를 범위로 잡아 본문·하단 고정 버튼·토스트를 모두 찾는다
-  var api = window.PECBoardingPass ? window.PECBoardingPass.init(modal, { demo: true }) : null;
+  var api = window.PECBoardingPass ? window.PECBoardingPass.init(modal, { demo: true, strings: window.PEC_BP_STRINGS || null }) : null;
 
   var isOpen = false;
   var lastFocus = null;
