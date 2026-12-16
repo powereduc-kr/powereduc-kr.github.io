@@ -929,6 +929,58 @@
 .mv-bp-link svg { width: 16px; height: 16px; fill: currentColor; stroke: none; transform: rotate(90deg); flex: 0 0 auto; }
 .mv-bp-link:hover { background: rgba(214, 179, 106, .13); border-color: var(--gold); transform: translateY(-2px); }
 
+/* =========================================================
+   히어로 버튼 — 가상 보딩패스 바로 띄우기 (2026-12-16)
+   네이버 톡톡 바로 아래 · OT 상세보기 바로 위 배치 + 골드 깜빵입
+   ========================================================= */
+.mv-page .btn-bp-blink {
+  position: relative;
+  color: var(--gold-light);
+  border-color: rgba(214, 179, 106, .6);
+  background-color: rgba(4, 16, 31, .55);
+  background-image: radial-gradient(130% 170% at 50% -40%, rgba(214, 179, 106, .22), transparent 62%);
+  animation: bpBlink 1.5s ease-in-out infinite;
+}
+.mv-page .btn-bp-blink svg.bp-plane {
+  width: 18px; height: 18px;
+  fill: currentColor; stroke: none;
+  transform: rotate(90deg);
+  flex: 0 0 auto;
+  animation: bpBlinkIcon 1.5s ease-in-out infinite;
+}
+.mv-page .btn-bp-blink span { animation: bpBlinkText 1.5s ease-in-out infinite; }
+.mv-page .btn-bp-blink b { font-weight: 700; color: #F3E2B8; }
+.mv-page .btn-bp-blink:hover {
+  animation-play-state: paused;
+  background-color: rgba(214, 179, 106, .18);
+  border-color: var(--gold);
+}
+
+@keyframes bpBlink {
+  0%, 100% {
+    border-color: rgba(214, 179, 106, .5);
+    box-shadow: 0 0 0 0 rgba(214, 179, 106, 0), 0 10px 26px -20px rgba(214, 179, 106, .35);
+    background-color: rgba(4, 16, 31, .55);
+  }
+  50% {
+    border-color: #EBD8A6;
+    box-shadow: 0 0 0 4px rgba(214, 179, 106, .18), 0 16px 34px -18px rgba(214, 179, 106, .72);
+    background-color: rgba(214, 179, 106, .16);
+  }
+}
+@keyframes bpBlinkIcon {
+  0%, 100% { transform: rotate(90deg) scale(1); opacity: .82; }
+  50% { transform: rotate(90deg) scale(1.16); opacity: 1; }
+}
+@keyframes bpBlinkText {
+  0%, 100% { text-shadow: 0 0 0 rgba(214, 179, 106, 0); }
+  50% { text-shadow: 0 0 14px rgba(214, 179, 106, .55); }
+}
+
+@media (max-width: 560px) {
+  .mv-page .btn-bp-blink span { animation: none; }
+}
+
 .mv-link-card.is-boarding {
   grid-column: 1 / -1;
   display: grid;
