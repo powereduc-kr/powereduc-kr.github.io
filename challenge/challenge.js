@@ -49,6 +49,7 @@
   var smsGreetEl = document.getElementById('smsChipsGreet');
   var smsSubjectEl = document.getElementById('smsChipsSubject');
   var smsPlanEl = document.getElementById('smsChipsPlan');
+  var smsLinkEl = document.getElementById('smsChipsLink');
   var smsTailEl = document.getElementById('smsTail');
   var smsTextEl = document.getElementById('smsText');
   var smsCopyEl = document.getElementById('smsCopy');
@@ -378,7 +379,7 @@
   }
 
   /* =========================================================
-     문자 예시 블록 (① 인사말 · ② 과목 장점 · ③ 학사일정 제안)
+     문자 예시 블록 (① 인사말 · ② 과목 장점 · ③ 학사일정 제안 · ④ 공식 링크)
      금지어: '10분' '바쁘시겠지만' '잡아드리면' '무료체험' 'AI가 자동으로' '성공사례'
      ========================================================= */
   var SMS_HEAD = '안녕하세요 원장님, 파워교육컨설팅 김미경 대표입니다.';
@@ -406,17 +407,38 @@
       { id: 'p_test', chip: '입학테스트·진단 세팅', text: '입학테스트와 진단을 먼저 세팅해 두시면 반 편성과 학부모 상담이 한 번에 정리됩니다.' },
       { id: 'p_trans', chip: '예비중·예비고 전환기 준비', text: '예비중·예비고 전환기 학생은 지금 잡아 두면 새 학기 상담이 수월합니다.' },
       { id: 'p_one', chip: '1:1 원내 맞춤 상담', text: '원내에서 1:1 상담으로 진행하실 수 있게 자료와 진행안을 함께 준비해 드리겠습니다.' }
+    ],
+    /* 공식 링크 — 고르면 마무리 멘트 바로 위에 "라벨: 주소"로 한 줄씩 들어간다.
+       블로그 대표글은 hub/feed.json에서 제목·주소를 확인한 것만 넣는다. */
+    link: [
+      { id: 'l_home', chip: '공식 홈페이지', text: '공식 홈페이지: https://powereduc-kr.github.io/' },
+      { id: 'l_blog', chip: '네이버 블로그', text: '네이버 블로그: https://blog.naver.com/neatwibest' },
+      { id: 'l_youtube', chip: '유튜브', text: '유튜브: https://www.youtube.com/@powereduc' },
+      { id: 'l_insta', chip: '인스타그램', text: '인스타그램: https://www.instagram.com/poweredu.c/' },
+      { id: 'l_store', chip: '스마트스토어', text: '스마트스토어: https://smartstore.naver.com/powereduc' },
+      { id: 'l_map1', chip: '지도·압구정점', text: '압구정점 위치: https://map.naver.com/p/entry/place/1514293863' },
+      { id: 'l_map2', chip: '지도·용산점', text: '용산점 위치: https://map.naver.com/p/entry/place/1189766154' },
+      { id: 'l_tosel', chip: '토셀 지정기관(ALX238)', text: '토셀 지정기관 신청: https://tosel.org/lab?code=ALX238' },
+      { id: 'l_mcvc', chip: '1st MCVC', text: '1st MCVC 의료계 비전투어: https://powereduc-kr.github.io/mcvc/' },
+      { id: 'l_readai', chip: '리드AI 역량평가', text: '리드AI 문해력 역량평가 신청: https://tinyurl.com/2xjlkrkg' },
+      { id: 'l_post_math', chip: '블로그·매쓰프로', text: '매쓰프로 이야기: https://blog.naver.com/neatwibest/224486876768' },
+      { id: 'l_post_hdogam', chip: '블로그·훈련도감', text: '훈련도감 이야기: https://blog.naver.com/neatwibest/224487225371' },
+      { id: 'l_post_eng', chip: '블로그·삼육잉글랩', text: '삼육잉글랩 이야기: https://blog.naver.com/neatwibest/224494901817' },
+      { id: 'l_post_readai', chip: '블로그·리드AI', text: '리드AI 이야기: https://blog.naver.com/neatwibest/224505397745' },
+      { id: 'l_post_olta', chip: '블로그·올타과학', text: '올타실험과학 이야기: https://blog.naver.com/neatwibest/224392049293' },
+      { id: 'l_post_hak', chip: '블로그·학쫑프로', text: '학쫑프로 이야기: https://blog.naver.com/neatwibest/224286625227' }
     ]
   };
 
-  var smsSel = { greet: {}, subject: {}, plan: {} };
+  var smsSel = { greet: {}, subject: {}, plan: {}, link: {} };
+  var SMS_GROUPS = ['greet', 'subject', 'plan', 'link'];
   var smsTailOn = true;
   var smsEdited = false;
   var smsLast = '';
 
   function smsSelectedCount() {
     var n = 0;
-    ['greet', 'subject', 'plan'].forEach(function (g) {
+    SMS_GROUPS.forEach(function (g) {
       SMS_BLOCKS[g].forEach(function (b) { if (smsSel[g][b.id]) n++; });
     });
     return n;
@@ -424,7 +446,7 @@
 
   function smsCompose() {
     var lines = [SMS_HEAD];
-    ['greet', 'subject', 'plan'].forEach(function (g) {
+    SMS_GROUPS.forEach(function (g) {
       SMS_BLOCKS[g].forEach(function (b) {
         if (smsSel[g][b.id]) lines.push(b.text);
       });
@@ -468,7 +490,7 @@
   }
 
   function renderSmsChips() {
-    var pairs = [['greet', smsGreetEl], ['subject', smsSubjectEl], ['plan', smsPlanEl]];
+    var pairs = [['greet', smsGreetEl], ['subject', smsSubjectEl], ['plan', smsPlanEl], ['link', smsLinkEl]];
     pairs.forEach(function (pair) {
       var group = pair[0], host = pair[1];
       if (!host) return;
@@ -490,7 +512,7 @@
   }
 
   function resetSms() {
-    smsSel = { greet: {}, subject: {}, plan: {} };
+    smsSel = { greet: {}, subject: {}, plan: {}, link: {} };
     smsTailOn = true;
     if (smsTailEl) smsTailEl.checked = true;
     var nodes = document.querySelectorAll('.ch-sms-chip');
