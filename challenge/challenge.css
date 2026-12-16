@@ -280,6 +280,11 @@
 .ch-sms-reset:hover { background: rgba(214, 179, 106, .17); border-color: rgba(214, 179, 106, .6); }
 .ch-sms-count { margin: 0; font-size: .68rem; line-height: 1.5; color: rgba(250, 248, 243, .45); }
 .ch-sms-count.is-warn { color: #E7A08F; }
+.ch-sms-note {
+  margin: 0; font-size: .68rem; line-height: 1.6;
+  color: rgba(250, 248, 243, .42); word-break: keep-all;
+}
+.ch-sms-note b { font-weight: 600; color: rgba(231, 207, 156, .85); }
 
 /* =========================================================
    필터 — 지역(1·2차 · 구) · 일자 기간 · 미완료만

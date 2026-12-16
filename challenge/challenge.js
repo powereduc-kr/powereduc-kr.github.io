@@ -138,8 +138,11 @@
     return 'tel:' + String(phone || '').replace(/[^0-9+]/g, '');
   }
 
-  function smsHref(phone) {
-    return 'sms:' + String(phone || '').replace(/[^0-9]/g, '');
+  function smsHref(phone, body) {
+    var base = 'sms:' + String(phone || '').replace(/[^0-9]/g, '');
+    var text = String(body == null ? '' : body);
+    if (!text) return base;
+    return base + '?body=' + encodeURIComponent(text);
   }
 
   function readJSON(key) {
@@ -386,10 +389,10 @@
      ========================================================= */
   var SMS_HEAD = '안녕하세요 원장님, 파워교육컨설팅 김미경 대표입니다.';
   var SMS_TAIL = '전화로도 설명가능하니 편히 문의주셔요.\n파워교육컨설팅 김미경 대표 (010-6325-2769)';
-  /* 광고성 문자 표기 — 문자나라 광고규정: 맨 앞 '(광고)', 발신자 명칭·연락처, 무료수신거부 번호. */
+  /* 개인 폰 발송 기준 — 광고성 문자는 맨 앞 '(광고)', 발신자 명칭·연락처,
+     수신거부는 080 번호 없이 '답장'으로 안내한다. */
   var SMS_AD = '(광고) ';
-  var SMS_OPTOUT = '무료수신거부: 080-000-0000';
-  var SMS_OPTOUT_HOLD = '080-000-0000';
+  var SMS_OPTOUT = '수신 원치 않으시면 답장 부탁드립니다.';
   var SMS_BANNED = ['10분', '바쁘시겠지만', '잡아드리면', '무료체험', 'AI가 자동으로', '성공사례'];
 
   var SMS_BLOCKS = {
@@ -483,12 +486,9 @@
     var bits = [value.replace(/\s/g, '').length + '자'];
     bits.push(smsSelectedCount() ? '블록 ' + smsSelectedCount() + '개 선택' : '블록 선택 없음');
     if (value.length > 90) bits.push('90자 초과 · 장문 문자(MMS)로 발송됩니다');
-    var hold = value.indexOf(SMS_OPTOUT_HOLD) > -1;
-    smsCountEl.classList.toggle('is-warn', bad.length > 0 || hold);
+    smsCountEl.classList.toggle('is-warn', bad.length > 0);
     if (bad.length) {
       smsCountEl.textContent = '⚠ ' + bits.join(' · ') + ' — ‘' + bad[0] + '’ 표현은 빼 주세요.';
-    } else if (hold) {
-      smsCountEl.textContent = '⚠ ' + bits.join(' · ') + ' — 무료수신거부 번호(' + SMS_OPTOUT_HOLD + ')를 실제 080 번호로 바꿔 주세요.';
     } else {
       smsCountEl.textContent = bits.join(' · ');
     }
@@ -914,7 +914,13 @@
 
     var smsBtn = el('a', 'ch-act ch-act-sms', '💬 문자');
     smsBtn.href = smsHref(card.phone);
-    smsBtn.setAttribute('aria-label', (card.name || '') + ' 문자 앱 열기');
+    smsBtn.setAttribute('aria-label', (card.name || '') + ' 문자 앱 열기 (문자 예시 문구 함께 담기)');
+    /* 누르는 순간 첨삭창의 문구를 sms:?body= 에 담아 문자 앱을 연다.
+       문구가 비어 있으면 번호만 담아 연다. */
+    smsBtn.addEventListener('click', function () {
+      var body = smsTextEl ? smsTextEl.value : '';
+      smsBtn.href = smsHref(card.phone, body);
+    });
     acts.appendChild(smsBtn);
 
     var smsChk = el('button', 'ch-act ch-chk ch-chk-sms', '✓ 문자');
