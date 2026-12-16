@@ -2575,3 +2575,41 @@ body.is-pwa-open { overflow: hidden; }
   .pwa-sheet-title { font-size: 1.1rem; }
   .pwa-sheet-lead, .pwa-steps p { font-size: .8rem; }
 }
+
+/* =========================================================
+   모바일 상단 바 언어 전환 (KR | EN | HE) — /en/ · /he/ 페이지
+   데스크톱에서는 드로어/헤더의 전환만 쓰고, 좁은 화면에서만 칩으로 보인다.
+   ========================================================= */
+.header-lang { display: none; }
+
+@media (max-width: 900px) {
+  .header-lang {
+    display: inline-flex; align-items: center; flex: none;
+    margin-inline-start: auto;
+    height: 32px; padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(214, 179, 106, .36);
+    background: rgba(214, 179, 106, .12);
+  }
+  .header-lang .lang-switch { font-size: .68rem; letter-spacing: .06em; }
+  .header-lang .lang-switch .lang-sep { padding: 0 4px; }
+  .header-lang + .nav-toggle { margin-left: 0; }
+}
+
+@media (max-width: 380px) {
+  .header-lang { height: 30px; padding: 0 8px; }
+  .header-lang .lang-switch { font-size: .62rem; letter-spacing: .03em; }
+  .header-lang .lang-switch .lang-sep { padding: 0 3px; }
+}
+
+/* ---------- 영문·히브리어 페이지의 좁은 화면: 언어 칩과 로고가 겹치지 않게 ---------- */
+@media (max-width: 430px) {
+  body.intl .brand { flex: 0 1 auto; min-width: 0; gap: 8px; }
+  body.intl .brand-text { min-width: 0; }
+  body.intl .brand-name {
+    font-size: .82rem; letter-spacing: 0; line-height: 1.16;
+    white-space: normal; overflow: hidden;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+  body.intl .brand-en { display: none; }
+}

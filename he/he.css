@@ -1,0 +1,359 @@
+/* =========================================================
+   Power Education Consulting — Hebrew edition (RTL)
+   Typographic + RTL adjustments on top of ../styles.css
+   (same deep-navy → ivory gradient, gold & ivory palette)
+   ========================================================= */
+
+/* ---------- Hebrew typography ---------- */
+html[lang="he"] body {
+  font-family: "Heebo", "Noto Sans Hebrew", "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: 0;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+/* Hebrew never takes Latin-style letter-spacing */
+html[lang="he"] .hero-title,
+html[lang="he"] .section-head h2,
+html[lang="he"] .quote blockquote,
+html[lang="he"] .pec-core,
+html[lang="he"] .program-col-head h3,
+html[lang="he"] .program-name,
+html[lang="he"] .mcvc-title,
+html[lang="he"] .pm-title,
+html[lang="he"] .pm-block h3,
+html[lang="he"] .pm-benefit h3,
+html[lang="he"] .footer-name,
+html[lang="he"] .about-name,
+html[lang="he"] .global-area h3 {
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+
+html[lang="he"] .hero-title,
+html[lang="he"] .section-head h2,
+html[lang="he"] .quote blockquote,
+html[lang="he"] .pec-core,
+html[lang="he"] .program-col-head h3,
+html[lang="he"] .program-name,
+html[lang="he"] .mcvc-title,
+html[lang="he"] .pm-title,
+html[lang="he"] .footer-name,
+html[lang="he"] .about-name,
+html[lang="he"] .about-quote {
+  font-family: "Frank Ruhl Libre", "Noto Serif Hebrew", "Heebo", "Times New Roman", serif;
+  font-weight: 500;
+}
+
+html[lang="he"] .eyebrow,
+html[lang="he"] .pm-cat,
+html[lang="he"] .pm-benefit-tag,
+html[lang="he"] .global-label,
+html[lang="he"] .brand-en,
+html[lang="he"] .footer-en,
+html[lang="he"] .program-col-head p,
+html[lang="he"] .global-areas-title,
+html[lang="he"] .channels-title {
+  font-family: "Heebo", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: .1em;
+  text-transform: none;
+  font-weight: 600;
+}
+
+/* ---------- headline scale for Hebrew ---------- */
+html[lang="he"] .hero-title {
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  line-height: 1.28;
+}
+html[lang="he"] .hero-lead { font-size: clamp(.98rem, 1.1vw, 1.06rem); line-height: 1.85; }
+html[lang="he"] .hero-sign { letter-spacing: 0; }
+html[lang="he"] .hero-sign .sign-phone { white-space: nowrap; }
+html[lang="he"] .hero-sign .sign-dot { margin: 0 .5em; }
+
+html[lang="he"] .section-head h2 {
+  font-size: clamp(1.75rem, 3.3vw, 2.55rem);
+  line-height: 1.32;
+}
+html[lang="he"] .section-lead { font-size: 1.01rem; line-height: 1.85; }
+
+html[lang="he"] .eyebrow { font-size: .82rem; }
+
+html[lang="he"] .quote blockquote {
+  font-size: clamp(1.3rem, 2.4vw, 1.95rem);
+  line-height: 1.6;
+  font-weight: 400;
+}
+html[lang="he"] .quote figcaption { letter-spacing: 0; }
+
+html[lang="he"] .pec-core { font-size: 1.12rem; font-weight: 600; line-height: 1.6; }
+html[lang="he"] .pec-body { font-size: .95rem; line-height: 1.85; font-weight: 300; }
+html[lang="he"] .pec-card h3 { letter-spacing: .04em; }
+html[lang="he"] .pec-chips li { letter-spacing: .04em; }
+
+html[lang="he"] .program-col-head h3 { font-size: 1.24rem; line-height: 1.35; }
+html[lang="he"] .program-col-head p { font-size: .7rem; letter-spacing: .08em; }
+html[lang="he"] .program-name { font-size: 1.1rem; font-weight: 600; }
+html[lang="he"] .program-desc { font-size: .87rem; line-height: 1.7; font-weight: 300; }
+html[lang="he"] .program-more { letter-spacing: 0; }
+html[lang="he"] .program-note { line-height: 1.95; }
+
+html[lang="he"] .mcvc-badge { letter-spacing: .04em; }
+html[lang="he"] .mcvc-title { font-size: clamp(1.2rem, 1.8vw, 1.45rem); line-height: 1.45; }
+html[lang="he"] .mcvc-desc { font-size: .93rem; line-height: 1.9; font-weight: 300; }
+html[lang="he"] .mcvc-note { margin-top: 10px; font-size: .82rem; color: var(--muted); }
+
+/* ---------- RTL: direction of small decorations ---------- */
+html[dir="rtl"] .pec-card::before { background: linear-gradient(270deg, var(--gold), transparent); }
+html[dir="rtl"] .pec-letter { right: auto; left: 16px; }
+html[dir="rtl"] .featured-mcvc::before { left: auto; right: 0; }
+html[dir="rtl"] .global-card::before { left: auto; right: 0; background: linear-gradient(270deg, var(--gold), rgba(214, 179, 106, .08)); }
+html[dir="rtl"] .pm-block h3::after { background: linear-gradient(270deg, var(--gold), rgba(214, 179, 106, 0)); }
+
+html[dir="rtl"] .skip-link { left: auto; right: 16px; }
+html[dir="rtl"] .skip-link:focus { left: auto; right: 14px; }
+
+/* program row: hover nudge goes the other way in RTL */
+html[dir="rtl"] .program-link:hover .program-more { transform: translateX(-3px); }
+html[dir="rtl"] .program-name em { margin-left: 0; margin-right: 4px; }
+
+/* arrows written LTR must be mirrored */
+html[dir="rtl"] .arw { transform: scaleX(-1); }
+html[dir="rtl"] .mcvc-link:hover svg.arw { transform: scaleX(-1) translateX(-4px); }
+html[dir="rtl"] .global-card:hover .global-cta svg.arw { transform: scaleX(-1) translateX(-5px); }
+html[dir="rtl"] .program-more svg.arw { transition: transform .35s var(--ease); }
+
+/* modal */
+html[dir="rtl"] .pm-x { right: auto; left: 8px; }
+html[dir="rtl"] .pm-head { padding-right: 0; padding-left: 44px; }
+html[dir="rtl"] .pm-points li { padding-left: 0; padding-right: 29px; }
+html[dir="rtl"] .pm-points li::before { left: auto; right: 0; }
+html[dir="rtl"] .pm-benefit {
+  padding: 18px 22px 18px 20px;
+  border-left: 0;
+  border-right: 3px solid var(--gold);
+}
+html[dir="rtl"] .pm-title em { margin-left: 0; margin-right: 4px; }
+html[lang="he"] .pm-cat { font-size: .74rem; letter-spacing: .06em; }
+html[lang="he"] .pm-slogan { line-height: 1.8; }
+html[lang="he"] .pm-points li,
+html[lang="he"] .pm-fit,
+html[lang="he"] .pm-benefit p:last-child { line-height: 1.85; }
+html[lang="he"] .pm-btn { font-size: .9rem; }
+
+/* footer */
+html[lang="he"] .footer-name { font-size: 1.02rem; font-weight: 600; }
+html[lang="he"] .footer-en { font-family: "Heebo", system-ui, sans-serif; letter-spacing: .04em; text-transform: none; }
+html[lang="he"] .footer-copy { letter-spacing: 0; margin-left: 0; }
+html[lang="he"] .footer-info { letter-spacing: 0; }
+
+/* ---------- About the founder ---------- */
+.about {
+  background:
+    radial-gradient(56% 40% at 50% 12%, rgba(214, 179, 106, .1), transparent 72%),
+    linear-gradient(180deg, #EAE6DC 0%, #F1ECE2 40%, #F7F3EA 72%, #FAF8F3 100%);
+  color: var(--ink);
+}
+.about::before { display: none; }
+.about .eyebrow { color: var(--gold-ink); }
+.about .section-lead { color: var(--ink-soft); }
+
+.about-grid {
+  display: grid; grid-template-columns: 1.05fr .95fr; gap: 20px;
+  align-items: stretch;
+}
+.about-card {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 38px 34px 34px;
+  background: linear-gradient(160deg, #FFFFFF 0%, #FDFAF3 64%, #FAF4E8 100%);
+  border: 1px solid rgba(214, 179, 106, .46);
+  border-radius: 2px;
+  box-shadow: 0 30px 60px -46px rgba(8, 20, 38, .38);
+}
+.about-mark {
+  position: absolute; left: 18px; top: -18px;
+  font-family: var(--font-en); font-size: clamp(5rem, 7vw, 7rem); line-height: 1;
+  color: rgba(214, 179, 106, .16); pointer-events: none; user-select: none;
+}
+html[dir="rtl"] .about-mark { left: auto; right: 18px; }
+.about-role {
+  font-size: .76rem; font-weight: 600; letter-spacing: .08em;
+  color: var(--gold-ink); text-transform: none;
+}
+.about-name {
+  font-size: clamp(1.3rem, 1.9vw, 1.55rem);
+  color: var(--navy-ink); line-height: 1.35;
+}
+.about-name em {
+  font-family: var(--font-en); font-style: normal; font-size: .72em;
+  letter-spacing: .06em; color: var(--gold-ink);
+  margin-left: 6px;
+}
+html[dir="rtl"] .about-name em { margin-left: 0; margin-right: 8px; }
+.about-body { font-size: .96rem; font-weight: 300; line-height: 1.9; color: var(--ink-soft); }
+
+.about-card-quote { justify-content: space-between; }
+.about-quote {
+  font-size: clamp(1.16rem, 1.8vw, 1.42rem);
+  line-height: 1.6; color: var(--navy-ink);
+}
+.about-facts {
+  display: flex; flex-direction: column; gap: 0;
+  margin-top: 8px; border-top: 1px solid rgba(8, 20, 38, .1);
+}
+.about-facts li {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+  padding: 9px 0; border-bottom: 1px solid rgba(8, 20, 38, .07);
+  font-size: .88rem;
+}
+.about-facts li:last-child { border-bottom: 0; }
+.about-facts span { color: var(--muted); }
+.about-facts b { font-weight: 600; color: var(--navy-ink); }
+.about-facts a { color: var(--navy-ink); border-bottom: 1px solid rgba(150, 113, 47, .35); }
+.about-facts a:hover { color: var(--gold-ink); }
+
+/* ---------- contact extras ---------- */
+.channels-note { margin-top: 14px; font-size: .82rem; color: var(--muted); }
+
+/* keep phone numbers and e-mails in their own LTR run */
+.num { display: inline-block; direction: ltr; unicode-bidi: isolate; font-variant-numeric: lining-nums tabular-nums; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1080px) {
+  html[lang="he"] .hero-title { font-size: clamp(1.9rem, 4.3vw, 2.9rem); }
+}
+
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-card { padding: 28px 22px 24px; }
+  html[lang="he"] .hero-title { font-size: clamp(1.8rem, 6.2vw, 2.4rem); }
+  html[lang="he"] .nav-brand b { font-size: .96rem; }
+  html[lang="he"] .nav-brand i { font-size: .64rem; letter-spacing: .04em; }
+}
+
+@media (max-width: 560px) {
+  html[lang="he"] .hero-title { font-size: 1.72rem; line-height: 1.34; }
+  html[lang="he"] .hero-title br { display: none; }
+  html[lang="he"] .hero-sign .sign-phone { display: block; margin-top: 4px; }
+  html[lang="he"] .hero-sign .sign-dot { display: none; }
+  html[lang="he"] .section-head h2 { font-size: 1.62rem; line-height: 1.36; }
+  html[lang="he"] .quote blockquote { font-size: 1.16rem; line-height: 1.62; }
+  html[lang="he"] .program-name { font-size: 1.02rem; }
+  html[lang="he"] .about-quote { font-size: 1.08rem; }
+  html[dir="rtl"] .pm-head { padding-left: 38px; }
+}
+
+/* =========================================================
+   Global Partnership & Inquiry (RTL · Hebrew edition)
+   같은 섹션 스타일이 en/en.css에만 있어서 /he/에서도 필요하다
+   ========================================================= */
+.global {
+  background:
+    radial-gradient(58% 44% at 50% 22%, rgba(214, 179, 106, .13), transparent 72%),
+    linear-gradient(180deg, #EAE6DC 0%, #F0EBE1 38%, #F6F2E9 70%, #FAF8F3 100%);
+  color: var(--ink);
+}
+.global::before { display: none; }
+.global .wrap { position: relative; z-index: 1; }
+.global .eyebrow { color: var(--gold-ink); }
+.global .section-lead { color: var(--ink-soft); }
+
+.global-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.global-card {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 9px;
+  padding: 38px 34px 0;
+  background: linear-gradient(160deg, #FFFFFF 0%, #FDFAF3 64%, #FAF4E8 100%);
+  border: 1px solid rgba(214, 179, 106, .46);
+  border-radius: 2px;
+  box-shadow: 0 30px 60px -46px rgba(8, 20, 38, .38);
+  transition: transform .5s var(--ease), border-color .5s var(--ease), box-shadow .5s var(--ease);
+}
+.global-card::before {
+  content: ""; position: absolute; right: 0; top: 0; height: 2px; width: 100%;
+  background: linear-gradient(270deg, var(--gold), rgba(214, 179, 106, .08));
+}
+.global-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(214, 179, 106, .7);
+  box-shadow: 0 36px 70px -48px rgba(8, 20, 38, .45);
+}
+.global-label {
+  font-family: "Heebo", system-ui, sans-serif; font-size: .78rem; font-weight: 600;
+  letter-spacing: .08em; color: var(--gold-ink);
+}
+.global-value {
+  font-family: var(--font-en); font-size: clamp(1.7rem, 2.9vw, 2.15rem);
+  font-weight: 600; letter-spacing: .01em; line-height: 1.2;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  color: var(--navy-ink); direction: ltr; unicode-bidi: isolate;
+}
+.global-value.email {
+  font-family: var(--font-sans); font-weight: 500;
+  font-size: clamp(1.12rem, 2vw, 1.45rem); letter-spacing: .01em;
+  overflow-wrap: anywhere;
+}
+.global-hint { font-size: .88rem; line-height: 1.75; color: var(--muted); font-weight: 300; }
+.global-cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: auto; padding: 18px 0;
+  border-top: 1px solid rgba(8, 20, 38, .1);
+  font-size: .9rem; letter-spacing: 0; color: var(--navy-ink);
+  transition: color .3s var(--ease);
+}
+.global-cta svg { width: 19px; height: 19px; transition: transform .35s var(--ease); }
+.global-card:hover .global-cta { color: var(--gold-ink); }
+.global-card:hover .global-cta svg { transform: translateX(5px); }
+
+.global-areas { margin-top: clamp(36px, 4.4vw, 56px); }
+.global-areas-title {
+  text-align: center;
+  font-family: "Heebo", system-ui, sans-serif; font-size: .8rem; font-weight: 600;
+  letter-spacing: .1em; color: var(--muted);
+}
+.global-area-list {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  margin-top: 24px;
+}
+.global-area {
+  padding: 28px 26px;
+  background: rgba(255, 255, 255, .74);
+  border: 1px solid rgba(8, 20, 38, .09);
+  border-radius: 2px;
+  transition: background .4s var(--ease), border-color .4s var(--ease), transform .4s var(--ease);
+}
+.global-area:hover { background: #FFFFFF; border-color: rgba(214, 179, 106, .5); transform: translateY(-3px); }
+.global-area h3 {
+  font-family: "Frank Ruhl Libre", "Noto Serif Hebrew", serif;
+  font-size: 1.24rem; font-weight: 600; color: var(--navy-ink); line-height: 1.35;
+}
+.global-area p { margin-top: 10px; font-size: .9rem; line-height: 1.8; color: var(--ink-soft); font-weight: 300; }
+
+.global-note {
+  max-width: 780px; margin: clamp(28px, 3.6vw, 40px) auto 0;
+  text-align: center; font-size: .9rem; line-height: 1.9;
+  color: var(--ink-soft); font-weight: 300;
+}
+
+@media (max-width: 900px) {
+  .global-grid, .global-area-list { grid-template-columns: 1fr; }
+  .global-card { padding: 30px 24px 0; }
+  .global-area-list { gap: 14px; }
+}
+
+@media (max-width: 560px) {
+  .global-value { font-size: 1.6rem; }
+  .global-value.email { font-size: 1.05rem; }
+}
+
+/* 5P · 5E · 5C 키워드는 영어 단어라 왼쪽→오른쪽 순서로 읽혀야 한다 */
+html[dir="rtl"] .pec-chips { direction: ltr; }
+html[dir="rtl"] .footer-info, html[dir="rtl"] .channel-list { direction: rtl; }
+
+/* LTR로 표기한 번호·메일이 카드 안에서 왼쪽으로 붙지 않게(라벨과 같은 오른쪽 정렬) */
+html[dir="rtl"] .global-value,
+html[dir="rtl"] .contact-value[dir="ltr"],
+html[dir="rtl"] .about-facts b { text-align: right; }
