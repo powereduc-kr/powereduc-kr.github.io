@@ -100,6 +100,22 @@
    "href": "files/common/파워교육컨설팅_교육철학_BGM.mp3"
   },
   {
+   "category": "hunryeon",
+   "role": "guest",
+   "type": "PDF",
+   "title": "훈련도감 입학테스트 성적표 샘플",
+   "desc": "기본과정 35문항 정오표 · 영역·유형별 성취도 분석 — 2p · 123KB",
+   "href": "files/hunryeon/훈련도감_입학테스트_성적표_샘플.pdf"
+  },
+  {
+   "category": "hunryeon",
+   "role": "guest",
+   "type": "PDF",
+   "title": "훈련도감 정기평가 성적표 샘플",
+   "desc": "실버 4회 정기평가 · 유형별 성취도 차트·문항 채점표·클리닉 우선순위 — 2p · 285KB",
+   "href": "files/hunryeon/훈련도감_정기평가_성적표_샘플.pdf"
+  },
+  {
    "category": "tosel",
    "role": "guest",
    "type": "JPG",

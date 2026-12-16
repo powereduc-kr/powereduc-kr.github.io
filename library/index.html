@@ -149,6 +149,7 @@
             <button class="lb-tab is-on" type="button" role="tab" aria-selected="true" data-filter="all">전체</button>
             <button class="lb-tab" type="button" role="tab" aria-selected="false" data-filter="common" data-admin-only hidden>공통 자산</button>
             <button class="lb-tab" type="button" role="tab" aria-selected="false" data-filter="tosel">TOSEL</button>
+            <button class="lb-tab" type="button" role="tab" aria-selected="false" data-filter="hunryeon">훈련도감</button>
             <button class="lb-tab" type="button" role="tab" aria-selected="false" data-filter="mcvc">1st MCVC</button>
           </div>
 
@@ -305,6 +306,15 @@
               <div class="lb-grid" data-grid="tosel"></div>
             </section>
 
+            <!-- 📁 브랜드 · 훈련도감 -->
+            <section class="lb-group" data-cat="hunryeon" aria-labelledby="grpHunryeonTitle" hidden>
+              <header class="lb-group-head">
+                <h3 class="lb-group-title" id="grpHunryeonTitle"><span class="lb-folder-ico" aria-hidden="true">📁</span> 브랜드 · 훈련도감</h3>
+                <p class="lb-group-desc">입학테스트·정기평가 성적표 샘플 — 원장님·학부모 상담용 결과지 견본</p>
+              </header>
+              <div class="lb-grid" data-grid="hunryeon"></div>
+            </section>
+
             <!-- 📁 브랜드 · 1st MCVC -->
             <section class="lb-group" data-cat="mcvc" aria-labelledby="grpMcvcTitle" hidden>
               <header class="lb-group-head">
@@ -322,7 +332,7 @@
         <!--
           ▸ 자료 카드는 scripts/library_items.json 에 적고
             `python3 scripts/library_payload.py set scripts/library_items.json` 으로 library.js 의 DATA 를 다시 씁니다.
-            각 항목의 category(common·tosel·mcvc)와 role(admin·guest)이 폴더 분류와 공개 범위를 정합니다.
+            각 항목의 category(common·tosel·mcvc·hunryeon)와 role(admin·guest)이 폴더 분류와 공개 범위를 정합니다.
             (주소를 HTML 소스에 그대로 두지 않기 위해 카드 정보도 같은 방식으로 감싸서 보관합니다.)
         -->
 
@@ -330,7 +340,7 @@
         <section class="lb-guide">
           <h2><span>How to use</span>자료실 사용 안내</h2>
           <ol class="lb-steps">
-            <li><span class="lb-num">1</span><span>위의 <b>폴더 탭</b>(전체 · TOSEL · 1st MCVC)에서 찾는 분류를 고르면 해당 자료만 모여 보입니다.</span></li>
+            <li><span class="lb-num">1</span><span>위의 <b>폴더 탭</b>(전체 · TOSEL · 훈련도감 · 1st MCVC)에서 찾는 분류를 고르면 해당 자료만 모여 보입니다.</span></li>
             <li><span class="lb-num">2</span><span><b>자료 카드</b>를 누르면 새 창에서 바로 열리거나 내려받아집니다. 폰에서는 PDF·이미지가 바로 열리고, 엑셀·한글 파일은 내려받아 열어 주세요.</span></li>
             <li class="lb-step-admin" hidden><span class="lb-num">3</span><span><b>공통 자산</b>은 관리자 비밀번호로 입장했을 때만 보입니다. 그 안에서 <b>블로그 글 · 도전코너 · 검토 사이트 · 기타</b>(로고 원본·명함·스티커 인쇄용·드라이브·ERP·웹하드) 탭으로 바로 나눠 보고, 인쇄소에 넘길 때는 <b>PDF 인쇄용</b> 파일을 그대로 전달해 주세요.</span></li>
             <li class="lb-step-guest"><span class="lb-num">3</span><span>원장님·선생님용 <b>게스트</b> 입장에서는 수업·상담에 필요한 브랜드 자료만 보입니다. 필요한 자료가 없으면 대표님께 요청해 주세요.</span></li>
@@ -389,6 +399,6 @@
   </div>
 </footer>
 
-<script src="library.js?v=20261215a"></script>
+<script src="library.js?v=20261216a"></script>
 </body>
 </html>
