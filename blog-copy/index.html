@@ -270,7 +270,7 @@
         </div>
         <p class="long-note">자동 복사가 안 되면 위 본문을 손가락으로 길게 눌러 <b>전체 선택 → 복사</b>한 뒤 네이버 블로그에 붙여 넣으셔도 같은 서식으로 들어갑니다.</p>
       </section>
-      <section class="panel" id="panel-1" data-num="1" role="tabpanel" aria-labelledby="tab-1">
+      <section class="panel" id="panel-1" data-num="1" role="tabpanel" aria-labelledby="tab-1" hidden>
         <div class="panel-top">
           <span class="badge">제 1편</span>
           <span class="panel-label">2028 권장과목</span>
@@ -986,6 +986,7 @@
     selectPanel(Number(sec.dataset.num));
     sec.scrollIntoView({ block: "start" });
   }
+  selectPanel(current);
   panelFromHash();
   window.addEventListener("hashchange", panelFromHash);
 
