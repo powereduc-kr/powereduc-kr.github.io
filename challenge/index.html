@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="../styles.css?v=20261210d">
-<link rel="stylesheet" href="challenge.css?v=20261212e">
+<link rel="stylesheet" href="challenge.css?v=20261216c">
 </head>
 <body class="ch-page">
 
@@ -55,7 +55,7 @@
     </div>
     <p class="ch-eyebrow">Representative Access</p>
     <h1 id="lockTitle">오늘의 도전코너</h1>
-    <p class="ch-lede">대표님 전용 오늘의 연락 순서와 원장님 안내 문자를 모아 둔 비공개 공간입니다.<br>비밀번호를 입력해 주세요.</p>
+    <p class="ch-lede">대표님 전용 오늘의 연락 순서와 원장님께 보낼 문자 예시를 모아 둔 비공개 공간입니다.<br>비밀번호를 입력해 주세요.</p>
 
     <form class="ch-form" id="lockForm" novalidate>
       <div class="ch-field">
@@ -88,7 +88,51 @@
       </p>
     </div>
 
-    <nav class="ch-tabs" id="tabs" role="tablist" aria-label="과목·브랜드 선택"></nav>
+    <!-- ============ 📋 문자 예시 선택함 (블록 조합 + 첨삭) ============ -->
+    <section class="ch-sms" aria-labelledby="smsSumTitle">
+      <details class="ch-sms-details" id="smsDetails" open>
+        <summary class="ch-sms-sum">
+          <span class="ch-sms-ico" aria-hidden="true">📋</span>
+          <span class="ch-sms-sumtext">
+            <b id="smsSumTitle">문자 예시 선택함</b>
+            <i>블록을 골라 조합 → 직접 첨삭 → 복사</i>
+          </span>
+          <span class="ch-sms-caret" aria-hidden="true">▾</span>
+        </summary>
+
+        <div class="ch-sms-body">
+          <div class="ch-sms-group">
+            <p class="ch-sms-label"><b>①</b> 시즌성 인사말</p>
+            <div class="ch-sms-chips" id="smsChipsGreet" role="group" aria-label="시즌성 인사말"></div>
+          </div>
+
+          <div class="ch-sms-group">
+            <p class="ch-sms-label"><b>②</b> 과목별 장점 <span>여러 개 선택 가능</span></p>
+            <div class="ch-sms-chips" id="smsChipsSubject" role="group" aria-label="과목별 장점"></div>
+          </div>
+
+          <div class="ch-sms-group">
+            <p class="ch-sms-label"><b>③</b> 학사일정 기준 제안 <span>여러 개 선택 가능</span></p>
+            <div class="ch-sms-chips" id="smsChipsPlan" role="group" aria-label="학사일정 기준 제안"></div>
+          </div>
+
+          <label class="ch-sms-tail">
+            <input type="checkbox" id="smsTail" checked>
+            <span>마무리 멘트 붙이기 — “전화로도 설명가능하니 편히 문의주셔요.” + 대표 연락처</span>
+          </label>
+
+          <div class="ch-sms-final">
+            <label class="ch-sr" for="smsText">최종 문자 문구 (직접 고칠 수 있습니다)</label>
+            <textarea class="ch-sms-text" id="smsText" rows="7" spellcheck="false" autocapitalize="off" placeholder="위에서 블록을 고르면 문구가 여기에 조합됩니다. 그대로 보내셔도 되고, 직접 고쳐서 보내셔도 됩니다."></textarea>
+            <div class="ch-sms-actions">
+              <button class="ch-sms-copy" id="smsCopy" type="button">📋 최종 문자 복사</button>
+              <button class="ch-sms-reset" id="smsReset" type="button">↺ 선택 초기화</button>
+            </div>
+            <p class="ch-sms-count" id="smsCount" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </details>
+    </section>
 
     <!-- 구별 칩 · 일자 기간 필터 -->
     <div class="ch-filters" id="filters" hidden>
@@ -99,7 +143,10 @@
         <input class="ch-date-input" id="dateTo" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="예: 261231" aria-label="종료일">
         <button class="ch-filter-reset" id="filterReset" type="button">초기화</button>
       </div>
-      <p class="ch-filter-sum" id="filterSum" role="status" aria-live="polite" hidden></p>
+      <div class="ch-filter-foot">
+        <button class="ch-only" id="onlyOpen" type="button" aria-pressed="false">미완료만</button>
+        <p class="ch-filter-sum" id="filterSum" role="status" aria-live="polite" hidden></p>
+      </div>
     </div>
 
     <div class="ch-panels" id="panels"></div>
@@ -121,7 +168,7 @@
 
     <p class="ch-secnote">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 5 6.2v5.3c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6.2z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>
-      <span>전화번호·영업 메모·문자 문구는 암호화되어 보관됩니다. 문자 완료·통화 완료 표시는 서로 따로 이 기기에만 저장되고, 페이지를 새로 열어도 그대로 남습니다.</span>
+      <span>학원 전화번호·영업 메모는 암호화되어 보관됩니다. 문자 예시는 공용 문구라 블록으로 조합해 그대로 쓰시면 됩니다. 문자 완료·통화 완료 표시는 서로 따로 이 기기에만 저장되고, 페이지를 새로 열어도 그대로 남습니다.</span>
     </p>
 
     <div class="ch-actions">
@@ -140,6 +187,6 @@
 
 <div class="ch-toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="challenge.js?v=20261216a"></script>
+<script src="challenge.js?v=20261216c"></script>
 </body>
 </html>
