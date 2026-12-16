@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T07:13:32+09:00",
+ "updated": "2026-12-16T13:13:17+09:00",
  "counts": {
   "blog": 50,
   "youtube": 15,
@@ -75,6 +75,17 @@
   }
  },
  "items": [
+  {
+   "id": "blog-224517329735",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "학원 교습비 기준단가 인상｜우리 동네 학원비는 얼마나 오르나",
+   "url": "https://blog.naver.com/neatwibest/224517329735",
+   "date": "2026-12-16T09:40:00+09:00",
+   "thumb": "",
+   "summary": "학원비가 오른다는 뉴스를 보면 가장 먼저 드는 생각은 \"우리 아이 다니는 학원도 오르나\"입니다. 2026년 12월 3일 광주 동·서부교육지원청이 교습비 기준단가 조정안을 발표하면서 학부모와 원장님 모두 관심이 커졌습니다. 먼저 짚어야 할 것이 있습니다. 기준단가는 학원이 받는 실제 수강료가 아니라, 교육지원청이 교습비가 적정한지 판단하는 기준입니다. 그래서",
+   "tag": "교육소식"
+  },
   {
    "id": "blog-224517360448",
    "type": "blog",
@@ -667,17 +678,6 @@
    "date": "2026-05-14T20:43:32+09:00",
    "thumb": "https://blogthumb.pstatic.net/MjAyNjA1MTRfMTUg/MDAxNzc4NzU5MDExMTcz.GQgDvfOybofFgY1eK30YLnr-VxOv8mnGrrvuoces9KIg.SDdTqBblJ02fC5sT0LWDFEz4wQT9WAcK9UDFbNbfcDEg.PNG/900_1778758637349.png?type=s3",
    "summary": "",
-   "tag": "진로상담"
-  },
-  {
-   "id": "blog-224284578664",
-   "type": "blog",
-   "source": "네이버 블로그",
-   "title": "디지털배지",
-   "url": "https://blog.naver.com/neatwibest/224284578664",
-   "date": "2026-05-13T21:27:18+09:00",
-   "thumb": "https://blogthumb.pstatic.net/MjAyNjA1MTNfMTQ3/MDAxNzc4Njc1MjM2OTE3.WCbooN21LFmvb0dL86vjEJDmD-vtJX6v_mhrrXUhW1sg.q-IA2Gdv2AS8qWO8LYWKhCx-AWeEaaRDkUMx_OWVSUkg.PNG/1778675012927.png?type=s3",
-   "summary": "[언제 어디서나 꺼내보는 나의 커리어 리스트] 그동안 열심히 쌓은 커리어를 인증 배지로 바로 공유합니다. 자세한 활용방법은 문의주시기 바랍니다.",
    "tag": "진로상담"
   },
   {
