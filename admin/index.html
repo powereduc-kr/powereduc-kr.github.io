@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>관리자 전용 원클릭 | 파워교육컨설팅</title>
+<meta name="description" content="파워교육컨설팅 대표님 전용 업무 바로가기 페이지입니다.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="author" content="파워교육컨설팅">
+<meta name="theme-color" content="#081426">
+<meta property="og:site_name" content="파워교육컨설팅">
+<meta property="og:title" content="관리자 전용 원클릭 | 파워교육컨설팅">
+<meta property="og:url" content="https://powereduc-kr.github.io/admin/">
+<meta property="og:locale" content="ko_KR">
+
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../styles.css?v=20261216f">
+<link rel="stylesheet" href="admin.css?v=20261216a">
+</head>
+<body class="ad-page">
+
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<!-- ===================== HEADER ===================== -->
+<header class="ad-header">
+  <div class="wrap ad-header-inner">
+    <a class="ad-brand" href="../" aria-label="파워교육컨설팅 홈페이지로">
+      <img src="../assets/pec-symbol.png" alt="" width="360" height="336" aria-hidden="true">
+      <span>
+        <b>파워교육컨설팅</b>
+        <i>Admin One-Click</i>
+      </span>
+    </a>
+    <div class="ad-tools">
+      <a class="ad-back" href="../" aria-label="홈페이지로">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H6M11 6l-6 6 6 6"/></svg>
+        <span>홈페이지로</span>
+      </a>
+      <button class="ad-lockbtn" id="adLockBtn" type="button" aria-label="다시 잠그기" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8.25 10.5V7.5a3.75 3.75 0 0 1 7.5 0v3"/></svg>
+        <span>잠금</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="ad-main">
+  <div class="ad-panel">
+
+    <!-- ===================== 잠금 화면 ===================== -->
+    <section class="ad-lock" id="adLockPanel" aria-labelledby="adLockTitle">
+      <div class="ad-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8.25 10.5V7.5a3.75 3.75 0 0 1 7.5 0v3"/><path d="M12 14.5v2.5"/></svg>
+      </div>
+      <p class="ad-eyebrow">Admin Access</p>
+      <h1 id="adLockTitle">관리자 전용</h1>
+      <p class="ad-lede">파워교육컨설팅 업무 바로가기를 한곳에 모은<br>대표님 전용 원클릭 페이지입니다.<br>관리자 비밀번호를 입력해 주세요.</p>
+
+      <form class="ad-form" id="adLockForm" novalidate>
+        <div class="ad-field">
+          <label class="sr-only" for="adPw" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">관리자 비밀번호</label>
+          <input class="ad-input" id="adPw" name="pw" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" placeholder="비밀번호" aria-describedby="adLockMsg" required>
+          <button class="ad-submit" id="adLockSubmit" type="submit">열기</button>
+        </div>
+        <p class="ad-msg" id="adLockMsg" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="ad-hint">비밀번호는 자료실 관리자 비밀번호와 같습니다.<br>같은 탭(창)을 닫으면 다시 잠깁니다.</p>
+    </section>
+
+    <!-- ===================== 원클릭 허브 ===================== -->
+    <section class="ad-hub" id="adHub" aria-labelledby="adHubTitle" hidden>
+      <header class="ad-hub-head">
+        <p class="ad-hub-date" id="adToday"></p>
+        <p class="ad-eyebrow">Power Education Consulting · Admin</p>
+        <h1 id="adHubTitle">관리자 전용 원클릭</h1>
+        <p class="ad-hub-sub"><b>김미경 대표님</b>, 오늘 업무를 한 번에 여세요.</p>
+      </header>
+
+      <div class="ad-grid">
+
+        <!-- 1) 오늘의 도전코너 (대표 카드) -->
+        <a class="ad-card is-featured ad-span" href="../challenge/">
+          <span class="ad-featured-text">
+            <span class="ad-card-tag">Daily Challenge</span>
+            <span class="ad-card-title"><span class="ad-ico" aria-hidden="true">🎯</span> 오늘의 도전코너</span>
+            <span class="ad-card-desc">매일 연락 순위 · 원장님 안내 문자 · 연락 완료 체크</span>
+          </span>
+          <span class="ad-card-arrow ad-featured-side" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </span>
+          <span class="ad-feature-cta">도전코너 열기
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <!-- 2) 블로그 원고 · 원클릭 복사 모음 -->
+        <a class="ad-card" href="../blog-copy/">
+          <span class="ad-card-top">
+            <span class="ad-card-tag">Blog Copy</span>
+            <span class="ad-card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </span>
+          </span>
+          <span class="ad-card-title"><span class="ad-ico" aria-hidden="true">📝</span> 블로그 원고 · 원클릭 복사 모음</span>
+          <span class="ad-card-desc">정보글 6편 제목·본문·서식 원클릭 복사 · 이미지</span>
+          <span class="ad-card-cta">바로 열기
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <!-- 3) MCVC 원클릭 보딩패스 발급 -->
+        <a class="ad-card" href="../mcvc/boarding/">
+          <span class="ad-card-top">
+            <span class="ad-card-tag">MCVC Boarding Pass</span>
+            <span class="ad-card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </span>
+          </span>
+          <span class="ad-card-title"><span class="ad-ico" aria-hidden="true">🎫</span> MCVC 원클릭 보딩패스 발급</span>
+          <span class="ad-card-desc">1st MCVC 가상 보딩패스 원클릭 생성·저장</span>
+          <span class="ad-card-cta">바로 열기
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <!-- 4) 자료실 (공통·브랜드 자산) -->
+        <a class="ad-card" href="../library/">
+          <span class="ad-card-top">
+            <span class="ad-card-tag">Staff Library</span>
+            <span class="ad-card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </span>
+          </span>
+          <span class="ad-card-title"><span class="ad-ico" aria-hidden="true">📁</span> 자료실 (공통·브랜드 자산)</span>
+          <span class="ad-card-desc">공통 자산(관리자) · TOSEL · 훈련도감 · 1st MCVC 자료함</span>
+          <span class="ad-card-cta">바로 열기
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <!-- 5) 소식·회원 허브 관리자 -->
+        <a class="ad-card" href="../hub/admin.html">
+          <span class="ad-card-top">
+            <span class="ad-card-tag">Hub Admin</span>
+            <span class="ad-card-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </span>
+          </span>
+          <span class="ad-card-title"><span class="ad-ico" aria-hidden="true">🛠️</span> 소식·회원 허브 관리자</span>
+          <span class="ad-card-desc">회원제 허브 · 공동구매 관리 화면</span>
+          <span class="ad-card-cta">바로 열기
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <!-- 6) 검토 사이트 · 업무 포털 -->
+        <section class="ad-portal ad-span" aria-labelledby="adPortalTitle">
+          <div class="ad-portal-head">
+            <span class="ad-card-tag">Review &amp; Portal</span>
+            <h2 class="ad-portal-title" id="adPortalTitle"><span class="ad-ico" aria-hidden="true">🔍</span> 검토 사이트 · 업무 포털</h2>
+            <p class="ad-portal-desc">도입 검토용 사이트와 훈련도감 업무 포털을 새 창에서 바로 엽니다.</p>
+          </div>
+
+          <div class="ad-portal-grid">
+            <a class="ad-portal-link" href="http://www.deepmath.co.kr/" target="_blank" rel="noopener noreferrer">
+              <span class="ad-portal-tag">Review · DeepMath</span>
+              <span class="ad-portal-name">📘 딥매쓰
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+              <p>1:1 주문제작 맞춤 교재 · 생각노트·오답클리닉 — 도입 검토용 공식 사이트</p>
+            </a>
+
+            <a class="ad-portal-link" href="https://www.howhymath.com/" target="_blank" rel="noopener noreferrer">
+              <span class="ad-portal-tag">Review · HOWHY Math</span>
+              <span class="ad-portal-name">🤖 하와이매쓰
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+              <p>AI 결손 추론 수학(특허) · 현행 단원 풀이로 지나온 단원의 빈 곳을 채우는 교사용 AI — 도입 검토용 공식 사이트</p>
+            </a>
+
+            <a class="ad-portal-link" href="https://c-portal.ecount.com/" target="_blank" rel="noopener noreferrer">
+              <span class="ad-portal-tag">Ecount ERP · 훈련도감</span>
+              <span class="ad-portal-name">🧾 훈련도감 이카운트
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+              <p>훈련도감 이카운트(ERP) 업무 포털 — 발급받은 계정으로 로그인해 주세요.</p>
+            </a>
+
+            <a class="ad-portal-link" href="https://only.webhard.co.kr/login" target="_blank" rel="noopener noreferrer">
+              <span class="ad-portal-tag">Webhard · 훈련도감</span>
+              <span class="ad-portal-name">💾 훈련도감 웹하드
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+              <p>훈련도감 웹하드(ONLY WEBHARD) 자료 보관함 — 발급받은 계정으로 로그인해 주세요.</p>
+            </a>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="ad-foot">
+        <b>파워교육컨설팅 · 관리자 전용 원클릭 페이지</b><br>
+        이 페이지는 대표님 전용입니다. 주소를 외부에 공유하지 마세요. · <a href="../">홈페이지로 돌아가기</a>
+      </footer>
+    </section>
+
+  </div>
+</main>
+
+<script src="admin.js?v=20261216a"></script>
+</body>
+</html>

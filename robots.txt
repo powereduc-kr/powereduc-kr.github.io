@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
 Disallow: /blog-copy/
 Disallow: /challenge/
 Disallow: /hub/admin.html
