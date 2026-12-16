@@ -417,7 +417,7 @@
 .ch-cards { display: grid; gap: 7px; }
 .ch-card {
   position: relative; overflow: hidden;
-  padding: 9px 10px 9px 12px;
+  padding: 8px 10px 8px 12px;
   background: linear-gradient(180deg, #FCFAF6 0%, #F2EDE3 100%);
   border: 1px solid rgba(214, 179, 106, .4); border-radius: 3px;
   box-shadow: 0 16px 28px -28px rgba(0, 0, 0, .9);
@@ -473,7 +473,7 @@
 }
 
 .ch-point {
-  margin-top: 5px; padding: 3px 7px;
+  margin-top: 4px; padding: 2px 7px;
   background: rgba(214, 179, 106, .13);
   border-left: 2px solid rgba(214, 179, 106, .7);
   border-radius: 0 2px 2px 0;
@@ -484,7 +484,7 @@
 .ch-point.is-open { display: block; -webkit-line-clamp: unset; }
 
 .ch-acts {
-  margin-top: 7px;
+  margin-top: 6px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
   gap: 5px;

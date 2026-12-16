@@ -834,9 +834,12 @@
     phone.appendChild(document.createTextNode(card.phone || ''));
     line.appendChild(phone);
 
+    var memoText = card.memo || '';
+    /* 과목 낱말이 메모에 이미 있으면 앞에 또 붙이지 않는다. */
+    var extraSubs = (card.subjects || []).filter(function (w) { return memoText.indexOf(w) === -1; });
     var memoBits = [];
-    if (card.subjects && card.subjects.length) memoBits.push(card.subjects.join('·'));
-    if (card.memo) memoBits.push(card.memo);
+    if (extraSubs.length) memoBits.push(extraSubs.join('·'));
+    if (memoText) memoBits.push(memoText);
     var memo = el('span', 'ch-memo', memoBits.join(' · '));
     memo.title = memoBits.join(' · ');
     line.appendChild(memo);
