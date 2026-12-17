@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T13:11:19+09:00",
+ "updated": "2026-12-18T07:12:33+09:00",
  "counts": {
   "blog": 50,
   "youtube": 15,
@@ -76,13 +76,24 @@
  },
  "items": [
   {
+   "id": "blog-224520626474",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "[TOSEL] 2026년을 따뜻하게 마무리하며, 2027 TOSEL 새해 일정을 안내드립니다",
+   "url": "https://blog.naver.com/neatwibest/224520626474",
+   "date": "2026-12-17T19:21:42+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjEyMTdfMTcw/MDAxNzk3NTAyOTAxMzI1.BAdzISMw7Kd2r--ARlnYCD6mxoMUxnm0_Q-rJ_AlMfQg.8KJK9Qs9VZnmiZquHH52WDvWw6pNsrx8Vf6MuCp4JUgg.PNG/900_pickle-1797502578171.png?type=s3",
+   "summary": "안녕하세요, 파워교육컨설팅 대표이자 TOSEL 서울6·서울4(강남구·서초구·송파구·강동구) 본부장 김미경입니다. 올 한 해도 학원 현장에서 학생들의 영어 실력을 키워 주시고 성실히 지도해 주신 원장님과 선생님들께 진심으로 감사드립니다. 연말을 맞아 2026년의 흐름을 차분히 마무리하고, 다가오는 2027년 겨울방학과 새 학기 원내 영어 교육에 도움이 될 T",
+   "tag": "토셀 영어인증시험"
+  },
+  {
    "id": "blog-224517339277",
    "type": "blog",
    "source": "네이버 블로그",
    "title": "학원 선행학습 규제 법안｜무엇이 바뀌고 어디까지 규제되나",
    "url": "https://blog.naver.com/neatwibest/224517339277",
    "date": "2026-12-17T09:50:00+09:00",
-   "thumb": "",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjEyMTdfMiAg/MDAxNzk3NTAzMzQzMDI4.oicJdySMJWnpZHnjDDrxIxnuJffhh6eZEM0SAhT-gekg.6HQTOhOYflLq8Q6quXrE9qGECEpXI9N1cCSVMfirb9Ug.PNG/900_6%C6%ED_%C0%CC%B9%CC%C1%F6.png?type=s3",
    "summary": "학원에서 학교 진도보다 앞선 내용을 가르치는 것을 직접 규제하는 법안이 국회에 올라와 있습니다. 지금까지는 선행학습을 부추기는 광고만 규제 대상이었는데, 이 법안은 실제 교습과 학생 모집 행위까지 규제 범위를 넓힙니다. 아직 법이 아닙니다. 2026년 9월 28일 발의되어 국회 교육위원회 심사 중입니다. 그래서 지금 확인해야 할 것은 \"무엇이 통과되었나\"가",
    "tag": "교육소식"
   },
@@ -668,17 +679,6 @@
    "thumb": "https://blogthumb.pstatic.net/MjAyNjA1MjJfMjA5/MDAxNzc5NDE1NTMyMDIz.gQ0tOS4YFX6Ya0e5n75-Joauv9H7Hm18FnCkrSa5pxQg.3NblG6pMrs3CLyekJV38KNHwTR33J410K1HUy1XAMzAg.JPEG/%C7%D0%B1%B3%BF%A1_%BE%F8%B4%C2_%B0%FA%B8%F1%C0%BA_%BF%C2%B6%F3%C0%CE%C0%B8%B7%CE_1779415337361.jpg?type=s3",
    "summary": "●학생부 교과전형 https://m.naeil.com/news/read/589246",
    "tag": "교육뉴스"
-  },
-  {
-   "id": "blog-224286625227",
-   "type": "blog",
-   "source": "네이버 블로그",
-   "title": "[공유] [학쫑프로] 학생부 관리의 마스터키, 온라인 사업설명회 초청 안내",
-   "url": "https://blog.naver.com/neatwibest/224286625227",
-   "date": "2026-05-15T17:36:07+09:00",
-   "thumb": "https://blogthumb.pstatic.net/MjAyNjA1MTVfMjAg/MDAxNzc4ODM0MTY1Nzg2.IwaSgzARTTAmWclPhorQRWgSoNYLCy9QPl2RK0ER6-0g.MGz6oJWMAzX5wUaHaPrAmBaAzhqUobH8fqNX_ZDUEdcg.PNG/900_%C1%A6%B8%F1%C0%BB-%C0%D4%B7%C2%C7%D8%C1%D6%BC%BC%BF%E4_.png?type=s3",
-   "summary": "[학쫑프로] 학생부 관리의 마스터키, 온라인 사업설명회 초청 안내 안녕하세요, 원장님! 중간고사가 끝나고 곧바로 이어지는 '수행평가 시즌', 어떻게 진행하고 계시나요? 한 가지 더! 학쫑프로가 완벽하게 리뉴얼된 사실 알고 계신가요? 저희 학쫑프로에서 학원의 경쟁력을 확실하게 올려줄 온라인 사업설명회를 준비했습니다. 이번 설명회를 통해 변화된 입시의 핵심을 ",
-   "tag": "입시뉴스.컨설팅"
   },
   {
    "id": "yt-D7AzeqjAhEQ",
