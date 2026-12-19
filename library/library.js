@@ -80,7 +80,7 @@
   var CAT_LABEL = { common: '공통 자산', tosel: 'TOSEL', mcvc: '1st MCVC', hunryeon: '훈련도감' };
   var matData = null;          // 복원한 DATA
   var matFilter = 'all';       // 현재 선택한 탭
-  var subFilter = 'all';       // 공통 자산 하위 분류 탭(블로그 글·도전코너·검토 사이트·기타)
+  var subFilter = 'all';       // 공통 자산 하위 분류 탭(블로그 글·도전코너·검토 사이트·업무 포털·기타)
 
   /* ================= Firebase 연결 ================= */
 
@@ -437,9 +437,9 @@
     });
   }
 
-  /* 공통 자산(관리자 전용) 하위 분류 — 블로그 글 / 도전코너 / 검토 사이트 / 기타.
-     탭 하나를 누르면 해당 묶음만, '전체'는 네 묶음을 모두 보여 준다. */
-  var SUBS = ['all', 'blog', 'challenge', 'review', 'etc'];
+  /* 공통 자산(관리자 전용) 하위 분류 — 블로그 글 / 도전코너 / 검토 사이트 / 업무 포털 / 기타.
+     탭 하나를 누르면 해당 묶음만, '전체'는 다섯 묶음을 모두 보여 준다. */
+  var SUBS = ['all', 'blog', 'challenge', 'review', 'portal', 'etc'];
 
   function applySubVisibility() {
     if (!commonTabs) return;

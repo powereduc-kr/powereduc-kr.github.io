@@ -159,7 +159,7 @@
             <section class="lb-group" data-cat="common" aria-labelledby="grpCommonTitle" hidden>
               <header class="lb-group-head">
                 <h3 class="lb-group-title" id="grpCommonTitle"><span class="lb-folder-ico" aria-hidden="true">📁</span> 공통 자산 <em>파워교육컨설팅</em></h3>
-                <p class="lb-group-desc">블로그 글 · 도전코너 · 검토 사이트 · 기타(드라이브·ERP·웹하드, 로고·명함·스티커 인쇄 원본과 회사 음원) — 관리자 전용</p>
+                <p class="lb-group-desc">블로그 글 · 도전코너 · 검토 사이트 · 업무 포털(리드AI 지사 로그인·훈련도감 ERP·웹하드) · 기타(드라이브, 로고·명함·스티커 인쇄 원본과 회사 음원) — 관리자 전용</p>
               </header>
 
               <!-- 관리자 전용 하위 분류: 블로그 글 / 도전코너 / 검토 사이트 / 기타 -->
@@ -168,6 +168,7 @@
                 <button class="lb-subtab" type="button" role="tab" aria-selected="false" data-sub="blog">블로그 글</button>
                 <button class="lb-subtab" type="button" role="tab" aria-selected="false" data-sub="challenge">도전코너</button>
                 <button class="lb-subtab" type="button" role="tab" aria-selected="false" data-sub="review">검토 사이트</button>
+                <button class="lb-subtab" type="button" role="tab" aria-selected="false" data-sub="portal">업무 포털</button>
                 <button class="lb-subtab" type="button" role="tab" aria-selected="false" data-sub="etc">기타</button>
               </div>
 
@@ -283,6 +284,52 @@
                 </div>
               </section>
 
+              <!-- ── 업무 포털 ── -->
+              <section class="lb-subsec" data-sub="portal" aria-labelledby="subPortalTitle">
+                <h4 class="lb-group-sub" id="subPortalTitle">업무 포털</h4>
+                <div class="lb-shortcuts">
+
+                  <!-- 리드AI 지사 로그인 -->
+                  <a class="lb-challenge" id="lb-readai-branch" href="https://branch.readai.kr/sign-in" target="_blank" rel="noopener noreferrer">
+                    <span class="lb-challenge-text">
+                      <span class="lb-challenge-tag">Portal · ReadAI Branch</span>
+                      <span class="lb-challenge-title">🔐 리드AI 지사 로그인</span>
+                      <span class="lb-challenge-desc">리드AI 지사 관리자 로그인 페이지 — 새 창으로 바로 열립니다.</span>
+                    </span>
+                    <span class="lb-challenge-cta">
+                      로그인 열기
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                    </span>
+                  </a>
+
+                  <!-- 훈련도감 이카운트 (주소는 잠금 해제 후 DATA 에서 채웁니다) -->
+                  <a class="lb-challenge" id="ecountCard" target="_blank" rel="noopener noreferrer" hidden>
+                    <span class="lb-challenge-text">
+                      <span class="lb-challenge-tag">Ecount ERP · 훈련도감</span>
+                      <span class="lb-challenge-title">🧾 훈련도감 이카운트 바로가기</span>
+                      <span class="lb-challenge-desc">훈련도감 이카운트(ERP) 업무 포털 — 발급받은 계정으로 로그인해 주세요.</span>
+                    </span>
+                    <span class="lb-challenge-cta">
+                      열기
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                    </span>
+                  </a>
+
+                  <!-- 훈련도감 웹하드 (주소는 잠금 해제 후 DATA 에서 채웁니다) -->
+                  <a class="lb-challenge" id="webhardCard" target="_blank" rel="noopener noreferrer" hidden>
+                    <span class="lb-challenge-text">
+                      <span class="lb-challenge-tag">Webhard · 훈련도감</span>
+                      <span class="lb-challenge-title">💾 훈련도감 웹하드 바로가기</span>
+                      <span class="lb-challenge-desc">훈련도감 웹하드(ONLY WEBHARD) 자료 보관함 — 발급받은 계정으로 로그인해 주세요.</span>
+                    </span>
+                    <span class="lb-challenge-cta">
+                      열기
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+                    </span>
+                  </a>
+                </div>
+              </section>
+
               <!-- ── 기타 ── -->
               <section class="lb-subsec" data-sub="etc" aria-labelledby="subEtcTitle">
                 <h4 class="lb-group-sub" id="subEtcTitle">기타</h4>
@@ -300,32 +347,6 @@
                   </span>
                   <span class="lb-folder-cta">
                     폴더 열기
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-                  </span>
-                </a>
-
-                <!-- 훈련도감 이카운트 (주소는 잠금 해제 후 DATA 에서 채웁니다) -->
-                <a class="lb-challenge" id="ecountCard" target="_blank" rel="noopener noreferrer" hidden>
-                  <span class="lb-challenge-text">
-                    <span class="lb-challenge-tag">Ecount ERP · 훈련도감</span>
-                    <span class="lb-challenge-title">🧾 훈련도감 이카운트 바로가기</span>
-                    <span class="lb-challenge-desc">훈련도감 이카운트(ERP) 업무 포털 — 발급받은 계정으로 로그인해 주세요.</span>
-                  </span>
-                  <span class="lb-challenge-cta">
-                    열기
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-                  </span>
-                </a>
-
-                <!-- 훈련도감 웹하드 (주소는 잠금 해제 후 DATA 에서 채웁니다) -->
-                <a class="lb-challenge" id="webhardCard" target="_blank" rel="noopener noreferrer" hidden>
-                  <span class="lb-challenge-text">
-                    <span class="lb-challenge-tag">Webhard · 훈련도감</span>
-                    <span class="lb-challenge-title">💾 훈련도감 웹하드 바로가기</span>
-                    <span class="lb-challenge-desc">훈련도감 웹하드(ONLY WEBHARD) 자료 보관함 — 발급받은 계정으로 로그인해 주세요.</span>
-                  </span>
-                  <span class="lb-challenge-cta">
-                    열기
                     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
                   </span>
                 </a>
@@ -381,7 +402,7 @@
           <ol class="lb-steps">
             <li><span class="lb-num">1</span><span>위의 <b>폴더 탭</b>(전체 · TOSEL · 훈련도감 · 1st MCVC)에서 찾는 분류를 고르면 해당 자료만 모여 보입니다.</span></li>
             <li><span class="lb-num">2</span><span><b>자료 카드</b>를 누르면 새 창에서 바로 열리거나 내려받아집니다. 폰에서는 PDF·이미지가 바로 열리고, 엑셀·한글 파일은 내려받아 열어 주세요.</span></li>
-            <li class="lb-step-admin" hidden><span class="lb-num">3</span><span><b>공통 자산</b>은 관리자 비밀번호로 입장했을 때만 보입니다. 그 안에서 <b>블로그 글 · 도전코너 · 검토 사이트 · 기타</b>(로고 원본·명함·스티커 인쇄용·드라이브·ERP·웹하드) 탭으로 바로 나눠 보고, 인쇄소에 넘길 때는 <b>PDF 인쇄용</b> 파일을 그대로 전달해 주세요.</span></li>
+            <li class="lb-step-admin" hidden><span class="lb-num">3</span><span><b>공통 자산</b>은 관리자 비밀번호로 입장했을 때만 보입니다. 그 안에서 <b>블로그 글 · 도전코너 · 검토 사이트 · 업무 포털</b>(리드AI 지사 로그인·훈련도감 ERP·웹하드) <b>· 기타</b>(로고 원본·명함·스티커 인쇄용·드라이브) 탭으로 바로 나눠 보고, 인쇄소에 넘길 때는 <b>PDF 인쇄용</b> 파일을 그대로 전달해 주세요.</span></li>
             <li class="lb-step-guest"><span class="lb-num">3</span><span>원장님·선생님용 <b>게스트</b> 입장에서는 수업·상담에 필요한 브랜드 자료만 보입니다. 필요한 자료가 없으면 대표님께 요청해 주세요.</span></li>
           </ol>
         </section>
@@ -438,6 +459,6 @@
   </div>
 </footer>
 
-<script src="library.js?v=20261216a"></script>
+<script src="library.js?v=20261219a"></script>
 </body>
 </html>
