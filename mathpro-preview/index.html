@@ -42,7 +42,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
-<link rel="stylesheet" href="styles.css?v=20261220a">
+<link rel="stylesheet" href="styles.css?v=20261220d">
 <script>document.documentElement.classList.add("js");</script>
 
 <!-- Structured data -->
@@ -342,6 +342,88 @@
         <p class="hvs-title">매쓰프로 LIVE 설명회</p>
         <p class="hvs-date">12.22(화) · 12.24(목) · 12.29(화) · 12.31(목)</p>
         <p class="hvs-time">매주 화·목 오전 11시 <span>지사코드 240065</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CM SONG PLAYER (히어로 바로 아래) ===================== -->
+<section class="cm-player" id="cmSong" aria-labelledby="cmTitle">
+  <div class="wrap">
+    <div class="cm-card" id="cmPlayer">
+      <audio id="cmAudio" src="assets/mathpro-cm-song.mp3" preload="auto" playsinline aria-hidden="true"></audio>
+      <div class="cm-main">
+        <button class="cm-play" id="cmPlayBtn" type="button" aria-label="MathPro 브랜드 공식 CM송 재생" aria-pressed="false">
+          <svg class="cm-ic cm-ic-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.4 6.5 18 12l-8.6 5.5Z"/></svg>
+          <svg class="cm-ic cm-ic-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.6 7v10M14.4 7v10"/></svg>
+        </button>
+
+        <div class="cm-top">
+          <p class="cm-eyebrow">
+            <span class="cm-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span>MATH PRO · OFFICIAL SOUND</span>
+            <span class="cm-hint" id="cmHint">👆 첫 터치로 자동 재생</span>
+          </p>
+          <h2 class="cm-title" id="cmTitle">🎵 MathPro 브랜드 공식 CM송</h2>
+          <p class="cm-sub">강남송파지사 · 75만+ 문항 데이터로 증명한 수학 파트너 (1:17)</p>
+        </div>
+
+        <div class="cm-controls">
+          <span class="cm-time cm-time-cur" id="cmCurrent">0:00</span>
+          <input class="cm-seek" id="cmSeek" type="range" min="0" max="76.58" step="0.01" value="0" aria-label="CM송 재생 위치">
+          <span class="cm-time cm-time-total" id="cmDuration">1:17</span>
+        </div>
+
+        <div class="cm-side">
+          <button class="cm-tool cm-mute" id="cmMuteBtn" type="button" aria-label="음소거" aria-pressed="false" title="음소거">
+            <svg class="cm-ic cm-ic-vol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 9.5h3.4L12.5 5.7v12.6L7.9 14.5H4.5Z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.5 7.5 0 0 1 0 10.4"/></svg>
+            <svg class="cm-ic cm-ic-muted" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 9.5h3.4L12.5 5.7v12.6L7.9 14.5H4.5Z"/><path d="m16 9.6 4.4 4.8m0-4.8L16 14.4"/></svg>
+          </button>
+          <button class="cm-tool cm-lyrics-btn" id="cmLyricsBtn" type="button" aria-expanded="false" aria-controls="cmLyrics">
+            <span id="cmLyricsLabel">가사 보기</span>
+            <svg class="cm-lyr-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 9.3 5.5 5.4 5.5-5.4"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="cm-lyrics" id="cmLyrics" hidden>
+        <div class="cm-lyr-block">
+          <p class="cm-lyr-label">[Verse 1]</p>
+          <p class="cm-lyr-line">칠십오만 문제가 한눈에 펼쳐지는 순간</p>
+          <p class="cm-lyr-line">아이마다 꼭 맞는 난이도로 시작해</p>
+          <p class="cm-lyr-line">손대지 않아도 척척 끝나는 자동채점</p>
+          <p class="cm-lyr-line">원장님의 하루가 한결 가벼워지네</p>
+        </div>
+        <div class="cm-lyr-block">
+          <p class="cm-lyr-label">[Pre-Chorus]</p>
+          <p class="cm-lyr-line">오답만 콕 집어 다시 푸는 클리닉 시간</p>
+          <p class="cm-lyr-line">빈틈을 메우면 자신감이 차올라</p>
+        </div>
+        <div class="cm-lyr-block">
+          <p class="cm-lyr-label">[Chorus]</p>
+          <p class="cm-lyr-line">수학이 달라지는 이름, 매쓰프로</p>
+          <p class="cm-lyr-line">학원이 빛나는 이유, 매쓰프로</p>
+          <p class="cm-lyr-line">강남 서초 송파 강동 어디서나 함께해</p>
+          <p class="cm-lyr-line">데이터로 증명한 1등 파트너, 매쓰프로!</p>
+        </div>
+        <div class="cm-lyr-block">
+          <p class="cm-lyr-label">[Verse 2]</p>
+          <p class="cm-lyr-line">개념 원리부터 고난도 킬러 문항까지</p>
+          <p class="cm-lyr-line">특허받은 시스템이 빈틈없이 지켜주네</p>
+          <p class="cm-lyr-line">4년 연속 선택받은 믿음의 수학 솔루션</p>
+          <p class="cm-lyr-line">오늘도 우리 반 성적이 자라나네</p>
+        </div>
+        <div class="cm-lyr-block">
+          <p class="cm-lyr-label">[Chorus]</p>
+          <p class="cm-lyr-line">수학이 달라지는 이름, 매쓰프로</p>
+          <p class="cm-lyr-line">학원이 빛나는 이유, 매쓰프로</p>
+          <p class="cm-lyr-line">강남 서초 송파 강동 어디서나 함께해</p>
+          <p class="cm-lyr-line">데이터로 증명한 1등 파트너, 매쓰프로!</p>
+        </div>
+        <div class="cm-lyr-block">
+          <p class="cm-lyr-label">[Outro]</p>
+          <p class="cm-lyr-line">함께 가는 미래, 매쓰프로! 예!</p>
+        </div>
       </div>
     </div>
   </div>
@@ -961,6 +1043,6 @@
   </div>
 </div>
 
-<script src="script.js?v=20261220a" defer></script>
+<script src="script.js?v=20261220d" defer></script>
 </body>
 </html>

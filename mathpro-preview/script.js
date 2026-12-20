@@ -281,4 +281,197 @@
       }
     }
   }
+
+  /* ---------- 8. MathPro 브랜드 CM송 플레이어 ---------- */
+  var cmPlayer = document.getElementById("cmPlayer");
+  var cmAudio = document.getElementById("cmAudio");
+  if (cmPlayer && cmAudio) {
+    var cmPlayBtn = document.getElementById("cmPlayBtn");
+    var cmSeek = document.getElementById("cmSeek");
+    var cmCurrent = document.getElementById("cmCurrent");
+    var cmDuration = document.getElementById("cmDuration");
+    var cmMuteBtn = document.getElementById("cmMuteBtn");
+    var cmLyricsBtn = document.getElementById("cmLyricsBtn");
+    var cmLyricsLabel = document.getElementById("cmLyricsLabel");
+    var cmLyrics = document.getElementById("cmLyrics");
+    var cmHint = document.getElementById("cmHint");
+    var cmHasAutoStarted = false;
+    var cmSeeking = false;
+
+    function cmFmt(sec, round) {
+      if (!isFinite(sec) || sec < 0) sec = 0;
+      var s = round ? Math.round(sec) : Math.floor(sec);
+      var m = Math.floor(s / 60);
+      s = s % 60;
+      return m + ":" + (s < 10 ? "0" : "") + s;
+    }
+
+    function cmHideHint() {
+      if (cmHint && !cmHint.hidden) cmHint.hidden = true;
+    }
+
+    function cmSyncPlayState() {
+      var playing = !cmAudio.paused && !cmAudio.ended;
+      cmPlayer.classList.toggle("is-playing", playing);
+      if (cmPlayBtn) {
+        cmPlayBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+        cmPlayBtn.setAttribute("aria-label", playing ? "MathPro 브랜드 공식 CM송 일시정지" : "MathPro 브랜드 공식 CM송 재생");
+      }
+    }
+
+    function cmSyncProgress() {
+      var d = cmAudio.duration;
+      var cur = cmAudio.currentTime || 0;
+      if (cmCurrent) cmCurrent.textContent = cmFmt(cur, false);
+      if (!cmSeek || !isFinite(d) || d <= 0) return;
+      if (!cmSeeking) cmSeek.value = String(cur);
+      var shown = cmSeeking ? (parseFloat(cmSeek.value) || 0) : cur;
+      var pct = Math.max(0, Math.min(100, (shown / d) * 100));
+      cmSeek.style.setProperty("--cm-progress", pct.toFixed(2) + "%");
+      cmSeek.setAttribute("aria-valuetext", cmFmt(shown, false) + " / " + cmFmt(d, true));
+    }
+
+    function cmSyncDuration() {
+      var d = cmAudio.duration;
+      if (!isFinite(d) || d <= 0) return;
+      if (cmSeek) {
+        cmSeek.max = String(d);
+        cmSeek.step = "0.01";
+      }
+      if (cmDuration) cmDuration.textContent = cmFmt(d, true);
+      cmSyncProgress();
+    }
+
+    function cmPlay() {
+      if (cmAudio.ended) cmAudio.currentTime = 0;
+      var p = null;
+      try { p = cmAudio.play(); } catch (err) { p = null; }
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    }
+
+    function cmToggle() {
+      if (cmAudio.paused || cmAudio.ended) cmPlay();
+      else cmAudio.pause();
+    }
+
+    if (cmPlayBtn) {
+      cmPlayBtn.addEventListener("click", function () {
+        cmHasAutoStarted = true;
+        cmHideHint();
+        cmToggle();
+      });
+    }
+
+    cmAudio.addEventListener("loadedmetadata", cmSyncDuration);
+    cmAudio.addEventListener("durationchange", cmSyncDuration);
+    cmAudio.addEventListener("timeupdate", cmSyncProgress);
+    cmAudio.addEventListener("seeked", cmSyncProgress);
+    cmAudio.addEventListener("play", function () {
+      cmHasAutoStarted = true;
+      cmHideHint();
+      cmSyncPlayState();
+    });
+    cmAudio.addEventListener("playing", cmSyncPlayState);
+    cmAudio.addEventListener("pause", cmSyncPlayState);
+    cmAudio.addEventListener("ended", function () {
+      cmAudio.currentTime = 0;
+      cmSyncPlayState();
+      cmSyncProgress();
+    });
+    cmAudio.addEventListener("error", cmSyncPlayState);
+
+    if (cmSeek) {
+      cmSeek.addEventListener("input", function () {
+        var v = parseFloat(cmSeek.value);
+        if (!isFinite(v)) return;
+        cmSeeking = true;
+        var d = cmAudio.duration;
+        if (isFinite(d) && d > 0 && cmAudio.readyState >= 1) {
+          try { cmAudio.currentTime = v; } catch (err) { /* 무시 */ }
+          var pct = Math.max(0, Math.min(100, (v / d) * 100));
+          cmSeek.style.setProperty("--cm-progress", pct.toFixed(2) + "%");
+        }
+        if (cmCurrent) cmCurrent.textContent = cmFmt(v, false);
+        cmSeek.setAttribute("aria-valuetext", cmFmt(v, false));
+      });
+      var cmSeekEnd = function () {
+        cmSeeking = false;
+        cmSyncProgress();
+      };
+      cmSeek.addEventListener("change", cmSeekEnd);
+      cmSeek.addEventListener("pointerup", cmSeekEnd);
+      cmSeek.addEventListener("touchend", cmSeekEnd);
+      cmSeek.addEventListener("keyup", cmSeekEnd);
+    }
+
+    function cmSyncMute() {
+      if (!cmMuteBtn) return;
+      var muted = !!cmAudio.muted;
+      cmMuteBtn.classList.toggle("is-muted", muted);
+      cmMuteBtn.setAttribute("aria-pressed", muted ? "true" : "false");
+      cmMuteBtn.setAttribute("aria-label", muted ? "음소거 해제" : "음소거");
+      cmMuteBtn.setAttribute("title", muted ? "음소거 해제" : "음소거");
+    }
+    if (cmMuteBtn) {
+      cmMuteBtn.addEventListener("click", function () {
+        cmAudio.muted = !cmAudio.muted;
+        cmSyncMute();
+      });
+    }
+    cmAudio.addEventListener("volumechange", cmSyncMute);
+    cmSyncMute();
+
+    if (cmLyricsBtn && cmLyrics) {
+      cmLyricsBtn.addEventListener("click", function () {
+        var next = cmLyricsBtn.getAttribute("aria-expanded") !== "true";
+        cmLyricsBtn.setAttribute("aria-expanded", next ? "true" : "false");
+        cmLyrics.hidden = !next;
+        if (cmLyricsLabel) cmLyricsLabel.textContent = next ? "가사 접기" : "가사 보기";
+      });
+      cmLyrics.hidden = true;
+      cmLyricsBtn.setAttribute("aria-expanded", "false");
+    }
+
+    /* 첫 터치 자동 시작 — 화면의 첫 포인터·클릭·키 입력에서 단 1회만 시도 */
+    function cmAutoStart(e) {
+      if (cmHasAutoStarted) return;
+      var target = e.target;
+      if (target && typeof target.closest === "function") {
+        var inPlayer = target.closest("#cmPlayer");
+        if (inPlayer) {
+          // 재생 버튼은 버튼 자체가 재생/일시정지를 토글 → 여기서 소비해 이후 강제 재생 방지
+          if (target.closest("#cmPlayBtn")) {
+            cmHasAutoStarted = true;
+            cmHideHint();
+          }
+          // 그 밖의 플레이어 컨트롤(진행 바·음소거·가사)은 각자 동작만 수행
+          return;
+        }
+        // 문자·전화 링크는 외부 앱으로 바로 이동하므로 자동 재생을 겹치지 않게 한다
+        if (target.closest('a[href^="sms:"], a[href^="tel:"]')) {
+          cmHasAutoStarted = true;
+          cmHideHint();
+          return;
+        }
+      }
+      cmHasAutoStarted = true;
+      cmHideHint();
+      if (!cmAudio.paused) return;
+      var p = null;
+      try { p = cmAudio.play(); } catch (err) { p = null; }
+      if (p && typeof p.catch === "function") {
+        p.catch(function (err) {
+          // 첫 이벤트를 사용자 제스처로 인정하지 않은 브라우저에서는 다음 이벤트(click 등)에서 한 번 더 시도
+          if (err && err.name === "NotAllowedError" && cmAudio.paused) cmHasAutoStarted = false;
+        });
+      }
+    }
+    document.addEventListener("pointerdown", cmAutoStart, true);
+    document.addEventListener("click", cmAutoStart, true);
+    document.addEventListener("keydown", cmAutoStart, true);
+
+    // 초기 표시 동기화
+    cmSyncPlayState();
+    cmSyncDuration();
+  }
 })();
