@@ -1664,7 +1664,7 @@ strong, b { font-weight: 800; }
 .director { background: var(--ivory); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .director-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 26px;
   align-items: stretch;
 }
@@ -1717,32 +1717,32 @@ strong, b { font-weight: 800; }
 .dc-item dd a:hover { color: var(--purple-700); text-decoration: underline; }
 .dc-item .dc-note { font-size: .9rem; font-weight: 600; color: var(--muted); }
 
-.pec-card {
-  background:
-    radial-gradient(70% 60% at 100% 0%, rgba(168, 85, 247, .35), transparent 60%),
-    linear-gradient(150deg, #1E2B55 0%, #131D42 55%, #2A0B3D 100%);
-  color: #fff;
-  border-radius: var(--radius-lg);
-  padding: 36px 34px 32px;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 34px 60px -34px rgba(16, 26, 58, .8);
-}
-.pec-card h3 { font-size: clamp(1.38rem, 2vw, 1.72rem); font-weight: 900; line-height: 1.32; letter-spacing: -.015em; }
-.pec-p { margin-top: 14px; font-size: 1rem; line-height: 1.68; color: #D9D4EA; }
-.prog-chips { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
-.prog-chips li {
-  background: rgba(255, 255, 255, .1);
-  border: 1px solid rgba(255, 255, 255, .2);
+/* 파워교육컨설팅 공식 홈페이지 링크 (컴팩트 링크 바) */
+.pec-linkbar { margin-top: 20px; display: flex; justify-content: center; }
+.pec-linkbar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  max-width: 100%;
+  padding: 13px 22px;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 6px 13px;
-  font-size: .9rem;
-  font-weight: 700;
-  color: #F1EBFB;
+  background: #fff;
+  color: var(--purple-800);
+  font-size: .98rem;
+  font-weight: 800;
+  line-height: 1.45;
+  text-decoration: none;
+  box-shadow: 0 14px 30px -24px rgba(71, 23, 90, .5);
+  transition: border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
 }
-.pec-card .btn-block { margin-top: auto; }
-.pec-card .btn-white { margin-top: 26px; }
-.pec-url { margin-top: 10px; text-align: center; font-size: .86rem; color: #B8B0D4; font-weight: 600; letter-spacing: .02em; }
+.pec-linkbar a:hover { color: var(--purple-700); border-color: var(--purple-500); box-shadow: 0 18px 32px -22px rgba(71, 23, 90, .55); transform: translateY(-1px); }
+.pec-linkbar-name { font-weight: 800; }
+.pec-linkbar-sep { color: var(--muted); font-weight: 700; }
+.pec-linkbar-url { font-size: .9rem; font-weight: 600; color: var(--muted); letter-spacing: .01em; }
+.pec-linkbar .ico { width: 16px; height: 16px; stroke-width: 2; color: var(--purple-700); }
 
 /* 공식 명함 갤러리 */
 .director-cards {
@@ -2439,7 +2439,8 @@ html.modal-open body { overflow: hidden; }
   .note-card { padding: 26px 24px; }
 
   .director-grid { grid-template-columns: minmax(0, 1fr); }
-  .director-card, .pec-card { padding: 28px 24px 26px; }
+  .director-card { padding: 28px 24px 26px; }
+  .pec-linkbar a { padding: 12px 18px; }
 
   .cta-band { padding: 72px 0 64px; }
   .cta-actions { flex-direction: column; align-items: stretch; }
