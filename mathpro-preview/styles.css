@@ -1890,6 +1890,87 @@ a.dc-item:hover { background: rgba(255, 255, 255, .16); color: #fff; }
 }
 
 /* ==========================================================================
+   Gold CTA — shimmer sweep + soft glow pulse
+   (히어로·설명회·하단 CTA .btn-sms, 모바일 하단바 .mb-primary, PC 플로팅 .float-cta)
+   ========================================================================== */
+@keyframes goldShimmer {
+  0% { background-position: 120% 0; }
+  45%, 100% { background-position: -20% 0; }
+}
+@keyframes goldGlowPulse {
+  0%, 100% { box-shadow: 0 12px 26px -14px rgba(245, 158, 11, .9), 0 0 0 0 rgba(251, 191, 36, 0); }
+  50% { box-shadow: 0 14px 30px -10px rgba(245, 158, 11, 1), 0 0 0 5px rgba(251, 191, 36, .18); }
+}
+.btn-sms,
+.mb-primary,
+.float-cta {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  isolation: isolate;
+  animation: goldGlowPulse 3.8s ease-in-out infinite;
+}
+.btn-sms::after,
+.mb-primary::after,
+.float-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, .48) 50%, rgba(255, 255, 255, 0) 62%);
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  background-position: 120% 0;
+  animation: goldShimmer 5.2s cubic-bezier(.4, 0, .2, 1) infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ==========================================================================
+   PC floating CTA — 스크롤 따라다니는 바로 상담신청 (데스크톱 전용)
+   ========================================================================== */
+.float-cta {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 65;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 22px 11px 12px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #FFE08A 0%, #FBBF24 46%, #F59E0B 100%);
+  color: #2A1B00;
+  text-decoration: none;
+  box-shadow: 0 16px 32px -14px rgba(245, 158, 11, .95), 0 10px 24px -12px rgba(2, 10, 30, .55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px) scale(.98);
+  transition: opacity .28s ease, transform .28s ease, visibility .28s ease, filter .2s ease;
+}
+.float-cta.is-visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+.float-cta:hover { color: #2A1B00; transform: translateY(-2px); filter: brightness(1.03); }
+.float-cta:active { transform: translateY(0); }
+.float-cta:focus-visible { outline: 3px solid #0F295C; outline-offset: 3px; }
+.float-cta-ic {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: rgba(120, 53, 15, .92);
+  color: #fff;
+}
+.float-cta-ic .ico { width: 22px; height: 22px; stroke-width: 1.9; }
+.float-cta-txt { display: flex; flex-direction: column; gap: 1px; line-height: 1.28; text-align: left; }
+.float-cta-txt strong { font-size: 1rem; font-weight: 900; letter-spacing: -.01em; }
+.float-cta-txt small { font-size: .74rem; font-weight: 800; color: #5A3505; }
+
+@media (max-width: 960px) {
+  .float-cta { display: none; }
+}
+
+/* ==========================================================================
    Mobile sticky bar
    ========================================================================== */
 .mobile-bar { display: none; }
@@ -2252,4 +2333,10 @@ html.modal-open body { overflow: hidden; }
     transition-duration: .01ms !important;
   }
   html.js .reveal { opacity: 1; transform: none; }
+  .btn-sms::after,
+  .mb-primary::after,
+  .float-cta::after { display: none; }
+  .btn-sms,
+  .mb-primary,
+  .float-cta { animation: none; }
 }

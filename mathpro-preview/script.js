@@ -9,12 +9,23 @@
   var navToggle = document.getElementById("navToggle");
   var nav = document.getElementById("primaryNav");
 
+  var floatCta = document.getElementById("floatCta");
+  var heroEl = document.querySelector(".hero");
+
+  function updateFloatCta() {
+    if (!floatCta) return;
+    // 히어로를 절반 이상 지나가면 우측 하단에 나타난다 (데스크톱 전용, CSS로 숨김)
+    var threshold = heroEl ? Math.max(320, heroEl.offsetHeight * 0.55) : 420;
+    floatCta.classList.toggle("is-visible", window.scrollY > threshold);
+  }
+
   function onScroll() {
-    if (!header) return;
-    header.classList.toggle("is-scrolled", window.scrollY > 24);
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
+    updateFloatCta();
   }
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", updateFloatCta);
 
   /* ---------- 2. Mobile nav ---------- */
   function setNav(open) {
