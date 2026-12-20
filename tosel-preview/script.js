@@ -562,4 +562,208 @@
       }
     }
   }
+
+  /* ---------- 7. TOSEL 브랜드 공식 CM송 플레이어 ---------- */
+  var cmPlayer = document.getElementById("cmPlayer");
+  var cmAudio = document.getElementById("cmAudio");
+  if (cmPlayer && cmAudio) {
+    var cmPlayBtn = document.getElementById("cmPlayBtn");
+    var cmProgress = document.getElementById("cmProgress");
+    var cmBar = document.getElementById("cmBar");
+    var cmFill = document.getElementById("cmFill");
+    var cmKnob = document.getElementById("cmKnob");
+    var cmCur = document.getElementById("cmCur");
+    var cmDur = document.getElementById("cmDur");
+    var cmMuteBtn = document.getElementById("cmMuteBtn");
+    var cmLyricsBtn = document.getElementById("cmLyricsBtn");
+    var cmLyricsLabel = document.getElementById("cmLyricsLabel");
+    var cmLyrics = document.getElementById("cmLyrics");
+    var cmStatus = document.getElementById("cmStatus");
+    var CM_DURATION_FALLBACK = 76;
+    var cmDragging = false;
+    var hasAutoStarted = false;
+
+    function cmPad(n) { return (n < 10 ? "0" : "") + n; }
+    function cmFmt(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      return Math.floor(sec / 60) + ":" + cmPad(sec % 60);
+    }
+    function cmDuration() {
+      var d = cmAudio.duration;
+      return (isFinite(d) && d > 0) ? d : 0;
+    }
+    function cmTotalSeconds() {
+      var d = cmDuration();
+      return d ? Math.round(d) : CM_DURATION_FALLBACK;
+    }
+    function cmSetStatus(text) {
+      if (cmStatus) cmStatus.textContent = text || "";
+    }
+    function cmSetPlayingUI(playing) {
+      cmPlayer.setAttribute("data-state", playing ? "playing" : "paused");
+      if (cmPlayBtn) {
+        cmPlayBtn.setAttribute("aria-label", playing ? "TOSEL 브랜드 공식 CM송 일시정지" : "TOSEL 브랜드 공식 CM송 재생");
+      }
+    }
+    function cmRender() {
+      var d = cmDuration();
+      var cur = cmAudio.currentTime || 0;
+      var total = cmTotalSeconds();
+      var pct = d ? Math.min(100, Math.max(0, (cur / d) * 100)) : 0;
+      var shownCur = (d && cur >= d - 0.05) ? total : Math.floor(cur);
+      if (cmFill) cmFill.style.width = pct + "%";
+      if (cmKnob) cmKnob.style.left = pct + "%";
+      if (cmCur) cmCur.textContent = cmFmt(shownCur);
+      if (cmDur) cmDur.textContent = cmFmt(total);
+      if (cmProgress) {
+        cmProgress.setAttribute("aria-valuemax", String(total));
+        cmProgress.setAttribute("aria-valuenow", String(Math.min(total, Math.round(cur))));
+        cmProgress.setAttribute("aria-valuetext", cmFmt(shownCur) + " / " + cmFmt(total));
+      }
+    }
+    function cmStartPlay(auto) {
+      var p;
+      try { p = cmAudio.play(); } catch (err) { p = null; }
+      if (p && typeof p.catch === "function") {
+        p.catch(function () {
+          cmSetPlayingUI(false);
+          if (auto) {
+            // 브라우저가 이 제스처를 허용하지 않으면 다음 제스처에서 다시 시도할 수 있게 되돌린다
+            if (cmAudio.paused) hasAutoStarted = false;
+          } else {
+            cmSetStatus("재생을 시작하지 못했어요. 재생 버튼을 한 번 더 눌러 주세요.");
+          }
+        });
+      }
+    }
+
+    cmAudio.addEventListener("loadedmetadata", cmRender);
+    cmAudio.addEventListener("durationchange", cmRender);
+    cmAudio.addEventListener("timeupdate", function () { if (!cmDragging) cmRender(); });
+    cmAudio.addEventListener("play", function () { cmSetStatus(""); cmSetPlayingUI(true); });
+    cmAudio.addEventListener("pause", function () { if (!cmAudio.ended) cmSetPlayingUI(false); });
+    cmAudio.addEventListener("ended", function () { cmSetPlayingUI(false); cmRender(); });
+    cmAudio.addEventListener("error", function () { cmSetStatus("음원을 불러오지 못했어요. 잠시 후 다시 시도해 주세요."); });
+    cmAudio.addEventListener("volumechange", function () {
+      var muted = cmAudio.muted || cmAudio.volume === 0;
+      cmPlayer.classList.toggle("is-muted", muted);
+      if (cmMuteBtn) {
+        cmMuteBtn.setAttribute("aria-label", muted ? "소리 켜기" : "음소거");
+        cmMuteBtn.setAttribute("aria-pressed", muted ? "true" : "false");
+      }
+    });
+
+    /* 재생 / 일시정지 */
+    if (cmPlayBtn) {
+      cmPlayBtn.addEventListener("click", function () {
+        hasAutoStarted = true;
+        if (cmAudio.paused) {
+          if (cmAudio.ended) {
+            try { cmAudio.currentTime = 0; } catch (err) {}
+          }
+          cmStartPlay(false);
+        } else {
+          cmAudio.pause();
+        }
+      });
+    }
+
+    /* 진행 바: 클릭 · 터치 드래그 탐색 + 키보드 ←/→/Home/End */
+    function cmSeekByClientX(clientX) {
+      var d = cmDuration();
+      var bar = cmBar || cmProgress;
+      if (!d || !bar) return;
+      var rect = bar.getBoundingClientRect();
+      if (!rect.width) return;
+      var ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      try { cmAudio.currentTime = ratio * d; } catch (err) {}
+      cmRender();
+    }
+    if (cmProgress && cmBar) {
+      cmProgress.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        hasAutoStarted = true;
+        cmDragging = true;
+        cmPlayer.classList.add("is-seeking");
+        if (cmProgress.setPointerCapture) {
+          try { cmProgress.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        cmSeekByClientX(e.clientX);
+        e.preventDefault();
+      });
+      cmProgress.addEventListener("pointermove", function (e) {
+        if (!cmDragging) return;
+        cmSeekByClientX(e.clientX);
+      });
+      var cmEndSeek = function (e) {
+        if (!cmDragging) return;
+        cmDragging = false;
+        cmPlayer.classList.remove("is-seeking");
+        if (e && e.pointerId !== undefined && cmProgress.releasePointerCapture) {
+          try { cmProgress.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+        cmRender();
+      };
+      cmProgress.addEventListener("pointerup", cmEndSeek);
+      cmProgress.addEventListener("pointercancel", cmEndSeek);
+      cmProgress.addEventListener("keydown", function (e) {
+        var d = cmDuration();
+        if (!d) return;
+        var next = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") next = cmAudio.currentTime + 5;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = cmAudio.currentTime - 5;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = d;
+        if (next === null) return;
+        e.preventDefault();
+        hasAutoStarted = true;
+        try { cmAudio.currentTime = Math.min(d, Math.max(0, next)); } catch (err) {}
+        cmRender();
+      });
+    }
+
+    /* 음소거 토글 */
+    if (cmMuteBtn) {
+      cmMuteBtn.addEventListener("click", function () {
+        hasAutoStarted = true;
+        cmAudio.muted = !cmAudio.muted;
+      });
+    }
+
+    /* 가사 보기 접기/펼치기 */
+    if (cmLyricsBtn && cmLyrics) {
+      cmLyricsBtn.addEventListener("click", function () {
+        hasAutoStarted = true;
+        var next = cmLyricsBtn.getAttribute("aria-expanded") !== "true";
+        cmLyricsBtn.setAttribute("aria-expanded", next ? "true" : "false");
+        cmLyrics.hidden = !next;
+        if (cmLyricsLabel) cmLyricsLabel.textContent = next ? "가사 접기" : "가사 보기";
+        cmPlayer.classList.toggle("is-lyrics-open", next);
+      });
+    }
+
+    /* 첫 터치·클릭·키 입력 1회에 자동 재생 (브라우저 자동재생 정책상 실제 제스처에서만 허용) */
+    function cmOnFirstGesture(e) {
+      if (hasAutoStarted) return;
+      var t = e.target;
+      if (t && t.closest) {
+        // 플레이어 컨트롤은 자체 토글에 맡기고 첫 제스처를 소비한다
+        if (t.closest(".cm-player")) { hasAutoStarted = true; return; }
+        // 전화·문자 링크는 기기 앱을 여는 동작이 우선이므로 자동 재생하지 않는다
+        if (t.closest('a[href^="tel:"], a[href^="sms:"], a[href^="mailto:"]')) { hasAutoStarted = true; return; }
+      }
+      hasAutoStarted = true;
+      if (!cmAudio.paused) return;
+      if (cmAudio.ended) {
+        try { cmAudio.currentTime = 0; } catch (err) {}
+      }
+      cmStartPlay(true);
+    }
+    document.addEventListener("pointerdown", cmOnFirstGesture, { passive: true });
+    document.addEventListener("click", cmOnFirstGesture, { passive: true });
+    document.addEventListener("keydown", cmOnFirstGesture, { passive: true });
+
+    cmSetPlayingUI(false);
+    cmRender();
+  }
 })();
