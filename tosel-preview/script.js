@@ -2,17 +2,28 @@
 (function () {
   "use strict";
 
-  /* ---------- 1. Header: scrolled state ---------- */
+  /* ---------- 1. Header: scrolled state + PC floating CTA ---------- */
   var header = document.getElementById("siteHeader");
   var navToggle = document.getElementById("navToggle");
   var nav = document.getElementById("primaryNav");
 
+  var floatCta = document.getElementById("floatCta");
+  var heroEl = document.querySelector(".hero");
+
+  function updateFloatCta() {
+    if (!floatCta) return;
+    // 히어로를 절반 이상 지나가면 우측 하단에 나타난다 (데스크톱 전용, CSS로 숨김)
+    var threshold = heroEl ? Math.max(320, heroEl.offsetHeight * 0.55) : 420;
+    floatCta.classList.toggle("is-visible", window.scrollY > threshold);
+  }
+
   function onScroll() {
-    if (!header) return;
-    header.classList.toggle("is-scrolled", window.scrollY > 24);
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
+    updateFloatCta();
   }
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", updateFloatCta);
 
   /* ---------- 2. Mobile nav ---------- */
   function setNav(open) {
@@ -547,7 +558,7 @@
           copyText(SMS_BODY).then(function () {
             if (smsCopyLabel) smsCopyLabel.textContent = "복사 완료! 문자에 붙여넣으세요";
             smsCopyBtn.classList.add("is-copied");
-            setSmsStatus("신청 양식이 복사됐어요. 010-6325-2769 문자에 붙여넣어 보내주세요.", "is-ok");
+            setSmsStatus("신청 양식이 복사됐어요. 문자 앱에 붙여넣어 보내주세요.", "is-ok");
           }).catch(function () {
             if (smsTemplate && window.getSelection) {
               var range = document.createRange();
