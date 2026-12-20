@@ -1696,6 +1696,16 @@ html.js .reveal.is-visible {
 .director-role { font-size: .76rem; font-weight: 800; letter-spacing: .03em; color: var(--sky-300); }
 .director-id h3 { margin-top: 2px; font-size: 1.5rem; font-weight: 900; letter-spacing: -.01em; line-height: 1.25; }
 .director-area { margin-top: 4px; font-size: .82rem; color: #C7DCFB; line-height: 1.5; }
+.director-fact {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, .16);
+  font-size: .84rem;
+  line-height: 1.65;
+  color: #DCE9FC;
+  word-break: keep-all;
+}
 .director-contact {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
