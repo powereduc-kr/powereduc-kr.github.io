@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T07:12:33+09:00",
+ "updated": "2026-12-22T07:13:13+09:00",
  "counts": {
   "blog": 50,
   "youtube": 15,
@@ -75,6 +75,17 @@
   }
  },
  "items": [
+  {
+   "id": "blog-224525591929",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "수시 예비번호 추합·등록 포기 총정리｜12월 30일까지 해야 할 것",
+   "url": "https://blog.naver.com/neatwibest/224525591929",
+   "date": "2026-12-21T21:02:09+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjEyMjFfMTc1/MDAxNzk3ODU0MDMwMjEy.AcpMqMDl09Q7GGKZZNqJ1CMIwR1bnw-eLYj7O-e5sNMg.ngzSPGnpVloARgy9RvgvxvOiEjZnH82q2uI7RQDgEJIg.PNG/900_20261221_1%C6%ED_%BC%F6%BD%C3%C3%DF%C7%D5%C6%F7%B1%E2.png?type=s3",
+   "summary": "2027학년도 4년제 대학 수시모집 최초합격자 등록이 오늘 12월 21일(월)부터 23일(수)까지 사흘간 진행됩니다. 예비번호를 받은 수험생과 학부모님은 12월 24일(목)부터 시작되는 미등록 충원, 흔히 말하는 '추합' 통보를 기다리게 됩니다. 수시 등록과 충원은 기간은 같아도 대학마다 차수와 시각, 통보 방식이 달라 헷갈리는 부분이 많습니다. 한국대학교",
+   "tag": "입시뉴스.컨설팅"
+  },
   {
    "id": "blog-224520626474",
    "type": "blog",
@@ -668,17 +679,6 @@
    "thumb": "https://blogthumb.pstatic.net/MjAyNjA1MjZfMjg3/MDAxNzc5Nzk0MjE2NjYw.3vu0WhL1ztdAFHG6570rxfnHldS6z6sP9KOb4yxmAW4g.l-_gAj018prsYHnz8IV4DUiI0SLR-WDJ9pARLWmra-Mg.PNG/900_1779794206205.png?type=s3",
    "summary": "[SDA삼육잉글랩 사업설명회 초대] 공식 론칭 단 한 달 만에 30개점 달성! 이미 많은 원장님들이 선택하고 있는, SDA삼육잉글랩의 경쟁력을 사업설명회에서 직접 확인하세요! ◎왜 SDA삼육잉글랩일까요? ▶56년 업력의 탄탄한 브랜드 신뢰도 ▶3-Step 시스템으로 수업 운영 효율 극대화 ▶최신 AI 기술을 접목한 지속 업데이트형 러닝 프로그램 지금 영어교",
    "tag": "영어교육 문의.자료공유"
-  },
-  {
-   "id": "blog-224293240665",
-   "type": "blog",
-   "source": "네이버 블로그",
-   "title": "교육뉴스 공유[20260522]",
-   "url": "https://blog.naver.com/neatwibest/224293240665",
-   "date": "2026-05-22T11:05:33+09:00",
-   "thumb": "https://blogthumb.pstatic.net/MjAyNjA1MjJfMjA5/MDAxNzc5NDE1NTMyMDIz.gQ0tOS4YFX6Ya0e5n75-Joauv9H7Hm18FnCkrSa5pxQg.3NblG6pMrs3CLyekJV38KNHwTR33J410K1HUy1XAMzAg.JPEG/%C7%D0%B1%B3%BF%A1_%BE%F8%B4%C2_%B0%FA%B8%F1%C0%BA_%BF%C2%B6%F3%C0%CE%C0%B8%B7%CE_1779415337361.jpg?type=s3",
-   "summary": "●학생부 교과전형 https://m.naeil.com/news/read/589246",
-   "tag": "교육뉴스"
   },
   {
    "id": "yt-D7AzeqjAhEQ",
