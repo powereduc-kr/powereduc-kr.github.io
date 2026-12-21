@@ -439,6 +439,21 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .program-link:focus { outline: none; }
 .program-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 
+/* 프로그램 카드 이벤트 배지 — 매쓰프로 연말특가 · 올타실험과학 2027 신년 이벤트 */
+.program-promo {
+  display: inline-flex; align-items: center; gap: 3px;
+  margin-left: 4px; padding: 2px 9px 3px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: .66rem; font-weight: 600; line-height: 1.5; letter-spacing: 0;
+  white-space: nowrap; vertical-align: 2px;
+  transition: background .3s var(--ease), border-color .3s var(--ease);
+}
+.program-promo--math { color: #A32B1B; background: rgba(198, 54, 40, .08); border: 1px solid rgba(198, 54, 40, .3); }
+.program-promo--olta { color: #0E4F7E; background: rgba(37, 126, 196, .1); border: 1px solid rgba(37, 126, 196, .32); }
+.program-link:hover .program-promo--math { background: rgba(198, 54, 40, .14); border-color: rgba(198, 54, 40, .5); }
+.program-link:hover .program-promo--olta { background: rgba(37, 126, 196, .16); border-color: rgba(37, 126, 196, .5); }
+
 .program-note {
   margin-top: clamp(40px, 5vw, 56px); text-align: center;
   font-size: .88rem; font-weight: 300; line-height: 2;
@@ -2319,6 +2334,161 @@ body.is-pm-open { overflow: hidden; }
   font-size: .78em; letter-spacing: .1em; color: var(--gold-ink); margin-left: 4px;
 }
 .pm-slogan { margin-top: 8px; font-size: .96rem; font-weight: 300; line-height: 1.72; color: var(--ink-soft); }
+/* ---------- 매쓰프로 연말특가 (인스타 영상·안내 글) ---------- */
+.pm-promo {
+  overflow: hidden;
+  border: 1px solid rgba(190, 150, 76, .55);
+  border-radius: 4px;
+  background: #FFFDF8;
+  box-shadow: 0 22px 44px -34px rgba(8, 20, 38, .55);
+}
+.pm-promo-head {
+  padding: 20px 22px 18px;
+  background: linear-gradient(150deg, #6E1613 0%, #A3241C 52%, #C53E2C 100%);
+  color: #FFF7EC;
+  text-align: center;
+}
+.pm-promo-tag {
+  display: inline-block; padding: 4px 12px; border-radius: 999px;
+  background: linear-gradient(140deg, #F3D690, #D9B25E);
+  font-size: .74rem; font-weight: 700; line-height: 1.5; letter-spacing: .01em; color: #5A140C;
+}
+.pm-promo-title {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.8vw, 1.46rem); font-weight: 700; line-height: 1.4; letter-spacing: -.01em;
+  color: #FFFFFF;
+}
+.pm-promo-deal { margin-top: 8px; font-size: .92rem; font-weight: 500; line-height: 1.7; color: #FFE9B8; }
+.pm-promo-deal b { font-weight: 700; color: #FFFFFF; white-space: nowrap; }
+.pm-promo-videos {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  padding: 16px 18px 4px;
+  background: linear-gradient(180deg, #FFFDF8 0%, #FAF5EA 100%);
+}
+.pm-promo-video { min-width: 0; }
+.pm-promo-video video {
+  display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1200;
+  border-radius: 4px; background: #000;
+  border: 1px solid rgba(8, 20, 38, .12);
+  box-shadow: 0 14px 26px -20px rgba(8, 20, 38, .55);
+}
+.pm-promo-video figcaption {
+  margin-top: 8px; text-align: center;
+  font-size: .76rem; font-weight: 300; line-height: 1.55; color: var(--muted);
+}
+.pm-promo-video figcaption b { font-weight: 600; color: var(--navy-ink); }
+.pm-promo-body {
+  padding: 12px 18px 18px;
+  background: linear-gradient(180deg, #FAF5EA 0%, #F7F1E4 100%);
+  text-align: center;
+}
+.pm-promo-copy { font-size: .92rem; font-weight: 400; line-height: 1.7; color: var(--ink-soft); }
+.pm-promo-copy b { font-weight: 700; color: #A3241C; }
+.pm-promo-refer { margin-top: 6px; font-size: .88rem; font-weight: 400; line-height: 1.7; color: var(--ink-soft); }
+.pm-promo-refer b { font-weight: 600; color: var(--navy-ink); white-space: nowrap; }
+.pm-promo-refer a { font-weight: 600; color: #A3241C; border-bottom: 1px solid rgba(163, 36, 28, .4); white-space: nowrap; }
+.pm-promo-more-row { margin-top: 12px; }
+.pm-promo-more {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 9px 20px;
+  border: 1px solid rgba(190, 150, 76, .75); border-radius: 2px;
+  background: linear-gradient(150deg, #E7CF9C 0%, #D6B36A 52%, #C29C52 100%);
+  font-size: .86rem; font-weight: 600; letter-spacing: .01em; color: #081426;
+  box-shadow: 0 16px 30px -24px rgba(8, 20, 38, .85);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.pm-promo-more:hover { transform: translateY(-2px); box-shadow: 0 22px 38px -24px rgba(8, 20, 38, .85); }
+.pm-promo-more span { font-family: var(--font-en); font-size: 1em; }
+
+/* ---------- 올타실험과학 2027 신년 이벤트 ---------- */
+.pm-event {
+  overflow: hidden;
+  border: 1px solid rgba(190, 150, 76, .55);
+  border-radius: 4px;
+  background: #FFFDF8;
+  box-shadow: 0 22px 44px -34px rgba(8, 20, 38, .55);
+}
+.pm-event-head {
+  padding: 20px 22px 18px;
+  background: linear-gradient(155deg, #0A2440 0%, #123E66 52%, #1B5C8C 100%);
+  color: #F4F8FC;
+}
+.pm-event-tag {
+  display: inline-block; padding: 4px 12px; border-radius: 999px;
+  background: linear-gradient(140deg, #EAD3A0, #D6B36A);
+  font-size: .74rem; font-weight: 700; line-height: 1.5; letter-spacing: .01em; color: #0A2440;
+}
+.pm-event-title {
+  margin-top: 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2.5vw, 1.32rem); font-weight: 600; line-height: 1.5; letter-spacing: -.01em;
+  color: #FFFFFF;
+}
+.pm-event-target {
+  margin-top: 9px;
+  font-size: .86rem; font-weight: 300; line-height: 1.6;
+  color: rgba(244, 248, 252, .88);
+}
+.pm-event-target span {
+  display: inline-block; margin-right: 3px; padding: 1px 9px 2px;
+  border: 1px solid rgba(231, 207, 156, .6); border-radius: 999px;
+  font-size: .72rem; font-weight: 500; color: #E7CF9C;
+}
+.pm-event-poster {
+  display: block; background: #0A2440;
+  border-top: 1px solid rgba(214, 179, 106, .4);
+  border-bottom: 1px solid rgba(214, 179, 106, .4);
+}
+.pm-event-poster img { width: 100%; height: auto; transition: filter .35s var(--ease); }
+.pm-event-poster:hover img { filter: brightness(1.04); }
+.pm-event-poster:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.pm-event-detail { padding: 18px 20px 20px; background: linear-gradient(180deg, #FFFDF8 0%, #F7F3EA 100%); }
+.pm-event-dates { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 8px; }
+.pm-event-dates > div {
+  padding: 11px 12px 12px;
+  background: #FFFFFF;
+  border: 1px solid rgba(214, 179, 106, .38);
+  border-radius: 3px;
+}
+.pm-event-dates dt { font-size: .72rem; font-weight: 500; letter-spacing: .05em; color: var(--gold-ink); white-space: nowrap; }
+.pm-event-dates dt::before { content: "● "; font-size: .55em; vertical-align: 2px; color: var(--gold); }
+.pm-event-dates dd { margin-top: 4px; font-size: .92rem; font-weight: 600; line-height: 1.5; color: var(--navy-ink); }
+.pm-event-perks { margin-top: 18px; }
+.pm-event-perks h4 {
+  font-family: var(--font-sans);
+  font-size: .82rem; font-weight: 700; letter-spacing: .04em; color: var(--navy-ink);
+}
+.pm-event-perks h4::after { content: ""; display: block; width: 26px; height: 2px; margin-top: 8px; background: linear-gradient(90deg, var(--gold), rgba(214, 179, 106, 0)); }
+.pm-event-perks ul { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.pm-event-perks li {
+  position: relative; padding-left: 26px;
+  font-size: .92rem; font-weight: 300; line-height: 1.72; color: var(--ink-soft);
+}
+.pm-event-perks li::before {
+  content: "★"; position: absolute; left: 2px; top: 0;
+  font-size: .72rem; line-height: 1.9; color: #C89A3C;
+}
+.pm-event-perks li b { font-weight: 600; color: var(--navy-ink); }
+.pm-event-reply {
+  margin-top: 18px; padding: 15px 18px 16px;
+  background: linear-gradient(140deg, #F6DB99 0%, #E6BC62 100%);
+  border: 1px solid rgba(160, 116, 36, .45);
+  border-radius: 4px;
+  color: #1C1408;
+}
+.pm-event-reply-title { font-family: var(--font-serif); font-size: 1.06rem; font-weight: 700; line-height: 1.45; color: #4A2408; }
+.pm-event-reply-body { margin-top: 6px; font-size: .9rem; font-weight: 500; line-height: 1.65; }
+.pm-event-reply-body span {
+  display: inline-block; margin-right: 4px; padding: 0 7px;
+  border-radius: 3px; background: #1C1408; color: #F6DB99;
+  font-size: .72rem; font-weight: 700; letter-spacing: .02em; vertical-align: 1px;
+}
+.pm-event-reply-ex { margin-top: 3px; font-size: .82rem; font-weight: 400; color: rgba(28, 20, 8, .78); }
+.pm-event-contact { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(74, 36, 8, .25); font-size: .86rem; font-weight: 600; line-height: 1.6; color: #3A1D06; }
+.pm-event-contact a { border-bottom: 1px solid rgba(58, 29, 6, .5); color: inherit; white-space: nowrap; }
+.pm-event-contact a:hover { border-color: #3A1D06; }
+
 .pm-agency {
   display: inline-block;
   margin-top: 12px;
@@ -2431,6 +2601,23 @@ body.is-pm-open { overflow: hidden; }
   .pm-slogan { font-size: .86rem; }
   .pm-body { margin-top: 18px; gap: 16px; }
   .pm-points li, .pm-fit, .pm-benefit p:last-child { font-size: .9rem; line-height: 1.72; }
+  .pm-promo-head, .pm-event-head { padding: 16px 16px 15px; }
+  .pm-promo-title, .pm-event-title { font-size: 1.1rem; }
+  .pm-promo-deal { font-size: .86rem; }
+  .pm-promo-videos { grid-template-columns: 1fr; gap: 14px; padding: 14px 14px 2px; }
+  .pm-promo-video figcaption { font-size: .74rem; }
+  .pm-promo-body { padding: 10px 14px 16px; }
+  .pm-promo-copy, .pm-promo-refer { font-size: .86rem; }
+  .pm-event-target { font-size: .82rem; }
+  .pm-event-detail { padding: 14px 14px 16px; }
+  .pm-event-dates { grid-template-columns: 1fr; gap: 6px; }
+  .pm-event-dates > div { display: flex; align-items: baseline; gap: 10px; padding: 9px 12px; }
+  .pm-event-dates dt { flex: 0 0 6.4em; }
+  .pm-event-dates dd { margin-top: 0; font-size: .9rem; }
+  .pm-event-perks { margin-top: 14px; }
+  .pm-event-perks li, .pm-event-reply-body { font-size: .88rem; }
+  .pm-event-reply { margin-top: 14px; padding: 13px 14px 14px; }
+  .pm-event-reply-title { font-size: 1rem; }
   /* 좁은 화면에서는 상담 버튼을 모달 아래에 붙여 두어 스크롤 없이 누를 수 있게 한다 */
   .pm-actions {
     position: sticky; bottom: 0; z-index: 2;
