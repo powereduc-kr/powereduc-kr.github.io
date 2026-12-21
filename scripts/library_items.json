@@ -346,6 +346,89 @@
    "title": "MCVC 스마트스토어 굿즈몰 발주처·단가·규격 가이드",
    "desc": "짐색 발주처 4곳 비교 · 티셔츠 베이스(글리머 300-ACT·프린트스타 085-CVT)·직자수 · 이염 방지 4대 체크포인트",
    "href": "files/mcvc/goods/MCVC_홍보용품_스마트스토어_발주처_단가_가이드.html"
+  },
+  {
+   "category": "olta",
+   "role": "guest",
+   "type": "PDF",
+   "title": "2027년 1월 신년 과학 이벤트 참여협조공문",
+   "desc": "(주)올타에듀 공문 · 2026. 12. 21.(월) 시행 · 1쪽 — 12월 23일(수)까지 참여 여부·예상 참여 학생 수 회신, 참가 학생 전원 올타 키링(개당 800원·센터별 희망수량 구매방식)",
+   "href": "files/olta/olta_2027_01_event_letter.pdf",
+   "download": "올타에듀_2027년_1월_신년과학이벤트_참여협조공문.pdf"
+  },
+  {
+   "category": "olta",
+   "role": "guest",
+   "type": "PDF",
+   "title": "센터원장 1월 달력 (2026. 12. ~ 2027. 1.)",
+   "desc": "2쪽 — 12/17~18 지사 안내 확인, 12/23 참여 조사 마감, 1/4~15 학생 작품 접수, 1/18 센터 심사, 1/19 추천작 제출, 1/29 수상자 발표, 2월 첫째 주 시상",
+   "href": "files/olta/olta_2027_01_director_calendar.pdf",
+   "download": "올타에듀_2027년도_1월_이벤트_센터원장_달력.pdf"
+  },
+  {
+   "category": "olta",
+   "role": "guest",
+   "type": "PDF",
+   "title": "센터원장 운영일정 — 일자별 행동 지침",
+   "desc": "3쪽 — 01 참여 조사·학부모 홍보(12. 17.~31.) → 02 학생 활동·접수·추천작 제출(1. 4.~22.) → 03 시상·학부모 소통·결과보고(1. 29.~)",
+   "href": "files/olta/olta_2027_01_director_schedule.pdf",
+   "download": "올타에듀_2027년도_1월_이벤트_센터원장_운영일정.pdf"
+  },
+  {
+   "category": "olta",
+   "role": "guest",
+   "type": "PNG",
+   "title": "2027 신년 이벤트 포스터 「나의 2027 과학이야기 - 손글씨 탐구다짐」",
+   "desc": "1월 4일(월)~15일(금) 참여·제출 · 1월 29일(금) 수상자 발표 · 2월 첫째 주 시상 — 12월 23일(수)까지 카톡 회신",
+   "href": "files/olta/olta_2027_newyear_poster.png"
+  },
+  {
+   "category": "olta",
+   "role": "guest",
+   "type": "PNG",
+   "title": "참여협조공문 미리보기 (1쪽)",
+   "desc": "공문 이미지 — 폰에서 바로 확인용",
+   "href": "files/olta/olta_2027_01_event_letter_p1.png"
+  },
+  {
+   "category": "olta",
+   "role": "guest",
+   "type": "PNG",
+   "title": "센터원장 달력 미리보기 — 2026년 12월 (1쪽)",
+   "desc": "12월 일정 달력 이미지 — 폰에서 바로 확인용",
+   "href": "files/olta/olta_2027_01_director_calendar_p1.png"
+  },
+  {
+   "category": "olta",
+   "role": "guest",
+   "type": "PNG",
+   "title": "센터원장 달력 미리보기 — 2027년 1월 (2쪽)",
+   "desc": "1월 일정 달력 이미지 — 폰에서 바로 확인용",
+   "href": "files/olta/olta_2027_01_director_calendar_p2.png"
+  },
+  {
+   "category": "olta",
+   "role": "guest",
+   "type": "PNG",
+   "title": "센터원장 운영일정 미리보기 1쪽 — 참여 조사·학부모 홍보",
+   "desc": "2026. 12. 17.~12. 31. 일자별 행동 지침 이미지",
+   "href": "files/olta/olta_2027_01_director_schedule_p1.png"
+  },
+  {
+   "category": "olta",
+   "role": "guest",
+   "type": "PNG",
+   "title": "센터원장 운영일정 미리보기 2쪽 — 학생 활동·접수·추천작 제출",
+   "desc": "2027. 1. 4.~1. 22. 일자별 행동 지침 이미지",
+   "href": "files/olta/olta_2027_01_director_schedule_p2.png"
+  },
+  {
+   "category": "olta",
+   "role": "guest",
+   "type": "PNG",
+   "title": "센터원장 운영일정 미리보기 3쪽 — 시상·학부모 소통·결과보고",
+   "desc": "2027. 1. 29.~시상 완료 후 일자별 행동 지침 이미지",
+   "href": "files/olta/olta_2027_01_director_schedule_p3.png"
   }
  ]
 }

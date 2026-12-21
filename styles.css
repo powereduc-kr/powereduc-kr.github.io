@@ -2496,6 +2496,109 @@ body.is-pm-open { overflow: hidden; }
 }
 .pm-event-official a:hover { color: var(--navy-ink); border-color: var(--navy-ink); }
 
+/* ---------- 올타실험과학 신년 이벤트 안내 자료(공문·달력·운영일정) ---------- */
+.pm-docs {
+  overflow: hidden;
+  border: 1px solid rgba(190, 150, 76, .55);
+  border-radius: 4px;
+  background: #FFFDF8;
+  box-shadow: 0 22px 44px -34px rgba(8, 20, 38, .55);
+}
+.pm-docs-head {
+  padding: 18px 22px 17px;
+  background: linear-gradient(155deg, #0A2440 0%, #123E66 52%, #1B5C8C 100%);
+  color: #F4F8FC;
+}
+.pm-docs-tag {
+  display: inline-block; padding: 4px 12px; border-radius: 999px;
+  background: linear-gradient(140deg, #EAD3A0, #D6B36A);
+  font-size: .72rem; font-weight: 700; line-height: 1.5; letter-spacing: .01em; color: #0A2440;
+}
+.pm-docs-title {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.02rem, 2.2vw, 1.18rem); font-weight: 600; line-height: 1.5; letter-spacing: -.01em;
+  color: #FFFFFF;
+}
+.pm-docs-desc {
+  margin-top: 8px;
+  font-size: .84rem; font-weight: 300; line-height: 1.7;
+  color: rgba(244, 248, 252, .88);
+}
+.pm-docs-desc b { font-weight: 600; color: #E7CF9C; }
+.pm-docs-body {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 16px 18px 18px;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F7F3EA 100%);
+}
+.pm-doc {
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid rgba(214, 179, 106, .42);
+  border-radius: 4px;
+}
+.pm-doc-head {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px;
+  padding: 11px 14px;
+  background: #FFFCF5;
+  border-bottom: 1px solid rgba(214, 179, 106, .28);
+}
+.pm-doc-no {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 27px; height: 22px; padding: 0 6px;
+  border-radius: 2px;
+  background: linear-gradient(140deg, #EAD3A0, #D6B36A);
+  font-family: var(--font-en); font-size: .68rem; font-weight: 700; letter-spacing: .04em; color: #0A2440;
+}
+.pm-doc-title {
+  font-family: var(--font-serif);
+  font-size: .98rem; font-weight: 700; line-height: 1.45; letter-spacing: -.005em; color: var(--navy-ink);
+}
+.pm-doc-meta {
+  margin-left: auto;
+  font-size: .72rem; font-weight: 400; letter-spacing: .01em; line-height: 1.5; color: var(--muted);
+  white-space: nowrap;
+}
+.pm-doc-pages {
+  display: grid; gap: 10px;
+  padding: 12px 14px 14px;
+  background: #FFFFFF;
+}
+.pm-doc-pages--1 { grid-template-columns: minmax(0, 1fr); }
+.pm-doc-pages--1 .pm-doc-page { width: 100%; max-width: 430px; justify-self: center; }
+.pm-doc-pages--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pm-doc-pages--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pm-doc-page {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid rgba(8, 20, 38, .14); border-radius: 3px;
+  background: #FFFFFF;
+  box-shadow: 0 12px 22px -18px rgba(8, 20, 38, .55);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+}
+.pm-doc-page:hover { transform: translateY(-2px); border-color: rgba(190, 150, 76, .75); box-shadow: 0 18px 28px -18px rgba(8, 20, 38, .6); }
+.pm-doc-page:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pm-doc-page img { display: block; width: 100%; height: auto; }
+.pm-doc-page-label {
+  display: block; padding: 4px 8px 5px;
+  background: linear-gradient(155deg, #0A2440 0%, #123E66 100%);
+  border-bottom: 1px solid rgba(214, 179, 106, .4);
+  font-size: .66rem; font-weight: 500; line-height: 1.5; letter-spacing: .02em; color: #F4F8FC;
+  text-align: left; white-space: nowrap;
+}
+.pm-docs-foot { margin-top: 2px; text-align: center; }
+.pm-docs-lib {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
+  min-height: 44px; padding: 10px 20px;
+  border: 1px solid rgba(190, 150, 76, .75); border-radius: 2px;
+  background: linear-gradient(150deg, #E7CF9C 0%, #D6B36A 52%, #C29C52 100%);
+  font-size: .86rem; font-weight: 700; letter-spacing: .01em; line-height: 1.45; color: #081426;
+  box-shadow: 0 16px 30px -24px rgba(8, 20, 38, .85);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), filter .3s var(--ease);
+}
+.pm-docs-lib:hover { transform: translateY(-2px); filter: brightness(1.04); box-shadow: 0 22px 38px -24px rgba(8, 20, 38, .85); }
+.pm-docs-lib-arrow { font-family: var(--font-en); font-size: 1em; }
+
 .pm-agency {
   display: inline-block;
   margin-top: 12px;
@@ -2625,6 +2728,17 @@ body.is-pm-open { overflow: hidden; }
   .pm-event-perks li, .pm-event-reply-body { font-size: .88rem; }
   .pm-event-reply { margin-top: 14px; padding: 13px 14px 14px; }
   .pm-event-reply-title { font-size: 1rem; }
+  .pm-docs-head { padding: 15px 16px 14px; }
+  .pm-docs-title { font-size: 1.02rem; }
+  .pm-docs-desc { font-size: .8rem; line-height: 1.65; }
+  .pm-docs-body { padding: 13px 12px 15px; gap: 12px; }
+  .pm-doc-head { padding: 10px 12px; }
+  .pm-doc-title { font-size: .92rem; }
+  .pm-doc-meta { flex: 1 1 100%; margin-left: 0; padding-left: 37px; font-size: .7rem; }
+  .pm-doc-pages { gap: 8px; padding: 10px 10px 12px; }
+  .pm-doc-pages--2, .pm-doc-pages--3 { grid-template-columns: minmax(0, 1fr); }
+  .pm-doc-pages--1 .pm-doc-page { max-width: 100%; }
+  .pm-docs-lib { width: 100%; padding: 10px 14px; font-size: .84rem; }
   /* 좁은 화면에서는 상담 버튼을 모달 아래에 붙여 두어 스크롤 없이 누를 수 있게 한다 */
   .pm-actions {
     position: sticky; bottom: 0; z-index: 2;

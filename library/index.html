@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="../styles.css?v=20261210d">
-<link rel="stylesheet" href="library.css?v=20261221b">
+<link rel="stylesheet" href="library.css?v=20261221c">
 
 <style>
   /* 관리자 전용 공통 자산 하위 분류 탭 (블로그 글·도전코너·검토 사이트·기타) */
@@ -150,6 +150,7 @@
             <button class="lb-tab" type="button" role="tab" aria-selected="false" data-filter="common" data-admin-only hidden>공통 자산</button>
             <button class="lb-tab" type="button" role="tab" aria-selected="false" data-filter="tosel">TOSEL</button>
             <button class="lb-tab" type="button" role="tab" aria-selected="false" data-filter="hunryeon">훈련도감</button>
+            <button class="lb-tab" type="button" role="tab" aria-selected="false" data-filter="olta">올타실험과학</button>
             <button class="lb-tab" type="button" role="tab" aria-selected="false" data-filter="mcvc">1st MCVC</button>
           </div>
 
@@ -466,6 +467,15 @@
               <div class="lb-grid" data-grid="hunryeon"></div>
             </section>
 
+            <!-- 📁 브랜드 · 올타실험과학 -->
+            <section class="lb-group" data-cat="olta" aria-labelledby="grpOltaTitle" hidden>
+              <header class="lb-group-head">
+                <h3 class="lb-group-title" id="grpOltaTitle"><span class="lb-folder-ico" aria-hidden="true">📁</span> 브랜드 · 올타실험과학</h3>
+                <p class="lb-group-desc">2027 신년 이벤트 참여협조공문 · 센터원장 1월 달력(2026. 12.·2027. 1.) · 센터원장 일자별 운영일정 · 신년 이벤트 포스터 — 원장님 안내·운영용 (PDF는 카드를 누르면 바로 내려받습니다)</p>
+              </header>
+              <div class="lb-grid" data-grid="olta"></div>
+            </section>
+
             <!-- 📁 브랜드 · 1st MCVC -->
             <section class="lb-group" data-cat="mcvc" aria-labelledby="grpMcvcTitle" hidden>
               <header class="lb-group-head">
@@ -483,7 +493,7 @@
         <!--
           ▸ 자료 카드는 scripts/library_items.json 에 적고
             `python3 scripts/library_payload.py set scripts/library_items.json` 으로 library.js 의 DATA 를 다시 씁니다.
-            각 항목의 category(common·tosel·mcvc·hunryeon)와 role(admin·guest)이 폴더 분류와 공개 범위를 정합니다.
+            각 항목의 category(common·tosel·hunryeon·olta·mcvc)와 role(admin·guest)이 폴더 분류와 공개 범위를 정합니다.
             (주소를 HTML 소스에 그대로 두지 않기 위해 카드 정보도 같은 방식으로 감싸서 보관합니다.)
         -->
 
@@ -491,7 +501,7 @@
         <section class="lb-guide">
           <h2><span>How to use</span>자료실 사용 안내</h2>
           <ol class="lb-steps">
-            <li><span class="lb-num">1</span><span>위의 <b>폴더 탭</b>(전체 · TOSEL · 훈련도감 · 1st MCVC)에서 찾는 분류를 고르면 해당 자료만 모여 보입니다.</span></li>
+            <li><span class="lb-num">1</span><span>위의 <b>폴더 탭</b>(전체 · TOSEL · 훈련도감 · 올타실험과학 · 1st MCVC)에서 찾는 분류를 고르면 해당 자료만 모여 보입니다.</span></li>
             <li><span class="lb-num">2</span><span><b>자료 카드</b>를 누르면 새 창에서 바로 열리거나 내려받아집니다. 폰에서는 PDF·이미지가 바로 열리고, 엑셀·한글 파일은 내려받아 열어 주세요.</span></li>
             <li class="lb-step-admin" hidden><span class="lb-num">3</span><span><b>공통 자산</b>은 관리자 비밀번호로 입장했을 때만 보입니다. 그 안에서 <b>블로그 글 · 도전코너 · 검토 사이트 · 업무 포털</b>(리드AI 지사 로그인·훈련도감 ERP·웹하드) <b>· 기타</b>(로고 원본·명함·스티커 인쇄용·드라이브) 탭으로 바로 나눠 보고, 인쇄소에 넘길 때는 <b>PDF 인쇄용</b> 파일을 그대로 전달해 주세요.</span></li>
             <li class="lb-step-guest"><span class="lb-num">3</span><span>원장님·선생님용 <b>게스트</b> 입장에서는 수업·상담에 필요한 브랜드 자료만 보입니다. 필요한 자료가 없으면 대표님께 요청해 주세요.</span></li>
@@ -550,6 +560,6 @@
   </div>
 </footer>
 
-<script src="library.js?v=20261221b"></script>
+<script src="library.js?v=20261221c"></script>
 </body>
 </html>
