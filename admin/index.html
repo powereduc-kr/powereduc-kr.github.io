@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="../styles.css?v=20261216f">
-<link rel="stylesheet" href="admin.css?v=20261221b">
+<link rel="stylesheet" href="admin.css?v=20261221c">
 </head>
 <body class="ad-page">
 
@@ -357,7 +357,338 @@
           </div>
         </section>
 
-        <!-- 8) 검토 사이트 · 업무 포털 -->
+        <!-- 8) 🔍 시즌별 검색 키워드 세팅 (복사 킵) -->
+        <section class="ad-copy ad-kw" id="adKeywordKeeper" aria-labelledby="adKeywordKeeperTitle">
+          <div class="ad-copy-head">
+            <span class="ad-card-tag">Search Keyword Keeper · Seasonal Sets</span>
+            <h2 class="ad-copy-title" id="adKeywordKeeperTitle"><span class="ad-ico" aria-hidden="true">🔍</span> 시즌별 검색 키워드 세팅 (복사 킵)</h2>
+            <p class="ad-copy-desc">시즌마다 검색 미리보기(description)와 첫 검색 키워드를 한 번 눌러 복사해 홈페이지에 바로 갈아 끼웁니다. description은 네이버 기준 공백 포함 80자 이내입니다. 지금 달에 맞는 시즌이 자동으로 열립니다.</p>
+          </div>
+
+          <div class="ad-kw-tabs" role="tablist" aria-label="시즌별 검색 키워드 세팅 선택">
+            <button class="ad-kw-tab" type="button" role="tab" id="adKwTabWinter" aria-controls="adKwPanelWinter" aria-selected="true" data-kw-tab="winter">❄️ 겨울방학·예비학년 <small>12~2월</small><span class="ad-kw-now" hidden>지금</span></button>
+            <button class="ad-kw-tab" type="button" role="tab" id="adKwTabSpring" aria-controls="adKwPanelSpring" aria-selected="false" tabindex="-1" data-kw-tab="spring">🌱 신학기·개강 <small>2~3월</small><span class="ad-kw-now" hidden>지금</span></button>
+            <button class="ad-kw-tab" type="button" role="tab" id="adKwTabExam" aria-controls="adKwPanelExam" aria-selected="false" tabindex="-1" data-kw-tab="exam">📝 내신 3주 전 <small>4~6·9~11월</small><span class="ad-kw-now" hidden>지금</span></button>
+            <button class="ad-kw-tab" type="button" role="tab" id="adKwTabSummer" aria-controls="adKwPanelSummer" aria-selected="false" tabindex="-1" data-kw-tab="summer">☀️ 여름방학 특강 <small>7~8월</small><span class="ad-kw-now" hidden>지금</span></button>
+            <button class="ad-kw-tab" type="button" role="tab" id="adKwTabAlways" aria-controls="adKwPanelAlways" aria-selected="false" tabindex="-1" data-kw-tab="always">💡 상시 유입 <small>문제은행 비교·무료체험</small><span class="ad-kw-now" hidden>지금</span></button>
+          </div>
+
+          <div class="ad-kw-panel" role="tabpanel" id="adKwPanelWinter" aria-labelledby="adKwTabWinter" data-kw-panel="winter">
+            <p class="ad-kw-when">적용 시점: 12월 ~ 2월 · 겨울방학 특강·예비학년 세팅</p>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">검색 미리보기 description · 매쓰프로지사 <span class="ad-kw-len">65자 · 80자 이내 ✓</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwWinterDescMath" data-done-msg="겨울방학·예비학년 description을 복사했습니다. 네이버·구글 description 3곳에 그대로 붙여넣으세요." aria-label="❄️ 겨울방학·예비학년 매쓰프로지사 description 원클릭 복사">📋 설명문 복사</button>
+              </div>
+              <p class="ad-copy-text" id="adKwWinterDescMath">매쓰프로 겨울방학 특강 무료체험 010-6325-2769. 예비중1·예비고1 방학 커리큘럼·수학문제은행 1:1 세팅.</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">검색 미리보기 description · 토셀 본부 <span class="ad-kw-len">68자 · 80자 이내 ✓</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwWinterDescTosel" data-done-msg="겨울방학·예비학년 description을 복사했습니다. 네이버·구글 description 3곳에 그대로 붙여넣으세요." aria-label="❄️ 겨울방학·예비학년 토셀 본부 description 원클릭 복사">📋 설명문 복사</button>
+              </div>
+              <p class="ad-copy-text" id="adKwWinterDescTosel">토셀 겨울방학 고사장·지정기관 상담 010-6325-2769. 토셀랩 가맹비 0원 개설·AI 정밀진단·고사장 1:1 안내.</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">핵심 첫 키워드 (10개) <span class="ad-kw-len">눌러서 하나씩 복사</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwWinterKeys" data-done-msg="핵심 첫 키워드 10개를 줄바꿈으로 복사했습니다." aria-label="❄️ 겨울방학·예비학년 핵심 키워드 전체 원클릭 복사">📋 키워드 전체 복사</button>
+              </div>
+              <ul class="ad-kw-chips" aria-label="❄️ 겨울방학·예비학년 핵심 첫 키워드">
+                <li><button class="ad-kw-chip" type="button" data-copy-value="겨울방학 특강 수학문제은행" data-done-msg="키워드를 복사했습니다: 겨울방학 특강 수학문제은행">겨울방학 특강 수학문제은행</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="예비중1 방학 커리큘럼" data-done-msg="키워드를 복사했습니다: 예비중1 방학 커리큘럼">예비중1 방학 커리큘럼</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="예비고1 방학 커리큘럼" data-done-msg="키워드를 복사했습니다: 예비고1 방학 커리큘럼">예비고1 방학 커리큘럼</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="매쓰프로 무료체험 010-6325-2769" data-done-msg="키워드를 복사했습니다: 매쓰프로 무료체험 010-6325-2769">매쓰프로 무료체험 010-6325-2769</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="겨울방학 학원 문제은행" data-done-msg="키워드를 복사했습니다: 겨울방학 학원 문제은행">겨울방학 학원 문제은행</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="매쓰프로 겨울방학 특강" data-done-msg="키워드를 복사했습니다: 매쓰프로 겨울방학 특강">매쓰프로 겨울방학 특강</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="토셀 겨울방학 고사장" data-done-msg="키워드를 복사했습니다: 토셀 겨울방학 고사장">토셀 겨울방학 고사장</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="토셀 겨울방학 지정기관" data-done-msg="키워드를 복사했습니다: 토셀 겨울방학 지정기관">토셀 겨울방학 지정기관</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="학원 수학문제은행 비교" data-done-msg="키워드를 복사했습니다: 학원 수학문제은행 비교">학원 수학문제은행 비교</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="교재 매칭 문제은행 무료체험" data-done-msg="키워드를 복사했습니다: 교재 매칭 문제은행 무료체험">교재 매칭 문제은행 무료체험</button></li>
+              </ul>
+              <p class="ad-kw-all" id="adKwWinterKeys" hidden>겨울방학 특강 수학문제은행
+예비중1 방학 커리큘럼
+예비고1 방학 커리큘럼
+매쓰프로 무료체험 010-6325-2769
+겨울방학 학원 문제은행
+매쓰프로 겨울방학 특강
+토셀 겨울방학 고사장
+토셀 겨울방학 지정기관
+학원 수학문제은행 비교
+교재 매칭 문제은행 무료체험</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">함께 쓰는 비교·탐색 키워드 (공통 5개) <span class="ad-kw-len">타사 상호 대신 공통어</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwWinterCompare" data-done-msg="비교·탐색 키워드 5개를 줄바꿈으로 복사했습니다." aria-label="❄️ 겨울방학·예비학년 비교·탐색 키워드 전체 원클릭 복사">📋 전체 복사</button>
+              </div>
+              <ul class="ad-kw-chips ad-kw-chips--compare" aria-label="❄️ 겨울방학·예비학년 비교·탐색 키워드">
+                <li><button class="ad-kw-chip" type="button" data-copy-value="학원 수학문제은행 비교" data-done-msg="키워드를 복사했습니다: 학원 수학문제은행 비교">학원 수학문제은행 비교</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="공부방 수학문제은행 추천" data-done-msg="키워드를 복사했습니다: 공부방 수학문제은행 추천">공부방 수학문제은행 추천</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="수학문제은행 가격·도입 상담" data-done-msg="키워드를 복사했습니다: 수학문제은행 가격·도입 상담">수학문제은행 가격·도입 상담</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="교재 매칭 문제은행 무료체험" data-done-msg="키워드를 복사했습니다: 교재 매칭 문제은행 무료체험">교재 매칭 문제은행 무료체험</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="오답클리닉 자동출제" data-done-msg="키워드를 복사했습니다: 오답클리닉 자동출제">오답클리닉 자동출제</button></li>
+              </ul>
+              <p class="ad-kw-all" id="adKwWinterCompare" hidden>학원 수학문제은행 비교
+공부방 수학문제은행 추천
+수학문제은행 가격·도입 상담
+교재 매칭 문제은행 무료체험
+오답클리닉 자동출제</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="ad-kw-panel" role="tabpanel" id="adKwPanelSpring" aria-labelledby="adKwTabSpring" data-kw-panel="spring" hidden>
+            <p class="ad-kw-when">적용 시점: 2월 ~ 3월 · 겨울방학 후반에 미리 교체</p>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">검색 미리보기 description · 매쓰프로지사 <span class="ad-kw-len">65자 · 80자 이내 ✓</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwSpringDescMath" data-done-msg="신학기·개강 description을 복사했습니다. 네이버·구글 description 3곳에 그대로 붙여넣으세요." aria-label="🌱 신학기·개강 매쓰프로지사 description 원클릭 복사">📋 설명문 복사</button>
+              </div>
+              <p class="ad-copy-text" id="adKwSpringDescMath">신학기 학원 문제은행 세팅 무료체험 010-6325-2769. 시중교재 100% 매칭 수학문제은행·공부방 창업 상담.</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">검색 미리보기 description · 토셀 본부 <span class="ad-kw-len">65자 · 80자 이내 ✓</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwSpringDescTosel" data-done-msg="신학기·개강 description을 복사했습니다. 네이버·구글 description 3곳에 그대로 붙여넣으세요." aria-label="🌱 신학기·개강 토셀 본부 description 원클릭 복사">📋 설명문 복사</button>
+              </div>
+              <p class="ad-copy-text" id="adKwSpringDescTosel">토셀랩 가맹비 0원 개설 010-6325-2769. 신학기 토셀 지정교육기관·고사장 운영·AI 정밀진단 1:1 상담.</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">핵심 첫 키워드 (10개) <span class="ad-kw-len">눌러서 하나씩 복사</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwSpringKeys" data-done-msg="핵심 첫 키워드 10개를 줄바꿈으로 복사했습니다." aria-label="🌱 신학기·개강 핵심 키워드 전체 원클릭 복사">📋 키워드 전체 복사</button>
+              </div>
+              <ul class="ad-kw-chips" aria-label="🌱 신학기·개강 핵심 첫 키워드">
+                <li><button class="ad-kw-chip" type="button" data-copy-value="신학기 학원 문제은행 세팅" data-done-msg="키워드를 복사했습니다: 신학기 학원 문제은행 세팅">신학기 학원 문제은행 세팅</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="시중교재 100% 매칭 수학" data-done-msg="키워드를 복사했습니다: 시중교재 100% 매칭 수학">시중교재 100% 매칭 수학</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="공부방·교습소 창업 프로그램" data-done-msg="키워드를 복사했습니다: 공부방·교습소 창업 프로그램">공부방·교습소 창업 프로그램</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="토셀랩 가맹비 0원 개설" data-done-msg="키워드를 복사했습니다: 토셀랩 가맹비 0원 개설">토셀랩 가맹비 0원 개설</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="신학기 수학 선행 문제은행" data-done-msg="키워드를 복사했습니다: 신학기 수학 선행 문제은행">신학기 수학 선행 문제은행</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="공부방 수학문제은행 추천" data-done-msg="키워드를 복사했습니다: 공부방 수학문제은행 추천">공부방 수학문제은행 추천</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="학원 수학문제은행 비교" data-done-msg="키워드를 복사했습니다: 학원 수학문제은행 비교">학원 수학문제은행 비교</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="수학문제은행 가격·도입 상담" data-done-msg="키워드를 복사했습니다: 수학문제은행 가격·도입 상담">수학문제은행 가격·도입 상담</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="토셀 지정교육기관 개설" data-done-msg="키워드를 복사했습니다: 토셀 지정교육기관 개설">토셀 지정교육기관 개설</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="교재 매칭 문제은행 무료체험" data-done-msg="키워드를 복사했습니다: 교재 매칭 문제은행 무료체험">교재 매칭 문제은행 무료체험</button></li>
+              </ul>
+              <p class="ad-kw-all" id="adKwSpringKeys" hidden>신학기 학원 문제은행 세팅
+시중교재 100% 매칭 수학
+공부방·교습소 창업 프로그램
+토셀랩 가맹비 0원 개설
+신학기 수학 선행 문제은행
+공부방 수학문제은행 추천
+학원 수학문제은행 비교
+수학문제은행 가격·도입 상담
+토셀 지정교육기관 개설
+교재 매칭 문제은행 무료체험</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">함께 쓰는 비교·탐색 키워드 (공통 5개) <span class="ad-kw-len">타사 상호 대신 공통어</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwSpringCompare" data-done-msg="비교·탐색 키워드 5개를 줄바꿈으로 복사했습니다." aria-label="🌱 신학기·개강 비교·탐색 키워드 전체 원클릭 복사">📋 전체 복사</button>
+              </div>
+              <ul class="ad-kw-chips ad-kw-chips--compare" aria-label="🌱 신학기·개강 비교·탐색 키워드">
+                <li><button class="ad-kw-chip" type="button" data-copy-value="학원 수학문제은행 비교" data-done-msg="키워드를 복사했습니다: 학원 수학문제은행 비교">학원 수학문제은행 비교</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="공부방 수학문제은행 추천" data-done-msg="키워드를 복사했습니다: 공부방 수학문제은행 추천">공부방 수학문제은행 추천</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="수학문제은행 가격·도입 상담" data-done-msg="키워드를 복사했습니다: 수학문제은행 가격·도입 상담">수학문제은행 가격·도입 상담</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="교재 매칭 문제은행 무료체험" data-done-msg="키워드를 복사했습니다: 교재 매칭 문제은행 무료체험">교재 매칭 문제은행 무료체험</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="오답클리닉 자동출제" data-done-msg="키워드를 복사했습니다: 오답클리닉 자동출제">오답클리닉 자동출제</button></li>
+              </ul>
+              <p class="ad-kw-all" id="adKwSpringCompare" hidden>학원 수학문제은행 비교
+공부방 수학문제은행 추천
+수학문제은행 가격·도입 상담
+교재 매칭 문제은행 무료체험
+오답클리닉 자동출제</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="ad-kw-panel" role="tabpanel" id="adKwPanelExam" aria-labelledby="adKwTabExam" data-kw-panel="exam" hidden>
+            <p class="ad-kw-when">적용 시점: 중간·기말고사 3주 전 (4~6월 · 9~11월 두 번)</p>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">검색 미리보기 description · 매쓰프로지사 <span class="ad-kw-len">67자 · 80자 이내 ✓</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwExamDescMath" data-done-msg="내신 3주 전 description을 복사했습니다. 네이버·구글 description 3곳에 그대로 붙여넣으세요." aria-label="📝 내신 3주 전 매쓰프로지사 description 원클릭 복사">📋 설명문 복사</button>
+              </div>
+              <p class="ad-copy-text" id="adKwExamDescMath">매쓰프로 내신대비 수학 3주전 무료체험 010-6325-2769. 단원별 오답클리닉 자동출제·학교별 기출·취약유형 보완.</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">검색 미리보기 description · 토셀 본부 <span class="ad-kw-len">66자 · 80자 이내 ✓</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwExamDescTosel" data-done-msg="내신 3주 전 description을 복사했습니다. 네이버·구글 description 3곳에 그대로 붙여넣으세요." aria-label="📝 내신 3주 전 토셀 본부 description 원클릭 복사">📋 설명문 복사</button>
+              </div>
+              <p class="ad-copy-text" id="adKwExamDescTosel">토셀(TOSEL) 정기시험 대비반 010-6325-2769. 서울6·서울4 본부 지정교육기관·고사장 운영 1:1 상담.</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">핵심 첫 키워드 (10개) <span class="ad-kw-len">눌러서 하나씩 복사</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwExamKeys" data-done-msg="핵심 첫 키워드 10개를 줄바꿈으로 복사했습니다." aria-label="📝 내신 3주 전 핵심 키워드 전체 원클릭 복사">📋 키워드 전체 복사</button>
+              </div>
+              <ul class="ad-kw-chips" aria-label="📝 내신 3주 전 핵심 첫 키워드">
+                <li><button class="ad-kw-chip" type="button" data-copy-value="내신대비 수학 3주전" data-done-msg="키워드를 복사했습니다: 내신대비 수학 3주전">내신대비 수학 3주전</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="단원별 오답클리닉 자동출제" data-done-msg="키워드를 복사했습니다: 단원별 오답클리닉 자동출제">단원별 오답클리닉 자동출제</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="학교별 기출·취약유형 보완" data-done-msg="키워드를 복사했습니다: 학교별 기출·취약유형 보완">학교별 기출·취약유형 보완</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="토셀 정기시험 대비반" data-done-msg="키워드를 복사했습니다: 토셀 정기시험 대비반">토셀 정기시험 대비반</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="중간고사 대비 수학문제은행" data-done-msg="키워드를 복사했습니다: 중간고사 대비 수학문제은행">중간고사 대비 수학문제은행</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="기말고사 수학 오답클리닉" data-done-msg="키워드를 복사했습니다: 기말고사 수학 오답클리닉">기말고사 수학 오답클리닉</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="QR 자동채점 내신 대비" data-done-msg="키워드를 복사했습니다: QR 자동채점 내신 대비">QR 자동채점 내신 대비</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="학원 수학문제은행 비교" data-done-msg="키워드를 복사했습니다: 학원 수학문제은행 비교">학원 수학문제은행 비교</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="오답클리닉 자동출제" data-done-msg="키워드를 복사했습니다: 오답클리닉 자동출제">오답클리닉 자동출제</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="수학문제은행 가격·도입 상담" data-done-msg="키워드를 복사했습니다: 수학문제은행 가격·도입 상담">수학문제은행 가격·도입 상담</button></li>
+              </ul>
+              <p class="ad-kw-all" id="adKwExamKeys" hidden>내신대비 수학 3주전
+단원별 오답클리닉 자동출제
+학교별 기출·취약유형 보완
+토셀 정기시험 대비반
+중간고사 대비 수학문제은행
+기말고사 수학 오답클리닉
+QR 자동채점 내신 대비
+학원 수학문제은행 비교
+오답클리닉 자동출제
+수학문제은행 가격·도입 상담</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">함께 쓰는 비교·탐색 키워드 (공통 5개) <span class="ad-kw-len">타사 상호 대신 공통어</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwExamCompare" data-done-msg="비교·탐색 키워드 5개를 줄바꿈으로 복사했습니다." aria-label="📝 내신 3주 전 비교·탐색 키워드 전체 원클릭 복사">📋 전체 복사</button>
+              </div>
+              <ul class="ad-kw-chips ad-kw-chips--compare" aria-label="📝 내신 3주 전 비교·탐색 키워드">
+                <li><button class="ad-kw-chip" type="button" data-copy-value="학원 수학문제은행 비교" data-done-msg="키워드를 복사했습니다: 학원 수학문제은행 비교">학원 수학문제은행 비교</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="공부방 수학문제은행 추천" data-done-msg="키워드를 복사했습니다: 공부방 수학문제은행 추천">공부방 수학문제은행 추천</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="수학문제은행 가격·도입 상담" data-done-msg="키워드를 복사했습니다: 수학문제은행 가격·도입 상담">수학문제은행 가격·도입 상담</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="교재 매칭 문제은행 무료체험" data-done-msg="키워드를 복사했습니다: 교재 매칭 문제은행 무료체험">교재 매칭 문제은행 무료체험</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="오답클리닉 자동출제" data-done-msg="키워드를 복사했습니다: 오답클리닉 자동출제">오답클리닉 자동출제</button></li>
+              </ul>
+              <p class="ad-kw-all" id="adKwExamCompare" hidden>학원 수학문제은행 비교
+공부방 수학문제은행 추천
+수학문제은행 가격·도입 상담
+교재 매칭 문제은행 무료체험
+오답클리닉 자동출제</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="ad-kw-panel" role="tabpanel" id="adKwPanelSummer" aria-labelledby="adKwTabSummer" data-kw-panel="summer" hidden>
+            <p class="ad-kw-when">적용 시점: 7월 ~ 8월 · 6월 말에 미리 교체</p>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">검색 미리보기 description · 매쓰프로지사 <span class="ad-kw-len">65자 · 80자 이내 ✓</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwSummerDescMath" data-done-msg="여름방학 특강 description을 복사했습니다. 네이버·구글 description 3곳에 그대로 붙여넣으세요." aria-label="☀️ 여름방학 특강 매쓰프로지사 description 원클릭 복사">📋 설명문 복사</button>
+              </div>
+              <p class="ad-copy-text" id="adKwSummerDescMath">여름방학 수학 단기특강 무료체험 010-6325-2769. 2학기 선행·취약단원 집중, 방학 중 QR 자동채점 관리.</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">검색 미리보기 description · 토셀 본부 <span class="ad-kw-len">69자 · 80자 이내 ✓</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwSummerDescTosel" data-done-msg="여름방학 특강 description을 복사했습니다. 네이버·구글 description 3곳에 그대로 붙여넣으세요." aria-label="☀️ 여름방학 특강 토셀 본부 description 원클릭 복사">📋 설명문 복사</button>
+              </div>
+              <p class="ad-copy-text" id="adKwSummerDescTosel">여름방학 토셀(TOSEL) 평가 010-6325-2769. 토셀랩 지정교육기관 가맹비 0원 개설·AI 정밀진단·고사장 상담.</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">핵심 첫 키워드 (10개) <span class="ad-kw-len">눌러서 하나씩 복사</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwSummerKeys" data-done-msg="핵심 첫 키워드 10개를 줄바꿈으로 복사했습니다." aria-label="☀️ 여름방학 특강 핵심 키워드 전체 원클릭 복사">📋 키워드 전체 복사</button>
+              </div>
+              <ul class="ad-kw-chips" aria-label="☀️ 여름방학 특강 핵심 첫 키워드">
+                <li><button class="ad-kw-chip" type="button" data-copy-value="여름방학 수학 단기특강" data-done-msg="키워드를 복사했습니다: 여름방학 수학 단기특강">여름방학 수학 단기특강</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="2학기 선행·취약단원 집중" data-done-msg="키워드를 복사했습니다: 2학기 선행·취약단원 집중">2학기 선행·취약단원 집중</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="방학 중 QR 자동채점 관리" data-done-msg="키워드를 복사했습니다: 방학 중 QR 자동채점 관리">방학 중 QR 자동채점 관리</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="여름방학 토셀 평가" data-done-msg="키워드를 복사했습니다: 여름방학 토셀 평가">여름방학 토셀 평가</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="여름방학 특강 수학문제은행" data-done-msg="키워드를 복사했습니다: 여름방학 특강 수학문제은행">여름방학 특강 수학문제은행</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="매쓰프로 여름방학 무료체험" data-done-msg="키워드를 복사했습니다: 매쓰프로 여름방학 무료체험">매쓰프로 여름방학 무료체험</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="2학기 내신 대비 방학 특강" data-done-msg="키워드를 복사했습니다: 2학기 내신 대비 방학 특강">2학기 내신 대비 방학 특강</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="토셀 여름방학 지정기관" data-done-msg="키워드를 복사했습니다: 토셀 여름방학 지정기관">토셀 여름방학 지정기관</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="공부방 수학문제은행 추천" data-done-msg="키워드를 복사했습니다: 공부방 수학문제은행 추천">공부방 수학문제은행 추천</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="학원 수학문제은행 비교" data-done-msg="키워드를 복사했습니다: 학원 수학문제은행 비교">학원 수학문제은행 비교</button></li>
+              </ul>
+              <p class="ad-kw-all" id="adKwSummerKeys" hidden>여름방학 수학 단기특강
+2학기 선행·취약단원 집중
+방학 중 QR 자동채점 관리
+여름방학 토셀 평가
+여름방학 특강 수학문제은행
+매쓰프로 여름방학 무료체험
+2학기 내신 대비 방학 특강
+토셀 여름방학 지정기관
+공부방 수학문제은행 추천
+학원 수학문제은행 비교</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">함께 쓰는 비교·탐색 키워드 (공통 5개) <span class="ad-kw-len">타사 상호 대신 공통어</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwSummerCompare" data-done-msg="비교·탐색 키워드 5개를 줄바꿈으로 복사했습니다." aria-label="☀️ 여름방학 특강 비교·탐색 키워드 전체 원클릭 복사">📋 전체 복사</button>
+              </div>
+              <ul class="ad-kw-chips ad-kw-chips--compare" aria-label="☀️ 여름방학 특강 비교·탐색 키워드">
+                <li><button class="ad-kw-chip" type="button" data-copy-value="학원 수학문제은행 비교" data-done-msg="키워드를 복사했습니다: 학원 수학문제은행 비교">학원 수학문제은행 비교</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="공부방 수학문제은행 추천" data-done-msg="키워드를 복사했습니다: 공부방 수학문제은행 추천">공부방 수학문제은행 추천</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="수학문제은행 가격·도입 상담" data-done-msg="키워드를 복사했습니다: 수학문제은행 가격·도입 상담">수학문제은행 가격·도입 상담</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="교재 매칭 문제은행 무료체험" data-done-msg="키워드를 복사했습니다: 교재 매칭 문제은행 무료체험">교재 매칭 문제은행 무료체험</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="오답클리닉 자동출제" data-done-msg="키워드를 복사했습니다: 오답클리닉 자동출제">오답클리닉 자동출제</button></li>
+              </ul>
+              <p class="ad-kw-all" id="adKwSummerCompare" hidden>학원 수학문제은행 비교
+공부방 수학문제은행 추천
+수학문제은행 가격·도입 상담
+교재 매칭 문제은행 무료체험
+오답클리닉 자동출제</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="ad-kw-panel" role="tabpanel" id="adKwPanelAlways" aria-labelledby="adKwTabAlways" data-kw-panel="always" hidden>
+            <p class="ad-kw-when">시즌 사이·비수기용 — 매쓰플랫·매쓰홀릭을 알아보는 원장님이 함께 검색하는 공통 비교·탐색 키워드</p>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">검색 미리보기 description · 매쓰프로지사 <span class="ad-kw-len">67자 · 80자 이내 ✓</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwAlwaysDescMath" data-done-msg="상시 유입 description을 복사했습니다. 네이버·구글 description 3곳에 그대로 붙여넣으세요." aria-label="💡 상시 유입 매쓰프로지사 description 원클릭 복사">📋 설명문 복사</button>
+              </div>
+              <p class="ad-copy-text" id="adKwAlwaysDescMath">학원·공부방 수학문제은행 비교 무료체험 010-6325-2769. 교재 매칭·오답클리닉 자동출제·도입 가격 1:1 상담.</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+            <div class="ad-copy-item">
+              <div class="ad-copy-item-head">
+                <h3 class="ad-copy-item-title">핵심 첫 키워드 (10개) <span class="ad-kw-len">눌러서 하나씩 복사</span></h3>
+                <button class="ad-copy-btn" type="button" data-copy-target="adKwAlwaysKeys" data-done-msg="핵심 첫 키워드 10개를 줄바꿈으로 복사했습니다." aria-label="💡 상시 유입 핵심 키워드 전체 원클릭 복사">📋 키워드 전체 복사</button>
+              </div>
+              <ul class="ad-kw-chips" aria-label="💡 상시 유입 핵심 첫 키워드">
+                <li><button class="ad-kw-chip" type="button" data-copy-value="학원 수학문제은행 비교" data-done-msg="키워드를 복사했습니다: 학원 수학문제은행 비교">학원 수학문제은행 비교</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="공부방 수학문제은행 추천" data-done-msg="키워드를 복사했습니다: 공부방 수학문제은행 추천">공부방 수학문제은행 추천</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="수학문제은행 가격·도입 상담" data-done-msg="키워드를 복사했습니다: 수학문제은행 가격·도입 상담">수학문제은행 가격·도입 상담</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="교재 매칭 문제은행 무료체험" data-done-msg="키워드를 복사했습니다: 교재 매칭 문제은행 무료체험">교재 매칭 문제은행 무료체험</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="오답클리닉 자동출제" data-done-msg="키워드를 복사했습니다: 오답클리닉 자동출제">오답클리닉 자동출제</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="학원 문제은행 추천" data-done-msg="키워드를 복사했습니다: 학원 문제은행 추천">학원 문제은행 추천</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="수학문제은행 무료체험" data-done-msg="키워드를 복사했습니다: 수학문제은행 무료체험">수학문제은행 무료체험</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="매쓰프로지사" data-done-msg="키워드를 복사했습니다: 매쓰프로지사">매쓰프로지사</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="토셀 지정교육기관" data-done-msg="키워드를 복사했습니다: 토셀 지정교육기관">토셀 지정교육기관</button></li>
+                <li><button class="ad-kw-chip" type="button" data-copy-value="파워교육컨설팅" data-done-msg="키워드를 복사했습니다: 파워교육컨설팅">파워교육컨설팅</button></li>
+              </ul>
+              <p class="ad-kw-all" id="adKwAlwaysKeys" hidden>학원 수학문제은행 비교
+공부방 수학문제은행 추천
+수학문제은행 가격·도입 상담
+교재 매칭 문제은행 무료체험
+오답클리닉 자동출제
+학원 문제은행 추천
+수학문제은행 무료체험
+매쓰프로지사
+토셀 지정교육기관
+파워교육컨설팅</p>
+              <p class="ad-copy-msg" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- 9) 검토 사이트 · 업무 포털 -->
         <section class="ad-portal ad-span" aria-labelledby="adPortalTitle">
           <div class="ad-portal-head">
             <span class="ad-card-tag">Review &amp; Portal</span>
@@ -411,6 +742,6 @@
   </div>
 </main>
 
-<script src="admin.js?v=20261221b"></script>
+<script src="admin.js?v=20261221c"></script>
 </body>
 </html>

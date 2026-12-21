@@ -414,6 +414,70 @@ body.ad-page.is-open {
   font-size: .74rem; line-height: 1.5; color: #1B6B52;
 }
 
+/* =========================================================
+   🔍 시즌별 검색 키워드 세팅 (복사 킵)
+   ========================================================= */
+.ad-kw-tabs {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 14px;
+}
+.ad-kw-tab {
+  display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  max-width: 100%;
+  min-height: 42px; padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(8, 20, 38, .16);
+  background: #FFFFFF;
+  font-family: inherit; font-size: .82rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.4;
+  color: var(--ink-soft); cursor: pointer; text-align: left;
+  transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.ad-kw-tab small { font-size: .68rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.ad-kw-tab:hover { border-color: rgba(214, 179, 106, .85); color: var(--navy-ink); }
+.ad-kw-tab[aria-selected="true"] {
+  background: linear-gradient(135deg, #102741 0%, #081426 100%);
+  border-color: rgba(214, 179, 106, .55);
+  color: var(--gold-light);
+}
+.ad-kw-tab[aria-selected="true"] small { color: rgba(230, 210, 160, .78); }
+.ad-kw-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ad-kw-now {
+  padding: 2px 7px; border-radius: 999px;
+  background: #1B6B52; color: #F6FBF8;
+  font-size: .6rem; font-weight: 700; letter-spacing: .02em;
+}
+.ad-kw-tab[aria-selected="true"] .ad-kw-now { background: var(--gold); color: #081426; }
+.ad-kw-panel { display: grid; gap: 12px; }
+.ad-kw-when {
+  margin: 0 0 2px; font-size: .76rem; line-height: 1.55; letter-spacing: .01em;
+  color: var(--gold-ink); word-break: keep-all;
+}
+.ad-kw-len {
+  display: inline-block; margin-left: 4px; padding: 2px 8px; border-radius: 999px;
+  background: rgba(27, 107, 82, .1); color: #1B6B52;
+  font-family: var(--font-sans); font-size: .68rem; font-weight: 600; letter-spacing: 0;
+  vertical-align: middle; white-space: nowrap;
+}
+.ad-kw-chips {
+  list-style: none; margin: 12px 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 7px;
+}
+.ad-kw-chips li { max-width: 100%; min-width: 0; }
+.ad-kw-chip {
+  display: inline-flex; align-items: center;
+  max-width: 100%; min-height: 36px; padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(8, 20, 38, .14);
+  background: #FCFBF8;
+  font-family: inherit; font-size: .8rem; font-weight: 500; letter-spacing: -.01em; line-height: 1.35;
+  color: var(--navy-ink); cursor: pointer; text-align: left; word-break: keep-all; overflow-wrap: anywhere;
+  transition: border-color .2s var(--ease), background .2s var(--ease), color .2s var(--ease);
+}
+.ad-kw-chip:hover { border-color: rgba(214, 179, 106, .9); background: #F8F2E4; }
+.ad-kw-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ad-kw-chip.is-copied { background: #1B6B52; border-color: #15543F; color: #F6FBF8; }
+.ad-kw-chips--compare .ad-kw-chip { border-style: dashed; }
+
 /* footer */
 .ad-foot {
   margin-top: clamp(26px, 4vw, 40px);
@@ -451,6 +515,10 @@ body.ad-page.is-open {
   .ad-copy-item-head { align-items: stretch; }
   .ad-copy-btn { width: 100%; }
   .ad-copy-text { font-size: .84rem; padding: 12px 12px; }
+  .ad-kw-tabs { gap: 6px; }
+  .ad-kw-tab { flex: 1 1 calc(50% - 6px); justify-content: flex-start; padding: 8px 11px; font-size: .78rem; }
+  .ad-kw-when { font-size: .72rem; }
+  .ad-kw-chip { font-size: .78rem; padding: 6px 10px; }
   .ad-foot { font-size: .72rem; }
 }
 @media (prefers-reduced-motion: reduce) {

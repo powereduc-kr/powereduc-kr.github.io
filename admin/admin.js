@@ -154,7 +154,7 @@
     });
   }
 
-  /* ---------- 자주 쓰는 문자 유형 (복사 킵) ---------- */
+  /* ---------- 복사 버튼 (자주 쓰는 문자·시즌별 검색 키워드 공용) ---------- */
   function legacyCopy(text) {
     try {
       var ta = document.createElement('textarea');
@@ -183,32 +183,93 @@
     return Promise.resolve(legacyCopy(text));
   }
 
-  var copyBtns = document.querySelectorAll('.ad-copy-btn[data-copy-target]');
+  var copyBtns = document.querySelectorAll('.ad-copy-btn, .ad-kw-chip');
   Array.prototype.forEach.call(copyBtns, function (btn) {
     btn.addEventListener('click', function () {
-      var target = document.getElementById(btn.getAttribute('data-copy-target'));
-      if (!target) return;
-      var text = target.textContent;
+      var text = null;
+      var targetId = btn.getAttribute('data-copy-target');
+      if (targetId) {
+        var target = document.getElementById(targetId);
+        if (!target) return;
+        text = target.textContent;
+      } else if (btn.hasAttribute('data-copy-value')) {
+        text = btn.getAttribute('data-copy-value');
+      } else {
+        return;
+      }
+      var isChip = btn.classList.contains('ad-kw-chip');
       var item = btn.closest ? btn.closest('.ad-copy-item') : null;
       var note = item ? item.querySelector('.ad-copy-msg') : null;
+      var doneMsg = btn.getAttribute('data-done-msg');
       var orig = btn.getAttribute('data-orig');
       if (!orig) { orig = btn.textContent; btn.setAttribute('data-orig', orig); }
 
       copyText(text).then(function (ok) {
         if (ok) {
-          btn.textContent = '✓ 복사됨';
+          if (!isChip) {
+            btn.textContent = '✓ 복사됨';
+          }
           btn.classList.add('is-copied');
-          if (note) note.textContent = '문자 본문을 복사했습니다. 문자 앱이나 카톡에 그대로 붙여넣어 보내세요.';
+          if (note) note.textContent = doneMsg || (isChip ? '키워드를 복사했습니다: ' + text : '문자 본문을 복사했습니다. 문자 앱이나 카톡에 그대로 붙여넣어 보내세요.');
         } else {
           if (note) note.textContent = '복사하지 못했습니다. 본문을 길게 눌러 직접 선택해 복사해 주세요.';
         }
         setTimeout(function () {
-          btn.textContent = orig;
+          if (!isChip) btn.textContent = orig;
           btn.classList.remove('is-copied');
-        }, 1900);
+        }, isChip ? 1200 : 1900);
       });
     });
   });
+
+  /* ---------- 시즌별 검색 키워드 세팅 (탭 전환) ---------- */
+  var kwTabs = document.querySelectorAll('.ad-kw-tab[data-kw-tab]');
+  var kwPanels = document.querySelectorAll('.ad-kw-panel[data-kw-panel]');
+
+  function selectKwTab(name, moveFocus) {
+    if (!kwTabs.length) return;
+    Array.prototype.forEach.call(kwTabs, function (tab) {
+      var on = tab.getAttribute('data-kw-tab') === name;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.setAttribute('tabindex', on ? '0' : '-1');
+      if (moveFocus && on) { try { tab.focus(); } catch (e) { /* 무시 */ } }
+    });
+    Array.prototype.forEach.call(kwPanels, function (panel) {
+      panel.hidden = panel.getAttribute('data-kw-panel') !== name;
+    });
+  }
+
+  if (kwTabs.length) {
+    Array.prototype.forEach.call(kwTabs, function (tab, idx) {
+      tab.addEventListener('click', function () {
+        selectKwTab(tab.getAttribute('data-kw-tab'));
+      });
+      tab.addEventListener('keydown', function (ev) {
+        var next = null;
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') next = kwTabs[(idx + 1) % kwTabs.length];
+        else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') next = kwTabs[(idx - 1 + kwTabs.length) % kwTabs.length];
+        else if (ev.key === 'Home') next = kwTabs[0];
+        else if (ev.key === 'End') next = kwTabs[kwTabs.length - 1];
+        if (next) {
+          ev.preventDefault();
+          selectKwTab(next.getAttribute('data-kw-tab'), true);
+        }
+      });
+    });
+
+    /* 지금 달에 맞는 시즌 자동 선택 — 12·1월 겨울 / 2·3월 신학기 / 7·8월 여름 / 그 외 내신 */
+    var month = new Date().getMonth() + 1;
+    var auto = (month === 12 || month === 1) ? 'winter'
+      : (month === 2 || month === 3) ? 'spring'
+      : (month === 7 || month === 8) ? 'summer'
+      : 'exam';
+    var autoTab = document.querySelector('.ad-kw-tab[data-kw-tab="' + auto + '"]');
+    if (autoTab) {
+      selectKwTab(auto);
+      var nowTag = autoTab.querySelector('.ad-kw-now');
+      if (nowTag) nowTag.hidden = false;
+    }
+  }
 
   /* ---------- 초기 상태 ---------- */
   renderToday();
