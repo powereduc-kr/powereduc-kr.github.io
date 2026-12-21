@@ -698,6 +698,18 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 }
 .contact-value.email { font-family: var(--font-sans); font-size: clamp(1.05rem, 2vw, 1.4rem); font-weight: 400; letter-spacing: 0; overflow-wrap: anywhere; }
 .contact-hint { font-size: .8rem; color: var(--muted); }
+.contact-value.kakao { font-family: var(--font-sans); font-size: clamp(1.12rem, 2.1vw, 1.5rem); font-weight: 600; letter-spacing: -.01em; }
+.contact-card-kakao { background: linear-gradient(150deg, #FFFEF8 0%, #FFF6D8 100%); border-color: rgba(190, 150, 76, .45); }
+.contact-card-kakao:hover { background: linear-gradient(150deg, #FFFDF2 0%, #FFF0B8 100%); }
+.contact-note {
+  margin-top: 16px; text-align: center; font-size: .86rem; line-height: 1.8; font-weight: 300; color: var(--ink-soft);
+  word-break: keep-all;
+}
+.contact-note a {
+  color: var(--navy-ink); font-weight: 500;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(190, 150, 76, .7);
+}
+.contact-note a:hover { color: var(--gold-ink); }
 
 /* 지사 사무실 안내(압구정점·용산점) */
 .offices { margin-top: clamp(28px, 3.6vw, 40px); }
@@ -779,6 +791,11 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   background: #FFFFFF; border-color: var(--gold-ink);
   color: var(--navy-ink); transform: translateY(-2px);
 }
+.channel-kakao {
+  border-color: rgba(190, 150, 76, .6); background: #FFF7DA;
+  color: #3C1E1E; font-weight: 600;
+}
+.channel-kakao:hover { background: #FEE500; border-color: #E5CE00; color: #3C1E1E; }
 
 /* =========================================================
    FOOTER
@@ -861,7 +878,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .pec-grid > .reveal:nth-child(2),
 .program-grid > .reveal:nth-child(2),
 .apply-grid > .reveal:nth-child(2),
-.contact-grid > .reveal:nth-child(2) { transition-delay: .09s; }
+.contact-grid > .reveal:nth-child(2),
+.contact-grid > .reveal:nth-child(4) { transition-delay: .09s; }
 .pec-grid > .reveal:nth-child(3),
 .program-grid > .reveal:nth-child(3) { transition-delay: .18s; }
 
