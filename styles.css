@@ -699,6 +699,66 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .contact-value.email { font-family: var(--font-sans); font-size: clamp(1.05rem, 2vw, 1.4rem); font-weight: 400; letter-spacing: 0; overflow-wrap: anywhere; }
 .contact-hint { font-size: .8rem; color: var(--muted); }
 
+/* 지사 사무실 안내(압구정점·용산점) */
+.offices { margin-top: clamp(28px, 3.6vw, 40px); }
+.offices-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px;
+  margin-bottom: 14px;
+}
+.offices-title {
+  font-family: var(--font-serif); font-size: 1rem; font-weight: 500; letter-spacing: .01em;
+  color: var(--navy-ink);
+}
+.offices-note { font-size: .8rem; font-weight: 300; color: var(--muted); }
+.offices-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.office-card {
+  display: flex; flex-direction: column; gap: 7px;
+  padding: 24px 26px 22px;
+  border: 1px solid rgba(8, 20, 38, .09); border-radius: 2px;
+  background: var(--white);
+  box-shadow: 0 24px 50px -46px rgba(8, 20, 38, .4);
+  transition: border-color .4s var(--ease), background .4s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.office-card:hover {
+  border-color: var(--line-gold-strong); background: #FFFDF8; transform: translateY(-3px);
+  box-shadow: 0 30px 56px -44px rgba(8, 20, 38, .4);
+}
+.office-tag {
+  font-family: var(--font-en); font-size: .7rem; font-weight: 600; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--gold-ink);
+}
+.office-name {
+  font-family: var(--font-serif); font-size: 1.08rem; font-weight: 600; letter-spacing: .01em; line-height: 1.45;
+  color: var(--navy-ink);
+}
+.office-addr {
+  margin-top: 2px;
+  font-size: .93rem; font-weight: 400; line-height: 1.65; color: var(--ink-soft);
+  word-break: keep-all;
+}
+.office-addr-detail { color: var(--muted); }
+.office-post { font-size: .78rem; letter-spacing: .03em; color: var(--muted); }
+.office-map {
+  display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
+  min-height: 40px; margin-top: 8px; padding: 8px 16px;
+  border: 1px solid rgba(190, 150, 76, .7); border-radius: 999px;
+  background: rgba(214, 179, 106, .08);
+  font-size: .84rem; font-weight: 600; line-height: 1.4; color: var(--navy-ink);
+  transition: background .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+}
+.office-map svg {
+  width: 16px; height: 16px; flex: 0 0 auto;
+  fill: none; stroke: var(--gold-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.office-map-arrow { font-family: var(--font-en); font-size: .95em; color: var(--gold-ink); }
+.office-map:hover {
+  background: linear-gradient(150deg, #E7CF9C 0%, #D6B36A 52%, #C29C52 100%);
+  border-color: rgba(190, 150, 76, .9); color: #081426; transform: translateY(-2px);
+}
+.office-map:hover svg { stroke: #081426; }
+.office-map:hover .office-map-arrow { color: #081426; }
+.office-map:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
 .channels { margin-top: clamp(48px, 6vw, 66px); text-align: center; }
 .channels-title {
   font-family: var(--font-en); font-size: .76rem; letter-spacing: .28em;
@@ -870,9 +930,9 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   .hero-lead { line-height: 1.9; }
   .br-wide { display: none; }
 
-  .pec-grid, .program-grid, .apply-grid, .contact-grid { grid-template-columns: 1fr; }
-  .pec-grid, .program-grid, .apply-grid, .contact-grid { gap: 14px; }
-  .pec-card, .program-col, .apply-card, .contact-card { padding: 30px 24px; }
+  .pec-grid, .program-grid, .apply-grid, .contact-grid, .offices-grid { grid-template-columns: 1fr; }
+  .pec-grid, .program-grid, .apply-grid, .contact-grid, .offices-grid { gap: 14px; }
+  .pec-card, .program-col, .apply-card, .contact-card, .office-card { padding: 30px 24px; }
   .pec-letter { font-size: 4.6rem; top: -8px; right: 10px; }
   .apply-card { padding-bottom: 26px; }
   .apply-link { margin-top: auto; padding-top: 18px; }
