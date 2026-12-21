@@ -2488,6 +2488,13 @@ body.is-pm-open { overflow: hidden; }
 .pm-event-contact { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(74, 36, 8, .25); font-size: .86rem; font-weight: 600; line-height: 1.6; color: #3A1D06; }
 .pm-event-contact a { border-bottom: 1px solid rgba(58, 29, 6, .5); color: inherit; white-space: nowrap; }
 .pm-event-contact a:hover { border-color: #3A1D06; }
+.pm-event-official { margin-top: 12px; text-align: center; }
+.pm-event-official a {
+  font-size: .82rem; letter-spacing: .01em; color: var(--muted);
+  border-bottom: 1px solid rgba(8, 20, 38, .16); padding-bottom: 1px;
+  transition: color .3s, border-color .3s;
+}
+.pm-event-official a:hover { color: var(--navy-ink); border-color: var(--navy-ink); }
 
 .pm-agency {
   display: inline-block;
