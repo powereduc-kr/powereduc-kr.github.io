@@ -3,6 +3,7 @@ Allow: /
 Disallow: /admin/
 Disallow: /blog-copy/
 Disallow: /challenge/
+Disallow: /new-academies/
 Disallow: /hub/admin.html
 
 Sitemap: https://powereduc-kr.github.io/sitemap.xml

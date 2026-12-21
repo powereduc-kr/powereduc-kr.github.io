@@ -154,6 +154,62 @@
     });
   }
 
+  /* ---------- 자주 쓰는 문자 유형 (복사 킵) ---------- */
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () {
+        return true;
+      }).catch(function () {
+        return legacyCopy(text);
+      });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  var copyBtns = document.querySelectorAll('.ad-copy-btn[data-copy-target]');
+  Array.prototype.forEach.call(copyBtns, function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!target) return;
+      var text = target.textContent;
+      var item = btn.closest ? btn.closest('.ad-copy-item') : null;
+      var note = item ? item.querySelector('.ad-copy-msg') : null;
+      var orig = btn.getAttribute('data-orig');
+      if (!orig) { orig = btn.textContent; btn.setAttribute('data-orig', orig); }
+
+      copyText(text).then(function (ok) {
+        if (ok) {
+          btn.textContent = '✓ 복사됨';
+          btn.classList.add('is-copied');
+          if (note) note.textContent = '문자 본문을 복사했습니다. 문자 앱이나 카톡에 그대로 붙여넣어 보내세요.';
+        } else {
+          if (note) note.textContent = '복사하지 못했습니다. 본문을 길게 눌러 직접 선택해 복사해 주세요.';
+        }
+        setTimeout(function () {
+          btn.textContent = orig;
+          btn.classList.remove('is-copied');
+        }, 1900);
+      });
+    });
+  });
+
   /* ---------- 초기 상태 ---------- */
   renderToday();
   if (hasSession()) showHub(false);
