@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-22T07:13:13+09:00",
+ "updated": "2026-12-23T02:51:22+09:00",
  "counts": {
   "blog": 50,
-  "youtube": 15,
-  "total": 65
+  "youtube": 10,
+  "total": 60
  },
  "feeds": {
   "blog": {
@@ -12,7 +12,7 @@
   },
   "youtube": {
    "ok": true,
-   "count": 15
+   "count": 10
   }
  },
  "channels": {
@@ -681,50 +681,6 @@
    "tag": "영어교육 문의.자료공유"
   },
   {
-   "id": "yt-D7AzeqjAhEQ",
-   "type": "youtube",
-   "source": "유튜브",
-   "title": "2025년 11월 25일",
-   "url": "https://www.youtube.com/watch?v=D7AzeqjAhEQ",
-   "date": "2025-11-25T16:04:30+09:00",
-   "thumb": "https://i1.ytimg.com/vi/D7AzeqjAhEQ/hqdefault.jpg",
-   "summary": "",
-   "tag": "영상"
-  },
-  {
-   "id": "yt-VRWt5jlInfM",
-   "type": "youtube",
-   "source": "유튜브",
-   "title": "비둘기 참치캔",
-   "url": "https://www.youtube.com/watch?v=VRWt5jlInfM",
-   "date": "2024-06-18T11:26:13+09:00",
-   "thumb": "https://i3.ytimg.com/vi/VRWt5jlInfM/hqdefault.jpg",
-   "summary": "",
-   "tag": "영상"
-  },
-  {
-   "id": "yt-AMnkxs8QH00",
-   "type": "youtube",
-   "source": "유튜브",
-   "title": "지사가 뭉치면 법안 통과됩니다!!! 선배지사장님의 격려",
-   "url": "https://www.youtube.com/watch?v=AMnkxs8QH00",
-   "date": "2023-08-08T11:08:45+09:00",
-   "thumb": "https://i2.ytimg.com/vi/AMnkxs8QH00/hqdefault.jpg",
-   "summary": "시급한 지사보호법안 통과를 위한 지사 당면과제 (국회청문회 진행과정 및 지사의 법적보호 입법을 위한 방향제시)",
-   "tag": "영상"
-  },
-  {
-   "id": "yt-17AIoD8U77E",
-   "type": "youtube",
-   "source": "유튜브",
-   "title": "법의 사각지대 안타까운 전국 지사들 (지사법안에 대한 설명영상)",
-   "url": "https://www.youtube.com/watch?v=17AIoD8U77E",
-   "date": "2023-08-07T21:41:11+09:00",
-   "thumb": "https://i2.ytimg.com/vi/17AIoD8U77E/hqdefault.jpg",
-   "summary": "",
-   "tag": "영상"
-  },
-  {
    "id": "yt-RHqFDSjhuk8",
    "type": "youtube",
    "source": "유튜브",
@@ -769,25 +725,14 @@
    "tag": "영상"
   },
   {
-   "id": "yt-TwpzL14cxik",
+   "id": "yt-E7uX6grKcx8",
    "type": "youtube",
    "source": "유튜브",
-   "title": "3.1절은 역사적으로 어떤 의미가 있나요? #3.1절 #Chat Gpt",
-   "url": "https://www.youtube.com/watch?v=TwpzL14cxik",
-   "date": "2023-03-01T23:43:56+09:00",
-   "thumb": "https://i1.ytimg.com/vi/TwpzL14cxik/hqdefault.jpg",
-   "summary": "Chat Gpt와의 대화 3.1절의 역사적 의미",
-   "tag": "영상"
-  },
-  {
-   "id": "yt-eIyxSyYGMBE",
-   "type": "youtube",
-   "source": "유튜브",
-   "title": "책읽기 비잔티움제국 잠을 자지 않는 황제",
-   "url": "https://www.youtube.com/watch?v=eIyxSyYGMBE",
-   "date": "2022-11-23T17:34:32+09:00",
-   "thumb": "https://i2.ytimg.com/vi/eIyxSyYGMBE/hqdefault.jpg",
-   "summary": "책읽기 일부 나폴레옹 이야기 세계사 글 이잠 그림 조신애",
+   "title": "피아노연습중 #스타인웨이 #연습실 #용산숙대점",
+   "url": "https://www.youtube.com/watch?v=E7uX6grKcx8",
+   "date": "2021-11-08T03:20:20+09:00",
+   "thumb": "https://i2.ytimg.com/vi/E7uX6grKcx8/hqdefault.jpg",
+   "summary": "",
    "tag": "영상"
   }
  ]
