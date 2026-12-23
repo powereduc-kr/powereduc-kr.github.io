@@ -140,6 +140,14 @@ def main() -> int:
     items: list[dict] = []
     status: dict[str, dict] = {}
 
+    prev = None
+    if OUT.exists():
+        try:
+            prev = json.loads(OUT.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            prev = None
+    prev_items = prev.get("items", []) if isinstance(prev, dict) else []
+
     for key, parser in (("blog", parse_blog), ("youtube", parse_youtube)):
         cfg = sources.get(key) or {}
         try:
@@ -148,7 +156,9 @@ def main() -> int:
             items.extend(got)
             status[key] = {"ok": True, "count": len(got)}
         except Exception as e:  # noqa: BLE001
-            status[key] = {"ok": False, "error": f"{type(e).__name__}: {e}"}
+            kept = [i for i in prev_items if i.get("type") == key]
+            items.extend(kept)
+            status[key] = {"ok": False, "error": f"{type(e).__name__}: {e}", "preserved": len(kept)}
 
     if not items:
         print("모든 채널 수집 실패 — feed.json 을 갱신하지 않습니다.", file=sys.stderr)
@@ -157,17 +167,12 @@ def main() -> int:
     items.sort(key=lambda x: x.get("date") or "", reverse=True)
 
     # 새 글이 없으면 파일을 그대로 둔다(불필요한 커밋 방지).
-    prev = None
-    if OUT.exists():
-        try:
-            prev = json.loads(OUT.read_text(encoding="utf-8"))
-        except Exception:  # noqa: BLE001
-            prev = None
     signature = lambda xs: [(i.get("id"), i.get("title"), i.get("date")) for i in xs]  # noqa: E731
-    if prev and signature(prev.get("items", [])) == signature(items[:80]):
-        print(f"변경 없음 — feed.json 유지 (총 {len(prev.get('items', []))}건)")
+    if prev and signature(prev_items) == signature(items[:80]):
+        print(f"변경 없음 — feed.json 유지 (총 {len(prev_items)}건)")
         if any(not v.get("ok") for v in status.values()):
-            print(f"일부 채널 실패: {status}", file=sys.stderr)
+            print(f"일부 채널 실패(기존 항목 보존): {status}", file=sys.stderr)
+            return 1
         return 0
 
     feed = {
