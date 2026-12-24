@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=20261221e">
+<link rel="stylesheet" href="styles.css?v=20261224a">
 <script>document.documentElement.classList.add('js');</script>
 
 <script type="application/ld+json">
@@ -1294,12 +1294,12 @@
     <button class="ev-arrow ev-arrow-next" type="button" data-ev-next aria-label="다음 슬라이드">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
     </button>
-  <div class="ev-modal-dialog" role="dialog" aria-modal="true" tabindex="-1" aria-label="파워교육컨설팅 — 행운 복권·오늘의 교육 퀴즈와 시즌 안내">
+  <div class="ev-modal-dialog" role="dialog" aria-modal="true" tabindex="-1" aria-label="파워교육컨설팅 — 크리스마스 카드·행운 복권·오늘의 교육 퀴즈와 시즌 안내">
     <button class="ev-modal-x" type="button" data-modal-close aria-label="팝업 닫기">&times;</button>
 
     <div class="ev-topbar">
-      <p class="ev-slide-title" id="evSlideTitle">행운 복권 긁기</p>
-      <span class="ev-count"><b id="evCur">1</b><span class="ev-count-sep">/</span><span id="evTotal">6</span></span>
+      <p class="ev-slide-title" id="evSlideTitle">🎄 크리스마스 카드</p>
+      <span class="ev-count"><b id="evCur">1</b><span class="ev-count-sep">/</span><span id="evTotal">7</span></span>
     </div>
 
     <!-- 팝업 안에서도 로고송·BGM을 바로 재생/전환 (하단 #bgmPlayer 와 같은 음원을 공유) -->
@@ -1316,7 +1316,25 @@
     </div>
 
     <div class="ev-stage" data-ev-stage>
-      <!-- ---------- 1 / 6 : 행운 복권 (고정) ---------- -->
+      <!-- ---------- 1 / 7 : 2026 크리스마스 카드 (고정 · 시즌) ---------- -->
+      <section class="ev-step ev-xmas" data-step="xmas" data-title="🎄 크리스마스 카드">
+        <article class="ev-xmas-card">
+          <figure class="ev-xmas-art">
+            <img src="./xmas-2026/og-christmas.jpg" width="1200" height="630" alt="눈 내리는 겨울 마을, 황금빛 창문과 별이 빛나는 크리스마스 밤 풍경">
+            <figcaption class="ev-xmas-badge">2026 CHRISTMAS GREETING</figcaption>
+          </figure>
+          <div class="ev-xmas-body">
+            <h2 class="ev-xmas-title" tabindex="-1">🎄 파워교육컨설팅 크리스마스 카드</h2>
+            <p class="ev-xmas-desc">따뜻한 감사와 축복을 담아 보냅니다. 봉투를 눌러 카드를 열어보세요.</p>
+            <a class="ev-xmas-cta" href="./xmas-2026/" target="_blank" rel="noopener noreferrer">
+              <span class="ev-xmas-cta-label">✉️ 크리스마스 카드 열기</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- ---------- 2 / 7 : 행운 복권 (고정) ---------- -->
       <section class="ev-step" data-step="lucky" data-title="행운 복권 긁기">
         <header class="ev-modal-head">
           <p class="eyebrow">Visitor Event · 1</p>
@@ -1373,7 +1391,7 @@
         </article>
       </section>
 
-      <!-- ---------- 2 / 6 : 오늘의 교육 퀴즈 (고정) ---------- -->
+      <!-- ---------- 3 / 7 : 오늘의 교육 퀴즈 (고정) ---------- -->
       <section class="ev-step" data-step="quiz" data-title="오늘의 교육 퀴즈" hidden>
         <header class="ev-modal-head">
           <p class="eyebrow">Visitor Event · 2</p>
@@ -1445,7 +1463,7 @@
 
       </section>
 
-      <!-- ---------- 3 / 6 : TOSEL 제95회 정기시험 ---------- -->
+      <!-- ---------- 4 / 7 : TOSEL 제95회 정기시험 ---------- -->
       <section class="ev-step ev-tosel" data-step="tosel1" data-title="TOSEL 제95회 정기시험" hidden>
         <p class="ev-slide-desc">접수 2026.11.23(월)~2027.01.26(화) · 시험일 2027.02.20(토)</p>
         <a class="ev-poster" href="assets/tosel/tosel_01_main.jpg" target="_blank" rel="noopener noreferrer" aria-label="TOSEL 제95회 정기시험 포스터 크게 보기">
@@ -1457,7 +1475,7 @@
         </div>
       </section>
 
-      <!-- ---------- 4 / 6 : 제95회 세부일정 · 올림피아드 ---------- -->
+      <!-- ---------- 5 / 7 : 제95회 세부일정 · 올림피아드 ---------- -->
       <section class="ev-step ev-tosel" data-step="tosel2" data-title="제95회 세부일정 · 올림피아드" hidden>
         <p class="ev-slide-desc">일정표 · 올림피아드 · MPR 및 지역 문의처</p>
         <a class="ev-poster" href="assets/tosel/tosel_02_detail.jpg" target="_blank" rel="noopener noreferrer" aria-label="제95회 세부일정 · 올림피아드 포스터 크게 보기">
@@ -1469,7 +1487,7 @@
         </div>
       </section>
 
-      <!-- ---------- 5 / 6 : 2027 TOSEL 연간 일정표 ---------- -->
+      <!-- ---------- 6 / 7 : 2027 TOSEL 연간 일정표 ---------- -->
       <section class="ev-step ev-tosel" data-step="tosel3" data-title="2027 TOSEL 연간 일정표" hidden>
         <p class="ev-slide-desc">정기시험 4회 · Voca·Speaking 올림피아드 8회</p>
         <a class="ev-poster" href="assets/tosel/tosel_03_annual.jpg" target="_blank" rel="noopener noreferrer" aria-label="2027 TOSEL 연간 일정표 포스터 크게 보기">
@@ -1481,7 +1499,7 @@
         </div>
       </section>
 
-      <!-- ---------- 6 / 6 : 2027 고려대 TOSEL 시상식 ---------- -->
+      <!-- ---------- 7 / 7 : 2027 고려대 TOSEL 시상식 ---------- -->
       <section class="ev-step ev-tosel" data-step="tosel4" data-title="2027 고려대 TOSEL 시상식" hidden>
         <p class="ev-slide-desc">고려대학교 본교 시상식 · TOSEL 365 교육생태계</p>
         <a class="ev-poster" href="assets/tosel/tosel_04_ceremony.jpg" target="_blank" rel="noopener noreferrer" aria-label="2027 고려대 TOSEL 시상식 포스터 크게 보기">
@@ -1502,7 +1520,7 @@
   </div>
 </div>
 
-<script src="script.js?v=20261215v"></script>
+<script src="script.js?v=20261224a"></script>
 <script>
 /* 안전장치: 스크립트가 실행되지 않는 환경에서도 내용이 보이도록 */
 window.setTimeout(function () {

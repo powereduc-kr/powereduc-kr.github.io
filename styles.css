@@ -1579,6 +1579,76 @@ body.is-modal-open { overflow: hidden; }
   border-radius: 6px;
 }
 
+/* ---------- 1/7 시즌 카드 슬라이드 : 2026 크리스마스 카드 ----------
+   PEC 네이비(#0D1B34~#162B4E) · 샴페인 골드(#D4AF37~#F2DFA0) — 카드 한 장처럼 보이게 */
+.ev-step.ev-xmas { display: block; }
+.ev-xmas-card {
+  position: relative; overflow: hidden;
+  margin-top: 10px;
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 86% at 50% 0%, rgba(46, 84, 142, .4) 0%, rgba(13, 27, 52, 0) 60%),
+    linear-gradient(158deg, #162B4E 0%, #0D1B34 54%, #0A1730 100%);
+  border: 1px solid rgba(212, 175, 55, .62);
+  box-shadow: 0 26px 46px -30px rgba(6, 14, 32, .82), inset 0 1px 0 rgba(242, 223, 160, .16);
+  color: #FCF9F2;
+}
+.ev-xmas-art {
+  position: relative; display: block;
+  aspect-ratio: 1200 / 630;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(212, 175, 55, .5);
+}
+.ev-xmas-art img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 56%;
+}
+.ev-xmas-art::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 14, 32, 0) 48%, rgba(10, 20, 40, .74) 100%);
+}
+.ev-xmas-badge {
+  position: absolute; left: clamp(12px, 2.4vw, 20px); bottom: clamp(10px, 2vw, 16px); z-index: 1;
+  display: inline-flex; align-items: center;
+  padding: 7px 15px; border-radius: 999px;
+  border: 1px solid rgba(242, 223, 160, .66);
+  background: rgba(10, 22, 44, .66);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: #F2DFA0;
+  font-family: var(--font-en);
+  font-size: .76rem; font-weight: 600; letter-spacing: .2em; line-height: 1;
+  white-space: nowrap;
+}
+.ev-xmas-body { padding: 20px clamp(18px, 3vw, 30px) 24px; text-align: center; }
+.ev-xmas-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 2.8vw, 1.5rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.4;
+  color: #FCF9F2; word-break: keep-all;
+}
+.ev-xmas-title:focus { outline: none; }
+.ev-xmas-desc {
+  margin-top: 8px;
+  font-size: .9rem; line-height: 1.7;
+  color: rgba(252, 249, 242, .84); word-break: keep-all;
+}
+.ev-xmas-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; margin-top: 16px; padding: 0 30px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F2DFA0 0%, #D4AF37 56%, #B8912B 100%);
+  border: 1px solid rgba(255, 240, 196, .8);
+  box-shadow: 0 16px 30px -16px rgba(212, 175, 55, .7), inset 0 1px 0 rgba(255, 255, 255, .55);
+  color: #0D1B34;
+  font-family: var(--font-sans);
+  font-size: .98rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2;
+  transition: transform .25s var(--ease), filter .25s var(--ease), box-shadow .25s var(--ease);
+}
+.ev-xmas-cta:hover { filter: brightness(1.06); box-shadow: 0 18px 34px -14px rgba(212, 175, 55, .8), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.ev-xmas-cta:active { transform: scale(.97); }
+.ev-xmas-cta:focus-visible { outline: 2px solid #F2DFA0; outline-offset: 3px; }
+.ev-xmas-cta svg { width: 18px; height: 18px; stroke-width: 2.1; flex: none; }
+.ev-xmas-cta-label { white-space: nowrap; }
+
 /* ---------- 시즌 포스터 슬라이드: 팝업 높이를 다 쓰고, 남는 공간을 포스터가 차지한다 ----------
    (포스터 4종이 모두 세로형이라 높이가 곧 가독성 — 옆 여백을 줄이고 세로를 끝까지 사용) */
 .ev-modal-dialog.is-poster {
@@ -1669,6 +1739,13 @@ body.is-modal-open { overflow: hidden; }
   .ev-slide-desc { margin-top: 6px; font-size: .72rem; line-height: 1.5; }
   .ev-poster { margin-top: 8px; padding: 4px; border-radius: 8px; }
   .ev-poster img { max-height: 52vh; border-radius: 6px; }
+  /* 모바일: 크리스마스 카드 슬라이드 — 336px 떠 있는 카드 안에서 글씨·버튼이 잘리지 않게 */
+  .ev-xmas-card { margin-top: 8px; border-radius: 12px; }
+  .ev-xmas-badge { left: 18px; bottom: 10px; padding: 5px 10px; font-size: .58rem; letter-spacing: .14em; }
+  .ev-xmas-body { padding: 14px 12px 16px; }
+  .ev-xmas-title { font-size: 1.05rem; line-height: 1.42; }
+  .ev-xmas-desc { margin-top: 6px; font-size: .8rem; line-height: 1.62; }
+  .ev-xmas-cta { display: flex; width: 100%; min-height: 50px; margin-top: 12px; padding: 0 16px; font-size: .9rem; }
   .ev-cta-row { padding-top: 8px; gap: 6px; }
   .ev-cta-row .event-btn { min-height: 42px; font-size: .78rem; }
   .ev-modal-head { padding: 2px 30px 0 0; }
