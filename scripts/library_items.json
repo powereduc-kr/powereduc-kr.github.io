@@ -172,6 +172,60 @@
    "href": "files/common/keyring/파워교육컨설팅_홈페이지_QR.png"
   },
   {
+   "category": "common",
+   "role": "admin",
+   "group": "charkeyring",
+   "type": "HTML",
+   "title": "캐릭터 키링 — 시안 5종·단가 비교 정리 (주말 주문 결정용)",
+   "desc": "피플(ㅍ)·파인·땡큐 시안 5종 + 업체 9곳 단가 비교(아크릴·극세사 미니미·입체 보아털·무털 솜쿠션) · 질감 구분 · 단가 절감 5가지 · KC 주의 · 상태: 주말 주문 결정 대기",
+   "href": "files/common/charkeyring/캐릭터_키링_시안_단가_정리.html"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "group": "charkeyring",
+   "type": "PNG",
+   "title": "캐릭터 키링 — 파인·땡큐 인형 큰링 시안 (대표 썸네일)",
+   "desc": "입체 보아털 + 니트 머플러 + 레터링 자수 · 큰 골드 O링 · 피플(ㅍ)·파인·땡큐 시안 5종 대표 이미지",
+   "href": "files/common/charkeyring/파인_땡큐_인형키링_큰링시안.png"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "group": "charkeyring",
+   "type": "PNG",
+   "title": "캐릭터 키링 — 파인·땡큐 아크릴 키링 시안",
+   "desc": "딱딱하고 매끈한 투명 아크릴 양면접합 + 큰 골드 O링 · 털 그림 인쇄 · 고려기프트 176864 100개 146,000원 / 300개 402,000원",
+   "href": "files/common/charkeyring/파인_땡큐_아크릴키링_시안.png"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "group": "charkeyring",
+   "type": "PNG",
+   "title": "캐릭터 키링 — 파인·땡큐 인형 레터링 시안",
+   "desc": "Fine / Thank you 레터링 + 기본 골드 D링(클래스프) · 입체 보아털 인형 키링",
+   "href": "files/common/charkeyring/파인_땡큐_인형키링_레터링시안.png"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "group": "charkeyring",
+   "type": "PNG",
+   "title": "캐릭터 키링 — 파인·땡큐 인형 대표(무레터링) 시안",
+   "desc": "레터링 없이 캐릭터·하트 자수만 남긴 기본형 · 기본 골드 D링",
+   "href": "files/common/charkeyring/파인_땡큐_인형키링_대표시안.png"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "group": "charkeyring",
+   "type": "PNG",
+   "title": "캐릭터 키링 — 피플 ㅍ 털인형 대표 시안",
+   "desc": "초록 보아털 ㅍ 캐릭터 + PEC 직조 라벨 + 골드 클래스프",
+   "href": "files/common/charkeyring/피플_ㅍ_털인형키링_대표시안.png"
+  },
+  {
    "category": "hunryeon",
    "role": "guest",
    "type": "PDF",

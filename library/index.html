@@ -450,6 +450,10 @@
                 <!-- PEC 로고 키링 주문 자료 (관리자 전용 · 2026-12-22 고려기프트 176864) — 항목에 group:"keyring"을 주면 이 그리드에 그려진다 -->
                 <p class="lb-group-sub2" id="keyringSubTitle">PEC 로고 키링 주문 자료 <span style="letter-spacing:0;color:rgba(250,248,243,.4)">· 2026-12-22 · 굿즈몰 대비</span></p>
                 <div class="lb-grid" data-grid="common-keyring"></div>
+
+                <!-- 캐릭터 키링 시안 모음 (관리자 전용 · 2026-12-24 · 주말 주문 결정용) — 항목에 group:"charkeyring"을 주면 이 그리드에 그려진다 -->
+                <p class="lb-group-sub2" id="charKeyringSubTitle">🧸 캐릭터 키링 시안 모음 <span style="letter-spacing:0;color:rgba(250,248,243,.4)">· 피플(ㅍ) · 파인·땡큐 · 2026-12-24 · 주말 주문 결정용</span></p>
+                <div class="lb-grid" data-grid="common-charkeyring"></div>
               </section>
             </section>
 
@@ -499,6 +503,7 @@
             `python3 scripts/library_payload.py set scripts/library_items.json` 으로 library.js 의 DATA 를 다시 씁니다.
             각 항목의 category(common·tosel·hunryeon·olta·mcvc)와 role(admin·guest)이 폴더 분류와 공개 범위를 정합니다.
             category가 common인 항목에 "group": "keyring"을 주면 공통 자산 > 기타의 'PEC 로고 키링 주문 자료' 그리드에 먼저 그립니다.
+            같은 방식으로 "group": "charkeyring"은 '🧸 캐릭터 키링 시안 모음' 그리드에 그립니다.
             (주소를 HTML 소스에 그대로 두지 않기 위해 카드 정보도 같은 방식으로 감싸서 보관합니다.)
         -->
 
@@ -565,6 +570,6 @@
   </div>
 </footer>
 
-<script src="library.js?v=20261224a"></script>
+<script src="library.js?v=20261224b"></script>
 </body>
 </html>

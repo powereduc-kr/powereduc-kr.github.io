@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>캐릭터 키링 시안 5종 · 단가 정리 | 파워교육컨설팅</title>
+<style>
+  :root{
+    --navy:#0B1B31; --navy2:#14294A; --gold:#C6A15B; --gold-lt:#E4CE9C;
+    --ivory:#FBF8F1; --ink:#16202E; --muted:#5C6878; --line:rgba(11,27,49,.12);
+    --green:#2F5D3A; --green-bg:rgba(47,93,58,.09); --green-line:rgba(47,93,58,.28);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--ivory); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+    font-size:15px; line-height:1.75; letter-spacing:-.01em;
+  }
+  .wrap{max-width:940px; margin:0 auto; padding:0 20px 72px}
+  header.hero{
+    margin:0 -20px 34px; padding:46px 40px 40px;
+    background:linear-gradient(158deg,#0B1B31 0%,#12253F 58%,#17304F 100%);
+    color:#FBF8F1; position:relative; overflow:hidden;
+  }
+  header.hero::after{
+    content:""; position:absolute; left:40px; right:40px; bottom:0; height:1px;
+    background:linear-gradient(90deg,transparent,rgba(228,206,156,.85),transparent);
+  }
+  .kicker{
+    font-size:.68rem; letter-spacing:.3em; text-transform:uppercase;
+    color:var(--gold-lt); font-weight:600;
+  }
+  h1{
+    margin:10px 0 8px; font-size:1.62rem; line-height:1.4; font-weight:700; letter-spacing:-.02em;
+  }
+  h1 em{color:var(--gold-lt); font-style:normal}
+  .hero p{margin:0; color:rgba(251,248,241,.7); font-size:.86rem}
+  .hero .meta{margin-top:16px; font-size:.76rem; color:rgba(251,248,241,.5); letter-spacing:.02em}
+  .hero .status{
+    display:inline-block; margin-top:14px; padding:3px 11px; border-radius:999px;
+    font-size:.74rem; font-weight:600; letter-spacing:.04em;
+    background:rgba(228,206,156,.16); border:1px solid rgba(228,206,156,.5); color:var(--gold-lt);
+  }
+
+  h2{
+    margin:44px 0 14px; font-size:1.14rem; font-weight:700; letter-spacing:-.02em; color:var(--navy);
+    padding-bottom:9px; border-bottom:1px solid var(--line);
+  }
+  h2 .num{
+    display:inline-grid; place-items:center; width:22px; height:22px; margin-right:8px;
+    border-radius:50%; background:var(--navy); color:var(--gold-lt);
+    font-size:.72rem; font-weight:700; vertical-align:2px;
+  }
+  h3{margin:26px 0 8px; font-size:.98rem; font-weight:700; color:var(--navy)}
+  p{margin:0 0 10px}
+  a{color:#1C4C86}
+  .lead{color:var(--muted); font-size:.9rem}
+
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:18px 0 4px}
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+    box-shadow:0 18px 34px -30px rgba(11,27,49,.5);
+  }
+  .card h4{margin:0 0 6px; font-size:.9rem; color:var(--navy)}
+  .card p{margin:0; font-size:.84rem; color:var(--muted)}
+
+  /* ── 비교 표 (PC: 표, 모바일: 카드형) ── */
+  table{width:100%; border-collapse:collapse; margin:12px 0 6px; background:#fff;
+    border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:.82rem}
+  th,td{padding:11px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; overflow-wrap:anywhere; word-break:break-word}
+  th{background:#F4EFE4; color:var(--navy); font-weight:700; font-size:.76rem; white-space:nowrap}
+  td.num{font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:0}
+  td b{color:var(--navy)}
+  .sub{display:block; font-size:.74rem; color:var(--muted); line-height:1.55; margin-top:2px}
+  .price{font-weight:700; color:var(--navy); font-variant-numeric:tabular-nums}
+  .tag{display:inline-block; padding:1px 7px; border-radius:999px; font-size:.68rem; font-weight:600; vertical-align:1px;
+    background:rgba(198,161,91,.16); color:#7A5C22; border:1px solid rgba(198,161,91,.34)}
+  .tag.navy{background:rgba(11,27,49,.07); color:#22374F; border-color:rgba(11,27,49,.16)}
+  .tag.green{background:var(--green-bg); color:var(--green); border-color:var(--green-line)}
+  .tag.wait{background:rgba(198,161,91,.22); color:#6B4E17; border-color:rgba(198,161,91,.5)}
+
+  /* 질감 구분 카드 */
+  .tex{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin-top:14px}
+  .tex .t{
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:15px 17px;
+    box-shadow:0 18px 34px -30px rgba(11,27,49,.5);
+  }
+  .tex .t h4{margin:0 0 4px; font-size:.92rem; color:var(--navy)}
+  .tex .t .feel{display:inline-block; margin-bottom:6px; font-size:.73rem; font-weight:700; padding:2px 9px; border-radius:999px;
+    background:rgba(198,161,91,.16); color:#7A5C22; border:1px solid rgba(198,161,91,.34)}
+  .tex .t.hard .feel{background:rgba(11,27,49,.07); color:#22374F; border-color:rgba(11,27,49,.16)}
+  .tex .t.soft .feel{background:var(--green-bg); color:var(--green); border-color:var(--green-line)}
+  .tex .t p{margin:0; font-size:.82rem; color:var(--muted)}
+  .tex .t p b{color:var(--navy)}
+
+  .goods{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-top:16px}
+  figure{margin:0; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden;
+    box-shadow:0 22px 40px -34px rgba(11,27,49,.55)}
+  figure img{display:block; width:100%; height:auto; background:#EDE7DA}
+  figcaption{padding:13px 16px 15px}
+  figcaption b{display:block; font-size:.9rem; color:var(--navy); margin-bottom:4px}
+  figcaption span{display:block; font-size:.8rem; color:var(--muted); line-height:1.65}
+  figcaption a{font-size:.76rem; display:inline-block; margin-top:7px}
+
+  ol.checks{counter-reset:c; list-style:none; padding:0; margin:14px 0 0;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:12px}
+  ol.checks li{
+    counter-increment:c; position:relative; padding:14px 16px 14px 48px;
+    background:#fff; border:1px solid var(--line); border-radius:12px; font-size:.84rem; color:var(--muted);
+  }
+  ol.checks li::before{
+    content:counter(c); position:absolute; left:15px; top:13px;
+    width:22px; height:22px; border-radius:50%; display:grid; place-items:center;
+    background:linear-gradient(135deg,#EFDCB2,#C6A15B); color:#0B1B31; font-size:.72rem; font-weight:700;
+  }
+  ol.checks b{color:var(--navy)}
+
+  .note{
+    margin:18px 0 0; padding:15px 17px; background:rgba(198,161,91,.1);
+    border:1px solid rgba(198,161,91,.3); border-left:3px solid var(--gold);
+    border-radius:0 10px 10px 0; font-size:.83rem; color:#4B3B1C;
+  }
+  .note b{color:#3A2C10}
+  .note.warn{background:rgba(176,64,48,.06); border-color:rgba(176,64,48,.25); border-left-color:#B04030; color:#5A231B}
+  .note.warn b{color:#42160F}
+  .note.green{background:var(--green-bg); border-color:var(--green-line); border-left-color:var(--green); color:#22432A}
+  .note.green b{color:#17301C}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.82em;
+    background:rgba(11,27,49,.06); padding:1px 5px; border-radius:4px; overflow-wrap:anywhere; word-break:break-word}
+
+  .links{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin-top:12px}
+  .links a{
+    display:block; background:#fff; border:1px solid var(--line); border-radius:12px; padding:15px 17px;
+    text-decoration:none; box-shadow:0 18px 34px -30px rgba(11,27,49,.5);
+  }
+  .links a b{display:block; font-size:.9rem; color:var(--navy); margin-bottom:3px}
+  .links a span{display:block; font-size:.8rem; color:var(--muted)}
+  .links a em{display:inline-block; margin-top:7px; font-style:normal; font-size:.78rem; color:#1C4C86; font-weight:600}
+
+  footer{margin-top:46px; padding-top:18px; border-top:1px solid var(--line);
+    font-size:.76rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between}
+
+  @media print{
+    body{background:#fff; font-size:11.5pt}
+    header.hero{margin:0 0 18px; padding:22px 0; background:#fff; color:var(--navy)}
+    header.hero::after{display:none}
+    .kicker,.hero p,.hero .meta{color:#555}
+    h1{font-size:18pt}
+    h2{margin-top:22px; page-break-after:avoid}
+    figure,.card,ol.checks li,table,.tex .t{box-shadow:none; page-break-inside:avoid}
+    a{color:#0B1B31; text-decoration:none}
+  }
+  @media (max-width:640px){
+    header.hero{padding:34px 22px 28px; margin:0 -16px 26px}
+    h1{font-size:1.32rem}
+    .wrap{padding:0 16px 56px}
+    table.comp, table.comp tbody, table.comp tr, table.comp td{display:block; width:100%}
+    table.comp thead{display:none}
+    table.comp{border:0; background:transparent; margin:10px 0 4px}
+    table.comp tr{
+      background:#fff; border:1px solid var(--line); border-radius:12px; margin-bottom:10px;
+      padding:6px 0; box-shadow:0 18px 34px -30px rgba(11,27,49,.5);
+    }
+    table.comp td{border:0; padding:5px 14px}
+    table.comp td::before{
+      content:attr(data-label); display:block; font-size:.66rem; font-weight:700;
+      color:var(--navy); opacity:.62; letter-spacing:.04em; margin-bottom:1px;
+    }
+    table.comp td:first-child{padding-top:10px; font-size:.88rem}
+    table.comp td:first-child::before{display:none}
+    table.comp td:last-child{padding-bottom:10px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">PEC · Character Keyring File</p>
+  <h1>캐릭터 키링 <em>시안 5종 · 단가 정리</em></h1>
+  <p>피플 <b>ㅍ</b> 털 인형 키링과 <b>Fine &amp; Thank you</b> 인형·아크릴 키링 시안 5종, 업체 링크·단가 비교·절감 팁·무털 폭신 소재까지 한자리에 모았습니다.</p>
+  <p class="meta">파워교육컨설팅 · 2026-12-24 공개가 기준 · 관리자 전용</p>
+  <span class="status">상태: 주말 주문 결정 대기</span>
+</header>
+
+<h2><span class="num">1</span>한눈에 보기</h2>
+<p class="lead">오늘(2026-12-24) 만든 <b>캐릭터 키링 시안 5종</b>입니다. 주말에 보시고 주문할 업체·수량을 정하시면 됩니다. 질감은 <b>딱딱한 아크릴</b> · <b>폭신한 극세사 미니미</b> · <b>복슬복슬 입체 보아털</b> · <b>털 없는 폭신 솜쿠션</b> 네 갈래로 나뉩니다.</p>
+<div class="cards">
+  <div class="card"><h4>시안 5종</h4><p>피플 <b>ㅍ</b> 털 인형 1종 + Fine &amp; Thank you 4종 (인형 큰링·레터링·무레터링 / 아크릴)</p></div>
+  <div class="card"><h4>질감 4가지</h4><p>아크릴(딱딱) · 극세사 미니미(폭신) · 입체 보아털(복슬복슬) · 무털 솜쿠션(폭신)</p></div>
+  <div class="card"><h4>가격대</h4><p>아크릴 <b>1,340~1,460원</b> · 솜쿠션 <b>2,500원~</b> · 극세사 미니미 <b>5,500원</b> · 입체 보아털 <b>10,000~13,500원</b></p></div>
+  <div class="card"><h4>진행 상태</h4><p><span class="tag wait">주말 주문 결정 대기</span><br>단가는 2026-12-24 공개가 기준 · VAT·샘플비 별도</p></div>
+</div>
+
+<h2><span class="num">2</span>질감 한눈에 구분</h2>
+<p class="lead">시안이 비슷해 보여도 <b>만졌을 때 촉감과 재질</b>이 완전히 다릅니다. 용도(대량 배포·VIP·캠프)에 맞게 골라 주세요.</p>
+<div class="tex">
+  <div class="t hard">
+    <span class="feel">딱딱 · 매끈</span>
+    <h4>아크릴 키링</h4>
+    <p><b>딱딱하고 매끈한 투명 플라스틱</b> — 털은 그림으로 안쪽에 인쇄된 것입니다. <b>1,340~1,460원 · 3~5일</b> · 양면에 QR·로고 넣기 좋음.</p>
+  </div>
+  <div class="t soft">
+    <span class="feel">폭신 · 보들보들</span>
+    <h4>극세사 미니미 인형</h4>
+    <p><b>폭신한 솜 충전 패브릭</b> — 100% 극세사 원단에 솜을 채워 보들보들. <b>5,500원(300개 기준) · 약 16일</b> · <b>무료 홍보용 전용</b>.</p>
+  </div>
+  <div class="t soft">
+    <span class="feel">복슬복슬 · 입체</span>
+    <h4>입체 보아털 인형</h4>
+    <p><b>진짜 복슬복슬한 입체 털 인형</b> — 보아털 원단, 10cm 내외. <b>10,000~13,500원 · 약 2개월</b> (샘플 18일 + 본품 39일).</p>
+  </div>
+  <div class="t soft">
+    <span class="feel">폭신 · 털 없음</span>
+    <h4>무털 솜쿠션 키링</h4>
+    <p><b>털 없이 극세사·스판 원단에 솜을 채운 폭신한 미니 쿠션</b> — 부드럽지만 털은 없음. <b>2,500원~ · 4~5주</b> / 고려기프트 <b>4,030~4,310원 · 14~21일</b>.</p>
+  </div>
+</div>
+
+<h2><span class="num">3</span>시안 5종</h2>
+<p class="lead">아래 이미지는 웹용 축소본이며, 캡션의 <b>원본(PNG) →</b> 링크로 1024×1024 원본을 열 수 있습니다.</p>
+<div class="goods">
+  <figure>
+    <img src="web/파인_땡큐_인형키링_큰링시안.jpg" width="1024" height="1024" alt="파인·땡큐 인형 키링 큰 골드 O링 시안" loading="lazy" decoding="async">
+    <figcaption><b>① 파인·땡큐 인형 키링 — 큰 골드 O링 (대표 썸네일)</b><span>입체 보아털 + 니트 머플러 + 가슴 레터링·하트 자수, 큰 골드 O링 사양</span><a href="파인_땡큐_인형키링_큰링시안.png" target="_blank" rel="noopener noreferrer">원본(PNG) →</a></figcaption>
+  </figure>
+  <figure>
+    <img src="web/파인_땡큐_아크릴키링_시안.jpg" width="1024" height="1024" alt="파인·땡큐 아크릴 키링 시안" loading="lazy" decoding="async">
+    <figcaption><b>② 파인·땡큐 아크릴 키링 — 양면접합 + 큰 골드 O링</b><span>딱딱하고 매끈한 투명 아크릴에 털 그림을 인쇄 · 뒷면에 QR도 넣기 좋음 (고려기프트 176864)</span><a href="파인_땡큐_아크릴키링_시안.png" target="_blank" rel="noopener noreferrer">원본(PNG) →</a></figcaption>
+  </figure>
+  <figure>
+    <img src="web/파인_땡큐_인형키링_레터링시안.jpg" width="1024" height="1024" alt="파인·땡큐 인형 키링 레터링 기본 D링 시안" loading="lazy" decoding="async">
+    <figcaption><b>③ 파인·땡큐 인형 키링 — 레터링 · 기본 D링</b><span>Fine / Thank you 레터링 + 기본 골드 D링(클래스프) 사양</span><a href="파인_땡큐_인형키링_레터링시안.png" target="_blank" rel="noopener noreferrer">원본(PNG) →</a></figcaption>
+  </figure>
+  <figure>
+    <img src="web/파인_땡큐_인형키링_대표시안.jpg" width="1024" height="1024" alt="파인·땡큐 인형 키링 무레터링 대표 시안" loading="lazy" decoding="async">
+    <figcaption><b>④ 파인·땡큐 인형 키링 — 무레터링 원본</b><span>레터링 없이 캐릭터·하트 자수만 남긴 기본형 (기본 골드 D링)</span><a href="파인_땡큐_인형키링_대표시안.png" target="_blank" rel="noopener noreferrer">원본(PNG) →</a></figcaption>
+  </figure>
+  <figure>
+    <img src="web/피플_ㅍ_털인형키링_대표시안.jpg" width="1024" height="1024" alt="피플 ㅍ 털 인형 키링 대표 시안" loading="lazy" decoding="async">
+    <figcaption><b>⑤ 피플 <code>ㅍ</code> 털 인형 키링 — 대표 시안</b><span>초록 보아털 <code>ㅍ</code> 캐릭터 + PEC 직조 라벨 + 골드 클래스프</span><a href="피플_ㅍ_털인형키링_대표시안.png" target="_blank" rel="noopener noreferrer">원본(PNG) →</a></figcaption>
+  </figure>
+</div>
+
+<h2><span class="num">4</span>업체 링크 · 단가 비교표 <span style="font-size:.78rem;font-weight:500;color:var(--muted)">— 2026-12-24 공개가 기준 · VAT / 샘플비 별도</span></h2>
+
+<h3>A. 아크릴 · 인형 키링 5곳</h3>
+<table class="comp">
+  <thead>
+    <tr><th>업체 · 상품</th><th>최소 수량</th><th>단가 (VAT 별도)</th><th>제작 기간</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="업체 · 상품"><b>① 신시어리 · 극세사 폭신 미니미</b> <span class="tag green">폭신 · 무료 홍보용</span>
+        <span class="sub">국내 제작 · 100% 극세사 원단 + 솜 충전(80~90mm, 두께 20~30mm) · 앞뒤 풀컬러 인쇄 · <b>무료 배포용 홍보물만 제작 가능</b><br><a href="https://app.sincerely.one/page/goods/minimi-fabric-character-keyring" target="_blank" rel="noopener noreferrer">상품 페이지 →</a> · <code>070-7169-1306</code> · <a href="mailto:ask@sincerely.one">ask@sincerely.one</a></span></td>
+      <td data-label="최소 수량">100개~</td>
+      <td data-label="단가 (VAT 별도)"><span class="price">개당 5,500원</span><span class="sub">300개 기준</span></td>
+      <td data-label="제작 기간"><b>약 16일</b><span class="sub">300개 이하 · 샘플인쇄 없이 주문 시</span></td>
+    </tr>
+    <tr>
+      <td data-label="업체 · 상품"><b>② DiiVER · 입체 보아털 10cm</b> <span class="tag">복슬복슬 입체 털</span>
+        <span class="sub">해외 제작 · 10cm 입체 보아털 · <a href="https://diiver.kr/product/PD250224062115IGQN" target="_blank" rel="noopener noreferrer">상품 페이지 →</a> · <code>02-466-0507</code> · <a href="mailto:ask@diiver.kr">ask@diiver.kr</a></span></td>
+      <td data-label="최소 수량">200개~</td>
+      <td data-label="단가 (VAT 별도)"><span class="price">개당 13,500원</span><span class="sub">300개 12,700원 · 1,000개 10,000원</span></td>
+      <td data-label="제작 기간"><b>약 2개월</b><span class="sub">샘플 ~18일 + 본품 ~39일</span></td>
+    </tr>
+    <tr>
+      <td data-label="업체 · 상품"><b>③ 오뭉무 · 보아털 플러시 커스텀</b> <span class="tag">복슬복슬 입체 털</span>
+        <span class="sub">소량 100개~ 상담 · <a href="https://omoongmoo.com/products/doll-keyring" target="_blank" rel="noopener noreferrer">상품 페이지 →</a> · <a href="mailto:hello@omoongmoo.com">hello@omoongmoo.com</a></span></td>
+      <td data-label="최소 수량">100개~ (상담)</td>
+      <td data-label="단가 (VAT 별도)"><span class="price">상담 견적</span><span class="sub">공개 단가 없음</span></td>
+      <td data-label="제작 기간"><b>44~49영업일</b><span class="sub">샘플 + 본품 합산</span></td>
+    </tr>
+    <tr>
+      <td data-label="업체 · 상품"><b>④ 아튼다 · 미니 봉제 인형 키링</b> <span class="tag">샘플 확인 후 양산</span>
+        <span class="sub">샘플 1개 확인 후 1,000개 양산 · <a href="https://www.attnda.kr/goods/plush-keyring" target="_blank" rel="noopener noreferrer">상품 페이지 →</a> · <code>010-4648-2681</code> · <a href="mailto:pm@attnda.kr">pm@attnda.kr</a></span></td>
+      <td data-label="최소 수량">양산 1,000개</td>
+      <td data-label="단가 (VAT 별도)"><span class="price">상담 견적</span><span class="sub">샘플 1개 먼저 확인</span></td>
+      <td data-label="제작 기간"><b>샘플 1~2주 + 양산 45~55일</b><span class="sub">샘플 확정 뒤 기준</span></td>
+    </tr>
+    <tr>
+      <td data-label="업체 · 상품"><b>⑤ 고려기프트 176864 · 양면접합 아크릴 키링</b> <span class="tag navy">딱딱 · 매끈</span>
+        <span class="sub">국내 제작 · 50×50mm 둥근 사각 · 1.5T 아크릴 양면접합 · <a href="https://koreagift.com/ez/mall.php?cat=003004003&amp;no=176864&amp;query=view" target="_blank" rel="noopener noreferrer">상품 페이지 →</a> · <code>1577-2288</code> · <a href="mailto:kor@koreagift.com">kor@koreagift.com</a></span></td>
+      <td data-label="최소 수량">100개~</td>
+      <td data-label="단가 (VAT 별도)"><span class="price">100개 146,000원</span><span class="sub">300개 402,000원 · 개당 1,460원 / 1,340원</span></td>
+      <td data-label="제작 기간"><b>3~5일</b><span class="sub">영업일 기준</span></td>
+    </tr>
+  </tbody>
+</table>
+<div class="note"><b>참고:</b> 위 금액은 2026-12-24 업체 공개가 기준 메모이며, VAT·샘플비·배송비·옵션 추가금은 별도입니다. 최종 금액과 일정은 업체 문의로 확인해 주세요.</div>
+
+<h3>B. 무털 폭신 소재 — 솜 충전 미니쿠션 키링 4곳</h3>
+<p class="lead">“털이 아니어도 폭신한 소재”를 찾으실 때 보는 <b>솜 충전 미니쿠션 키링</b>입니다. 털이 없어 관리가 쉽고, 입체 보아털보다 단가가 크게 낮습니다.</p>
+<table class="comp">
+  <thead>
+    <tr><th>업체 · 상품</th><th>최소 수량</th><th>단가 (VAT 별도)</th><th>제작 기간</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-label="업체 · 상품"><b>⑥ 오뭉무 · 커스텀 솜쿠션 키링</b> <span class="tag green">무털 폭신</span>
+        <span class="sub">극세사·스판 원단 + 솜 충전 · 모양 재단 자유 · <a href="https://omoongmoo.com/products/cushion-keyring" target="_blank" rel="noopener noreferrer">상품 페이지 →</a> · <a href="mailto:hello@omoongmoo.com">hello@omoongmoo.com</a></span></td>
+      <td data-label="최소 수량">100개~</td>
+      <td data-label="단가 (VAT 별도)"><span class="price">예상가 개당 2,500원~</span><span class="sub">상담 견적</span></td>
+      <td data-label="제작 기간"><b>4~5주</b></td>
+    </tr>
+    <tr>
+      <td data-label="업체 · 상품"><b>⑦ 고려기프트 179877 · 맞춤제작형 키링 미니쿠션</b> <span class="tag green">무털 폭신</span> <span class="tag navy">국내 제작</span>
+        <span class="sub">80×80mm · <b>키링 골드 선택 가능</b> · DTP 양면 전사 · OPP 포장 무료 · <a href="https://koreagift.com/ez/mall.php?cat=003004005&amp;no=179877&amp;query=view" target="_blank" rel="noopener noreferrer">상품 페이지 →</a> · <code>1577-2288</code> · <a href="mailto:kor@koreagift.com">kor@koreagift.com</a></span></td>
+      <td data-label="최소 수량">200개~</td>
+      <td data-label="단가 (VAT 별도)"><span class="price">200개 개당 4,310원</span><span class="sub">300개 4,200원 · 500개 4,100원 · 1,000개 4,030원</span></td>
+      <td data-label="제작 기간"><b>영업일 14~21일</b></td>
+    </tr>
+    <tr>
+      <td data-label="업체 · 상품"><b>⑧ 굿즈스페이스 · 인쇄 쿠션 키링</b> <span class="tag green">무털 폭신</span> <span class="tag navy">국내 제작</span>
+        <span class="sub">80×80mm · 양면 풀컬러 인쇄 · <a href="https://goodsspace.kr/75/?idx=416" target="_blank" rel="noopener noreferrer">상품 페이지 →</a></span></td>
+      <td data-label="최소 수량">100개~</td>
+      <td data-label="단가 (VAT 별도)"><span class="price">개당 4,700원</span></td>
+      <td data-label="제작 기간"><b>영업일 14일</b></td>
+    </tr>
+    <tr>
+      <td data-label="업체 · 상품"><b>⑨ 퍼블로그 · 극세사 쿠션 키링</b> <span class="tag green">무털 폭신</span> <span class="tag">1개부터 샘플 주문</span>
+        <span class="sub">국내 제작 · <b>1개부터 실물 샘플 주문 가능</b> · 50×50mm · D형 고리 옵션 · <a href="https://www.publog.co.kr/service/product/detail.asp?btype=cskr" target="_blank" rel="noopener noreferrer">상품 페이지 →</a></span></td>
+      <td data-label="최소 수량">1개~ (샘플)</td>
+      <td data-label="단가 (VAT 별도)"><span class="price">단면 7,700원~</span><span class="sub">양면 8,800원~ · D형 고리 +540원~</span></td>
+      <td data-label="제작 기간"><b>영업일 8~10일+</b></td>
+    </tr>
+  </tbody>
+</table>
+<div class="note green"><b>무털 폭신 소재 요약:</b> 단가만 보면 <b>오뭉무 2,500원~</b>이 가장 낮고, 국내 제작·옵션(골드 키링)까지 챙기려면 <b>고려기프트 179877(4,030~4,310원)</b>, <b>실물을 1개만 먼저 받아 보고 싶으면 퍼블로그(7,700원~ · 1개부터)</b>가 알맞습니다.</div>
+
+<h2><span class="num">5</span>단가 낮추는 5가지 방법</h2>
+<ol class="checks">
+  <li><b>입체 보아털 → 극세사 미니미 전환 (약 60%↓)</b> — 개당 13,500원~ → 5,500원(300개 기준). 폭신한 촉감은 살리고 샘플비·기간(2개월 → 16일)까지 확 줄어요.</li>
+  <li><b>1차엔 대표 1종만 먼저</b> — Fine·Thank you를 동시에 발주하면 샘플·패턴비가 2배. 1종 먼저 내고 반응이 좋을 때 짝꿍을 출시하면 재고 부담도 절반.</li>
+  <li><b>추가금 옵션 덜어내기</b> — ① 니트 머플러 대신 몸통 일체형 자수·프린트 ② 커스텀 박스 대신 기본 OPP 포장 ③ 직조 라벨 1차 생략(큰 골드 O링만 유지).</li>
+  <li><b>크기 10cm → 7~8cm 미니멀화</b> — 가방·에어팟 참 유행 크기라 더 귀엽고, 원단·솜·배송 부피 비용까지 같이 줄어요.</li>
+  <li><b>용도별 투트랙 분산</b> — 일반 배포·명함 대용 = <b>아크릴 키링(1,340~1,460원)</b> / VIP·캠프·이벤트 소수 = <b>인형 키링</b>으로 나누면 전체 홍보비가 확 아껴집니다.</li>
+</ol>
+
+<h2><span class="num">6</span>주의사항 · 상태</h2>
+<table>
+  <tbody>
+    <tr><th>무료 홍보용</th><td>신시어리 극세사 미니미는 <b>“무료 배포용 홍보물만 제작 가능”</b> 상품입니다. 무료 증정·홍보용은 <b>KC 판매 인증 부담이 적습니다.</b></td></tr>
+    <tr><th>유료 판매 시</th><td>추후 굿즈몰에서 <b>유료 판매</b>로 전환하면 <b>만 14세 이하용 KC 인증</b>을 사전에 확인해야 합니다. 처음엔 무료 증정·캠프 포함 구성이 안전합니다.</td></tr>
+    <tr><th>단가 기준</th><td>2026-12-24 업체 <b>공개가</b> 기준 메모 · VAT·샘플비·배송비 별도 · 실제 견적은 업체 회신으로 확정됩니다.</td></tr>
+    <tr><th>입체 봉제 준비물</th><td>입체 봉제 인형은 <b>정면·측면·뒷면 삼면도</b>가 필요합니다.</td></tr>
+    <tr><th>현재 상태</th><td><span class="tag wait">주말 주문 결정 대기</span> — 시안 5종·업체 9곳 비교 완료, 주말에 업체·수량 결정 예정</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="num">7</span>이어 보기</h2>
+<div class="links">
+  <a href="../keyring/PEC_로고_키링_주문_견적_정리.html" target="_blank" rel="noopener noreferrer">
+    <b>PEC 로고 키링 주문·견적 정리</b>
+    <span>고려기프트 176864 양면접합 아크릴 키링 — P.E.C 로고·홈페이지 QR 시안과 600 DPI 인쇄 원본</span>
+    <em>열어 보기 →</em>
+  </a>
+  <a href="../../mcvc/goods/MCVC_홍보용품_스마트스토어_발주처_단가_가이드.html" target="_blank" rel="noopener noreferrer">
+    <b>1st MCVC 굿즈 가이드</b>
+    <span>티셔츠·짐색·의사가운·학용품·폴딩백·수행이력 보드 — 스마트스토어 발주처·단가 가이드</span>
+    <em>열어 보기 →</em>
+  </a>
+</div>
+
+<div class="note"><b>참고:</b> 이 페이지는 인쇄(Ctrl+P → PDF 저장)해도 모양이 유지됩니다. 자료실 <b>공통 자산 → 기타 → 🧸 캐릭터 키링 시안 모음</b>에서 함께 볼 수 있습니다.</div>
+
+<footer>
+  <span>파워교육컨설팅 · 캐릭터 키링 시안 5종·단가 정리 (2026-12-24)</span>
+  <span>powereduc@daum.net · 010-6325-2769</span>
+</footer>
+</div>
+</body>
+</html>
