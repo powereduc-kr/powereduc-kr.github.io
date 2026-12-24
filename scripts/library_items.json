@@ -100,6 +100,78 @@
    "href": "files/common/파워교육컨설팅_교육철학_BGM.mp3"
   },
   {
+   "category": "common",
+   "role": "admin",
+   "group": "keyring",
+   "type": "HTML",
+   "title": "PEC 로고 키링 — 견적·주문 진행 정리 (고려기프트 176864)",
+   "desc": "100개 146,000원 / 300개 402,000원 (VAT 별도·배송 무료, 2026-12-22 기준) · 2026-12-22 문의 메일 발송·회신 대기 · 단가·규격·발송 이력과 파일 7종 한눈에 보기",
+   "href": "files/common/keyring/PEC_로고_키링_주문_견적_정리.html"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "group": "keyring",
+   "type": "PNG",
+   "title": "PEC 로고 키링 — 앞뒤 목업 비교 (대표 썸네일)",
+   "desc": "앞면 P.E.C 네이비·골드 로고 / 뒷면 홈페이지 QR·전화번호 · 50×50mm 둥근 사각 + 골드 D링",
+   "href": "files/common/keyring/파워교육컨설팅_키링_앞뒤비교_홈페이지QR.png"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "group": "keyring",
+   "type": "PNG",
+   "title": "PEC 로고 키링 — 앞면 시안 (네이비·골드)",
+   "desc": "P.E.C 공식 로고 + 파워교육컨설팅 · 아크릴 양면접합 1.5T+인쇄+화이트+인쇄+1.5T",
+   "href": "files/common/keyring/파워교육컨설팅_키링_대표시안_네이비골드.png"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "group": "keyring",
+   "type": "PNG",
+   "title": "PEC 로고 키링 — 뒷면 시안 (홈페이지 QR)",
+   "desc": "「홈페이지 바로가기」 QR + 010-6325-2769 + powereduc-kr.github.io · 양면 정방향(글자 반전 없음)",
+   "href": "files/common/keyring/파워교육컨설팅_키링_뒷면시안_홈페이지QR.png"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "group": "keyring",
+   "type": "PNG",
+   "title": "PEC 로고 키링 — 인쇄 원본 앞면 (50×50mm · 600 DPI)",
+   "desc": "1181×1181px 600 DPI 평면 원본 · 고려기프트 문의 메일 첨부본 (인쇄 전달용)",
+   "href": "files/common/keyring/인쇄용_파워교육컨설팅_키링_앞면_50x50mm_600dpi.png"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "group": "keyring",
+   "type": "PNG",
+   "title": "PEC 로고 키링 — 인쇄 원본 뒷면 (홈페이지 QR · 600 DPI)",
+   "desc": "1181×1181px 600 DPI 평면 원본 · QR·전화번호·주소 · 고려기프트 문의 메일 첨부본",
+   "href": "files/common/keyring/인쇄용_파워교육컨설팅_키링_뒷면_홈페이지QR_50x50mm_600dpi.png"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "group": "keyring",
+   "type": "PNG",
+   "title": "PEC 로고 키링 — 시안 확인 가이드 (타공·재단선)",
+   "desc": "50×50mm 재단선 + 상단 3mm 타공(골드 고리) 위치 확인용 · 실제 제출 파일에는 선 없음",
+   "href": "files/common/keyring/인쇄용_파워교육컨설팅_키링_시안확인_가이드.png"
+  },
+  {
+   "category": "common",
+   "role": "admin",
+   "group": "keyring",
+   "type": "PNG",
+   "title": "파워교육컨설팅 홈페이지 QR 원본 (518×518)",
+   "desc": "https://powereduc-kr.github.io/ 연결 · 키링 뒷면·인쇄물 QR 재사용용 원본 PNG (오픈채팅 QR 아님)",
+   "href": "files/common/keyring/파워교육컨설팅_홈페이지_QR.png"
+  },
+  {
    "category": "hunryeon",
    "role": "guest",
    "type": "PDF",
