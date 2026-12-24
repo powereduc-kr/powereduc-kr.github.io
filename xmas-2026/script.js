@@ -579,4 +579,93 @@
         if (label) label.textContent = original || 'PNG 저장';
       });
   });
+
+  /* ═══════════ 배경음악 · 밝은 글로켄슈필 캐롤 ═══════════ */
+  (function bgm() {
+    var audio = document.getElementById('bgMusic');
+    var toggle = document.getElementById('bgmToggle');
+    if (!audio || !toggle) return;
+
+    var VOLUME = 0.65;
+    var userMuted = false;   /* 사용자가 직접 음소거(일시정지) → 이후 터치로 강제 재생하지 않음 */
+    var armed = false;
+    var GESTURES = ['pointerdown', 'touchstart', 'click', 'keydown'];
+
+    audio.volume = VOLUME;
+    audio.loop = true;
+
+    function setState(state) {
+      var playing = state === 'playing';
+      toggle.setAttribute('data-state', state);
+      toggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      toggle.setAttribute('aria-label', playing ? '배경음악 일시정지' : '배경음악 재생');
+    }
+
+    function attemptPlay() {
+      if (userMuted) return Promise.resolve(false);
+      var p;
+      try { p = audio.play(); } catch (e) { p = null; }
+      if (p && typeof p.then === 'function') {
+        return p.then(function () { return true; }, function () { return false; });
+      }
+      return Promise.resolve(!audio.paused);
+    }
+
+    function startPlayback() {
+      attemptPlay().then(function (ok) {
+        if (ok) {
+          setState('playing');
+          disarm();
+        } else if (!userMuted) {
+          setState('blocked');
+        }
+      });
+    }
+
+    /* 자동재생이 막힌 환경: 화면 어디든 첫 터치·클릭·키 입력 시 즉시 재생 */
+    function onGesture(e) {
+      if (userMuted) return;
+      var t = e && e.target;
+      if (t && t.closest && t.closest('#bgmToggle')) return; /* 토글 자체 클릭은 토글 핸들러가 처리 */
+      if (!audio.paused) { disarm(); return; }
+      startPlayback();
+    }
+    function arm() {
+      if (armed) return;
+      armed = true;
+      for (var i = 0; i < GESTURES.length; i++) document.addEventListener(GESTURES[i], onGesture, true);
+    }
+    function disarm() {
+      if (!armed) return;
+      armed = false;
+      for (var j = 0; j < GESTURES.length; j++) document.removeEventListener(GESTURES[j], onGesture, true);
+    }
+
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (userMuted) {
+        userMuted = false;
+        startPlayback();
+      } else if (audio.paused) {
+        startPlayback();
+      } else {
+        userMuted = true;
+        audio.pause();
+        setState('muted');
+      }
+    });
+
+    audio.addEventListener('playing', function () {
+      if (!userMuted) setState('playing');
+    });
+    audio.addEventListener('pause', function () {
+      if (userMuted) setState('muted');
+    });
+
+    /* 1) 페이지 로드 즉시 자동재생 시도(허용 환경: 데스크톱·재방문 → 0클릭 재생)
+       2) 차단되면 안내 배지 표시와 함께 첫 터치 대기 */
+    setState('blocked');
+    arm();
+    startPlayback();
+  })();
 })();
