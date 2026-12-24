@@ -580,7 +580,7 @@
       });
   });
 
-  /* ═══════════ 배경음악 · 밝은 글로켄슈필 캐롤 ═══════════ */
+  /* ═══════════ 배경음악 · 영어 보컬 홀리데이 팝 ═══════════ */
   (function bgm() {
     var audio = document.getElementById('bgMusic');
     var toggle = document.getElementById('bgmToggle');
