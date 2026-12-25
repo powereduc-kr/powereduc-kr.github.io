@@ -435,21 +435,21 @@
         var subSize = fitFont(ctx, 'FAREWELL 2026 · WELCOME 2027', 'italic', 600, 38, '"Cormorant Garamond", Georgia, serif', 880);
         setFont(ctx, 'italic', 600, subSize, '"Cormorant Garamond", Georgia, serif');
         ctx.fillStyle = '#EAD79A';
-        spacedText(ctx, 'FAREWELL 2026 · WELCOME 2027', CARD_W / 2, 758, 4.5, 'center');
+        spacedText(ctx, 'FAREWELL 2026 · WELCOME 2027', CARD_W / 2, 768, 4.5, 'center');
 
         /* 9) 구분선 + 별 */
         ctx.save();
         ctx.strokeStyle = 'rgba(212,175,55,.62)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.moveTo(CARD_W / 2 - 160, 800);
-        ctx.lineTo(CARD_W / 2 - 24, 800);
-        ctx.moveTo(CARD_W / 2 + 24, 800);
-        ctx.lineTo(CARD_W / 2 + 160, 800);
+        ctx.moveTo(CARD_W / 2 - 160, 808);
+        ctx.lineTo(CARD_W / 2 - 24, 808);
+        ctx.moveTo(CARD_W / 2 + 24, 808);
+        ctx.lineTo(CARD_W / 2 + 160, 808);
         ctx.stroke();
-        drawSparkle(ctx, CARD_W / 2, 800, 11, '#EAD38C');
-        drawSparkle(ctx, CARD_W / 2 - 196, 800, 5, 'rgba(234,211,140,.8)');
-        drawSparkle(ctx, CARD_W / 2 + 196, 800, 5, 'rgba(234,211,140,.8)');
+        drawSparkle(ctx, CARD_W / 2, 808, 11, '#EAD38C');
+        drawSparkle(ctx, CARD_W / 2 - 196, 808, 5, 'rgba(234,211,140,.8)');
+        drawSparkle(ctx, CARD_W / 2 + 196, 808, 5, 'rgba(234,211,140,.8)');
         ctx.restore();
 
         /* 10) 한글 제목 */

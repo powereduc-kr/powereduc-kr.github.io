@@ -95,7 +95,7 @@ body.is-open .cover{
 .script-title{
   margin:0;
   font-family:var(--script);font-weight:400;
-  font-size:clamp(50px,13.6vw,98px);line-height:1.04;letter-spacing:.01em;
+  font-size:clamp(44px,12.4vw,98px);line-height:1.04;letter-spacing:.01em;
   padding:0 .08em .07em;
   background:linear-gradient(180deg,#FFF7D8 0%,#F2DFA0 34%,#D4AF37 68%,#A87F25 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -302,6 +302,7 @@ body.is-open .paper{animation:unfold .85s cubic-bezier(.2,.75,.2,1) .12s both;}
   margin:0;outline:none;
   font-family:var(--serif);font-weight:600;
   font-size:clamp(19px,4.9vw,23px);letter-spacing:-.01em;color:var(--ink);
+  word-break:keep-all;text-wrap:balance;
 }
 .paper-body{margin-top:clamp(14px,2.8vh,20px);}
 .paper-body p{
