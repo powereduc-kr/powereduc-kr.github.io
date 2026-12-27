@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T02:51:22+09:00",
+ "updated": "2026-12-28T07:18:04+09:00",
  "counts": {
   "blog": 50,
   "youtube": 10,
@@ -75,6 +75,17 @@
   }
  },
  "items": [
+  {
+   "id": "blog-224533217358",
+   "type": "blog",
+   "source": "네이버 블로그",
+   "title": "고교 졸업유예 1년｜192학점 못 채우면 중졸…현 고2부터",
+   "url": "https://blog.naver.com/neatwibest/224533217358",
+   "date": "2026-12-28T03:26:52+09:00",
+   "thumb": "https://blogthumb.pstatic.net/MjAyNjEyMjhfMjM3/MDAxNzk4Mzk1Njg0MjMx.jmSt5Um6Nk84M1w4tNo0DmzeC9waeM0dvNkAu5VKUpEg.7NqjFpG7DsOPflzltbALi_SCqXyCjGRtxtE3ryPymi8g.PNG/900_20261221_3%C6%ED_%B0%ED%B1%B3%C1%B9%BE%F7%C0%AF%BF%B91%B3%E2.png?type=s3",
+   "summary": "고교학점제가 전면 시행되면서 고등학교 '졸업'의 기준이 달라졌습니다. 교육부는 12월 11일 「고등학교 학점 이수 및 졸업유예에 관한 규정」 제정안을 행정예고했습니다. 이 제정안과 초·중등교육법 시행령·시행규칙 개정안에는 고교 3년 동안 192학점을 다 채우지 못한 학생의 졸업유예 기간을 1년으로 명시하는 내용이 담겼습니다. 졸업유예 기간을 구체적으로 정한",
+   "tag": "입시뉴스.컨설팅"
+  },
   {
    "id": "blog-224525591929",
    "type": "blog",
@@ -668,17 +679,6 @@
    "thumb": "https://blogthumb.pstatic.net/MjAyNjA1MjhfMTA2/MDAxNzc5OTU0NTIwNTky.Z2-8LYl_ZkDFBUJvcPbFryAs0L-kn7weIsmtJ0ndJr8g.RfPaSWmUaWx3WsL613BZwWonMzv5weqf08zE-PcnyX8g.PNG/900_BandPhoto_2026_05_28_16_40_50_5.png?type=s3",
    "summary": "[리드 AI 알아보기] https://m.blog.naver.com/neatwibest/224284537284",
    "tag": "문해력 독서지도 문의"
-  },
-  {
-   "id": "blog-224297180315",
-   "type": "blog",
-   "source": "네이버 블로그",
-   "title": "[공유] [SDA삼육잉글랩 사업설명회 초대]",
-   "url": "https://blog.naver.com/neatwibest/224297180315",
-   "date": "2026-05-26T20:16:57+09:00",
-   "thumb": "https://blogthumb.pstatic.net/MjAyNjA1MjZfMjg3/MDAxNzc5Nzk0MjE2NjYw.3vu0WhL1ztdAFHG6570rxfnHldS6z6sP9KOb4yxmAW4g.l-_gAj018prsYHnz8IV4DUiI0SLR-WDJ9pARLWmra-Mg.PNG/900_1779794206205.png?type=s3",
-   "summary": "[SDA삼육잉글랩 사업설명회 초대] 공식 론칭 단 한 달 만에 30개점 달성! 이미 많은 원장님들이 선택하고 있는, SDA삼육잉글랩의 경쟁력을 사업설명회에서 직접 확인하세요! ◎왜 SDA삼육잉글랩일까요? ▶56년 업력의 탄탄한 브랜드 신뢰도 ▶3-Step 시스템으로 수업 운영 효율 극대화 ▶최신 AI 기술을 접목한 지속 업데이트형 러닝 프로그램 지금 영어교",
-   "tag": "영어교육 문의.자료공유"
   },
   {
    "id": "yt-RHqFDSjhuk8",
