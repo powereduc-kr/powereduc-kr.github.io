@@ -854,15 +854,15 @@
     var nextBtn = qs('[data-ev-next]', modal);
     var shell = qs('.ev-modal-shell', modal);
 
-    /* 팝업 1번은 시즌 카드(현재 2026 크리스마스 카드) — 시즌이 바뀌면 이 자리만 교체한다.
+    /* 팝업 1번은 시즌 카드(현재 2027 송구영신 카드) — 시즌이 바뀌면 이 자리만 교체한다.
        그 뒤 2번 '행운 복권 긁기', 3번 '오늘의 교육 퀴즈'는 늘 고정이고, 이어서 시즌·이슈 포스터(현재 TOSEL 4종)가
        붙어 모두 7장을 무한 순환한다(7→1, 1→7).
        ?tosel=1 로 들어오면 곧바로 TOSEL 첫 포스터(4번)가 열린다. */
     var isToselLink = /[?&]tosel=1(&|$)/.test(window.location.search);
-    var firstStep = isToselLink ? 'tosel1' : 'xmas';
+    var firstStep = isToselLink ? 'tosel1' : 'newyear';
 
     /* 화면(슬라이드) 순서 — 시즌 카드(1) → 고정 복권(2) → 고정 퀴즈(3) → 시즌 포스터 */
-    var PREFERRED = ['xmas', 'lucky', 'quiz', 'tosel1', 'tosel2', 'tosel3', 'tosel4'];
+    var PREFERRED = ['newyear', 'lucky', 'quiz', 'tosel1', 'tosel2', 'tosel3', 'tosel4'];
     var order = [];
     PREFERRED.forEach(function (name) {
       if (qs('.ev-step[data-step="' + name + '"]', modal)) order.push(name);
