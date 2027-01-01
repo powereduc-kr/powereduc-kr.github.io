@@ -34,6 +34,7 @@
   var folderCard = document.getElementById('folderCard');
   var ecountCard = document.getElementById('ecountCard');
   var webhardCard = document.getElementById('webhardCard');
+  var hunryeonWebhardLink = document.getElementById('hunryeonWebhardLink');
   var matSection = document.getElementById('matSection');
   var matGroups = document.getElementById('matGroups');
   var matTabs = document.getElementById('matTabs');
@@ -508,6 +509,10 @@
       webhardCard.setAttribute('href', data.webhard);
       webhardCard.hidden = false;
     }
+    if (data && data.webhard && hunryeonWebhardLink) {
+      hunryeonWebhardLink.setAttribute('href', data.webhard);
+      hunryeonWebhardLink.hidden = false;
+    }
     if (matSection) matSection.hidden = false;
     renderMaterials();
     ready = true;
@@ -948,6 +953,95 @@
         pwMsg.textContent = netError(err);
         pwMsg.className = 'lb-admin-msg is-err';
       });
+    });
+  }
+
+  /* ================= 훈련도감 · LG웹하드 아이디 복사 ================= */
+
+  var hwIdEl = document.getElementById('hunryeonHwId');
+  var hwCopy = document.getElementById('hunryeonHwCopy');
+  var hwCopyMsg = document.getElementById('hunryeonHwCopyMsg');
+  var hwCopyTimer = null;
+
+  function setHwCopyMsg(text, kind) {
+    if (!hwCopyMsg) return;
+    hwCopyMsg.textContent = text || '';
+    hwCopyMsg.className = 'lb-hw-msg' + (kind ? ' is-' + kind : '');
+  }
+
+  function resetHwCopy() {
+    if (hwCopyTimer) { clearTimeout(hwCopyTimer); hwCopyTimer = null; }
+    if (hwCopy) {
+      hwCopy.textContent = '복사';
+      hwCopy.classList.remove('is-done');
+    }
+    setHwCopyMsg('', '');
+  }
+
+  function hwCopySucceeded() {
+    if (hwCopy) {
+      hwCopy.textContent = '복사됨 ✓';
+      hwCopy.classList.add('is-done');
+    }
+    setHwCopyMsg('아이디 hdogam을 복사했습니다. LG웹하드 게스트 ID 칸에 붙여넣어 주세요.', 'ok');
+    if (hwCopyTimer) clearTimeout(hwCopyTimer);
+    hwCopyTimer = setTimeout(resetHwCopy, 2600);
+  }
+
+  /* 복사 API를 쓸 수 없을 때(구형 브라우저·권한 차단) 임시 입력상자로 대신 복사한다. */
+  function hwCopyFallback(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.left = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function hwCopyFailed(text) {
+    if (hwCopyTimer) { clearTimeout(hwCopyTimer); hwCopyTimer = null; }
+    if (hwCopy) {
+      hwCopy.textContent = '복사';
+      hwCopy.classList.remove('is-done');
+    }
+    setHwCopyMsg('자동으로 복사되지 않았습니다. 아이디 ' + text + ' 를 길게 눌러 직접 복사해 주세요.', 'err');
+    /* 아이디 글자를 선택해 두어 바로 복사할 수 있게 한다. */
+    try {
+      if (hwIdEl && window.getSelection && document.createRange) {
+        var range = document.createRange();
+        range.selectNodeContents(hwIdEl);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    } catch (e) { /* 무시 */ }
+  }
+
+  if (hwCopy && hwIdEl) {
+    hwCopy.addEventListener('click', function () {
+      var text = (hwIdEl.textContent || '').trim() || 'hdogam';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(hwCopySucceeded, function () {
+          if (hwCopyFallback(text)) hwCopySucceeded();
+          else hwCopyFailed(text);
+        });
+        return;
+      }
+      if (hwCopyFallback(text)) hwCopySucceeded();
+      else hwCopyFailed(text);
     });
   }
 

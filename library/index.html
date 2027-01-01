@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="../styles.css?v=20261210d">
-<link rel="stylesheet" href="library.css?v=20261221c">
+<link rel="stylesheet" href="library.css?v=20270101a">
 
 <style>
   /* 관리자 전용 공통 자산 하위 분류 탭 (블로그 글·도전코너·검토 사이트·기타) */
@@ -470,9 +470,72 @@
             <section class="lb-group" data-cat="hunryeon" aria-labelledby="grpHunryeonTitle" hidden>
               <header class="lb-group-head">
                 <h3 class="lb-group-title" id="grpHunryeonTitle"><span class="lb-folder-ico" aria-hidden="true">📁</span> 브랜드 · 훈련도감</h3>
-                <p class="lb-group-desc">입학테스트·정기평가 성적표 샘플 — 원장님·학부모 상담용 결과지 견본</p>
+                <p class="lb-group-desc">입학테스트·정기평가 성적표 샘플 및 LG웹하드 업로드 자료 안내(교사용·빠른 정답·전자칠판 PDF·BI)</p>
               </header>
               <div class="lb-grid" data-grid="hunryeon"></div>
+
+              <!-- 훈련도감 업로드 자료 현황 · LG웹하드 접속 안내 (게스트·관리자 공통, 바로가기 주소는 잠금 해제 후 DATA 에서 채웁니다) -->
+              <section class="lb-hw" id="hunryeonWebhardGuide" aria-labelledby="hunryeonHwTitle">
+                <header class="lb-hw-head">
+                  <div class="lb-hw-heading">
+                    <p class="lb-hw-eyebrow">Webhard Guide · 훈련도감</p>
+                    <h4 class="lb-hw-title" id="hunryeonHwTitle">업로드 자료 현황 · LG웹하드 접속 안내</h4>
+                  </div>
+                  <a class="lb-hw-go" id="hunryeonWebhardLink" target="_blank" rel="noopener noreferrer" hidden>
+                    <span class="lb-hw-go-text">
+                      <span class="lb-hw-go-label">💾 LG웹하드 바로가기</span>
+                      <span class="lb-hw-go-host">only.webhard.co.kr/login</span>
+                    </span>
+                    <span class="lb-hw-go-cta">열기 →</span>
+                  </a>
+                </header>
+
+                <ol class="lb-hw-steps">
+                  <li class="lb-hw-step">
+                    <h5 class="lb-hw-sub"><span class="lb-hw-num" aria-hidden="true">1</span>업로드 자료 현황</h5>
+                    <ul class="lb-hw-files">
+                      <li>
+                        <p class="lb-hw-file"><b>교사용 PDF</b><span>아이언, 브론즈, 실버</span></p>
+                        <p class="lb-hw-note">※ 골드, 플래티넘은 교사용이 제공되지 않습니다.</p>
+                      </li>
+                      <li>
+                        <p class="lb-hw-file"><b>빠른 정답 PDF</b><span>아이언, 브론즈, 실버, 골드, 플래티넘</span></p>
+                      </li>
+                      <li>
+                        <p class="lb-hw-file"><b>전자칠판수업용 PDF</b><span>아이언, 브론즈, 실버, 골드, 플래티넘</span></p>
+                        <p class="lb-hw-note">※ 해당 파일은 전자칠판 수업용입니다. 출력 시 워터마크가 표시됩니다.</p>
+                      </li>
+                      <li>
+                        <p class="lb-hw-file"><b>훈련도감 BI자료</b></p>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li class="lb-hw-step">
+                    <h5 class="lb-hw-sub"><span class="lb-hw-num" aria-hidden="true">2</span>접속경로</h5>
+                    <p class="lb-hw-path">네이버 <b>“LG웹하드 검색”</b> → 접속 → 로그인</p>
+                    <p class="lb-hw-hint">위의 <b>💾 LG웹하드 바로가기</b> 버튼을 누르면 <code class="lb-hw-code">only.webhard.co.kr/login</code> 으로 바로 이동합니다.</p>
+                  </li>
+
+                  <li class="lb-hw-step">
+                    <h5 class="lb-hw-sub"><span class="lb-hw-num" aria-hidden="true">3</span>로그인 아이디</h5>
+                    <div class="lb-hw-cred">
+                      <span class="lb-hw-cred-item">
+                        <span class="lb-hw-key">게스트 클릭 → ID :</span>
+                        <code class="lb-hw-val" id="hunryeonHwId">hdogam</code>
+                        <button class="lb-hw-copy" id="hunryeonHwCopy" type="button" aria-label="LG웹하드 로그인 아이디 hdogam 복사">복사</button>
+                      </span>
+                      <span class="lb-hw-slash" aria-hidden="true">/</span>
+                      <span class="lb-hw-cred-item">
+                        <span class="lb-hw-key">Pass :</span>
+                        <code class="lb-hw-val lb-hw-pass">수시변경</code>
+                      </span>
+                    </div>
+                    <p class="lb-hw-note">※ 비번은 정기적으로 변경 예정입니다. 해당 공지사항을 통해 확인 가능합니다.</p>
+                    <p class="lb-hw-msg" id="hunryeonHwCopyMsg" role="status" aria-live="polite"></p>
+                  </li>
+                </ol>
+              </section>
             </section>
 
             <!-- 📁 브랜드 · 올타실험과학 -->
@@ -570,6 +633,6 @@
   </div>
 </footer>
 
-<script src="library.js?v=20261224b"></script>
+<script src="library.js?v=20270101a"></script>
 </body>
 </html>
