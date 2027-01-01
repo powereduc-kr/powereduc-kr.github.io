@@ -272,10 +272,13 @@
     }
   }
 
-  /* ---------- 과목별(브랜드별) 가로 탭 메뉴 ---------- */
+  /* ---------- 관리자 가로 탭 메뉴 (2027-01-01 · 4탭: 오늘일정·나만의 메모·블로그·채널·운영) ---------- */
   var adminTabs = document.querySelectorAll('.ad-tab[data-admin-tab]');
   var adminPanels = document.querySelectorAll('.ad-tabpanel[data-admin-panel]');
   var TAB_KEY = 'pec.admin.tab.v1';
+  var DEFAULT_TAB = 'today';
+  /* 예전 6탭 시절 주소(#tab=sales 등)도 새 탭으로 이어 준다 */
+  var TAB_ALIAS = { sales: 'today', hunryeon: 'ops', readai: 'ops', review: 'ops' };
   var TAB_NAMES = [];
   Array.prototype.forEach.call(adminTabs, function (tab) {
     TAB_NAMES.push(tab.getAttribute('data-admin-tab'));
@@ -285,10 +288,17 @@
     return !!name && TAB_NAMES.indexOf(name) !== -1;
   }
 
+  /* 이름을 새 탭 이름으로 바꿔 준다(모르는 이름이면 null) */
+  function normalizeTabName(name) {
+    if (!name) return null;
+    if (TAB_ALIAS[name]) name = TAB_ALIAS[name];
+    return isAdminTab(name) ? name : null;
+  }
+
   function selectAdminTab(name, opts) {
     if (!adminTabs.length) return;
     opts = opts || {};
-    if (!isAdminTab(name)) name = 'sales';
+    name = normalizeTabName(name) || DEFAULT_TAB;
     Array.prototype.forEach.call(adminTabs, function (tab) {
       var on = tab.getAttribute('data-admin-tab') === name;
       tab.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -324,8 +334,8 @@
     try { raw = decodeURIComponent(location.hash || ''); } catch (e) { raw = location.hash || ''; }
     if (!raw || raw === '#' || raw === '#main') return null;
     if (raw.indexOf('#tab=') === 0) {
-      var name = raw.slice(5);
-      return isAdminTab(name) ? { name: name } : null;
+      var name = normalizeTabName(raw.slice(5));
+      return name ? { name: name } : null;
     }
     var id = raw.slice(1);
     if (!id) return null;
@@ -334,7 +344,9 @@
     if (!el || !el.closest) return null;
     var panel = el.closest('.ad-tabpanel[data-admin-panel]');
     if (!panel) return null;
-    return { name: panel.getAttribute('data-admin-panel'), el: el };
+    var pname = normalizeTabName(panel.getAttribute('data-admin-panel'));
+    if (!pname) return null;
+    return { name: pname, el: el };
   }
 
   function scrollToHashTarget(el) {
@@ -350,7 +362,7 @@
     var fromHash = adminTabFromHash();
     var stored = '';
     try { stored = sessionStorage.getItem(TAB_KEY) || ''; } catch (e) { stored = ''; }
-    var name = fromHash ? fromHash.name : (isAdminTab(stored) ? stored : 'sales');
+    var name = fromHash ? fromHash.name : (normalizeTabName(stored) || DEFAULT_TAB);
     selectAdminTab(name, { persist: true });
     if (fromHash && fromHash.el) scrollToHashTarget(fromHash.el);
   }
@@ -381,8 +393,363 @@
     });
   }
 
+  /* =========================================================
+     🗒️ 나만의 메모 — localStorage pec.admin.memos.v1
+     ========================================================= */
+  var MEMO_KEY = 'pec.admin.memos.v1';
+  var memos = [];
+  var memoFilter = 'active';
+  var memoForm = document.getElementById('adMemoForm');
+  var memoTitleIn = document.getElementById('adMemoTitleInput');
+  var memoTextIn = document.getElementById('adMemoText');
+  var memoFormMsg = document.getElementById('adMemoFormMsg');
+  var memoListEl = document.getElementById('adMemoList');
+  var memoEmptyEl = document.getElementById('adMemoEmpty');
+  var memoFilters = document.querySelectorAll('.ad-memo-chip[data-memo-filter]');
+  var memoCountEls = document.querySelectorAll('[data-memo-count]');
+  var memoCopyAllBtn = document.getElementById('adMemoCopyAll');
+  var memoAddBtn = document.getElementById('adMemoAdd');
+
+  var toastEl = document.getElementById('adToast');
+  var toastText = document.getElementById('adToastText');
+  var toastUndoBtn = document.getElementById('adToastUndo');
+  var toastUndoFn = null;
+  var toastTimer = null;
+
+  function showToast(text, undoFn, ms) {
+    if (!toastEl) return;
+    if (toastText) toastText.textContent = text || '';
+    toastUndoFn = undoFn || null;
+    if (toastUndoBtn) toastUndoBtn.hidden = !undoFn;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, ms || (undoFn ? 5000 : 2600));
+  }
+  function hideToast() {
+    if (!toastEl) return;
+    toastEl.classList.remove('is-on');
+    toastUndoFn = null;
+    clearTimeout(toastTimer);
+  }
+  if (toastUndoBtn) {
+    toastUndoBtn.addEventListener('click', function () {
+      var fn = toastUndoFn;
+      hideToast();
+      if (typeof fn === 'function') fn();
+    });
+  }
+
+  function memoUid() {
+    return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtMemoDate(ts) {
+    try {
+      var d = new Date(Number(ts) || Date.now());
+      var wd = d.toLocaleDateString('ko-KR', { weekday: 'short' });
+      return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + wd + ') ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    } catch (e) { return ''; }
+  }
+  function makeEl(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function loadMemos() {
+    memos = [];
+    if (!memoListEl) return;
+    var raw = null;
+    try { raw = localStorage.getItem(MEMO_KEY); } catch (e) { raw = null; }
+    if (!raw) return;
+    var arr = null;
+    try { arr = JSON.parse(raw); } catch (e) { arr = null; }
+    if (!Array.isArray(arr)) return;
+    arr.forEach(function (m) {
+      if (!m || typeof m !== 'object') return;
+      var title = typeof m.title === 'string' ? m.title : '';
+      var text = typeof m.text === 'string' ? m.text : '';
+      if (!title && !text) return;
+      memos.push({
+        id: m.id ? String(m.id) : memoUid(),
+        title: title,
+        text: text,
+        status: (m.status === 'hold' || m.status === 'resolved') ? m.status : 'active',
+        createdAt: Number(m.createdAt) || Date.now()
+      });
+    });
+  }
+  function saveMemos() {
+    try { localStorage.setItem(MEMO_KEY, JSON.stringify(memos)); } catch (e) { /* 저장 실패는 조용히 무시 */ }
+  }
+  function findMemo(id) {
+    for (var i = 0; i < memos.length; i++) {
+      if (memos[i].id === id) return memos[i];
+    }
+    return null;
+  }
+  function memoCounts() {
+    var c = { active: 0, hold: 0, resolved: 0, all: memos.length };
+    memos.forEach(function (m) { c[m.status] = (c[m.status] || 0) + 1; });
+    return c;
+  }
+  function memoEmptyText() {
+    if (memoFilter === 'hold') return '보류 중인 메모가 없어요.';
+    if (memoFilter === 'resolved') return '해결한 메모가 없어요. 메모 카드의 [해결] 체크박스를 누르면 여기로 옮겨집니다.';
+    if (memoFilter === 'all') return '아직 메모가 없어요. 위에 적고 [＋ 메모 추가]를 누르면 여기에 쌓입니다.';
+    return '진행중인 메모가 없어요. 위에 적고 [＋ 메모 추가]를 누르면 여기에 쌓입니다.';
+  }
+
+  /* 메모 카드 한 장 */
+  function buildMemoCard(m) {
+    var li = makeEl('li', 'ad-memo-card');
+    li.setAttribute('data-memo-id', m.id);
+    li.setAttribute('data-status', m.status);
+
+    var top = makeEl('div', 'ad-memo-card-top');
+    var meta = makeEl('div', 'ad-memo-meta');
+    if (m.status === 'hold') meta.appendChild(makeEl('span', 'ad-memo-badge is-hold', '보류'));
+    if (m.status === 'resolved') meta.appendChild(makeEl('span', 'ad-memo-badge is-resolved', '해결'));
+    meta.appendChild(makeEl('span', 'ad-memo-date', fmtMemoDate(m.createdAt)));
+    top.appendChild(meta);
+
+    var acts = makeEl('div', 'ad-memo-acts');
+    acts.appendChild(buildMemoCheck('resolved', '해결', m.status === 'resolved'));
+    acts.appendChild(buildMemoCheck('hold', '보류', m.status === 'hold'));
+    var del = makeEl('button', 'ad-memo-del', '삭제');
+    del.type = 'button';
+    del.setAttribute('data-memo-act', 'delete');
+    del.setAttribute('aria-label', (m.title || m.text || '메모').slice(0, 20) + ' 삭제');
+    acts.appendChild(del);
+    top.appendChild(acts);
+    li.appendChild(top);
+
+    if (m.title) li.appendChild(makeEl('h3', 'ad-memo-card-title', m.title));
+    if (m.text) li.appendChild(makeEl('p', 'ad-memo-card-text', m.text));
+    return li;
+  }
+  function buildMemoCheck(act, label, on) {
+    var lab = makeEl('label', 'ad-memo-check is-' + act + (on ? ' is-on' : ''));
+    var input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = !!on;
+    input.setAttribute('data-memo-act', act);
+    input.setAttribute('aria-label', label);
+    lab.appendChild(input);
+    lab.appendChild(makeEl('span', '', label));
+    return lab;
+  }
+
+  function renderMemos() {
+    if (!memoListEl) return;
+    var counts = memoCounts();
+    Array.prototype.forEach.call(memoCountEls, function (n) {
+      var k = n.getAttribute('data-memo-count');
+      n.textContent = String(counts[k] != null ? counts[k] : 0);
+    });
+    Array.prototype.forEach.call(memoFilters, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-memo-filter') === memoFilter ? 'true' : 'false');
+    });
+    var list = memos.slice().sort(function (a, b) { return b.createdAt - a.createdAt; });
+    if (memoFilter !== 'all') {
+      list = list.filter(function (m) { return m.status === memoFilter; });
+    }
+    memoListEl.textContent = '';
+    list.forEach(function (m) { memoListEl.appendChild(buildMemoCard(m)); });
+    if (memoEmptyEl) {
+      memoEmptyEl.hidden = list.length !== 0;
+      memoEmptyEl.textContent = memoEmptyText();
+    }
+  }
+
+  function setMemoFormMsg(text, warn) {
+    if (!memoFormMsg) return;
+    memoFormMsg.textContent = text || '';
+    memoFormMsg.className = 'ad-memo-formmsg' + (warn ? ' is-warn' : '');
+  }
+
+  var STATUS_LABEL = { active: '진행중', hold: '보류', resolved: '해결' };
+
+  if (memoForm) {
+    memoForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var title = (memoTitleIn && memoTitleIn.value ? memoTitleIn.value : '').replace(/\s+/g, ' ').trim();
+      var text = (memoTextIn && memoTextIn.value ? memoTextIn.value : '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+      if (!title && !text) {
+        setMemoFormMsg('메모 내용을 적어 주세요.', true);
+        if (memoTextIn) memoTextIn.focus();
+        return;
+      }
+      memos.push({ id: memoUid(), title: title, text: text, status: 'active', createdAt: Date.now() });
+      saveMemos();
+      if (memoTitleIn) memoTitleIn.value = '';
+      if (memoTextIn) memoTextIn.value = '';
+      memoFilter = 'active';
+      renderMemos();
+      setMemoFormMsg('메모를 추가했어요. 이 브라우저에 자동 저장됐습니다.', false);
+    });
+  }
+  if (memoTextIn) {
+    memoTextIn.addEventListener('keydown', function (ev) {
+      if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') {
+        ev.preventDefault();
+        if (memoAddBtn) memoAddBtn.click();
+        else if (memoForm) memoForm.dispatchEvent(new Event('submit', { cancelable: true }));
+      }
+    });
+  }
+
+  Array.prototype.forEach.call(memoFilters, function (btn) {
+    btn.addEventListener('click', function () {
+      memoFilter = btn.getAttribute('data-memo-filter') || 'active';
+      renderMemos();
+    });
+  });
+
+  if (memoListEl) {
+    memoListEl.addEventListener('change', function (ev) {
+      var input = ev.target;
+      if (!input || !input.getAttribute) return;
+      var act = input.getAttribute('data-memo-act');
+      if (act !== 'resolved' && act !== 'hold') return;
+      var card = input.closest('.ad-memo-card');
+      if (!card) return;
+      var m = findMemo(card.getAttribute('data-memo-id'));
+      if (!m) return;
+      if (input.checked) {
+        m.status = act;
+        showToast('「' + (m.title || m.text).slice(0, 16) + '」 ' + STATUS_LABEL[act] + '로 옮겼어요.', null, 2400);
+      } else {
+        if (m.status === act) m.status = 'active';
+        showToast('진행중으로 되돌렸어요.', null, 2000);
+      }
+      saveMemos();
+      renderMemos();
+    });
+
+    memoListEl.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('[data-memo-act="delete"]') : null;
+      if (!btn) return;
+      var card = btn.closest('.ad-memo-card');
+      if (!card) return;
+      var id = card.getAttribute('data-memo-id');
+      var idx = -1;
+      for (var i = 0; i < memos.length; i++) {
+        if (memos[i].id === id) { idx = i; break; }
+      }
+      if (idx === -1) return;
+      var removed = memos.splice(idx, 1)[0];
+      saveMemos();
+      renderMemos();
+      showToast('메모를 삭제했어요', function () {
+        memos.push(removed);
+        saveMemos();
+        renderMemos();
+        showToast('메모를 되돌렸어요.', null, 1800);
+      }, 5000);
+    });
+  }
+
+  /* 전체 메모 복사 — 간단한 텍스트 백업 */
+  function buildMemoBackup() {
+    var counts = memoCounts();
+    var order = { active: 0, hold: 1, resolved: 2 };
+    var sorted = memos.slice().sort(function (a, b) {
+      return (order[a.status] - order[b.status]) || (b.createdAt - a.createdAt);
+    });
+    var lines = [];
+    lines.push('🗒️ 나만의 메모 · ' + fmtMemoDate(Date.now()));
+    lines.push('전체 ' + counts.all + '건 (진행중 ' + counts.active + ' · 보류 ' + counts.hold + ' · 해결 ' + counts.resolved + ')');
+    lines.push('');
+    sorted.forEach(function (m) {
+      lines.push('■ [' + STATUS_LABEL[m.status] + '] ' + (m.title || '(제목 없음)') + '  — ' + fmtMemoDate(m.createdAt));
+      if (m.text) lines.push(m.text);
+      lines.push('');
+    });
+    return lines.join('\n').replace(/\s+$/, '') + '\n';
+  }
+  if (memoCopyAllBtn) {
+    memoCopyAllBtn.addEventListener('click', function () {
+      if (!memos.length) {
+        showToast('복사할 메모가 없어요.', null, 2200);
+        return;
+      }
+      copyText(buildMemoBackup()).then(function (ok) {
+        showToast(ok ? '메모 ' + memos.length + '건을 복사했어요. 메모장·카톡에 붙여 넣어 백업하세요.' : '복사하지 못했습니다. 메모를 길게 눌러 직접 복사해 주세요.', null, ok ? 2800 : 3200);
+      });
+    });
+  }
+
+  /* =========================================================
+     📝 블로그 — /blog-copy/ 의 업로드 완료(localStorage)와 연동
+     ========================================================= */
+  var BLOG_UPLOAD_KEY = 'pec.blogCopy.uploaded.v1';
+  var blogCards = document.querySelectorAll('#adPanelBlog [data-blog-id]');
+  var blogBarText = document.getElementById('adBlogBarText');
+  var blogDoneToggle = document.getElementById('adBlogDoneToggle');
+  var blogDoneCountEl = document.getElementById('adBlogDoneCount');
+  var blogDoneVerb = document.getElementById('adBlogDoneVerb');
+  var blogShowDone = false;
+
+  function readBlogUploaded() {
+    var out = [];
+    var raw = null;
+    try { raw = localStorage.getItem(BLOG_UPLOAD_KEY); } catch (e) { return out; }
+    if (!raw) return out;
+    var arr = null;
+    try { arr = JSON.parse(raw); } catch (e) { arr = null; }
+    if (Array.isArray(arr)) {
+      arr.forEach(function (v) {
+        if (typeof v === 'string' && v && out.indexOf(v) === -1) out.push(v);
+      });
+    }
+    return out;
+  }
+
+  function renderBlogUploadState() {
+    if (!blogCards.length) return;
+    var up = readBlogUploaded();
+    var total = blogCards.length;
+    var done = 0;
+    Array.prototype.forEach.call(blogCards, function (card) {
+      var id = card.getAttribute('data-blog-id');
+      var isDone = up.indexOf(id) !== -1;
+      if (isDone) done++;
+      card.classList.toggle('is-uploaded', isDone);
+      card.hidden = isDone && !blogShowDone;
+    });
+    var active = total - done;
+    if (blogBarText) {
+      blogBarText.textContent = '';
+      blogBarText.appendChild(document.createTextNode('복사 가능 원고 '));
+      blogBarText.appendChild(makeEl('b', '', String(active)));
+      blogBarText.appendChild(document.createTextNode('편'));
+    }
+    if (blogDoneCountEl) blogDoneCountEl.textContent = String(done);
+    if (blogDoneToggle) {
+      blogDoneToggle.hidden = done === 0;
+      blogDoneToggle.setAttribute('aria-expanded', blogShowDone ? 'true' : 'false');
+    }
+    if (blogDoneVerb) blogDoneVerb.textContent = blogShowDone ? '숨기기' : '다시 보기';
+  }
+
+  if (blogDoneToggle) {
+    blogDoneToggle.addEventListener('click', function () {
+      blogShowDone = !blogShowDone;
+      renderBlogUploadState();
+    });
+  }
+  window.addEventListener('storage', function (ev) {
+    if (ev.key === BLOG_UPLOAD_KEY || ev.key === null) renderBlogUploadState();
+    if (ev.key === MEMO_KEY || ev.key === null) { loadMemos(); renderMemos(); }
+  });
+
   /* ---------- 초기 상태 ---------- */
   renderToday();
+  loadMemos();
+  renderMemos();
+  renderBlogUploadState();
   if (hasSession()) showHub(false);
   else showLock(false);
 })();

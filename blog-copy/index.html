@@ -113,6 +113,84 @@
     .top h1{font-size:19px}
     .art-title{font-size:17px}
   }
+
+  /* =========================================================
+     업로드 완료 체크 · 상태 바 (2027-01-01)
+     ========================================================= */
+  [hidden]{display:none !important}
+  .upload-bar{
+    background:#fff; border-bottom:1px solid var(--line);
+    padding:10px max(14px, calc((100vw - 760px) / 2)) 12px;
+  }
+  .upload-bar-row{display:flex; align-items:center; justify-content:space-between; gap:8px 10px; flex-wrap:wrap}
+  .upload-count{margin:0; font-size:13px; line-height:1.4; color:var(--muted)}
+  .upload-count b{font-size:15px; color:var(--navy); font-weight:700}
+  .upload-toggle{
+    min-height:40px; padding:0 14px; border-radius:999px;
+    border:1px solid #d8c9a6; background:#fbf7ee; color:#6b4d1b;
+    font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;
+  }
+  .upload-toggle:hover{background:#f5ecd8}
+  .upload-toggle[aria-expanded="true"]{background:var(--navy); border-color:var(--navy); color:var(--gold)}
+  .upload-done{
+    margin-top:10px; padding:12px;
+    border:1px solid var(--line); border-radius:12px; background:#fcfbf8;
+  }
+  .upload-done-title{margin:0 0 8px; font-size:12px; font-weight:700; line-height:1.5; color:#33415c}
+  .upload-done-title b{color:var(--navy)}
+  .upload-done-list{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+  .upload-done-list li{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:8px 10px; background:#fff; border:1px solid var(--line); border-radius:9px;
+  }
+  .ud-label{min-width:0; font-size:13px; line-height:1.4; color:#33415c; word-break:keep-all}
+  .ud-restore{
+    flex:0 0 auto; min-height:36px; padding:0 12px; border-radius:9px;
+    border:1px solid var(--navy); background:var(--navy); color:var(--gold);
+    font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;
+  }
+  .ud-restore:hover{background:var(--navy2)}
+  .upload-restore-all{
+    margin-top:10px; width:100%; min-height:40px; border-radius:9px;
+    border:1px solid #d8c9a6; background:#fff; color:#6b4d1b;
+    font-family:inherit; font-size:12px; font-weight:700; cursor:pointer;
+  }
+  .upload-restore-all:hover{background:#f7f0df}
+
+  .up-check{
+    display:inline-flex; align-items:center; gap:9px;
+    margin:0 0 14px; padding:7px 14px 7px 10px; min-height:44px;
+    background:#fff; border:1px solid var(--line); border-radius:999px;
+    cursor:pointer; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .up-check:hover{border-color:#cdbf9f; background:#fdfbf6}
+  .up-check input{
+    -webkit-appearance:none; appearance:none; position:relative; flex:0 0 auto;
+    margin:0; width:22px; height:22px;
+    border:1.5px solid #b6ac97; border-radius:6px; background:#fff; cursor:pointer;
+  }
+  .up-check input:checked{background:var(--navy); border-color:var(--navy)}
+  .up-check input:checked::after{
+    content:""; position:absolute; left:7px; top:2px; width:5px; height:11px;
+    border:solid var(--gold); border-width:0 2px 2px 0; transform:rotate(45deg);
+  }
+  .up-check input:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+  .up-label{font-size:13px; line-height:1.3; color:#33415c; white-space:nowrap}
+  .up-label b{font-weight:700; color:#111827}
+  .up-label em{font-style:normal; color:#6b7280}
+
+  .upload-empty{
+    max-width:760px; margin:26px auto 0; padding:30px 18px; text-align:center;
+    background:#fff; border:1px dashed #cdbf9f; border-radius:12px;
+  }
+  .upload-empty p{margin:0 0 8px; font-size:14px; line-height:1.65; color:#33415c; word-break:keep-all}
+  .upload-empty .upload-empty-title{font-size:17px; font-weight:700; color:var(--navy)}
+  .upload-empty-btn{
+    margin-top:10px; min-height:44px; padding:0 18px; border-radius:10px;
+    border:1px solid var(--navy); background:var(--navy); color:var(--gold);
+    font-family:inherit; font-size:13px; font-weight:700; cursor:pointer;
+  }
 </style>
 </head>
 <body>
@@ -124,6 +202,19 @@
   <p>제목·본문 서식·해시태그를 버튼 한 번으로 복사합니다. 맨 앞 여섯 탭이 2026년 12월 21일 새로 올린 정보글 6편이고, 그 옆에 「겨울방학 8주 로드맵」 3편(예비초·초등), 2편(예비고1), 1편(예비중1)과 이전 정보글 1~6편이 이어집니다. 검색에 노출되지 않는 대표님 전용 페이지입니다.</p>
   </div>
 </header>
+
+
+<div class="upload-bar" id="uploadBar" aria-label="업로드 완료 관리">
+  <div class="upload-bar-row">
+    <p class="upload-count">업로드 완료 <b id="uploadCountNum">0</b>편</p>
+    <button class="upload-toggle" id="uploadToggle" type="button" aria-expanded="false" aria-controls="uploadDone" hidden>완료 목록 보기 · 복구</button>
+  </div>
+  <div class="upload-done" id="uploadDone" hidden>
+    <p class="upload-done-title">업로드 완료 <b id="uploadDoneCount">0</b>편 · 다시 올릴 원고를 고르세요</p>
+    <ul class="upload-done-list" id="uploadDoneList"></ul>
+    <button class="upload-restore-all" id="uploadRestoreAll" type="button" hidden>전체 복구</button>
+  </div>
+</div>
 
 <nav class="tabs" role="tablist" aria-label="편 선택">
       <button class="tab" id="tab-dec21-1" role="tab" aria-selected="true" aria-controls="dec21-1" data-num="10"><b>12/21 1편</b><small>수시 추합·포기</small></button>
@@ -144,13 +235,22 @@
 </nav>
 
 <main>
+  <div class="upload-empty" id="uploadEmpty" hidden>
+    <p class="upload-empty-title">업로드 완료로 모두 정리했어요</p>
+    <p class="upload-empty-desc">지금 복사할 원고가 없습니다. 「완료 목록 보기 · 복구」에서 다시 꺼낼 수 있어요.</p>
+    <button class="upload-empty-btn" id="uploadEmptyBtn" type="button">완료 목록 보기</button>
+  </div>
   <div class="panel-wrap">
       <section class="panel" id="dec21-1" data-num="10" role="tabpanel" aria-labelledby="tab-dec21-1">
         <div class="panel-top">
           <span class="badge">12월 21일 · 1편</span>
           <span class="panel-label">수시 추합·등록 포기 총정리</span>
         </div>
-        <div class="title-row">
+                <label class="up-check" for="up-dec21-1">
+          <input class="up-input" type="checkbox" id="up-dec21-1" data-upload-id="dec21-1">
+          <span class="up-label"><b>업로드 완료</b> <em>(목록에서 빼기)</em></span>
+        </label>
+<div class="title-row">
           <h2 class="art-title" id="title-10">수시 예비번호 추합·등록 포기 총정리｜12월 30일까지 해야 할 것</h2>
           <button class="mini" type="button" data-copy="title">제목 복사</button>
         </div>
@@ -251,7 +351,11 @@
           <span class="badge">12월 21일 · 2편</span>
           <span class="panel-label">2027 정시 환산점수 보는 법</span>
         </div>
-        <div class="title-row">
+                <label class="up-check" for="up-dec21-2">
+          <input class="up-input" type="checkbox" id="up-dec21-2" data-upload-id="dec21-2">
+          <span class="up-label"><b>업로드 완료</b> <em>(목록에서 빼기)</em></span>
+        </label>
+<div class="title-row">
           <h2 class="art-title" id="title-11">2027 정시, 수능 총점보다 유리한 영역 반영한 대학 찾기｜환산점수 보는 법</h2>
           <button class="mini" type="button" data-copy="title">제목 복사</button>
         </div>
@@ -365,7 +469,11 @@
           <span class="badge">12월 21일 · 3편</span>
           <span class="panel-label">고교 졸업유예 1년·192학점</span>
         </div>
-        <div class="title-row">
+                <label class="up-check" for="up-dec21-3">
+          <input class="up-input" type="checkbox" id="up-dec21-3" data-upload-id="dec21-3">
+          <span class="up-label"><b>업로드 완료</b> <em>(목록에서 빼기)</em></span>
+        </label>
+<div class="title-row">
           <h2 class="art-title" id="title-12">고교 졸업유예 1년｜192학점 못 채우면 중졸…현 고2부터</h2>
           <button class="mini" type="button" data-copy="title">제목 복사</button>
         </div>
@@ -455,7 +563,11 @@
           <span class="badge">12월 21일 · 4편</span>
           <span class="panel-label">2027 유아 무상교육·보육료 6%</span>
         </div>
-        <div class="title-row">
+                <label class="up-check" for="up-dec21-4">
+          <input class="up-input" type="checkbox" id="up-dec21-4" data-upload-id="dec21-4">
+          <span class="up-label"><b>업로드 완료</b> <em>(목록에서 빼기)</em></span>
+        </label>
+<div class="title-row">
           <h2 class="art-title" id="title-13">2027년 유아 무상교육 3세반까지｜보육료 6% 인상·급간식 재료비 신규</h2>
           <button class="mini" type="button" data-copy="title">제목 복사</button>
         </div>
@@ -546,7 +658,11 @@
           <span class="badge">12월 21일 · 5편</span>
           <span class="panel-label">공립초 돌봄교실 112 직통 비상벨</span>
         </div>
-        <div class="title-row">
+                <label class="up-check" for="up-dec21-5">
+          <input class="up-input" type="checkbox" id="up-dec21-5" data-upload-id="dec21-5">
+          <span class="up-label"><b>업로드 완료</b> <em>(목록에서 빼기)</em></span>
+        </label>
+<div class="title-row">
           <h2 class="art-title" id="title-14">서울 공립초 567곳 돌봄교실 112 직통 비상벨｜2027년 2월까지 설치</h2>
           <button class="mini" type="button" data-copy="title">제목 복사</button>
         </div>
@@ -631,7 +747,11 @@
           <span class="badge">12월 21일 · 6편</span>
           <span class="panel-label">초등 교과서 한자 병기·문해력</span>
         </div>
-        <div class="title-row">
+                <label class="up-check" for="up-dec21-6">
+          <input class="up-input" type="checkbox" id="up-dec21-6" data-upload-id="dec21-6">
+          <span class="up-label"><b>업로드 완료</b> <em>(목록에서 빼기)</em></span>
+        </label>
+<div class="title-row">
           <h2 class="art-title" id="title-15">초등 교과서 한자 병기 빠진다｜문해력은 '용어 풀이'로</h2>
           <button class="mini" type="button" data-copy="title">제목 복사</button>
         </div>
@@ -726,7 +846,11 @@
           <span class="badge">겨울방학 8주 로드맵 · 3편</span>
           <span class="panel-label">예비초·초등 국어·문해력·기초수학</span>
         </div>
-        <div class="title-row">
+                <label class="up-check" for="up-winter8-3">
+          <input class="up-input" type="checkbox" id="up-winter8-3" data-upload-id="winter8-3">
+          <span class="up-label"><b>업로드 완료</b> <em>(목록에서 빼기)</em></span>
+        </label>
+<div class="title-row">
           <h2 class="art-title" id="title-9">예비초1·초등 겨울방학 8주 학습 로드맵｜2022 개정 교육과정 초1 국어·문해력·기초수학·영어 노출·생활습관 준비</h2>
           <button class="mini" type="button" data-copy="title">제목 복사</button>
         </div>
@@ -918,7 +1042,11 @@
           <span class="badge">겨울방학 8주 로드맵 · 1편</span>
           <span class="panel-label">예비중1 국·수·영·문해력</span>
         </div>
-        <div class="title-row">
+                <label class="up-check" for="up-winter8-1">
+          <input class="up-input" type="checkbox" id="up-winter8-1" data-upload-id="winter8-1">
+          <span class="up-label"><b>업로드 완료</b> <em>(목록에서 빼기)</em></span>
+        </label>
+<div class="title-row">
           <h2 class="art-title" id="title-7">예비중1 겨울방학 8주 학습 로드맵｜2022 개정 교육과정 중1 국·수·영·문해력 준비</h2>
           <button class="mini" type="button" data-copy="title">제목 복사</button>
         </div>
@@ -1051,7 +1179,11 @@
           <span class="badge">겨울방학 8주 로드맵 · 2편</span>
           <span class="panel-label">예비고1 국·수·영·통합</span>
         </div>
-        <div class="title-row">
+                <label class="up-check" for="up-winter8-2">
+          <input class="up-input" type="checkbox" id="up-winter8-2" data-upload-id="winter8-2">
+          <span class="up-label"><b>업로드 완료</b> <em>(목록에서 빼기)</em></span>
+        </label>
+<div class="title-row">
           <h2 class="art-title" id="title-8">예비고1 겨울방학 8주 학습 로드맵｜2022 개정 교육과정·고교학점제 고1 국·수·영·통합사회·통합과학 준비</h2>
           <button class="mini" type="button" data-copy="title">제목 복사</button>
         </div>
@@ -1220,7 +1352,11 @@
           <span class="badge">제 1편</span>
           <span class="panel-label">2028 권장과목</span>
         </div>
-        <div class="title-row">
+                <label class="up-check" for="up-panel-1">
+          <input class="up-input" type="checkbox" id="up-panel-1" data-upload-id="panel-1">
+          <span class="up-label"><b>업로드 완료</b> <em>(목록에서 빼기)</em></span>
+        </label>
+<div class="title-row">
           <h2 class="art-title" id="title-1">2028 대입 권장과목 총정리｜공대 가려면 물리 꼭 들어야 하나</h2>
           <button class="mini" type="button" data-copy="title">제목 복사</button>
         </div>
@@ -1318,7 +1454,11 @@
           <span class="badge">제 2편</span>
           <span class="panel-label">지방국립대 등록금</span>
         </div>
-        <div class="title-row">
+                <label class="up-check" for="up-panel-2">
+          <input class="up-input" type="checkbox" id="up-panel-2" data-upload-id="panel-2">
+          <span class="up-label"><b>업로드 완료</b> <em>(목록에서 빼기)</em></span>
+        </label>
+<div class="title-row">
           <h2 class="art-title" id="title-2">지방국립대 등록금 전액 지원｜우리 아이가 받으려면 확인할 3가지</h2>
           <button class="mini" type="button" data-copy="title">제목 복사</button>
         </div>
@@ -1409,7 +1549,11 @@
           <span class="badge">제 3편</span>
           <span class="panel-label">수능 성적표 일정</span>
         </div>
-        <div class="title-row">
+                <label class="up-check" for="up-panel-3">
+          <input class="up-input" type="checkbox" id="up-panel-3" data-upload-id="panel-3">
+          <span class="up-label"><b>업로드 완료</b> <em>(목록에서 빼기)</em></span>
+        </label>
+<div class="title-row">
           <h2 class="art-title" id="title-3">2027 수능 성적표 12월 11일｜확인 방법과 정시 일정 한 장 정리</h2>
           <button class="mini" type="button" data-copy="title">제목 복사</button>
         </div>
@@ -1498,7 +1642,11 @@
           <span class="badge">제 4편</span>
           <span class="panel-label">국가장학금 5구간</span>
         </div>
-        <div class="title-row">
+                <label class="up-check" for="up-panel-4">
+          <input class="up-input" type="checkbox" id="up-panel-4" data-upload-id="panel-4">
+          <span class="up-label"><b>업로드 완료</b> <em>(목록에서 빼기)</em></span>
+        </label>
+<div class="title-row">
           <h2 class="art-title" id="title-4">국가장학금 5구간 개편｜내 구간과 받을 수 있는 금액 정리</h2>
           <button class="mini" type="button" data-copy="title">제목 복사</button>
         </div>
@@ -1590,7 +1738,11 @@
           <span class="badge">제 5편</span>
           <span class="panel-label">학원 교습비</span>
         </div>
-        <div class="title-row">
+                <label class="up-check" for="up-panel-5">
+          <input class="up-input" type="checkbox" id="up-panel-5" data-upload-id="panel-5">
+          <span class="up-label"><b>업로드 완료</b> <em>(목록에서 빼기)</em></span>
+        </label>
+<div class="title-row">
           <h2 class="art-title" id="title-5">학원 교습비 기준단가 인상｜우리 동네 학원비는 얼마나 오르나</h2>
           <button class="mini" type="button" data-copy="title">제목 복사</button>
         </div>
@@ -1682,7 +1834,11 @@
           <span class="badge">제 6편</span>
           <span class="panel-label">선행학습 규제</span>
         </div>
-        <div class="title-row">
+                <label class="up-check" for="up-panel-6">
+          <input class="up-input" type="checkbox" id="up-panel-6" data-upload-id="panel-6">
+          <span class="up-label"><b>업로드 완료</b> <em>(목록에서 빼기)</em></span>
+        </label>
+<div class="title-row">
           <h2 class="art-title" id="title-6">학원 선행학습 규제 법안｜무엇이 바뀌고 어디까지 규제되나</h2>
           <button class="mini" type="button" data-copy="title">제목 복사</button>
         </div>
@@ -1779,6 +1935,222 @@
   var hint = document.getElementById("hint");
   var btns = Array.prototype.slice.call(document.querySelectorAll("[data-copy]"));
   var timers = {};
+
+  /* =========================================================
+     업로드 완료 체크 — localStorage pec.blogCopy.uploaded.v1
+     (관리자 /admin/ 블로그 탭과 같은 키를 쓴다)
+     ========================================================= */
+  var UPLOAD_KEY = "pec.blogCopy.uploaded.v1";
+  var uploadCountNum = document.getElementById("uploadCountNum");
+  var uploadToggle = document.getElementById("uploadToggle");
+  var uploadDone = document.getElementById("uploadDone");
+  var uploadDoneCount = document.getElementById("uploadDoneCount");
+  var uploadDoneList = document.getElementById("uploadDoneList");
+  var uploadRestoreAll = document.getElementById("uploadRestoreAll");
+  var uploadEmpty = document.getElementById("uploadEmpty");
+  var uploadEmptyBtn = document.getElementById("uploadEmptyBtn");
+  var actionsBar = document.getElementById("actions");
+  var uploadIds = [];
+  var uploadOpen = false;
+
+  function readUploaded() {
+    var out = [];
+    var raw = null;
+    try { raw = localStorage.getItem(UPLOAD_KEY); } catch (e) { return out; }
+    if (!raw) return out;
+    var arr = null;
+    try { arr = JSON.parse(raw); } catch (e) { arr = null; }
+    if (Array.isArray(arr)) {
+      arr.forEach(function (v) {
+        if (typeof v === "string" && v && out.indexOf(v) === -1) out.push(v);
+      });
+    }
+    return out;
+  }
+  function writeUploaded(list) {
+    uploadIds = list.slice();
+    try { localStorage.setItem(UPLOAD_KEY, JSON.stringify(uploadIds)); } catch (e) { /* 무시 */ }
+  }
+  function tabFor(id) {
+    return document.querySelector('.tab[aria-controls="' + id + '"]');
+  }
+  function checkFor(id) {
+    return document.querySelector('.up-input[data-upload-id="' + id + '"]');
+  }
+  function labelOf(tab) {
+    if (!tab) return "";
+    var b = tab.querySelector("b");
+    var sm = tab.querySelector("small");
+    return (b ? b.textContent.trim() : "") + (sm ? " · " + sm.textContent.trim() : "");
+  }
+  function isUploaded(id) { return uploadIds.indexOf(id) !== -1; }
+  function panelForNum(num) {
+    for (var i = 0; i < panels.length; i++) {
+      if (Number(panels[i].dataset.num) === num) return panels[i];
+    }
+    return null;
+  }
+
+  /* 지금 보이는 탭 중에서, 기준(num) 다음 → 이전 → 처음 순으로 고른다 */
+  function firstVisibleNum(fromNum) {
+    var idx = -1, i;
+    for (i = 0; i < tabs.length; i++) {
+      if (Number(tabs[i].dataset.num) === fromNum) { idx = i; break; }
+    }
+    if (idx !== -1) {
+      for (i = idx + 1; i < tabs.length; i++) if (!tabs[i].hidden) return Number(tabs[i].dataset.num);
+      for (i = idx - 1; i >= 0; i--) if (!tabs[i].hidden) return Number(tabs[i].dataset.num);
+    }
+    for (i = 0; i < tabs.length; i++) if (!tabs[i].hidden) return Number(tabs[i].dataset.num);
+    return null;
+  }
+
+  function setEmptyMode(empty) {
+    if (uploadEmpty) uploadEmpty.hidden = !empty;
+    if (actionsBar) actionsBar.hidden = !!empty;
+    if (empty) {
+      panels.forEach(function (p) { p.hidden = true; });
+      tabs.forEach(function (t) { t.setAttribute("aria-selected", "false"); });
+    }
+  }
+
+  function renderUploadBar() {
+    var done = uploadIds.length;
+    if (uploadCountNum) uploadCountNum.textContent = String(done);
+    if (uploadToggle) {
+      uploadToggle.hidden = done === 0;
+      uploadToggle.setAttribute("aria-expanded", uploadOpen ? "true" : "false");
+      uploadToggle.textContent = uploadOpen ? "완료 목록 닫기" : "완료 목록 보기 · 복구";
+    }
+    if (uploadDone) uploadDone.hidden = !uploadOpen || done === 0;
+    if (uploadDoneCount) uploadDoneCount.textContent = String(done);
+    if (uploadDoneList) {
+      uploadDoneList.textContent = "";
+      uploadIds.forEach(function (id) {
+        var li = document.createElement("li");
+        var sp = document.createElement("span");
+        sp.className = "ud-label";
+        sp.textContent = labelOf(tabFor(id)) || id;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "ud-restore";
+        b.setAttribute("data-restore-id", id);
+        b.textContent = "목록으로 복구";
+        li.appendChild(sp);
+        li.appendChild(b);
+        uploadDoneList.appendChild(li);
+      });
+    }
+    if (uploadRestoreAll) uploadRestoreAll.hidden = done < 2;
+  }
+
+  /* 저장된 목록을 탭·체크박스에 그대로 반영 (처음 열 때 · 다른 탭에서 바뀔 때) */
+  function syncUploadState() {
+    uploadIds = readUploaded();
+    if (!uploadIds.length) uploadOpen = false;
+    tabs.forEach(function (t) {
+      var id = t.getAttribute("aria-controls");
+      var off = isUploaded(id);
+      t.hidden = off;
+      var c = checkFor(id);
+      if (c) c.checked = off;
+      if (off) {
+        var p = document.getElementById(id);
+        if (p) p.hidden = true;
+      }
+    });
+    var cur = panelForNum(current);
+    if (!cur || cur.hidden) {
+      var next = firstVisibleNum(current);
+      if (next === null) { setEmptyMode(true); }
+      else { setEmptyMode(false); selectPanel(next); }
+    } else {
+      setEmptyMode(false);
+    }
+    renderUploadBar();
+  }
+
+  function onUploadCheck(input) {
+    var id = input.getAttribute("data-upload-id");
+    var tab = tabFor(id);
+    var p = document.getElementById(id);
+    var num = p ? Number(p.dataset.num) : current;
+    if (input.checked) {
+      if (!isUploaded(id)) writeUploaded(uploadIds.concat(id));
+      if (tab) tab.hidden = true;
+      if (p) p.hidden = true;
+      var next = firstVisibleNum(num);
+      if (next === null) {
+        setEmptyMode(true);
+      } else {
+        setEmptyMode(false);
+        selectPanel(next);
+        showHint("「" + labelOf(tab) + "」을 업로드 완료로 빼서 목록에서 숨겼어요. 「완료 목록 보기 · 복구」에서 되돌릴 수 있어요.");
+      }
+    } else {
+      writeUploaded(uploadIds.filter(function (x) { return x !== id; }));
+      if (tab) tab.hidden = false;
+      if (p) p.hidden = false;
+    }
+    renderUploadBar();
+  }
+
+  function restoreUploaded(ids) {
+    if (!ids.length) return;
+    var first = ids[0];
+    var firstPanel = document.getElementById(first);
+    writeUploaded(uploadIds.filter(function (x) { return ids.indexOf(x) === -1; }));
+    ids.forEach(function (id) {
+      var c = checkFor(id);
+      if (c) c.checked = false;
+      var t = tabFor(id);
+      if (t) t.hidden = false;
+      var p = document.getElementById(id);
+      if (p) p.hidden = false;
+    });
+    if (!uploadIds.length) uploadOpen = false;
+    setEmptyMode(false);
+    renderUploadBar();
+    if (firstPanel) {
+      selectPanel(Number(firstPanel.dataset.num));
+      showHint("「" + labelOf(tabFor(first)) + "」을 목록으로 되돌렸어요.");
+    }
+  }
+
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains("up-input")) onUploadCheck(t);
+  });
+  if (uploadToggle) uploadToggle.addEventListener("click", function () {
+    uploadOpen = !uploadOpen;
+    renderUploadBar();
+  });
+  if (uploadDoneList) uploadDoneList.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("[data-restore-id]") : null;
+    if (!btn) return;
+    restoreUploaded([btn.getAttribute("data-restore-id")]);
+  });
+  if (uploadRestoreAll) uploadRestoreAll.addEventListener("click", function () {
+    if (!uploadIds.length) return;
+    restoreUploaded(uploadIds.slice());
+  });
+  if (uploadEmptyBtn) uploadEmptyBtn.addEventListener("click", function () {
+    uploadOpen = true;
+    renderUploadBar();
+  });
+  window.addEventListener("storage", function (e) {
+    if (e.key !== UPLOAD_KEY && e.key !== null) return;
+    syncUploadState();
+  });
+
+  syncUploadState();
+  if (uploadEmpty && !uploadEmpty.hidden) {
+    /* 남은 원고가 없을 때 — 빈 화면 안내만 보여 준다 */
+  } else {
+    selectPanel(current);
+    panelFromHash();
+  }
+  window.addEventListener("hashchange", panelFromHash);
 
   function showHint(text, warn) {
     hint.textContent = text || "";
@@ -1934,12 +2306,10 @@
     if (!el || !el.closest) return;
     var sec = el.closest(".panel");
     if (!sec || !sec.dataset.num) return;
+    if (isUploaded(sec.id)) return;
     selectPanel(Number(sec.dataset.num));
     sec.scrollIntoView({ block: "start" });
   }
-  selectPanel(current);
-  panelFromHash();
-  window.addEventListener("hashchange", panelFromHash);
 
   /* 첫 화면 안내 */
   showHint("맨 앞 여섯 탭이 오늘(12월 21일) 올린 새 정보글 6편입니다. 「겨울방학 8주 로드맵」과 이전 정보글은 옆 탭에 있습니다.");
