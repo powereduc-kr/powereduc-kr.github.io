@@ -78,6 +78,7 @@
       hub.classList.add('is-in');
     }
     renderToday();
+    initAdminTabs();
     if (hubTitle) {
       hubTitle.setAttribute('tabindex', '-1');
       try { hubTitle.focus({ preventScroll: true }); } catch (e) { /* 무시 */ }
@@ -269,6 +270,115 @@
       var nowTag = autoTab.querySelector('.ad-kw-now');
       if (nowTag) nowTag.hidden = false;
     }
+  }
+
+  /* ---------- 과목별(브랜드별) 가로 탭 메뉴 ---------- */
+  var adminTabs = document.querySelectorAll('.ad-tab[data-admin-tab]');
+  var adminPanels = document.querySelectorAll('.ad-tabpanel[data-admin-panel]');
+  var TAB_KEY = 'pec.admin.tab.v1';
+  var TAB_NAMES = [];
+  Array.prototype.forEach.call(adminTabs, function (tab) {
+    TAB_NAMES.push(tab.getAttribute('data-admin-tab'));
+  });
+
+  function isAdminTab(name) {
+    return !!name && TAB_NAMES.indexOf(name) !== -1;
+  }
+
+  function selectAdminTab(name, opts) {
+    if (!adminTabs.length) return;
+    opts = opts || {};
+    if (!isAdminTab(name)) name = 'sales';
+    Array.prototype.forEach.call(adminTabs, function (tab) {
+      var on = tab.getAttribute('data-admin-tab') === name;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.setAttribute('tabindex', on ? '0' : '-1');
+      if (opts.focus && on) { try { tab.focus(); } catch (e) { /* 무시 */ } }
+    });
+    Array.prototype.forEach.call(adminPanels, function (panel) {
+      var on = panel.getAttribute('data-admin-panel') === name;
+      if (panel.hidden === on) {
+        panel.hidden = !on;
+        if (on && opts.animate !== false) {
+          panel.style.animation = 'none';
+          void panel.offsetWidth;
+          panel.style.animation = '';
+        }
+      }
+    });
+    if (opts.persist !== false) {
+      try { sessionStorage.setItem(TAB_KEY, name); } catch (e) { /* 무시 */ }
+    }
+    if (opts.hash) {
+      try {
+        if (window.history && history.replaceState) {
+          history.replaceState(null, '', '#tab=' + name);
+        }
+      } catch (e) { /* 무시 */ }
+    }
+  }
+
+  /* URL 해시(#tab=blog 또는 #ad-dec21-1 같은 카드 앵커)에서 탭을 찾는다 */
+  function adminTabFromHash() {
+    var raw = '';
+    try { raw = decodeURIComponent(location.hash || ''); } catch (e) { raw = location.hash || ''; }
+    if (!raw || raw === '#' || raw === '#main') return null;
+    if (raw.indexOf('#tab=') === 0) {
+      var name = raw.slice(5);
+      return isAdminTab(name) ? { name: name } : null;
+    }
+    var id = raw.slice(1);
+    if (!id) return null;
+    var el = null;
+    try { el = document.getElementById(id); } catch (e) { el = null; }
+    if (!el || !el.closest) return null;
+    var panel = el.closest('.ad-tabpanel[data-admin-panel]');
+    if (!panel) return null;
+    return { name: panel.getAttribute('data-admin-panel'), el: el };
+  }
+
+  function scrollToHashTarget(el) {
+    if (!el) return;
+    setTimeout(function () {
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      catch (e) { try { el.scrollIntoView(); } catch (e2) { /* 무시 */ } }
+    }, 90);
+  }
+
+  function initAdminTabs() {
+    if (!adminTabs.length) return;
+    var fromHash = adminTabFromHash();
+    var stored = '';
+    try { stored = sessionStorage.getItem(TAB_KEY) || ''; } catch (e) { stored = ''; }
+    var name = fromHash ? fromHash.name : (isAdminTab(stored) ? stored : 'sales');
+    selectAdminTab(name, { persist: true });
+    if (fromHash && fromHash.el) scrollToHashTarget(fromHash.el);
+  }
+
+  if (adminTabs.length) {
+    Array.prototype.forEach.call(adminTabs, function (tab, idx) {
+      tab.addEventListener('click', function () {
+        selectAdminTab(tab.getAttribute('data-admin-tab'), { hash: true });
+      });
+      tab.addEventListener('keydown', function (ev) {
+        var next = null;
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') next = adminTabs[(idx + 1) % adminTabs.length];
+        else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') next = adminTabs[(idx - 1 + adminTabs.length) % adminTabs.length];
+        else if (ev.key === 'Home') next = adminTabs[0];
+        else if (ev.key === 'End') next = adminTabs[adminTabs.length - 1];
+        if (next) {
+          ev.preventDefault();
+          selectAdminTab(next.getAttribute('data-admin-tab'), { focus: true, hash: true });
+        }
+      });
+    });
+    window.addEventListener('hashchange', function () {
+      if (hub.hidden) return;
+      var t = adminTabFromHash();
+      if (!t) return;
+      selectAdminTab(t.name, {});
+      if (t.el) scrollToHashTarget(t.el);
+    });
   }
 
   /* ---------- 초기 상태 ---------- */
